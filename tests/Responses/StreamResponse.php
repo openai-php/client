@@ -6,6 +6,7 @@ use GuzzleHttp\Psr7\Utils;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
 use OpenAI\Responses\StreamResponse;
+use OpenAI\Responses\Threads\Runs\ThreadRunStreamResponse;
 use Psr\Http\Message\StreamInterface;
 
 final class StreamResponseReadTrackingStream implements StreamInterface
@@ -145,4 +146,36 @@ test('trims control characters surrounding streamed JSON data', function () {
         ->and($result[0]->response->item)
         ->toBeInstanceOf(OutputCompaction::class)
         ->encryptedContent->toBe('complete content');
+});
+
+test('keeps the name of an SSE event with comments between data fields', function () {
+    $body = <<<'SSE'
+        event: thread.created
+        : keep going
+        id: 1
+        data: {"id":"thread_named",
+        : still here
+        data: "object":"thread","created_at":123,"metadata":{}}
+
+        data: [DONE]
+        SSE;
+
+    $stream = new StreamResponseReadTrackingStream(Utils::streamFor($body));
+    $stream->maximumBytesPerRead = 9;
+    $response = new StreamResponse(ThreadRunStreamResponse::class, new Response(body: $stream));
+    $events = iterator_to_array($response);
+
+    expect($events)->toHaveCount(1)
+        ->and($events[0]->event)->toBe('thread.created')
+        ->and($events[0]->response->id)->toBe('thread_named');
+});
+
+test('rejects malformed multiline JSON at the end of its event', function () {
+    $frame = "data: {\ndata: invalid\n\n";
+    $stream = new StreamResponseReadTrackingStream(Utils::streamFor($frame."data: [DONE]\n"));
+    $stream->maximumBytesPerRead = 1;
+    $response = new StreamResponse(CreateStreamedResponse::class, new Response(body: $stream));
+
+    expect(fn () => iterator_to_array($response))->toThrow(JsonException::class)
+        ->and($stream->tell())->toBe(strlen($frame));
 });
