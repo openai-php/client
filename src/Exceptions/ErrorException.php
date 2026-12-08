@@ -6,6 +6,7 @@ namespace OpenAI\Exceptions;
 
 use Exception;
 use Psr\Http\Message\ResponseInterface;
+use Throwable;
 
 final class ErrorException extends Exception
 {
@@ -16,7 +17,7 @@ final class ErrorException extends Exception
      *
      * @param  array{message?: string|array<int, string>, type?: ?string, code?: string|int|null}|string  $contents
      */
-    public function __construct(private readonly string|array $contents, public readonly ResponseInterface $response)
+    public function __construct(private readonly string|array $contents, public readonly ResponseInterface $response, ?Throwable $previous = null)
     {
         $this->statusCode = $response->getStatusCode();
 
@@ -28,7 +29,7 @@ final class ErrorException extends Exception
             $message = implode(PHP_EOL, $message);
         }
 
-        parent::__construct($message);
+        parent::__construct($message, 0, $previous);
     }
 
     /**
