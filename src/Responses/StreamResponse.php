@@ -3,6 +3,7 @@
 namespace OpenAI\Responses;
 
 use Generator;
+use JsonException;
 use OpenAI\Contracts\ResponseHasMetaInformationContract;
 use OpenAI\Contracts\ResponseStreamContract;
 use OpenAI\Exceptions\ErrorException;
@@ -53,7 +54,9 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
             }
 
             if (! str_starts_with($line, 'data:')) {
-                $event = null;
+                if ($line === "\n" || $line === "\r\n") {
+                    $event = null;
+                }
 
                 unset($line);
 
@@ -70,11 +73,17 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
                 break;
             }
 
-            /** @var array{error?: array{message: string|array<int, string>, type: string, code: string}, type?: string} $attributes */
-            $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+            try {
+                // Yield complete single-line payloads even if the server omits blank separators.
+                $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+            } catch (JsonException) {
+                [$data, $event] = $this->readMultilineData($body, $data, $event);
+                $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+            }
 
             unset($data);
 
+            /** @var array{error?: array{message: string|array<int, string>, type: string, code: string}, type?: string} $attributes */
             if (isset($attributes['error'])) {
                 throw new ErrorException($attributes['error'], $this->response);
             }
@@ -105,6 +114,24 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
 
             unset($streamEvent);
         }
+    }
+
+    /**
+     * Collect the remaining data fields up to the next blank line.
+     *
+     * @return array{string, ?string}
+     */
+    private function readMultilineData(StreamInterface $stream, string $data, ?string $event): array
+    {
+        while (($line = $this->readLine($stream)) !== null && $line !== "\n" && $line !== "\r\n") {
+            if (str_starts_with($line, 'data:')) {
+                $data .= "\n".$this->dataFromLine($line);
+            } elseif (str_starts_with($line, 'event:')) {
+                $event = trim(substr($line, strlen('event:')));
+            }
+        }
+
+        return [$data, $event];
     }
 
     /**

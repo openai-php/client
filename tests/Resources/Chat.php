@@ -132,6 +132,28 @@ test('handles ping messages in stream', function () {
     }
 });
 
+test('streams a chat completion split across SSE data fields', function () {
+    $first = json_encode(chatCompletionStreamFirstChunk(), JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+    $first = 'data: '.str_replace("\n", "\r\ndata: ", $first);
+    $second = json_encode(chatCompletionStreamUsageChunk(), JSON_THROW_ON_ERROR);
+    $body = $first."\r\n\r\ndata: ".$second."\ndata: [DONE]\n";
+    $client = mockStreamClient('POST', 'chat/completions', [
+        'model' => 'gpt-3.5-turbo',
+        'messages' => ['role' => 'user', 'content' => 'Hello!'],
+        'stream' => true,
+    ], new Response(body: $body));
+
+    $chunks = iterator_to_array($client->chat()->createStreamed([
+        'model' => 'gpt-3.5-turbo',
+        'messages' => ['role' => 'user', 'content' => 'Hello!'],
+    ]));
+
+    expect($chunks)->toHaveCount(2)
+        ->and($chunks[0]->id)->toBe('chatcmpl-6wdIE4DsUtqf1srdMTsfkJp0VWZgz')
+        ->and($chunks[0]->choices)->toHaveCount(1)
+        ->and($chunks[1]->usage)->not->toBeNull();
+});
+
 test('handles keepalive messages in stream', function () {
     $response = new Response(
         headers: metaHeaders(),
