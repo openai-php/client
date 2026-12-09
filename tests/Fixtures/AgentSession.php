@@ -130,3 +130,135 @@ function agentSessionDeleteResource(): array
         'deleted' => true,
     ];
 }
+
+/**
+ * One event of every agent session streaming event type, in a plausible order.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function agentSessionStreamEvents(): array
+{
+    $session = agentSessionResource();
+    $usage = $session['usage'];
+    $turn = fn (string $status, ?array $usage = null): array => [
+        'id' => 'turn_abc123',
+        'object' => 'agent.session.turn',
+        'agent_id' => 'agent_abc123',
+        'session_id' => 'sess_abc123',
+        'subagent_id' => null,
+        'status' => $status,
+        'created_at' => 1792606459,
+        'started_at' => $status === 'queued' ? null : 1792606460,
+        'completed_at' => in_array($status, ['completed', 'failed', 'cancelled'], true) ? 1792606461 : null,
+        'error' => $status === 'failed' ? ['code' => 'server_error', 'message' => 'The turn failed.'] : null,
+        'usage' => $usage,
+        'prompt_cache_options' => null,
+    ];
+    $environment = fn (string $status): array => [
+        'id' => 'env_abc123',
+        'error' => $status === 'failed' ? ['code' => 'environment_failed', 'message' => 'The environment could not start.', 'type' => 'server_error'] : null,
+        'status' => $status,
+        'type' => 'openai_hosted',
+    ];
+    $subagent = fn (string $status): array => [
+        'id' => 'subagent_abc123',
+        'object' => 'agent.session.subagent',
+        'session_id' => 'sess_abc123',
+        'parent_agent_id' => 'agent_abc123',
+        'name' => 'researcher',
+        'status' => $status === 'closed' ? 'closed' : 'active',
+        'instructions' => [['type' => 'output_text', 'text' => 'Find the invoice total.']],
+        'opened_at' => 1792606460,
+        'closed_at' => $status === 'closed' ? 1792606461 : null,
+    ];
+    $message = fn (string $status, string $text): array => ['id' => 'msg_abc123', 'type' => 'message', 'role' => 'assistant', 'status' => $status, 'content' => [['type' => 'output_text', 'text' => $text]]];
+    $inTurn = ['session_id' => 'sess_abc123', 'turn_id' => 'turn_abc123'];
+    $text = [...$inTurn, 'item_id' => 'msg_abc123', 'output_index' => 1, 'content_index' => 0];
+    $summary = [...$inTurn, 'item_id' => 'rs_abc123', 'output_index' => 0, 'summary_index' => 0];
+    $withoutTurn = ['session_id' => 'sess_abc123', 'turn_id' => null];
+
+    $events = [
+        ['type' => 'agent.session.created', 'session' => [...$session, 'status' => 'in_progress']],
+        ['type' => 'agent.session.in_progress', 'session' => [...$session, 'status' => 'in_progress']],
+        ['type' => 'agent.session.environment.pending', ...$withoutTurn, 'environment' => $environment('pending')],
+        ['type' => 'agent.session.environment.ready', ...$withoutTurn, 'environment' => $environment('ready')],
+        ['type' => 'agent.session.environment.connected', ...$withoutTurn, 'environment' => $environment('connected')],
+        ['type' => 'agent.session.turn.created', ...$inTurn, 'turn' => $turn('queued')],
+        ['type' => 'agent.session.turn.in_progress', ...$inTurn, 'turn' => $turn('in_progress')],
+        ['type' => 'agent.session.turn.item.added', ...$inTurn, 'output_index' => 0, 'item' => ['id' => 'rs_abc123', 'type' => 'reasoning', 'summary' => []]],
+        ['type' => 'agent.session.turn.reasoning_summary_part.added', ...$summary, 'part' => ['type' => 'summary_text', 'text' => '']],
+        ['type' => 'agent.session.turn.reasoning_summary_text.delta', ...$summary, 'delta' => 'Reading the invoice.'],
+        ['type' => 'agent.session.turn.reasoning_summary_text.done', ...$summary, 'text' => 'Reading the invoice.'],
+        ['type' => 'agent.session.turn.reasoning_summary_part.done', ...$summary, 'part' => ['type' => 'summary_text', 'text' => 'Reading the invoice.'], 'status' => null],
+        ['type' => 'agent.session.turn.item.done', ...$inTurn, 'output_index' => 0, 'item' => ['id' => 'rs_abc123', 'type' => 'reasoning', 'summary' => [['type' => 'summary_text', 'text' => 'Reading the invoice.']]]],
+        ['type' => 'agent.output.command_execution_output.delta', ...$inTurn, 'item_id' => 'cmd_abc123', 'output_index' => 0, 'delta' => "total: 42.00\n"],
+        ['type' => 'agent.session.subagent.created', 'subagent' => $subagent('created')],
+        ['type' => 'agent.session.subagent.active', 'subagent' => $subagent('active')],
+        ['type' => 'agent.session.subagent.closed', 'subagent' => [...$subagent('closed'), 'usage' => $usage]],
+        ['type' => 'agent.session.turn.item.added', ...$inTurn, 'output_index' => 1, 'item' => $message('in_progress', '')],
+        ['type' => 'agent.session.turn.content_part.added', ...$text, 'part' => ['type' => 'output_text', 'text' => '']],
+        ['type' => 'agent.session.turn.output_text.delta', ...$text, 'delta' => 'Paid', 'obfuscation' => 'a1b2c3d4e5f6'],
+        ['type' => 'agent.session.turn.output_text.done', ...$text, 'text' => 'Paid'],
+        ['type' => 'agent.session.turn.content_part.done', ...$text, 'part' => ['type' => 'output_text', 'text' => 'Paid']],
+        ['type' => 'agent.session.turn.item.done', ...$inTurn, 'output_index' => 1, 'item' => $message('completed', 'Paid')],
+        ['type' => 'agent.session.turn.completed', ...$inTurn, 'turn' => $turn('completed', $usage), 'usage' => $usage],
+        ['type' => 'agent.session.turn.failed', ...$inTurn, 'turn' => $turn('failed'), 'usage' => null],
+        ['type' => 'agent.session.turn.cancelled', ...$inTurn, 'turn' => $turn('cancelled'), 'usage' => null],
+        ['type' => 'agent.session.requires_action', 'session' => [...$session, 'status' => 'requires_action']],
+        ['type' => 'agent.session.budget_reached', 'session' => $session],
+        ['type' => 'agent.session.environment.disconnected', ...$withoutTurn, 'environment' => $environment('disconnected')],
+        ['type' => 'agent.session.environment.suspended', ...$withoutTurn, 'environment' => $environment('suspended')],
+        ['type' => 'agent.session.environment.reset', ...$withoutTurn, 'environment_id' => 'env_abc123', 'reset_count' => 1],
+        ['type' => 'agent.session.environment.expired', ...$withoutTurn, 'environment' => $environment('expired')],
+        ['type' => 'agent.session.environment.failed', ...$withoutTurn, 'environment' => $environment('failed')],
+        ['type' => 'agent.session.failed', 'session' => [...$session, 'status' => 'failed']],
+        ['type' => 'agent.session.idle', 'session' => $session],
+        ['type' => 'agent.session.expired', 'session' => [...$session, 'status' => 'expired']],
+    ];
+
+    return array_map(
+        fn (array $event, int $index): array => ['type' => $event['type'], 'event_id' => sprintf('evt_%03d', $index + 1), ...$event],
+        $events,
+        array_keys($events),
+    );
+}
+
+/**
+ * Encode the given events as a server-sent event stream.
+ *
+ * @param  array<int, array<string, mixed>>  $events
+ * @return resource
+ */
+function agentSessionSseStream(array $events)
+{
+    $stream = fopen('php://memory', 'r+');
+
+    foreach ($events as $event) {
+        $name = is_string($event['type'] ?? null) ? 'event: '.$event['type']."\n" : '';
+
+        fwrite($stream, $name.'data: '.json_encode($event, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n\n");
+    }
+
+    rewind($stream);
+
+    return $stream;
+}
+
+/**
+ * @return resource
+ */
+function agentSessionStream()
+{
+    return agentSessionSseStream(agentSessionStreamEvents());
+}
+
+/**
+ * @return resource
+ */
+function agentSessionErrorStream()
+{
+    return agentSessionSseStream([
+        agentSessionStreamEvents()[0],
+        ['type' => 'error', 'event_id' => 'evt_999', 'session_id' => 'sess_abc123', 'error' => ['code' => 'server_error', 'message' => 'The session failed.', 'param' => null, 'type' => 'server_error']],
+    ]);
+}
