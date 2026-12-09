@@ -179,3 +179,70 @@ test('rejects malformed multiline JSON at the end of its event', function () {
     expect(fn () => iterator_to_array($response))->toThrow(JsonException::class)
         ->and($stream->tell())->toBe(strlen($frame));
 });
+
+final class StreamResponseOpenConnectionStream implements StreamInterface
+{
+    use StreamDecoratorTrait;
+
+    private StreamInterface $stream;
+
+    private bool $buffered;
+
+    public function __construct(private string $received, bool $buffered)
+    {
+        $this->buffered = $buffered;
+        $this->stream = Utils::streamFor('');
+    }
+
+    public function isSeekable(): bool
+    {
+        return false;
+    }
+
+    public function eof(): bool
+    {
+        return false;
+    }
+
+    public function getMetadata($key = null): mixed
+    {
+        return $key === 'unread_bytes' ? ($this->buffered ? strlen($this->received) : 0) : null;
+    }
+
+    public function read($length): string
+    {
+        if ($length > strlen($this->received)) {
+            throw new RuntimeException("A read of $length bytes would wait for the connection to close.");
+        }
+
+        $this->buffered = true;
+        $chunk = substr($this->received, 0, $length);
+        $this->received = substr($this->received, $length);
+
+        return $chunk;
+    }
+}
+
+test('yields an event while the connection stays open for the next one', function (bool $buffered) {
+    $attributes = [
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 1,
+        'item' => [
+            'id' => 'cmp_open_connection',
+            'encrypted_content' => 'complete content',
+            'type' => 'compaction',
+            'created_by' => 'user',
+        ],
+    ];
+    $stream = new StreamResponseOpenConnectionStream('data: '.json_encode($attributes, flags: JSON_THROW_ON_ERROR)."\n\n", $buffered);
+
+    $streamResponse = new StreamResponse(CreateStreamedResponse::class, new Response(body: $stream));
+
+    expect($streamResponse->getIterator()->current()->response->item)
+        ->toBeInstanceOf(OutputCompaction::class)
+        ->id->toBe('cmp_open_connection');
+})->with([
+    'already buffered' => true,
+    'not yet buffered' => false,
+]);
