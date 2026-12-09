@@ -8,6 +8,7 @@ use OpenAI\Resources\AgentSessions;
 use OpenAI\Responses\Agents\Sessions\AgentSessionDeleteResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionListResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionResponse;
+use OpenAI\Responses\StreamResponse;
 use OpenAI\Testing\Resources\Concerns\Testable;
 
 final class AgentSessionsTestResource implements AgentSessionsContract
@@ -20,6 +21,11 @@ final class AgentSessionsTestResource implements AgentSessionsContract
     }
 
     public function create(array $parameters): AgentSessionResponse
+    {
+        return $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function createStreamed(array $parameters): StreamResponse
     {
         return $this->record(__FUNCTION__, func_get_args());
     }
