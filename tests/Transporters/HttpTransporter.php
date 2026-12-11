@@ -3,8 +3,11 @@
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\ServerException as GuzzleServerException;
+use GuzzleHttp\Psr7\PumpStream;
 use GuzzleHttp\Psr7\Request as Psr7Request;
 use GuzzleHttp\Psr7\Response;
+use GuzzleHttp\Psr7\Utils;
+use OpenAI\Client;
 use OpenAI\Enums\Transporter\ContentType;
 use OpenAI\Exceptions\ErrorException;
 use OpenAI\Exceptions\RateLimitException;
@@ -787,4 +790,111 @@ test('payload headers are only sent with their own request', function () {
 
     $this->http->requestObject(Payload::list('agents')->withHeader('OpenAI-Beta', 'agents=v1'));
     $this->http->requestObject(Payload::list('models'));
+});
+
+test('response body read failures are transport errors', function (string $requestMethod) {
+    $failure = new RuntimeException('Connection closed while reading the response body.');
+    $body = new PumpStream(fn (int $length): never => throw $failure);
+    $response = new Response(200, ['Content-Type' => 'application/json'], $body);
+
+    $this->client->shouldReceive('sendRequest')->once()->andReturn($response);
+
+    expect(fn () => $this->http->$requestMethod(Payload::list('models')))
+        ->toThrow(function (TransporterException $exception) use ($failure) {
+            expect($exception->getMessage())->toBe($failure->getMessage())
+                ->and($exception->getPrevious())->toBe($failure);
+        });
+})->with(['requestObject', 'requestStringOrObject', 'requestContent']);
+
+test('response body read failures preserve rate limit and server errors', function (string $requestMethod, int $status, string $exceptionClass) {
+    $body = new PumpStream(function (int $length): never {
+        $this->fail('The body must not be read to classify this HTTP status.');
+    });
+    $response = new Response($status, ['Retry-After' => '30', 'X-Request-Id' => 'req_body_failure'], $body);
+
+    $this->client
+        ->shouldReceive($requestMethod === 'requestStream' ? 'sendAsyncRequest' : 'sendRequest')
+        ->once()
+        ->andReturn($response);
+
+    expect(fn () => $this->http->$requestMethod(Payload::list('models')))
+        ->toThrow(function (Exception $exception) use ($exceptionClass, $response) {
+            expect($exception)->toBeInstanceOf($exceptionClass)
+                ->and($exception->response)->toBe($response)
+                ->and($exception->response->getHeaderLine('Retry-After'))->toBe('30');
+        });
+})->with(['requestObject', 'requestStringOrObject', 'requestContent', 'requestStream'])->with([
+    [429, RateLimitException::class],
+    [500, ServerException::class],
+    [503, ServerException::class],
+]);
+
+test('response body read failures preserve client error status', function (string $requestMethod, string $contentType) {
+    $failure = new RuntimeException('Connection closed while reading the error body.');
+    $response = new Response(401, ['Content-Type' => $contentType, 'X-Request-Id' => 'req_body_failure'], new PumpStream(fn (int $length): never => throw $failure));
+
+    $this->client
+        ->shouldReceive($requestMethod === 'requestStream' ? 'sendAsyncRequest' : 'sendRequest')
+        ->once()
+        ->andReturn($response);
+
+    expect(fn () => $this->http->$requestMethod(Payload::list('models')))
+        ->toThrow(function (ErrorException $exception) use ($response, $failure) {
+            expect($exception->getStatusCode())->toBe(401)
+                ->and($exception->response)->toBe($response)
+                ->and($exception->response->getHeaderLine('X-Request-Id'))->toBe('req_body_failure')
+                ->and($exception->getPrevious())->toBe($failure);
+        });
+})->with(['requestObject', 'requestStringOrObject', 'requestContent', 'requestStream'])->with(['application/json', 'text/plain']);
+
+test('response body read failures preserve Guzzle client error status', function (string $requestMethod) {
+    $failure = new RuntimeException('Connection closed while reading the error body.');
+    $response = new Response(403, ['Content-Type' => 'application/json'], new PumpStream(fn (int $length): never => throw $failure));
+
+    $this->client
+        ->shouldReceive($requestMethod === 'requestStream' ? 'sendAsyncRequest' : 'sendRequest')
+        ->once()
+        ->andThrow(new ClientException('Forbidden', new Psr7Request('GET', 'https://api.openai.com/v1/models'), $response));
+
+    expect(fn () => $this->http->$requestMethod(Payload::list('models')))
+        ->toThrow(function (ErrorException $exception) use ($response, $failure) {
+            expect($exception->getStatusCode())->toBe(403)
+                ->and($exception->response)->toBe($response)
+                ->and($exception->getPrevious())->toBe($failure);
+        });
+})->with(['requestObject', 'requestStringOrObject', 'requestContent', 'requestStream']);
+
+test('response body reads rewind seekable streams', function (string $requestMethod) {
+    $body = Utils::streamFor('["complete"]');
+    $body->read(5);
+
+    $this->client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, ['Content-Type' => 'application/json'], $body));
+
+    $result = $this->http->$requestMethod(Payload::list('models'));
+
+    expect(is_string($result) ? $result : $result->data())
+        ->toBe($requestMethod === 'requestContent' ? '["complete"]' : ['complete']);
+})->with(['requestObject', 'requestStringOrObject', 'requestContent']);
+
+test('response body reads preserve empty and binary file downloads', function (string $contents) {
+    $this->client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, [], $contents));
+
+    expect((new Client($this->http))->files()->download('file_body_read'))->toBe($contents);
+})->with(['', "\x00\xff\x80\r\n"]);
+
+test('response body reads preserve empty text responses', function () {
+    $this->client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, ['Content-Type' => 'text/plain'], ''));
+
+    expect($this->http->requestStringOrObject(Payload::list('models'))->data())->toBe('');
+});
+
+test('response body reads leave successful streams unread', function () {
+    $body = new PumpStream(function (int $length): never {
+        $this->fail('A successful stream must remain unread until the caller consumes it.');
+    });
+    $response = new Response(200, ['Content-Type' => 'text/event-stream'], $body);
+
+    $this->client->shouldReceive('sendAsyncRequest')->once()->andReturn($response);
+
+    expect($this->http->requestStream(Payload::list('models')))->toBe($response);
 });
