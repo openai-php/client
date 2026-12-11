@@ -154,6 +154,39 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
     }
 
     /**
+     * Read the next chunk of the stream without waiting for more data than the server has sent.
+     *
+     * A PHP stream with a filter, such as the chunked HTTP body Guzzle streams, blocks a read until it can return the
+     * whole length or the connection closes. A stream that is still open between events would then hold back events
+     * it already received, so a non-seekable stream reads one byte and then only the bytes PHP has already buffered.
+     */
+    private function readChunk(StreamInterface $stream): string
+    {
+        if ($stream->isSeekable()) {
+            return $stream->read(self::STREAM_READ_SIZE);
+        }
+
+        $buffered = $stream->getMetadata('unread_bytes');
+
+        if (! is_int($buffered)) {
+            return $stream->read(self::STREAM_READ_SIZE);
+        }
+
+        if ($buffered > 0) {
+            return $stream->read(min($buffered, self::STREAM_READ_SIZE));
+        }
+
+        $chunk = $stream->read(1);
+        $buffered = $stream->getMetadata('unread_bytes');
+
+        if (is_int($buffered) && $buffered > 0) {
+            $chunk .= $stream->read(min($buffered, self::STREAM_READ_SIZE - 1));
+        }
+
+        return $chunk;
+    }
+
+    /**
      * Read a line from the stream.
      */
     private function readLine(StreamInterface $stream): ?string
@@ -177,7 +210,7 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
         }
 
         while (! $stream->eof()) {
-            $chunk = $stream->read(self::STREAM_READ_SIZE);
+            $chunk = $this->readChunk($stream);
 
             if ($chunk === '') {
                 continue;
