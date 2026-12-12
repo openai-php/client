@@ -58,7 +58,7 @@ final class FileSearchCompoundFilter implements ResponseContract
      */
     public function toArray(): array
     {
-        // @phpstan-ignore-next-line
+        // @phpstan-ignore return.type
         return [
             'filters' => array_map(
                 static fn (FileSearchComparisonFilter|FileSearchCompoundFilter $filter): array => $filter->toArray(),

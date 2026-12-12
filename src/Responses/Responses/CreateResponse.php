@@ -197,7 +197,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
     public function toArray(): array
     {
         // https://github.com/phpstan/phpstan/issues/8438
-        // @phpstan-ignore-next-line
+        // @phpstan-ignore return.type
         return [
             'id' => $this->id,
             'background' => $this->background,

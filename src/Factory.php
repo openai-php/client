@@ -193,8 +193,8 @@ final class Factory
             return fn (RequestInterface $request): ResponseInterface => $client->send($request, ['stream' => true]);
         }
 
-        if ($client instanceof Psr18Client) { // @phpstan-ignore-line
-            return fn (RequestInterface $request): ResponseInterface => $client->sendRequest($request); // @phpstan-ignore-line
+        if ($client instanceof Psr18Client) { // @phpstan-ignore class.notFound
+            return fn (RequestInterface $request): ResponseInterface => $client->sendRequest($request); // @phpstan-ignore class.notFound
         }
 
         return function (RequestInterface $_): never {
