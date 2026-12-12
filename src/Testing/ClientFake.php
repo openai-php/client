@@ -32,6 +32,7 @@ use OpenAI\Testing\Resources\ResponsesTestResource;
 use OpenAI\Testing\Resources\SkillsTestResource;
 use OpenAI\Testing\Resources\ThreadsTestResource;
 use OpenAI\Testing\Resources\UploadsTestResource;
+use OpenAI\Testing\Resources\UsageTestResource;
 use OpenAI\Testing\Resources\VaultsTestResource;
 use OpenAI\Testing\Resources\VectorStoresTestResource;
 use PHPUnit\Framework\Assert as PHPUnit;
@@ -221,6 +222,11 @@ class ClientFake implements ClientContract
     public function files(): FilesTestResource
     {
         return new FilesTestResource($this);
+    }
+
+    public function usage(): UsageTestResource
+    {
+        return new UsageTestResource($this);
     }
 
     public function uploads(): UploadsTestResource
