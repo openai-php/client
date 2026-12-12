@@ -33,7 +33,7 @@ test('creates a GA realtime client secret', function (array $parameters, array $
         ->and($request->getHeaderLine('Content-Type'))->toBe('application/json')
         ->and($request->getHeaderLine('Authorization'))->toBe('Bearer test-key')
         ->and($request->hasHeader('OpenAI-Beta'))->toBeFalse()
-        ->and((string) $request->getBody())->toBe(json_encode((object) $parameters, JSON_THROW_ON_ERROR));
+        ->and((string) $request->getBody())->toBe(json_encode($parameters, JSON_THROW_ON_ERROR));
 
     expect($result)->toBeInstanceOf(ClientSecretResponse::class)
         ->and($result->value)->toBe('ek_temporary')

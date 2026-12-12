@@ -25,7 +25,7 @@ final class Realtime implements RealtimeContract
      */
     public function createClientSecret(array $parameters = []): ClientSecretResponse
     {
-        $payload = Payload::create('realtime/client_secrets', $parameters, encodeAsObject: true);
+        $payload = Payload::create('realtime/client_secrets', $parameters);
 
         /** @var Response<ClientSecretResponseType> $response */
         $response = $this->transporter->requestObject($payload);
