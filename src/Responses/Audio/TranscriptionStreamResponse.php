@@ -37,6 +37,11 @@ final class TranscriptionStreamResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         $event = $attributes['type'] ?? throw new UnknownEventException('Missing event type in streamed response');
+
+        if (! is_string($event)) {
+            throw new UnknownEventException('Invalid event type in streamed response');
+        }
+
         $meta = $attributes['__meta'];
         unset($attributes['__meta']);
 
@@ -44,7 +49,7 @@ final class TranscriptionStreamResponse implements ResponseContract
             'transcript.text.delta' => TranscriptTextDelta::from($attributes, $meta), // @phpstan-ignore-line
             'transcript.text.done' => TranscriptTextDone::from($attributes, $meta), // @phpstan-ignore-line
             'transcript.text.segment' => TranscriptTextSegment::from($attributes, $meta), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown Audio Transcription streaming event: '.$event), // @phpstan-ignore binaryOp.invalid
+            default => throw new UnknownEventException('Unknown Audio Transcription streaming event: '.$event),
         };
 
         return new self(

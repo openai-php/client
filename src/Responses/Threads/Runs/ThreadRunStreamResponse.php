@@ -40,6 +40,11 @@ class ThreadRunStreamResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         $event = $attributes['__event'];
+
+        if (! is_string($event)) {
+            throw new UnknownEventException('Invalid event type in streamed response');
+        }
+
         unset($attributes['__event']);
 
         $meta = $attributes['__meta'];
@@ -69,7 +74,7 @@ class ThreadRunStreamResponse implements ResponseContract
             'thread.message.completed',
             'thread.message.incomplete' => ThreadMessageResponse::from($attributes, $meta), // @phpstan-ignore-line
             'thread.message.delta' => ThreadMessageDeltaResponse::from($attributes), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown event: '.$event), // @phpstan-ignore binaryOp.invalid
+            default => throw new UnknownEventException('Unknown event: '.$event),
         };
 
         return new self(

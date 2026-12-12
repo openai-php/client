@@ -37,6 +37,11 @@ final class CreateStreamedResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         $event = $attributes['type'] ?? throw new UnknownEventException('Missing event type in streamed response');
+
+        if (! is_string($event)) {
+            throw new UnknownEventException('Invalid event type in streamed response');
+        }
+
         $meta = $attributes['__meta'];
         unset($attributes['__meta']);
 
@@ -44,7 +49,7 @@ final class CreateStreamedResponse implements ResponseContract
             'image_generation.partial_image' => ImageGenerationPartialImage::from($attributes, $meta), // @phpstan-ignore-line
             'image_generation.completed' => ImageGenerationCompleted::from($attributes, $meta), // @phpstan-ignore-line
             'error' => Error::from($attributes, $meta), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown Images streaming event: '.$event), // @phpstan-ignore binaryOp.invalid
+            default => throw new UnknownEventException('Unknown Images streaming event: '.$event),
         };
 
         return new self(

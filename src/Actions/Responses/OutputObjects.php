@@ -82,7 +82,7 @@ final class OutputObjects
                 'tool_search_call' => OutputToolSearchCall::from($item),
                 'tool_search_output' => OutputToolSearchOutput::from($item),
                 'compaction' => OutputCompaction::from($item),
-                'apply_patch_call' => OutputApplyPatchToolCall::from($item), // @phpstan-ignore match.alwaysTrue
+                'apply_patch_call' => OutputApplyPatchToolCall::from($item), // @phpstan-ignore match.alwaysTrue (keep the default arm for types the API adds before this SDK does)
                 default => throw new \UnexpectedValueException('Uh oh! We do not recognize this type. Please submit a bug to openai-php/client on GitHub!'),
             },
             $outputItems,

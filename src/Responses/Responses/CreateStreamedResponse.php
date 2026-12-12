@@ -72,6 +72,11 @@ final class CreateStreamedResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         $event = $attributes['type'] ?? throw new UnknownEventException('Missing event type in streamed response');
+
+        if (! is_string($event)) {
+            throw new UnknownEventException('Invalid event type in streamed response');
+        }
+
         $meta = $attributes['__meta'];
         unset($attributes['__meta']);
 
@@ -137,7 +142,7 @@ final class CreateStreamedResponse implements ResponseContract
             'response.rate_limits.updated' => RateLimits::from($attributes, $meta), // @phpstan-ignore-line
             'response.compaction.compacting' => CompactionCompacting::from($attributes, $meta), // @phpstan-ignore-line
             'error' => Error::from($attributes, $meta), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown Responses streaming event: '.$event), // @phpstan-ignore binaryOp.invalid
+            default => throw new UnknownEventException('Unknown Responses streaming event: '.$event),
         };
 
         return new self(
