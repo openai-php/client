@@ -92,7 +92,7 @@ final class FineTuning implements FineTuningContract
     {
         $payload = Payload::retrieve('fine_tuning/jobs', $jobId, '/events', $parameters);
 
-        /** @var Response<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}>, has_more: bool}> $response */
+        /** @var Response<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data: array<string, mixed>|null, type: string}>, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
         return ListJobEventsResponse::from($response->data(), $response->meta());

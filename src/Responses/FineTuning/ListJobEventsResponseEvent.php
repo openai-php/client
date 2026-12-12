@@ -9,12 +9,12 @@ use OpenAI\Enums\FineTuning\FineTuningEventLevel;
 use OpenAI\Responses\Concerns\ArrayAccessible;
 
 /**
- * @implements ResponseContract<array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}>
+ * @implements ResponseContract<array{object: string, id: string, created_at: int, level: string, message: string, data: array<string, mixed>|null, type: string}>
  */
 final class ListJobEventsResponseEvent implements ResponseContract
 {
     /**
-     * @use ArrayAccessible<array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}>
+     * @use ArrayAccessible<array{object: string, id: string, created_at: int, level: string, message: string, data: array<string, mixed>|null, type: string}>
      */
     use ArrayAccessible;
 
@@ -31,7 +31,7 @@ final class ListJobEventsResponseEvent implements ResponseContract
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}  $attributes
+     * @param  array{object: string, id: string, created_at: int, level: string, message: string, data: array<string, mixed>|null, type: string}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -41,7 +41,7 @@ final class ListJobEventsResponseEvent implements ResponseContract
             $attributes['created_at'],
             FineTuningEventLevel::from($attributes['level']),
             $attributes['message'],
-            $attributes['data'] ? ListJobEventsResponseEventData::from($attributes['data']) : null,
+            empty($attributes['data']) ? null : ListJobEventsResponseEventData::from($attributes['data']),
             $attributes['type'],
         );
     }

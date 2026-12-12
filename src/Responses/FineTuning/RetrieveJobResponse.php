@@ -68,12 +68,9 @@ final class RetrieveJobResponse implements ResponseContract, ResponseHasMetaInfo
             $attributes['validation_file'],
             $attributes['training_file'],
             $attributes['trained_tokens'],
-            (
-                isset($attributes['error']) &&
-                isset($attributes['error']['code']) &&
-                isset($attributes['error']['param']) &&
-                isset($attributes['error']['message'])
-            ) ? RetrieveJobResponseError::from($attributes['error']) : null,
+            isset($attributes['error']['code'], $attributes['error']['message'])
+                ? RetrieveJobResponseError::from($attributes['error'])
+                : null,
             $meta,
         );
     }
