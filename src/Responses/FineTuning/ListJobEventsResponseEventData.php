@@ -8,17 +8,17 @@ use OpenAI\Contracts\ResponseContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
 
 /**
- * @implements ResponseContract<array<string, mixed>>
+ * @implements ResponseContract<array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}>
  */
 final class ListJobEventsResponseEventData implements ResponseContract
 {
     /**
-     * @use ArrayAccessible<array<string, mixed>>
+     * @use ArrayAccessible<array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}>
      */
     use ArrayAccessible;
 
     /**
-     * @param  array<string, mixed>  $data
+     * @param  array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}  $data
      */
     private function __construct(
         public readonly ?int $step,
@@ -32,14 +32,14 @@ final class ListJobEventsResponseEventData implements ResponseContract
      *
      * The data depends on the type of the event and on the training method, read other values with array access.
      *
-     * @param  array<string, mixed>  $attributes
+     * @param  array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}  $attributes
      */
     public static function from(array $attributes): self
     {
         return new self(
-            is_int($attributes['step'] ?? null) ? $attributes['step'] : null,
-            is_numeric($attributes['train_loss'] ?? null) ? (float) $attributes['train_loss'] : null,
-            is_numeric($attributes['train_mean_token_accuracy'] ?? null) ? (float) $attributes['train_mean_token_accuracy'] : null,
+            $attributes['step'] ?? null,
+            $attributes['train_loss'] ?? null,
+            $attributes['train_mean_token_accuracy'] ?? null,
             $attributes,
         );
     }
