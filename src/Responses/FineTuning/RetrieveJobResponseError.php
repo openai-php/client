@@ -26,13 +26,13 @@ final class RetrieveJobResponseError implements ResponseContract
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{code: string, param: ?string, message: string}  $attributes
+     * @param  array{code: string, param?: ?string, message: string}  $attributes
      */
     public static function from(array $attributes): self
     {
         return new self(
             $attributes['code'],
-            $attributes['param'],
+            $attributes['param'] ?? null,
             $attributes['message'],
         );
     }

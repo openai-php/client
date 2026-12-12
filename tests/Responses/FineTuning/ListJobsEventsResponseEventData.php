@@ -12,6 +12,30 @@ test('from', function () {
         ->trainMeanTokenAccuracy->toBe(0.94999998807907);
 });
 
+test('from metrics without a training loss', function () {
+    $data = fineTuningJobReinforcementMetricsEventResource()['data'];
+    $result = ListJobEventsResponseEventData::from($data);
+
+    expect($result)
+        ->step->toBe(4)
+        ->trainLoss->toBeNull()
+        ->trainMeanTokenAccuracy->toBeNull()
+        ->toArray()->toBe($data);
+
+    expect($result['critic_rewards_mean'])->toBe(0.4375);
+});
+
+test('from data without metrics', function () {
+    $data = ['blocked' => true, 'results' => [['category' => 'violence', 'flagged' => true]]];
+    $result = ListJobEventsResponseEventData::from($data);
+
+    expect($result)
+        ->step->toBeNull()
+        ->trainLoss->toBeNull()
+        ->trainMeanTokenAccuracy->toBeNull()
+        ->toArray()->toBe($data);
+});
+
 test('to array', function () {
     $result = ListJobEventsResponseEventData::from(fineTuningJobMetricsEventResource()['data']);
 

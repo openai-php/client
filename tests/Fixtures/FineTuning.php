@@ -141,6 +141,27 @@ function fineTuningJobMetricsEventResource(): array
 /**
  * @return array<string, mixed>
  */
+function fineTuningJobReinforcementMetricsEventResource(): array
+{
+    return [
+        'object' => 'fine_tuning.job.event',
+        'id' => 'ftevent-c3c14785-4a3b-4dab-99a5-a15aeb6c0742',
+        'created_at' => 1771442218,
+        'level' => 'info',
+        'message' => 'Step 4/67: training metrics',
+        'data' => [
+            'total_steps' => 67,
+            'response_length_mean' => 519.09375,
+            'step' => 4,
+            'critic_rewards_mean' => 0.4375,
+        ],
+        'type' => 'metrics',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function fineTuningJobListEventsResource(): array
 {
     return [
