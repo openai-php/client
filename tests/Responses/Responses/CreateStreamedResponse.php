@@ -1,5 +1,7 @@
 <?php
 
+use OpenAI\Exceptions\UnknownEventException;
+use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperationCreateFile;
@@ -520,3 +522,15 @@ test('events without a sequence number still parse', function (array $attributes
     expect($response->response->sequenceNumber)->toBeNull()
         ->and($response->toArray())->toEqual(['event' => $attributes['type'], 'data' => $attributes]);
 })->with('events with an optional sequence number');
+
+test('throws on a missing event type', function () {
+    CreateStreamedResponse::from(['__meta' => MetaInformation::from([])]);
+})->throws(UnknownEventException::class, 'Missing event type in streamed response');
+
+test('throws on a non-string event type', function () {
+    CreateStreamedResponse::from(['type' => ['response.created'], '__meta' => MetaInformation::from([])]);
+})->throws(UnknownEventException::class, 'Invalid event type in streamed response');
+
+test('throws on an unknown event type', function () {
+    CreateStreamedResponse::from(['type' => 'response.unknown', '__meta' => MetaInformation::from([])]);
+})->throws(UnknownEventException::class, 'Unknown Responses streaming event: response.unknown');

@@ -10,6 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Responses\Images\Streaming\Error;
 use OpenAI\Responses\Images\Streaming\ImageGenerationCompleted;
 use OpenAI\Responses\Images\Streaming\ImageGenerationPartialImage;
+use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
 
 /**
@@ -37,18 +38,24 @@ final class CreateStreamedResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         $event = $attributes['type'] ?? throw new UnknownEventException('Missing event type in streamed response');
+
+        if (! is_string($event)) {
+            throw new UnknownEventException('Invalid event type in streamed response');
+        }
+
+        /** @var MetaInformation $meta */
         $meta = $attributes['__meta'];
         unset($attributes['__meta']);
 
         $response = match ($event) {
-            'image_generation.partial_image' => ImageGenerationPartialImage::from($attributes, $meta), // @phpstan-ignore-line
-            'image_generation.completed' => ImageGenerationCompleted::from($attributes, $meta), // @phpstan-ignore-line
-            'error' => Error::from($attributes, $meta), // @phpstan-ignore-line
+            'image_generation.partial_image' => ImageGenerationPartialImage::from($attributes, $meta), // @phpstan-ignore argument.type
+            'image_generation.completed' => ImageGenerationCompleted::from($attributes, $meta), // @phpstan-ignore argument.type
+            'error' => Error::from($attributes, $meta), // @phpstan-ignore argument.type
             default => throw new UnknownEventException('Unknown Images streaming event: '.$event),
         };
 
         return new self(
-            event: $event, // @phpstan-ignore-line
+            event: $event,
             response: $response,
         );
     }

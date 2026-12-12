@@ -12,13 +12,17 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         php: [8.2, 8.3, 8.4, 8.5]
-        pest: [3, 4]
+        pest: [3, 4, 5]
         dependency-version: [prefer-lowest, prefer-stable]
         exclude:
           - php: 8.5
             pest: 3
           - php: 8.2
             pest: 4
+          - php: 8.2
+            pest: 5
+          - php: 8.3
+            pest: 5
 
     name: Tests P${{ matrix.php }} - Pest ${{ matrix.pest }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
 
@@ -39,6 +43,10 @@ jobs:
         php-version: ${{ matrix.php }}
         extensions: dom, mbstring, zip
         coverage: none
+
+    # Pint is only needed by the Formats workflow, and its patched releases require PHP 8.3+.
+    - name: Remove Pint
+      run: composer remove laravel/pint --dev --no-update
 
     - name: Install Pest
       run: composer require pestphp/pest:^${{ matrix.pest }} --dev --no-update --with-all-dependencies

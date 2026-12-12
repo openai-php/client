@@ -102,7 +102,7 @@ final class ItemObjects
                 'apply_patch_call_output' => ApplyPatchToolCallOutput::from($item),
                 'tool_search_call' => OutputToolSearchCall::from($item),
                 'tool_search_output' => OutputToolSearchOutput::from($item),
-                'compaction' => OutputCompaction::from($item),
+                'compaction' => OutputCompaction::from($item), // @phpstan-ignore match.alwaysTrue
                 default => throw new \UnexpectedValueException('Uh oh! We do not recognize this type. Please submit a bug to openai-php/client on GitHub!'),
             },
             $outputItems,

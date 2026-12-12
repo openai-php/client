@@ -275,7 +275,7 @@ function createWebhookRequest(array $headers, ?string $payload = null): ServerRe
     $request = $factory->createServerRequest('POST', '/webhook');
 
     foreach ($headers as $name => $value) {
-        $request = $request->withHeader($name, $value);
+        $request = $request->withHeader($name, is_scalar($value) ? (string) $value : $value);
     }
 
     if ($payload !== null) {

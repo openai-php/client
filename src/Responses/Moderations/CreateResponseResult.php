@@ -10,7 +10,7 @@ final class CreateResponseResult
 {
     /**
      * @param  array<string, CreateResponseCategory>  $categories
-     * @param  array<string, array<string>>  $categoryAppliedInputTypes
+     * @param  array<string, array<int, string>>  $categoryAppliedInputTypes
      */
     private function __construct(
         public readonly array $categories,

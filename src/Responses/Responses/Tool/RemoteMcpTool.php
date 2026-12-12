@@ -69,7 +69,7 @@ final class RemoteMcpTool implements ResponseContract
             serverLabel: $attributes['server_label'],
             serverUrl: $attributes['server_url'] ?? null,
             requireApproval: $requireApproval,
-            allowedTools: $allowedTools, // @phpstan-ignore-line
+            allowedTools: $allowedTools, // @phpstan-ignore argument.type
             headers: $attributes['headers'] ?? null,
             connectorId: $attributes['connector_id'] ?? null,
             authorization: $attributes['authorization'] ?? null,

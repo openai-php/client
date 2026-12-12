@@ -22,6 +22,7 @@ use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
@@ -32,6 +33,8 @@ final class HttpTransporter implements TransporterContract
 {
     /**
      * Creates a new Http Transporter instance.
+     *
+     * @param  Closure(RequestInterface): ResponseInterface  $streamHandler
      */
     public function __construct(
         private readonly ClientInterface $client,
@@ -135,7 +138,7 @@ final class HttpTransporter implements TransporterContract
     {
         $request = $payload->toRequest($this->baseUri, $this->headers, $this->queryParams);
 
-        $response = $this->sendRequest(fn () => ($this->streamHandler)($request));
+        $response = $this->sendRequest(fn (): ResponseInterface => ($this->streamHandler)($request));
 
         $this->throwIfRateLimit($response);
         $this->throwIfServerError($response);
@@ -144,6 +147,9 @@ final class HttpTransporter implements TransporterContract
         return $response;
     }
 
+    /**
+     * @param  Closure(): ResponseInterface  $callable
+     */
     private function sendRequest(Closure $callable): ResponseInterface
     {
         try {
