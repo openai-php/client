@@ -44,11 +44,11 @@ final class EditStreamedResponse implements ResponseContract
             'image_edit.partial_image' => ImageGenerationPartialImage::from($attributes, $meta), // @phpstan-ignore-line
             'image_edit.completed' => ImageGenerationCompleted::from($attributes, $meta), // @phpstan-ignore-line
             'error' => Error::from($attributes, $meta), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown Images streaming event: '.$event),
+            default => throw new UnknownEventException('Unknown Images streaming event: '.$event), // @phpstan-ignore binaryOp.invalid
         };
 
         return new self(
-            event: $event, // @phpstan-ignore-line
+            event: $event,
             response: $response,
         );
     }

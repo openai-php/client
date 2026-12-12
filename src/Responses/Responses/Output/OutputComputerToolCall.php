@@ -71,7 +71,7 @@ final class OutputComputerToolCall implements ResponseContract
                 'double_click' => DoubleClick::from($action),
                 'drag' => Drag::from($action),
                 'keypress' => KeyPress::from($action),
-                'move' => Move::from($action),
+                'move' => Move::from($action), // @phpstan-ignore argument.type (PHPStan merges same-keyed DoubleClick/Move shapes)
                 'screenshot' => Screenshot::from($action),
                 'scroll' => Scroll::from($action),
                 'type' => Type::from($action),

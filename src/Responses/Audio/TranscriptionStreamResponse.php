@@ -44,11 +44,11 @@ final class TranscriptionStreamResponse implements ResponseContract
             'transcript.text.delta' => TranscriptTextDelta::from($attributes, $meta), // @phpstan-ignore-line
             'transcript.text.done' => TranscriptTextDone::from($attributes, $meta), // @phpstan-ignore-line
             'transcript.text.segment' => TranscriptTextSegment::from($attributes, $meta), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown Audio Transcription streaming event: '.$event),
+            default => throw new UnknownEventException('Unknown Audio Transcription streaming event: '.$event), // @phpstan-ignore binaryOp.invalid
         };
 
         return new self(
-            event: $event, // @phpstan-ignore-line
+            event: $event,
             response: $response,
         );
     }

@@ -69,11 +69,11 @@ class ThreadRunStreamResponse implements ResponseContract
             'thread.message.completed',
             'thread.message.incomplete' => ThreadMessageResponse::from($attributes, $meta), // @phpstan-ignore-line
             'thread.message.delta' => ThreadMessageDeltaResponse::from($attributes), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown event: '.$event),
+            default => throw new UnknownEventException('Unknown event: '.$event), // @phpstan-ignore binaryOp.invalid
         };
 
         return new self(
-            $event, // @phpstan-ignore-line
+            $event,
             $response,
         );
     }

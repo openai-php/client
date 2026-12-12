@@ -94,7 +94,7 @@ readonly class WebhookSignatureVerifier
     {
         $timestamp = match (true) {
             $timestamp instanceof DateTimeInterface => $timestamp->getTimestamp(),
-            is_int($timestamp) && $timestamp > 0 => $timestamp,
+            $timestamp > 0 => $timestamp,
             default => throw WebhookVerificationException::invalidTimestamp(),
         };
 

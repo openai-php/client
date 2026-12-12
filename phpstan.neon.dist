@@ -7,3 +7,17 @@ parameters:
                 - src/Testing
 
     reportUnmatchedIgnoredErrors: true
+
+    ignoreErrors:
+        # PHPStan degrades these very large response shapes to an "oversized array" as soon
+        # as an optional key is read, so the remaining constructor arguments lose their types.
+        -
+            message: '#^Parameter \$\w+ of class OpenAI\\Responses\\Responses\\(Create|Retrieve)Response constructor expects#'
+            identifier: argument.type
+            paths:
+                - src/Responses/Responses/CreateResponse.php
+                - src/Responses/Responses/RetrieveResponse.php
+        -
+            message: '#^Parameter \$lastId of class OpenAI\\Responses\\Conversations\\ConversationItemList constructor expects#'
+            identifier: argument.type
+            path: src/Responses/Conversations/ConversationItemList.php

@@ -44,11 +44,11 @@ final class CreateStreamedResponse implements ResponseContract
             'image_generation.partial_image' => ImageGenerationPartialImage::from($attributes, $meta), // @phpstan-ignore-line
             'image_generation.completed' => ImageGenerationCompleted::from($attributes, $meta), // @phpstan-ignore-line
             'error' => Error::from($attributes, $meta), // @phpstan-ignore-line
-            default => throw new UnknownEventException('Unknown Images streaming event: '.$event),
+            default => throw new UnknownEventException('Unknown Images streaming event: '.$event), // @phpstan-ignore binaryOp.invalid
         };
 
         return new self(
-            event: $event, // @phpstan-ignore-line
+            event: $event,
             response: $response,
         );
     }

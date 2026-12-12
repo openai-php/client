@@ -12,13 +12,17 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         php: [8.2, 8.3, 8.4, 8.5]
-        pest: [3, 4]
+        pest: [3, 4, 5]
         dependency-version: [prefer-lowest, prefer-stable]
         exclude:
           - php: 8.5
             pest: 3
           - php: 8.2
             pest: 4
+          - php: 8.2
+            pest: 5
+          - php: 8.3
+            pest: 5
 
     name: Tests P${{ matrix.php }} - Pest ${{ matrix.pest }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
 
