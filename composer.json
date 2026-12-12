@@ -24,7 +24,7 @@
     "require-dev": {
         "guzzlehttp/guzzle": "^7.10.0|^8.7.0",
         "guzzlehttp/psr7": "^2.8.0|^3.6.1",
-        "laravel/pint": "^1.30.0",
+        "laravel/pint": "^1.32.2",
         "mockery/mockery": "^1.6.15",
         "nunomaduro/collision": "^8.9.6",
         "pestphp/pest": "^3.8.7|^4.7.8|^5.4.0",

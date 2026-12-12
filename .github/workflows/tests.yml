@@ -44,6 +44,10 @@ jobs:
         extensions: dom, mbstring, zip
         coverage: none
 
+    # Pint is only needed by the Formats workflow, and its patched releases require PHP 8.3+.
+    - name: Remove Pint
+      run: composer remove laravel/pint --dev --no-update
+
     - name: Install Pest
       run: composer require pestphp/pest:^${{ matrix.pest }} --dev --no-update --with-all-dependencies
 
