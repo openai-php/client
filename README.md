@@ -49,6 +49,8 @@ If you or your business relies on this package, it's important to support the de
   - [Audio Resource](#audio-resource)
   - [Embeddings Resource](#embeddings-resource)
   - [Files Resource](#files-resource)
+  - [Uploads Resource](#uploads-resource)
+  - [Uploads Parts Resource](#uploads-parts-resource)
   - [FineTuning Resource](#finetuning-resource)
   - [Decisions Resource](#decisions-resource)
   - [Moderations Resource](#moderations-resource)
@@ -1995,6 +1997,101 @@ Returns the contents of the specified file.
 
 ```php
 $client->files()->download($file); // '{"prompt": "<prompt text>", ...'
+```
+
+### `Uploads` Resource
+
+Use an upload for a file that is too large for a single request, up to 8 GB. Create the upload, send the file in parts and complete it within an hour. The result is a regular file.
+
+```php
+$path = 'requests.jsonl';
+
+$upload = $client->uploads()->create([
+    'filename' => basename($path),
+    'purpose' => 'batch',
+    'bytes' => filesize($path),
+    'mime_type' => 'application/jsonl',
+]);
+
+$file = fopen($path, 'r');
+$partIds = [];
+
+while (stream_copy_to_stream($file, $chunk = tmpfile(), 64 * 1024 * 1024) > 0) {
+    rewind($chunk);
+    $partIds[] = $client->uploads()->parts()->create($upload->id, ['data' => $chunk])->id;
+}
+
+$upload = $client->uploads()->complete($upload->id, ['part_ids' => $partIds]);
+
+$upload->file->id; // 'file-XjGxS3KTG0uNmNOK362iJua3'
+```
+
+#### `create`
+
+Create an upload that accepts the parts of a large file.
+
+```php
+$response = $client->uploads()->create([
+    'filename' => 'requests.jsonl',
+    'purpose' => 'batch',
+    'bytes' => 1147483648,
+    'mime_type' => 'application/jsonl',
+]);
+
+$response->id; // 'upload_abc123'
+$response->object; // 'upload'
+$response->bytes; // 1147483648
+$response->createdAt; // 1719184911
+$response->expiresAt; // 1719188511
+$response->filename; // 'requests.jsonl'
+$response->purpose; // 'batch'
+$response->status; // 'pending'
+$response->file; // null
+
+$response->toArray(); // ['id' => 'upload_abc123', ...]
+```
+
+#### `complete`
+
+Join the parts into a file, in the order of the given part IDs. The optional `md5` checksum is compared with the uploaded bytes.
+
+```php
+$response = $client->uploads()->complete('upload_abc123', [
+    'part_ids' => ['part_def456', 'part_ghi789'],
+    'md5' => md5_file('requests.jsonl'),
+]);
+
+$response->status; // 'completed'
+$response->file->id; // 'file-XjGxS3KTG0uNmNOK362iJua3'
+```
+
+#### `cancel`
+
+Cancel an upload. It accepts no parts afterwards.
+
+```php
+$response = $client->uploads()->cancel('upload_abc123');
+
+$response->status; // 'cancelled'
+```
+
+### `Uploads Parts` Resource
+
+#### `create`
+
+Add a part of at most 64 MB to an upload. Parts can be sent in any order, `complete` decides how they are joined.
+
+```php
+$response = $client->uploads()->parts()->create('upload_abc123', [
+    'data' => fopen('requests.jsonl.part1', 'r'),
+]);
+
+$response->id; // 'part_def456'
+$response->object; // 'upload.part'
+$response->createdAt; // 1719185911
+$response->uploadId; // 'upload_abc123'
+
+$response->toArray(); // ['id' => 'part_def456', ...]
 ```
 
 ### `FineTuning` Resource

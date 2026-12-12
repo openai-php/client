@@ -32,6 +32,7 @@ use OpenAI\Resources\Realtime;
 use OpenAI\Resources\Responses;
 use OpenAI\Resources\Skills;
 use OpenAI\Resources\Threads;
+use OpenAI\Resources\Uploads;
 use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
 
@@ -180,6 +181,16 @@ final class Client implements ClientContract
     public function files(): Files
     {
         return new Files($this->transporter);
+    }
+
+    /**
+     * Upload large files in several parts.
+     *
+     * @see https://developers.openai.com/api/reference/resources/uploads
+     */
+    public function uploads(): Uploads
+    {
+        return new Uploads($this->transporter);
     }
 
     /**
