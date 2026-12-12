@@ -24,6 +24,7 @@ use OpenAI\Contracts\Resources\RealtimeContract;
 use OpenAI\Contracts\Resources\ResponsesContract;
 use OpenAI\Contracts\Resources\SkillsContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
+use OpenAI\Contracts\Resources\UploadsContract;
 use OpenAI\Contracts\Resources\VaultsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
 
@@ -136,6 +137,13 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/files
      */
     public function files(): FilesContract;
+
+    /**
+     * Upload large files in several parts.
+     *
+     * @see https://developers.openai.com/api/reference/resources/uploads
+     */
+    public function uploads(): UploadsContract;
 
     /**
      * List and describe the various models available in the API.
