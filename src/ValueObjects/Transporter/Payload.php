@@ -165,7 +165,7 @@ final class Payload
         }
 
         if ($queryParams !== []) {
-            $uri .= '?'.http_build_query($queryParams);
+            $uri .= '?'.$this->buildQuery($queryParams);
         }
 
         foreach ($this->headers as $name => $value) {
@@ -183,13 +183,13 @@ final class Payload
 
                 foreach ($parameters as $key => $value) {
                     if (is_int($value) || is_float($value) || is_bool($value)) {
-                        $value = (string) $value;
+                        $value = $this->stringify($value);
                     }
 
                     if (is_array($value)) {
                         foreach ($value as $nestedKey => $nestedValue) {
                             if (is_int($nestedValue) || is_float($nestedValue) || is_bool($nestedValue)) {
-                                $nestedValue = (string) $nestedValue;
+                                $nestedValue = $this->stringify($nestedValue);
                             }
 
                             $streamBuilder->addResource(is_string($nestedKey) && is_string($nestedValue) ? $key.'['.$nestedKey.']' : $key.'[]', $nestedValue);
@@ -220,5 +220,40 @@ final class Payload
         }
 
         return $request;
+    }
+
+    /**
+     * Builds the query like the official SDKs: lists as "key[]", and booleans as "true" and "false".
+     *
+     * @param  array<int|string, mixed>  $parameters
+     */
+    private function buildQuery(array $parameters, ?string $prefix = null): string
+    {
+        $query = [];
+
+        foreach ($parameters as $key => $value) {
+            $name = match (true) {
+                $prefix === null => (string) $key,
+                array_is_list($parameters) => $prefix.'[]',
+                default => $prefix.'['.$key.']',
+            };
+
+            if (is_array($value)) {
+                $query[] = $this->buildQuery($value, $name);
+            } elseif (is_scalar($value)) {
+                $query[] = urlencode($name).'='.urlencode($this->stringify($value));
+            }
+        }
+
+        return implode('&', array_filter($query, static fn (string $part): bool => $part !== ''));
+    }
+
+    private function stringify(string|int|float|bool $value): string
+    {
+        return match ($value) {
+            true => 'true',
+            false => 'false',
+            default => (string) $value,
+        };
     }
 }
