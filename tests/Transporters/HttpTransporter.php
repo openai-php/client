@@ -515,6 +515,27 @@ test('request object invalid server 404 html', function () {
     ListResponse::from($response->data(), $response->meta());
 })->throws(UnserializableResponse::class, 'Syntax error', 0);
 
+test('unserializable response has the status code', function (int $statusCode) {
+    $payload = Payload::list('models');
+
+    $response = new Response(
+        $statusCode,
+        ['Content-Type' => 'text/html'],
+        '<html><head><title>413 Request Entity Too Large</title></head><body><center><h1>413 Request Entity Too Large</h1></center></body></html>'
+    );
+
+    $this->client
+        ->shouldReceive('sendRequest')
+        ->once()
+        ->andReturn($response);
+
+    expect(fn () => $this->http->requestObject($payload))->toThrow(function (UnserializableResponse $e) use ($statusCode, $response) {
+        expect($e)
+            ->getStatusCode()->toBe($statusCode)
+            ->response->toBe($response);
+    });
+})->with([200, 403, 413]);
+
 test('request string or object text', function () {
     $payload = Payload::upload('audio/transcriptions', []);
 
