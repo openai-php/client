@@ -17,6 +17,7 @@ use OpenAI\Resources\Batches;
 use OpenAI\Resources\Chat;
 use OpenAI\Resources\Completions;
 use OpenAI\Resources\Containers;
+use OpenAI\Resources\ContentProvenanceChecks;
 use OpenAI\Resources\Conversations;
 use OpenAI\Resources\Decisions;
 use OpenAI\Resources\Edits;
@@ -243,6 +244,16 @@ final class Client implements ClientContract
     public function moderations(): Moderations
     {
         return new Moderations($this->transporter);
+    }
+
+    /**
+     * Check whether a file contains known OpenAI provenance signals.
+     *
+     * @see https://developers.openai.com/api/reference/resources/content_provenance_checks
+     */
+    public function contentProvenanceChecks(): ContentProvenanceChecks
+    {
+        return new ContentProvenanceChecks($this->transporter);
     }
 
     /**

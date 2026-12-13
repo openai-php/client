@@ -9,6 +9,7 @@ use OpenAI\Contracts\Resources\BatchesContract;
 use OpenAI\Contracts\Resources\ChatContract;
 use OpenAI\Contracts\Resources\CompletionsContract;
 use OpenAI\Contracts\Resources\ContainersContract;
+use OpenAI\Contracts\Resources\ContentProvenanceChecksContract;
 use OpenAI\Contracts\Resources\ConversationsContract;
 use OpenAI\Contracts\Resources\DecisionsContract;
 use OpenAI\Contracts\Resources\EditsContract;
@@ -174,6 +175,13 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/moderations
      */
     public function moderations(): ModerationsContract;
+
+    /**
+     * Check whether a file contains known OpenAI provenance signals.
+     *
+     * @see https://developers.openai.com/api/reference/resources/content_provenance_checks
+     */
+    public function contentProvenanceChecks(): ContentProvenanceChecksContract;
 
     /**
      * Given a prompt and/or an input image, the model will generate a new image.
