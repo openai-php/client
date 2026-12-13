@@ -18,8 +18,8 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type UsageType from CreateResponseUsage
  *
  * @phpstan-type AgentSessionEnvironmentType array{type: 'none'}|array{type: 'openai_hosted', id: string, capability_directories: array<int, string>, desktop: array{enabled: bool}, files: array<int, array<string, mixed>>, network: array{access: string, allowed_domains: array<int, string>}, packages: array{npm: array<int, string>, python: array<int, string>, system: array<int, string>}, plugins: array<int, array<string, mixed>>, skills: array<int, array<string, mixed>>, container_size?: string|null}|array{type: 'self_hosted', id: string, capability_directories: array<int, string>, remote_url: string, workspace_directory: string}
- * @phpstan-type AgentSessionRequiredActionType array{type: 'computer_use_approval_request', request_id: string, turn_id: string, request: array<string, mixed>}|array{type: 'function_call', call_id: string, name: string, arguments: mixed, turn_id: string}|array{type: 'environment_connection', environment_id: string}
- * @phpstan-type AgentSessionType array{id: string, object: 'agent.session', created_at: int, last_active_at: int, status: string, error: string|null, metadata: array<string, string>, vault_ids: array<int, string>, agent: SessionAgentType, environment: AgentSessionEnvironmentType, required_actions: array<int, AgentSessionRequiredActionType>, usage: UsageType|null}
+ * @phpstan-type AgentSessionRequiredActionType array{type: 'mcp_approval_request', request_id: string, turn_id: string, request: array<string, mixed>}|array{type: 'computer_use_approval_request', request_id: string, turn_id: string, request: array<string, mixed>}|array{type: 'function_call', call_id: string, name: string, arguments: mixed, turn_id: string}|array{type: 'environment_connection', environment_id: string}
+ * @phpstan-type AgentSessionType array{id: string, object: 'agent.session', created_at: int, last_active_at: int, status: string, error: string|null, metadata: array<string, string>, vault_ids: array<int, string>, agent: SessionAgentType, environment: AgentSessionEnvironmentType, required_actions: array<int, AgentSessionRequiredActionType>, usage: UsageType|null, spend_control?: array{consumed: int|null, limit: int|null}, review?: string, access_programs?: array{cyber: string}, expires_after?: array{anchor: string, minutes: int}|null, prompt_cache_options?: array{ttl: string}|null}
  *
  * @implements ResponseContract<AgentSessionType>
  */
@@ -39,6 +39,10 @@ final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInf
      * @param  array<int, string>  $vaultIds
      * @param  AgentSessionEnvironmentType  $environment
      * @param  array<int, AgentSessionRequiredActionType>  $requiredActions
+     * @param  array{consumed: int|null, limit: int|null}|null  $spendControl
+     * @param  array{cyber: string}|null  $accessPrograms
+     * @param  array{anchor: string, minutes: int}|null  $expiresAfter
+     * @param  array{ttl: string}|null  $promptCacheOptions
      */
     private function __construct(
         public readonly string $id,
@@ -53,6 +57,13 @@ final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInf
         public readonly array $environment,
         public readonly array $requiredActions,
         public readonly ?CreateResponseUsage $usage,
+        public readonly ?array $spendControl,
+        public readonly ?string $review,
+        public readonly ?array $accessPrograms,
+        public readonly ?array $expiresAfter,
+        public readonly ?array $promptCacheOptions,
+        private readonly bool $hasExpiresAfter,
+        private readonly bool $hasPromptCacheOptions,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -76,6 +87,13 @@ final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInf
             environment: $attributes['environment'],
             requiredActions: $attributes['required_actions'],
             usage: isset($attributes['usage']) ? CreateResponseUsage::from($attributes['usage']) : null,
+            spendControl: $attributes['spend_control'] ?? null,
+            review: $attributes['review'] ?? null,
+            accessPrograms: $attributes['access_programs'] ?? null,
+            expiresAfter: $attributes['expires_after'] ?? null,
+            promptCacheOptions: $attributes['prompt_cache_options'] ?? null,
+            hasExpiresAfter: array_key_exists('expires_after', $attributes),
+            hasPromptCacheOptions: array_key_exists('prompt_cache_options', $attributes),
             meta: $meta,
         );
     }
@@ -85,7 +103,7 @@ final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInf
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'id' => $this->id,
             'object' => $this->object,
             'created_at' => $this->createdAt,
@@ -99,5 +117,27 @@ final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInf
             'required_actions' => $this->requiredActions,
             'usage' => $this->usage?->toArray(),
         ];
+
+        if ($this->hasExpiresAfter) {
+            $attributes['expires_after'] = $this->expiresAfter;
+        }
+
+        if ($this->spendControl !== null) {
+            $attributes['spend_control'] = $this->spendControl;
+        }
+
+        if ($this->review !== null) {
+            $attributes['review'] = $this->review;
+        }
+
+        if ($this->accessPrograms !== null) {
+            $attributes['access_programs'] = $this->accessPrograms;
+        }
+
+        if ($this->hasPromptCacheOptions) {
+            $attributes['prompt_cache_options'] = $this->promptCacheOptions;
+        }
+
+        return $attributes;
     }
 }

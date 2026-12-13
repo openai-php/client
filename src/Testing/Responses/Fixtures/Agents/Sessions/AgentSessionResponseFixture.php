@@ -46,5 +46,11 @@ final class AgentSessionResponseFixture
         ],
         'required_actions' => [],
         'usage' => null,
+        'expires_after' => null,
+        'spend_control' => [
+            'consumed' => null,
+            'limit' => null,
+        ],
+        'review' => 'none',
     ];
 }
