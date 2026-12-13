@@ -15,6 +15,7 @@ use OpenAI\Testing\Resources\BatchesTestResource;
 use OpenAI\Testing\Resources\ChatTestResource;
 use OpenAI\Testing\Resources\CompletionsTestResource;
 use OpenAI\Testing\Resources\ContainersTestResource;
+use OpenAI\Testing\Resources\ContentProvenanceChecksTestResource;
 use OpenAI\Testing\Resources\ConversationsTestResource;
 use OpenAI\Testing\Resources\DecisionsTestResource;
 use OpenAI\Testing\Resources\EditsTestResource;
@@ -250,6 +251,11 @@ class ClientFake implements ClientContract
     public function moderations(): ModerationsTestResource
     {
         return new ModerationsTestResource($this);
+    }
+
+    public function contentProvenanceChecks(): ContentProvenanceChecksTestResource
+    {
+        return new ContentProvenanceChecksTestResource($this);
     }
 
     public function images(): ImagesTestResource
