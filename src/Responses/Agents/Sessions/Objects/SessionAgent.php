@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ReasoningType from Reasoning
  * @phpstan-import-type TextType from Text
  *
- * @phpstan-type SessionAgentType array{id: string, model: string, name: string|null, instructions: string|null, multi_agent: MultiAgentType, reasoning: ReasoningType, service_tier: string, text: TextType, tools: array<int, AgentToolType>}
+ * @phpstan-type SessionAgentType array{id: string, model: string, name: string|null, instructions: string|null, multi_agent: MultiAgentType, reasoning: ReasoningType, service_tier: string, text: TextType, tools: array<int, AgentToolType>, compaction?: array{async: bool}, experimental?: array{time_awareness: bool}}
  *
  * @implements ResponseContract<SessionAgentType>
  */
@@ -33,6 +33,8 @@ final class SessionAgent implements ResponseContract
 
     /**
      * @param  array<int, AgentToolType>  $tools
+     * @param  array{async: bool}|null  $compaction
+     * @param  array{time_awareness: bool}|null  $experimental
      */
     private function __construct(
         public readonly string $id,
@@ -44,6 +46,8 @@ final class SessionAgent implements ResponseContract
         public readonly string $serviceTier,
         public readonly Text $text,
         public readonly array $tools,
+        public readonly ?array $compaction,
+        public readonly ?array $experimental,
     ) {}
 
     /**
@@ -61,6 +65,8 @@ final class SessionAgent implements ResponseContract
             serviceTier: $attributes['service_tier'],
             text: Text::from($attributes['text']),
             tools: $attributes['tools'],
+            compaction: $attributes['compaction'] ?? null,
+            experimental: $attributes['experimental'] ?? null,
         );
     }
 
@@ -69,7 +75,7 @@ final class SessionAgent implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'id' => $this->id,
             'model' => $this->model,
             'name' => $this->name,
@@ -80,5 +86,15 @@ final class SessionAgent implements ResponseContract
             'text' => $this->text->toArray(),
             'tools' => $this->tools,
         ];
+
+        if ($this->compaction !== null) {
+            $attributes['compaction'] = $this->compaction;
+        }
+
+        if ($this->experimental !== null) {
+            $attributes['experimental'] = $this->experimental;
+        }
+
+        return $attributes;
     }
 }

@@ -37,6 +37,12 @@ function agentSessionResource(): array
                 'verbosity' => 'medium',
             ],
             'tools' => [],
+            'compaction' => [
+                'async' => false,
+            ],
+            'experimental' => [
+                'time_awareness' => false,
+            ],
         ],
         'environment' => [
             'type' => 'none',

@@ -29,5 +29,11 @@ final class AgentResponseFixture
             'verbosity' => 'medium',
         ],
         'tools' => [],
+        'compaction' => [
+            'async' => false,
+        ],
+        'experimental' => [
+            'time_awareness' => false,
+        ],
     ];
 }
