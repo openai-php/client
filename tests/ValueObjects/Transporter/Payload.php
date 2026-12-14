@@ -34,6 +34,36 @@ it('has a uri', function () {
         ->and($uri->getQuery())->toBe('foo=bar&baz=qux');
 });
 
+test('get verb sends lists and booleans like the official SDKs', function () {
+    $payload = Payload::list('models', [
+        'limit' => 10,
+        'include' => ['first', 'second value'],
+        'metadata' => ['key' => 'value'],
+        'ids' => [],
+        'enabled' => true,
+        'archived' => false,
+        'after' => null,
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'))->withContentType(ContentType::JSON);
+
+    $uri = $payload->toRequest($baseUri, $headers, QueryParams::create())->getUri();
+
+    expect(urldecode($uri->getQuery()))
+        ->toBe('limit=10&include[]=first&include[]=second value&metadata[key]=value&enabled=true&archived=false');
+});
+
+test('get verb does not add an empty query', function () {
+    $payload = Payload::list('models', ['ids' => [], 'after' => null]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'))->withContentType(ContentType::JSON);
+
+    expect((string) $payload->toRequest($baseUri, $headers, QueryParams::create())->getUri())
+        ->toBe('https://api.openai.com/v1/models');
+});
+
 test('get verb does not have a body', function () {
     $payload = Payload::list('models');
 
@@ -116,6 +146,24 @@ test('builds upload request with list parameters', function () {
     expect($request->getBody()->getContents())
         ->toContain("Content-Disposition: form-data; name=\"timestamp_granularities[]\"\r\n\r\nword\r\n")
         ->toContain("Content-Disposition: form-data; name=\"timestamp_granularities[]\"\r\n\r\nsegment\r\n");
+});
+
+test('builds upload request with booleans', function () {
+    $payload = Payload::upload('images/edits', [
+        'image' => fileResourceResource(),
+        'stream' => false,
+        'flags' => [true],
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain("Content-Disposition: form-data; name=\"stream\"\r\n\r\nfalse\r\n")
+        ->toContain("Content-Disposition: form-data; name=\"flags[]\"\r\n\r\ntrue\r\n");
 });
 
 test('builds upload request with files keyed by name', function () {

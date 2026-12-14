@@ -32,7 +32,10 @@ function mockClient(string $method, string $resource, array $params, Response|Ad
 
             if ($validateParams) {
                 if (in_array($method, ['GET', 'DELETE'])) {
-                    if ($request->getUri()->getQuery() !== http_build_query($params)) {
+                    parse_str($request->getUri()->getQuery(), $query);
+                    parse_str(http_build_query($params), $expectedQuery);
+
+                    if ($query !== $expectedQuery) {
                         return false;
                     }
                 } else {
