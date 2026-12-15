@@ -9,7 +9,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type FunctionToolType array{name: string, parameters: array<string, mixed>, strict: bool, type: 'function', description: ?string, allowed_callers?: array<int, 'direct'|'programmatic'>|null, output_schema?: array<string, mixed>|null}
+ * @phpstan-type FunctionToolType array{name: string, parameters: array<string, mixed>, strict: bool, type: 'function', description: ?string, allowed_callers?: array<int, 'direct'|'programmatic'>|null, output_schema?: array<string, mixed>|null, defer_loading?: bool}
  *
  * @implements ResponseContract<FunctionToolType>
  */
@@ -36,6 +36,7 @@ final class FunctionTool implements ResponseContract
         public readonly ?string $description = null,
         public readonly ?array $allowedCallers = null,
         public readonly ?array $outputSchema = null,
+        public readonly ?bool $deferLoading = null,
     ) {}
 
     /**
@@ -51,6 +52,7 @@ final class FunctionTool implements ResponseContract
             description: $attributes['description'] ?? null,
             allowedCallers: $attributes['allowed_callers'] ?? null,
             outputSchema: $attributes['output_schema'] ?? null,
+            deferLoading: $attributes['defer_loading'] ?? null,
         );
     }
 
@@ -73,6 +75,10 @@ final class FunctionTool implements ResponseContract
 
         if ($this->outputSchema !== null) {
             $attributes['output_schema'] = $this->outputSchema;
+        }
+
+        if ($this->deferLoading !== null) {
+            $attributes['defer_loading'] = $this->deferLoading;
         }
 
         return $attributes;
