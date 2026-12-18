@@ -20,7 +20,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type TextType from Text
  *
  * @phpstan-type AgentToolType array{type: 'function', name: string, description: string, parameters: array<string, mixed>, defer_loading: bool}|array{type: 'tool_search'}|array{type: 'programmatic_tool_calling', enabled: bool}|array{type: 'mcp', server_label: string, transport: array{type: 'http', server_url: string, headers: array<string, string>}|array{type: 'stdio', command: string, cwd: string, args: array<int, string>, env_vars: array<int, string>}, allowed_tools: array<int, string>|null, connection_origin: string, credential_id: string|null, request_metadata: array<string, mixed>, required: bool}|array{type: 'web_search', allowed_domains: array<int, string>|null, context_size: string, location: array{city: string|null, country: string|null, region: string|null, timezone: string|null}|null, mode: string}|array{type: 'computer_use', include_screenshots: bool}
- * @phpstan-type AgentType array{id: string, object: 'agent', created_at: int, updated_at: int, model: string, name: string|null, instructions: string|null, metadata: array<string, string>, multi_agent: MultiAgentType, reasoning: ReasoningType, service_tier: string, text: TextType, tools: array<int, AgentToolType>}
+ * @phpstan-type AgentType array{id: string, object: 'agent', created_at: int, updated_at: int, model: string, name: string|null, instructions: string|null, metadata: array<string, string>, multi_agent: MultiAgentType, reasoning: ReasoningType, service_tier: string, text: TextType, tools: array<int, AgentToolType>, compaction?: array{async: bool}, experimental?: array{time_awareness: bool}}
  *
  * @implements ResponseContract<AgentType>
  */
@@ -38,6 +38,8 @@ final class AgentResponse implements ResponseContract, ResponseHasMetaInformatio
      * @param  'agent'  $object
      * @param  array<string, string>  $metadata
      * @param  array<int, AgentToolType>  $tools
+     * @param  array{async: bool}|null  $compaction
+     * @param  array{time_awareness: bool}|null  $experimental
      */
     private function __construct(
         public readonly string $id,
@@ -53,6 +55,8 @@ final class AgentResponse implements ResponseContract, ResponseHasMetaInformatio
         public readonly string $serviceTier,
         public readonly Text $text,
         public readonly array $tools,
+        public readonly ?array $compaction,
+        public readonly ?array $experimental,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -77,6 +81,8 @@ final class AgentResponse implements ResponseContract, ResponseHasMetaInformatio
             serviceTier: $attributes['service_tier'],
             text: Text::from($attributes['text']),
             tools: $attributes['tools'],
+            compaction: $attributes['compaction'] ?? null,
+            experimental: $attributes['experimental'] ?? null,
             meta: $meta,
         );
     }
@@ -86,7 +92,7 @@ final class AgentResponse implements ResponseContract, ResponseHasMetaInformatio
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'id' => $this->id,
             'object' => $this->object,
             'created_at' => $this->createdAt,
@@ -101,5 +107,15 @@ final class AgentResponse implements ResponseContract, ResponseHasMetaInformatio
             'text' => $this->text->toArray(),
             'tools' => $this->tools,
         ];
+
+        if ($this->compaction !== null) {
+            $attributes['compaction'] = $this->compaction;
+        }
+
+        if ($this->experimental !== null) {
+            $attributes['experimental'] = $this->experimental;
+        }
+
+        return $attributes;
     }
 }

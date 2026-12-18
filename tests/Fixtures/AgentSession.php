@@ -37,6 +37,12 @@ function agentSessionResource(): array
                 'verbosity' => 'medium',
             ],
             'tools' => [],
+            'compaction' => [
+                'async' => false,
+            ],
+            'experimental' => [
+                'time_awareness' => false,
+            ],
         ],
         'environment' => [
             'type' => 'none',
@@ -53,6 +59,12 @@ function agentSessionResource(): array
             ],
             'total_tokens' => 7377,
         ],
+        'expires_after' => null,
+        'spend_control' => [
+            'consumed' => 0,
+            'limit' => null,
+        ],
+        'review' => 'none',
     ];
 }
 
@@ -111,6 +123,7 @@ function agentSessionListResource(): array
                     ],
                 ],
                 'usage' => null,
+                'expires_after' => null,
             ],
         ],
         'first_id' => 'sess_abc123',

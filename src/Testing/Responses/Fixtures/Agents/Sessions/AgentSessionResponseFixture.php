@@ -34,11 +34,23 @@ final class AgentSessionResponseFixture
                 'verbosity' => 'medium',
             ],
             'tools' => [],
+            'compaction' => [
+                'async' => false,
+            ],
+            'experimental' => [
+                'time_awareness' => false,
+            ],
         ],
         'environment' => [
             'type' => 'none',
         ],
         'required_actions' => [],
         'usage' => null,
+        'expires_after' => null,
+        'spend_control' => [
+            'consumed' => null,
+            'limit' => null,
+        ],
+        'review' => 'none',
     ];
 }
