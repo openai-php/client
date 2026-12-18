@@ -1,9 +1,22 @@
 <?php
 
+use GuzzleHttp\Psr7\Response as Psr7Response;
+use GuzzleHttp\Psr7\Stream;
+use OpenAI\Client;
+use OpenAI\Contracts\TransporterContract;
+use OpenAI\Exceptions\InvalidArgumentException;
 use OpenAI\Responses\Agents\Sessions\AgentSessionDeleteResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionListResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionResponse;
+use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
+use OpenAI\Responses\Agents\Sessions\Streaming\Session;
 use OpenAI\Responses\Meta\MetaInformation;
+use OpenAI\Responses\StreamResponse;
+use OpenAI\ValueObjects\ApiKey;
+use OpenAI\ValueObjects\Transporter\BaseUri;
+use OpenAI\ValueObjects\Transporter\Headers;
+use OpenAI\ValueObjects\Transporter\Payload;
+use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 
 test('create', function () {
@@ -27,6 +40,72 @@ test('create', function () {
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
+});
+
+test('create throws an exception if stream option is true', function () {
+    OpenAI::client('foo')->agents()->sessions()->create([
+        'environment' => ['type' => 'none'],
+        'agent_id' => 'agent_abc123',
+        'input' => 'Summarise the latest invoice.',
+        'stream' => true,
+    ]);
+})->throws(InvalidArgumentException::class, 'Stream option is not supported. Please use the createStreamed() method instead.');
+
+test('create streamed', function () {
+    $response = new Psr7Response(
+        headers: metaHeaders(),
+        body: new Stream(agentSessionStream()),
+    );
+
+    $client = mockStreamClient('POST', 'agents/sessions', [
+        'environment' => ['type' => 'none'],
+        'agent_id' => 'agent_abc123',
+        'input' => 'Summarise the latest invoice.',
+        'stream' => true,
+    ], $response);
+
+    $result = $client->agents()->sessions()->createStreamed([
+        'environment' => ['type' => 'none'],
+        'agent_id' => 'agent_abc123',
+        'input' => 'Summarise the latest invoice.',
+    ]);
+
+    expect($result)
+        ->toBeInstanceOf(StreamResponse::class)
+        ->toBeInstanceOf(IteratorAggregate::class);
+
+    expect($result->getIterator())
+        ->toBeInstanceOf(Iterator::class);
+
+    expect($result->getIterator()->current())
+        ->toBeInstanceOf(AgentSessionStreamedResponse::class)
+        ->event->toBe('agent.session.created')
+        ->response->toBeInstanceOf(Session::class)
+        ->response->session->id->toBe('sess_abc123');
+
+    expect($result->meta())
+        ->toBeInstanceOf(MetaInformation::class);
+});
+
+test('create streamed sends the agents=v1 beta header and always streams', function () {
+    $transporter = Mockery::mock(TransporterContract::class);
+
+    $transporter
+        ->shouldReceive('requestStream')
+        ->once()
+        ->withArgs(function (Payload $payload) {
+            $request = $payload->toRequest(BaseUri::from('api.openai.com/v1'), Headers::withAuthorization(ApiKey::from('foo')), QueryParams::create());
+
+            return $request->getHeaderLine('OpenAI-Beta') === 'agents=v1'
+                && json_decode((string) $request->getBody(), true)['stream'] === true;
+        })
+        ->andReturn(new Psr7Response(body: new Stream(agentSessionStream())));
+
+    (new Client($transporter))->agents()->sessions()->createStreamed([
+        'environment' => ['type' => 'none'],
+        'input' => 'Hello',
+        'stream' => false,
+    ]);
 });
 
 test('list', function () {
