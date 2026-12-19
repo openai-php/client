@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\AgentEnvironmentsContract;
+use OpenAI\Contracts\Resources\AgentHistoryStoresContract;
 use OpenAI\Contracts\Resources\AgentsContract;
 use OpenAI\Contracts\Resources\AgentSessionsContract;
 use OpenAI\Responses\Agents\AgentDeleteResponse;
@@ -121,5 +122,15 @@ final class Agents implements AgentsContract
     public function sessions(): AgentSessionsContract
     {
         return new AgentSessions($this->transporter);
+    }
+
+    /**
+     * Manage the history stores that index past agent sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores
+     */
+    public function historyStores(): AgentHistoryStoresContract
+    {
+        return new AgentHistoryStores($this->transporter);
     }
 }

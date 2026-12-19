@@ -64,4 +64,11 @@ interface AgentsContract
      * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions
      */
     public function sessions(): AgentSessionsContract;
+
+    /**
+     * Manage the history stores that index past agent sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores
+     */
+    public function historyStores(): AgentHistoryStoresContract;
 }
