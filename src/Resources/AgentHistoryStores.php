@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\AgentHistoryStoresContract;
+use OpenAI\Contracts\Resources\AgentHistoryStoreSessionsContract;
 use OpenAI\Responses\Agents\HistoryStores\AgentHistoryStoreDeleteResponse;
 use OpenAI\Responses\Agents\HistoryStores\AgentHistoryStoreListResponse;
 use OpenAI\Responses\Agents\HistoryStores\AgentHistoryStoreResponse;
@@ -99,5 +100,15 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
         $response = $this->transporter->requestObject($payload);
 
         return AgentHistoryStoreDeleteResponse::from($response->data(), $response->meta());
+    }
+
+    /**
+     * List the sessions enrolled in a history store.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/subresources/sessions
+     */
+    public function sessions(): AgentHistoryStoreSessionsContract
+    {
+        return new AgentHistoryStoreSessions($this->transporter);
     }
 }

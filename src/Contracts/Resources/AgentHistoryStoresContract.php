@@ -50,4 +50,11 @@ interface AgentHistoryStoresContract
      * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/delete
      */
     public function delete(string $id): AgentHistoryStoreDeleteResponse;
+
+    /**
+     * List the sessions enrolled in a history store.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/subresources/sessions
+     */
+    public function sessions(): AgentHistoryStoreSessionsContract;
 }

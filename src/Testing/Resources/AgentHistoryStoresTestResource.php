@@ -3,6 +3,7 @@
 namespace OpenAI\Testing\Resources;
 
 use OpenAI\Contracts\Resources\AgentHistoryStoresContract;
+use OpenAI\Contracts\Resources\AgentHistoryStoreSessionsContract;
 use OpenAI\Resources\AgentHistoryStores;
 use OpenAI\Responses\Agents\HistoryStores\AgentHistoryStoreDeleteResponse;
 use OpenAI\Responses\Agents\HistoryStores\AgentHistoryStoreListResponse;
@@ -41,5 +42,10 @@ final class AgentHistoryStoresTestResource implements AgentHistoryStoresContract
     public function delete(string $id): AgentHistoryStoreDeleteResponse
     {
         return $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function sessions(): AgentHistoryStoreSessionsContract
+    {
+        return new AgentHistoryStoreSessionsTestResource($this->fake);
     }
 }
