@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OpenAI\Resources;
 
+use OpenAI\Contracts\Resources\AgentMemoryStoreNotesContract;
 use OpenAI\Contracts\Resources\AgentMemoryStoresContract;
 use OpenAI\Responses\Agents\MemoryStores\AgentMemoryStoreListResponse;
 use OpenAI\Responses\Agents\MemoryStores\AgentMemoryStoreResponse;
@@ -82,5 +83,15 @@ final class AgentMemoryStores implements AgentMemoryStoresContract
         $response = $this->transporter->requestObject($payload);
 
         return AgentMemoryStoreResponse::from($response->data(), $response->meta());
+    }
+
+    /**
+     * Manage the notes in a memory store.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes
+     */
+    public function notes(): AgentMemoryStoreNotesContract
+    {
+        return new AgentMemoryStoreNotes($this->transporter);
     }
 }

@@ -42,4 +42,11 @@ interface AgentMemoryStoresContract
      * @param  array<string, mixed>  $parameters
      */
     public function update(string $id, array $parameters): AgentMemoryStoreResponse;
+
+    /**
+     * Manage the notes in a memory store.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes
+     */
+    public function notes(): AgentMemoryStoreNotesContract;
 }

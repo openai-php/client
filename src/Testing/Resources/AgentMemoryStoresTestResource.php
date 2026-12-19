@@ -2,6 +2,7 @@
 
 namespace OpenAI\Testing\Resources;
 
+use OpenAI\Contracts\Resources\AgentMemoryStoreNotesContract;
 use OpenAI\Contracts\Resources\AgentMemoryStoresContract;
 use OpenAI\Resources\AgentMemoryStores;
 use OpenAI\Responses\Agents\MemoryStores\AgentMemoryStoreListResponse;
@@ -35,5 +36,10 @@ final class AgentMemoryStoresTestResource implements AgentMemoryStoresContract
     public function update(string $id, array $parameters): AgentMemoryStoreResponse
     {
         return $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function notes(): AgentMemoryStoreNotesContract
+    {
+        return new AgentMemoryStoreNotesTestResource($this->fake);
     }
 }
