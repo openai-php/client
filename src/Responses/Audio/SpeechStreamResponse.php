@@ -12,10 +12,10 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * @implements ResponseStreamContract<string>
  */
-final class SpeechStreamResponse implements ResponseHasMetaInformationContract, ResponseStreamContract
+final readonly class SpeechStreamResponse implements ResponseHasMetaInformationContract, ResponseStreamContract
 {
     public function __construct(
-        private readonly ResponseInterface $response,
+        private ResponseInterface $response,
     ) {
         //
     }

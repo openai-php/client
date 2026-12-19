@@ -7,12 +7,12 @@ namespace OpenAI\Responses\Decisions;
 /**
  * @phpstan-type PredicateAnswerType array{type: 'predicate', name: string|null, probability: float}
  */
-final class PredicateAnswer
+final readonly class PredicateAnswer
 {
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $name,
-        public readonly float $probability,
+        public string $type,
+        public ?string $name,
+        public float $probability,
     ) {}
 
     /**

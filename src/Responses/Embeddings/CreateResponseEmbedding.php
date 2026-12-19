@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Embeddings;
 
-final class CreateResponseEmbedding
+final readonly class CreateResponseEmbedding
 {
     /**
      * @param  array<int, float>  $embedding
      */
     private function __construct(
-        public readonly string $object,
-        public readonly ?int $index,
-        public readonly array $embedding,
+        public string $object,
+        public ?int $index,
+        public array $embedding,
     ) {}
 
     /**

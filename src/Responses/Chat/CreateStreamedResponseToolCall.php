@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateStreamedResponseToolCall
+final readonly class CreateStreamedResponseToolCall
 {
     /**
      * @param  array<string, array<string,string>>|null  $extraContent
      */
     private function __construct(
-        public readonly ?int $index,
-        public readonly ?string $id,
-        public readonly ?string $type,
-        public readonly CreateStreamedResponseToolCallFunction $function,
-        public readonly ?array $extraContent,
+        public ?int $index,
+        public ?string $id,
+        public ?string $type,
+        public CreateStreamedResponseToolCallFunction $function,
+        public ?array $extraContent,
     ) {}
 
     /**

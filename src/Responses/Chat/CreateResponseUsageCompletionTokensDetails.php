@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseUsageCompletionTokensDetails
+final readonly class CreateResponseUsageCompletionTokensDetails
 {
     private function __construct(
-        public readonly ?int $audioTokens,
-        public readonly ?int $reasoningTokens,
-        public readonly ?int $acceptedPredictionTokens,
-        public readonly ?int $rejectedPredictionTokens
+        public ?int $audioTokens,
+        public ?int $reasoningTokens,
+        public ?int $acceptedPredictionTokens,
+        public ?int $rejectedPredictionTokens
     ) {}
 
     /**

@@ -8,7 +8,7 @@ namespace OpenAI\Responses\Chat;
  * @phpstan-import-type CreateResponseChoiceAudioType from CreateResponseChoiceAudio
  * @phpstan-import-type CreateResponseChoiceImageType from CreateResponseChoiceImage
  */
-final class CreateResponseMessage
+final readonly class CreateResponseMessage
 {
     /**
      * @param  array<int, CreateResponseToolCall>  $toolCalls
@@ -16,15 +16,15 @@ final class CreateResponseMessage
      * @param  array<int, CreateResponseChoiceImage>|null  $images
      */
     private function __construct(
-        public readonly string $role,
-        public readonly ?string $content,
-        public readonly ?string $reasoningContent,
-        public readonly array $annotations,
-        public readonly array $toolCalls,
-        public readonly ?CreateResponseFunctionCall $functionCall,
-        public readonly ?CreateResponseChoiceAudio $audio = null,
-        public readonly ?array $images = null,
-        public readonly ?string $refusal = null,
+        public string $role,
+        public ?string $content,
+        public ?string $reasoningContent,
+        public array $annotations,
+        public array $toolCalls,
+        public ?CreateResponseFunctionCall $functionCall,
+        public ?CreateResponseChoiceAudio $audio = null,
+        public ?array $images = null,
+        public ?string $refusal = null,
     ) {}
 
     /**

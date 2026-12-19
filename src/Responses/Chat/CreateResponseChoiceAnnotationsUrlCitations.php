@@ -2,13 +2,13 @@
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseChoiceAnnotationsUrlCitations
+final readonly class CreateResponseChoiceAnnotationsUrlCitations
 {
     public function __construct(
-        public readonly int $endIndex,
-        public readonly int $startIndex,
-        public readonly string $title,
-        public readonly string $url,
+        public int $endIndex,
+        public int $startIndex,
+        public string $title,
+        public string $url,
     ) {}
 
     /**

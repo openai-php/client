@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseUsage
+final readonly class CreateResponseUsage
 {
     private function __construct(
-        public readonly int $promptTokens,
-        public readonly ?int $completionTokens,
-        public readonly int $totalTokens,
-        public readonly ?CreateResponseUsagePromptTokensDetails $promptTokensDetails,
-        public readonly ?CreateResponseUsageCompletionTokensDetails $completionTokensDetails
+        public int $promptTokens,
+        public ?int $completionTokens,
+        public int $totalTokens,
+        public ?CreateResponseUsagePromptTokensDetails $promptTokensDetails,
+        public ?CreateResponseUsageCompletionTokensDetails $completionTokensDetails
     ) {}
 
     /**
