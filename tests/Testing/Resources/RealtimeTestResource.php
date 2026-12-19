@@ -24,7 +24,7 @@ it('records a realtime token request', function () {
 
     $fake->realtime()->token();
 
-    $fake->assertSent(Realtime::class, function ($method) {
+    $fake->assertSent(Realtime::class, function ($method): bool {
         return $method === 'token';
     });
 });
@@ -36,7 +36,7 @@ it('records a realtime token transcription request', function () {
 
     $fake->realtime()->transcribeToken();
 
-    $fake->assertSent(Realtime::class, function ($method) {
+    $fake->assertSent(Realtime::class, function ($method): bool {
         return $method === 'transcribeToken';
     });
 });

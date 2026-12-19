@@ -132,7 +132,7 @@ it('asserts a request was sent', function () {
         'prompt' => 'PHP is ',
     ]);
 
-    $fake->assertSent(Completions::class, function ($method, $parameters) {
+    $fake->assertSent(Completions::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'gpt-3.5-turbo-instruct' &&
             $parameters['prompt'] === 'PHP is ';
@@ -144,7 +144,7 @@ it('throws an exception if a request was not sent', function () {
         CreateResponse::fake(),
     ]);
 
-    $fake->assertSent(Completions::class, function ($method, $parameters) {
+    $fake->assertSent(Completions::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'gpt-3.5-turbo-instruct' &&
             $parameters['prompt'] === 'PHP is ';
@@ -161,7 +161,7 @@ it('asserts a request was sent on the resource', function () {
         'prompt' => 'PHP is ',
     ]);
 
-    $fake->completions()->assertSent(function ($method, $parameters) {
+    $fake->completions()->assertSent(function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'gpt-3.5-turbo-instruct' &&
             $parameters['prompt'] === 'PHP is ';

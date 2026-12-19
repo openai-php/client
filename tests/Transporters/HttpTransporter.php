@@ -49,7 +49,7 @@ test('request object', function (string $requestMethod) {
     $this->client
         ->shouldReceive('sendRequest')
         ->once()
-        ->withArgs(function (Psr7Request $request) {
+        ->withArgs(function (Psr7Request $request): bool {
             expect($request->getMethod())->toBe('GET')
                 ->and($request->getUri())
                 ->getHost()->toBe('api.openai.com')
@@ -561,7 +561,7 @@ test('request content', function () {
     $this->client
         ->shouldReceive('sendRequest')
         ->once()
-        ->withArgs(function (Psr7Request $request) {
+        ->withArgs(function (Psr7Request $request): bool {
             expect($request->getMethod())->toBe('GET')
                 ->and($request->getUri())
                 ->getHost()->toBe('api.openai.com')
@@ -666,7 +666,7 @@ test('request stream', function () {
     $this->client
         ->shouldReceive('sendAsyncRequest')
         ->once()
-        ->withArgs(function (Psr7Request $request) {
+        ->withArgs(function (Psr7Request $request): bool {
             expect($request->getMethod())->toBe('POST')
                 ->and($request->getUri())
                 ->getHost()->toBe('api.openai.com')
@@ -774,7 +774,7 @@ test('addHeader does not blow out headers when adding one', function () {
     $this->client
         ->shouldReceive('sendRequest')
         ->once()
-        ->withArgs(function (Psr7Request $request) {
+        ->withArgs(function (Psr7Request $request): bool {
             expect($request->getHeaderLine('Authorization'))->toBe('Bearer foo')
                 ->and($request->getHeaderLine('Content-Type'))->toBe('application/json')
                 ->and($request->getHeaderLine('X-Test'))->toBe('1');
@@ -792,7 +792,7 @@ test('payload headers are only sent with their own request', function () {
     $this->client
         ->shouldReceive('sendRequest')
         ->once()
-        ->withArgs(function (Psr7Request $request) {
+        ->withArgs(function (Psr7Request $request): bool {
             expect($request->getHeaderLine('OpenAI-Beta'))->toBe('agents=v1');
 
             return true;
@@ -802,7 +802,7 @@ test('payload headers are only sent with their own request', function () {
     $this->client
         ->shouldReceive('sendRequest')
         ->once()
-        ->withArgs(function (Psr7Request $request) {
+        ->withArgs(function (Psr7Request $request): bool {
             expect($request->hasHeader('OpenAI-Beta'))->toBeFalse();
 
             return true;

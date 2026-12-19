@@ -14,7 +14,7 @@ it('records an agent environments create request', function () {
         'environment' => ['type' => 'openai_hosted'],
     ]);
 
-    $fake->assertSent(AgentEnvironments::class, function ($method, $parameters) {
+    $fake->assertSent(AgentEnvironments::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['environment']['type'] === 'openai_hosted';
     });
@@ -29,7 +29,7 @@ it('records an agent environments list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(AgentEnvironments::class, function ($method, $parameters) {
+    $fake->assertSent(AgentEnvironments::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 10;
     });
@@ -42,7 +42,7 @@ it('records an agent environments retrieve request', function () {
 
     $fake->agents()->environments()->retrieve('env_abc123');
 
-    $fake->assertSent(AgentEnvironments::class, function ($method, $id) {
+    $fake->assertSent(AgentEnvironments::class, function ($method, $id): bool {
         return $method === 'retrieve' &&
             $id === 'env_abc123';
     });

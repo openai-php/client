@@ -16,7 +16,7 @@ it('records an agent sessions create request', function () {
         'input' => 'Hello',
     ]);
 
-    $fake->assertSent(AgentSessions::class, function ($method, $parameters) {
+    $fake->assertSent(AgentSessions::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['input'] === 'Hello';
     });
@@ -31,7 +31,7 @@ it('records an agent sessions list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(AgentSessions::class, function ($method, $parameters) {
+    $fake->assertSent(AgentSessions::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 10;
     });
@@ -44,7 +44,7 @@ it('records an agent sessions retrieve request', function () {
 
     $fake->agents()->sessions()->retrieve('sess_abc123');
 
-    $fake->assertSent(AgentSessions::class, function ($method, $id) {
+    $fake->assertSent(AgentSessions::class, function ($method, $id): bool {
         return $method === 'retrieve' &&
             $id === 'sess_abc123';
     });
@@ -59,7 +59,7 @@ it('records an agent sessions update request', function () {
         'metadata' => ['purpose' => 'support'],
     ]);
 
-    $fake->assertSent(AgentSessions::class, function ($method, $id, $parameters) {
+    $fake->assertSent(AgentSessions::class, function ($method, $id, $parameters): bool {
         return $method === 'update' &&
             $id === 'sess_abc123' &&
             $parameters['metadata'] === ['purpose' => 'support'];
@@ -73,7 +73,7 @@ it('records an agent sessions delete request', function () {
 
     $fake->agents()->sessions()->delete('sess_abc123');
 
-    $fake->assertSent(AgentSessions::class, function ($method, $id) {
+    $fake->assertSent(AgentSessions::class, function ($method, $id): bool {
         return $method === 'delete' &&
             $id === 'sess_abc123';
     });
