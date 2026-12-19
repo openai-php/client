@@ -787,7 +787,7 @@ test('addHeader does not blow out headers when adding one', function () {
 });
 
 test('payload headers are only sent with their own request', function () {
-    $response = fn () => new Response(200, ['Content-Type' => 'application/json; charset=utf-8'], json_encode(['ok' => true]));
+    $response = fn (): Response => new Response(200, ['Content-Type' => 'application/json; charset=utf-8'], json_encode(['ok' => true]));
 
     $this->client
         ->shouldReceive('sendRequest')

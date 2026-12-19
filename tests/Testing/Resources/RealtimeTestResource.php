@@ -14,7 +14,7 @@ it('records a realtime client secret request', function () {
     expect($fake->realtime()->createClientSecret($parameters))->toBe($response)
         ->and($response->value)->toBe('ek_fake');
 
-    $fake->assertSent(Realtime::class, fn ($method, $arguments) => $method === 'createClientSecret' && $arguments === $parameters);
+    $fake->assertSent(Realtime::class, fn ($method, $arguments): bool => $method === 'createClientSecret' && $arguments === $parameters);
 });
 
 it('records a realtime token request', function () {

@@ -63,7 +63,7 @@ final class OutputMcpListTools implements ResponseContract
             'server_label' => $this->serverLabel,
             'type' => $this->type,
             'tools' => array_map(
-                fn (OutputMcpListToolsTool $tool) => $tool->toArray(),
+                fn (OutputMcpListToolsTool $tool): array => $tool->toArray(),
                 $this->tools
             ),
         ];
