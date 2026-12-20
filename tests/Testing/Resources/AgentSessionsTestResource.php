@@ -4,6 +4,7 @@ use OpenAI\Resources\AgentSessions;
 use OpenAI\Responses\Agents\Sessions\AgentSessionDeleteResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionListResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionResponse;
+use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
 use OpenAI\Testing\ClientFake;
 
 it('records an agent sessions create request', function () {
@@ -18,6 +19,22 @@ it('records an agent sessions create request', function () {
 
     $fake->assertSent(AgentSessions::class, function ($method, $parameters) {
         return $method === 'create' &&
+            $parameters['input'] === 'Hello';
+    });
+});
+
+it('records an agent sessions create streamed request', function () {
+    $fake = new ClientFake([
+        AgentSessionStreamedResponse::fake(),
+    ]);
+
+    $fake->agents()->sessions()->createStreamed([
+        'environment' => ['type' => 'none'],
+        'input' => 'Hello',
+    ]);
+
+    $fake->assertSent(AgentSessions::class, function ($method, $parameters) {
+        return $method === 'createStreamed' &&
             $parameters['input'] === 'Hello';
     });
 });

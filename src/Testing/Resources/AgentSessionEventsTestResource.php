@@ -4,6 +4,7 @@ namespace OpenAI\Testing\Resources;
 
 use OpenAI\Contracts\Resources\AgentSessionEventsContract;
 use OpenAI\Resources\AgentSessionEvents;
+use OpenAI\Responses\StreamResponse;
 use OpenAI\Testing\Resources\Concerns\Testable;
 
 final class AgentSessionEventsTestResource implements AgentSessionEventsContract
@@ -18,5 +19,10 @@ final class AgentSessionEventsTestResource implements AgentSessionEventsContract
     public function create(string $sessionId, array $parameters): void
     {
         $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function stream(string $sessionId, array $parameters = []): StreamResponse
+    {
+        return $this->record(__FUNCTION__, func_get_args());
     }
 }
