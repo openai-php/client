@@ -9,17 +9,17 @@ namespace OpenAI\Responses\Decisions;
  *
  * @phpstan-type ChoiceAnswerType array{type: 'choice', name: string|null, choice: string|bool, probabilities: array<int, ChoiceProbabilityType>, confidence: float}
  */
-final class ChoiceAnswer
+final readonly class ChoiceAnswer
 {
     /**
      * @param  array<int, ChoiceProbability>  $probabilities
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $name,
-        public readonly string|bool $choice,
-        public readonly array $probabilities,
-        public readonly float $confidence,
+        public string $type,
+        public ?string $name,
+        public string|bool $choice,
+        public array $probabilities,
+        public float $confidence,
     ) {}
 
     /**

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseToolCallCustom
+final readonly class CreateResponseToolCallCustom
 {
     private function __construct(
-        public readonly string $name,
-        public readonly string $input,
+        public string $name,
+        public string $input,
     ) {}
 
     /**

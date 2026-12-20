@@ -7,15 +7,15 @@ namespace OpenAI\Responses\Chat;
 /**
  * @phpstan-type LogprobContentType array{token: string, logprob: float, bytes: ?array<int, int>, top_logprobs?: array<int, array{token: string, logprob: float, bytes: ?array<int, int>}>}
  */
-final class CreateResponseChoiceLogprobs
+final readonly class CreateResponseChoiceLogprobs
 {
     /**
      * @param  ?array<int, CreateResponseChoiceLogprobsContent>  $content
      * @param  ?array<int, CreateResponseChoiceLogprobsContent>  $refusal
      */
     private function __construct(
-        public readonly ?array $content,
-        public readonly ?array $refusal = null,
+        public ?array $content,
+        public ?array $refusal = null,
     ) {}
 
     /**

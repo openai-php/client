@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseChoiceLogprobsContent
+final readonly class CreateResponseChoiceLogprobsContent
 {
     /**
      * @param  ?array<int, int>  $bytes
      * @param  array<int, array{token: string, logprob: float, bytes: ?array<int, int>}>  $topLogprobs
      */
     private function __construct(
-        public readonly string $token,
-        public readonly float $logprob,
-        public readonly ?array $bytes,
-        public readonly array $topLogprobs = [],
+        public string $token,
+        public float $logprob,
+        public ?array $bytes,
+        public array $topLogprobs = [],
     ) {}
 
     /**

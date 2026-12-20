@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Completions;
 
-final class CreateResponseChoice
+final readonly class CreateResponseChoice
 {
     private function __construct(
-        public readonly string $text,
-        public readonly int $index,
-        public readonly ?CreateResponseChoiceLogprobs $logprobs,
-        public readonly ?string $finishReason,
+        public string $text,
+        public int $index,
+        public ?CreateResponseChoiceLogprobs $logprobs,
+        public ?string $finishReason,
     ) {}
 
     /**
