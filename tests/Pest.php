@@ -23,7 +23,7 @@ function mockClient(string $method, string $resource, array $params, Response|Ad
     $transporter
         ->shouldReceive($methodName)
         ->once()
-        ->withArgs(function (Payload $payload) use ($validateParams, $method, $resource, $params) {
+        ->withArgs(function (Payload $payload) use ($validateParams, $method, $resource, $params): bool {
             $baseUri = BaseUri::from('api.openai.com/v1');
             $headers = Headers::withAuthorization(ApiKey::from('foo'));
             $queryParams = QueryParams::create();

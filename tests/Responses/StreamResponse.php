@@ -176,7 +176,7 @@ test('rejects malformed multiline JSON at the end of its event', function () {
     $stream->maximumBytesPerRead = 1;
     $response = new StreamResponse(CreateStreamedResponse::class, new Response(body: $stream));
 
-    expect(fn () => iterator_to_array($response))->toThrow(JsonException::class)
+    expect(fn (): array => iterator_to_array($response))->toThrow(JsonException::class)
         ->and($stream->tell())->toBe(strlen($frame));
 });
 

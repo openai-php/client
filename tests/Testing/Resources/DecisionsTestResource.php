@@ -15,7 +15,7 @@ it('records a decisions create request', function () {
         'questions' => [],
     ]);
 
-    $fake->assertSent(Decisions::class, function ($method, $parameters) {
+    $fake->assertSent(Decisions::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'gpt-6-luna' &&
             $parameters['input'] === 'Hello';
