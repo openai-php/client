@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextAnnotationFileCitation;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFileCitation::from(threadMessageResource()['content'][0]['text']['annotations'][1]['file_citation']);
 
     expect($result)
@@ -10,14 +10,14 @@ test('from', function () {
         ->quote->toBe('To be or not to be, that is the question.');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFileCitation::from(threadMessageResource()['content'][0]['text']['annotations'][1]['file_citation']);
 
     expect($result['file_id'])
         ->toBe('file-oSgJAzAnnQkVB3u7yCoE9CBe');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFileCitation::from(threadMessageResource()['content'][0]['text']['annotations'][1]['file_citation']);
 
     expect($result->toArray())

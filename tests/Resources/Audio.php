@@ -13,7 +13,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\StreamResponse;
 use OpenAI\ValueObjects\Transporter\AdaptableResponse;
 
-test('transcribe to text', function () {
+test('transcribe to text', function (): void {
     $client = mockClient('POST', 'audio/transcriptions', [
         'file' => audioFileResource(),
         'model' => 'whisper-1',
@@ -38,7 +38,7 @@ test('transcribe to text', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('transcribe to json', function () {
+test('transcribe to json', function (): void {
     $client = mockClient('POST', 'audio/transcriptions', [
         'file' => audioFileResource(),
         'model' => 'whisper-1',
@@ -63,7 +63,7 @@ test('transcribe to json', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('transcribe to verbose json', function () {
+test('transcribe to verbose json', function (): void {
     $client = mockClient('POST', 'audio/transcriptions', [
         'file' => audioFileResource(),
         'model' => 'whisper-1',
@@ -106,7 +106,7 @@ test('transcribe to verbose json', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('transcribe to text streaming', function () {
+test('transcribe to text streaming', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(audioTranscriptionStream()),
@@ -135,7 +135,7 @@ test('transcribe to text streaming', function () {
     }
 });
 
-test('transcribe diarized speech streaming', function () {
+test('transcribe diarized speech streaming', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(audioTranscriptionDiarizedStream()),
@@ -183,7 +183,7 @@ test('transcribe diarized speech streaming', function () {
     ]);
 });
 
-test('translate to text', function () {
+test('translate to text', function (): void {
     $client = mockClient('POST', 'audio/translations', [
         'file' => audioFileResource(),
         'model' => 'whisper-1',
@@ -208,7 +208,7 @@ test('translate to text', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('translate to json', function () {
+test('translate to json', function (): void {
     $client = mockClient('POST', 'audio/translations', [
         'file' => audioFileResource(),
         'model' => 'whisper-1',
@@ -233,7 +233,7 @@ test('translate to json', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('translate to verbose json', function () {
+test('translate to verbose json', function (): void {
     $client = mockClient('POST', 'audio/translations', [
         'file' => audioFileResource(),
         'model' => 'whisper-1',
@@ -276,7 +276,7 @@ test('translate to verbose json', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('text to speech', function () {
+test('text to speech', function (): void {
     $client = mockContentClient('POST', 'audio/speech', [
         'model' => 'tts-1',
         'input' => 'Hello, how are you?',
@@ -294,7 +294,7 @@ test('text to speech', function () {
         ->toBe(audioFileContent());
 });
 
-test('text to speech streamed', function () {
+test('text to speech streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(speechStream()),

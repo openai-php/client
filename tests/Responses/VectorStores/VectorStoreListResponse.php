@@ -3,7 +3,7 @@
 use OpenAI\Responses\VectorStores\VectorStoreListResponse;
 use OpenAI\Responses\VectorStores\VectorStoreResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreListResponse::from(vectorStoreListResource(), meta());
 
     expect($result)
@@ -15,14 +15,14 @@ test('from', function () {
         ->hasMore->toBe(false);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreListResponse::from(vectorStoreListResource(), meta());
 
     expect($result['first_id'])
         ->toBe('vs_8VE2cQq1jTFlH7FizhYCzUz0');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreListResponse::from(vectorStoreListResource(), meta());
 
     expect($result->toArray())

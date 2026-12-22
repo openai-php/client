@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Embeddings\CreateResponseEmbedding;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseEmbedding::from(embedding());
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ]);
 });
 
-test('from without index', function () {
+test('from without index', function (): void {
     $result = CreateResponseEmbedding::from(embeddingWithoutIndex());
 
     expect($result)
@@ -28,7 +28,7 @@ test('from without index', function () {
         ]);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseEmbedding::from(embedding());
 
     expect($result->toArray())

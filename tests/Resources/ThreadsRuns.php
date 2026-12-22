@@ -6,7 +6,7 @@ use OpenAI\Responses\Threads\Runs\ThreadRunResponse;
 use OpenAI\Responses\Threads\Runs\ThreadRunResponseToolCodeInterpreter;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs', [], Response::from(threadRunListResource(), metaHeaders()));
 
     $result = $client->threads()->runs()->list('thread_agvtHUGezjTCt4SKgQg0NJ2Y');
@@ -24,7 +24,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs', [
         'assistant_id' => 'asst_SMzoVX8XmCZEg1EbMHoAm8tc',
     ], Response::from(threadRunResource(), metaHeaders()));
@@ -57,7 +57,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('modify', function () {
+test('modify', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs/run_4RCYyYzX9m41WQicoJtUQAb8', [
         'metadata' => [
             'name' => 'My new run name',
@@ -94,7 +94,7 @@ test('modify', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs/run_4RCYyYzX9m41WQicoJtUQAb8', [], Response::from(threadRunResource(), metaHeaders()));
 
     $result = $client->threads()->runs()->retrieve('thread_agvtHUGezjTCt4SKgQg0NJ2Y', 'run_4RCYyYzX9m41WQicoJtUQAb8');
@@ -123,7 +123,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('cancel', function () {
+test('cancel', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs/run_4RCYyYzX9m41WQicoJtUQAb8/cancel', [], Response::from(threadRunResource(), metaHeaders()));
 
     $result = $client->threads()->runs()->cancel('thread_agvtHUGezjTCt4SKgQg0NJ2Y', 'run_4RCYyYzX9m41WQicoJtUQAb8');
@@ -152,7 +152,7 @@ test('cancel', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('submit tool outputs', function () {
+test('submit tool outputs', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs/run_4RCYyYzX9m41WQicoJtUQAb8/submit_tool_outputs', [
         'tool_outputs' => [
             [

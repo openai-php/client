@@ -4,7 +4,7 @@ use OpenAI\Enums\FineTuning\FineTuningEventLevel;
 use OpenAI\Responses\FineTuning\ListJobEventsResponseEvent;
 use OpenAI\Responses\FineTuning\ListJobEventsResponseEventData;
 
-test('from message event', function () {
+test('from message event', function (): void {
     $result = ListJobEventsResponseEvent::from(fineTuningJobMessageEventResource());
 
     expect($result)
@@ -18,7 +18,7 @@ test('from message event', function () {
         ->type->toBe('message');
 });
 
-test('from metrics event', function () {
+test('from metrics event', function (): void {
     $result = ListJobEventsResponseEvent::from(fineTuningJobMetricsEventResource());
 
     expect($result)
@@ -32,21 +32,21 @@ test('from metrics event', function () {
         ->type->toBe('metrics');
 });
 
-test('from an event without data', function () {
+test('from an event without data', function (): void {
     $payload = fineTuningJobMessageEventResource();
     unset($payload['data']);
 
     expect(ListJobEventsResponseEvent::from($payload)->data)->toBeNull();
 });
 
-test('to array with metrics of another training method', function () {
+test('to array with metrics of another training method', function (): void {
     $result = ListJobEventsResponseEvent::from(fineTuningJobReinforcementMetricsEventResource());
 
     expect($result->toArray())
         ->toBe(fineTuningJobReinforcementMetricsEventResource());
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ListJobEventsResponseEvent::from(fineTuningJobMessageEventResource());
 
     expect($result->toArray())

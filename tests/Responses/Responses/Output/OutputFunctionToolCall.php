@@ -3,7 +3,7 @@
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCallCaller;
 
-test('from with program caller', function () {
+test('from with program caller', function (): void {
     $response = OutputFunctionToolCall::from(outputFunctionToolCallFromProgram());
 
     expect($response)
@@ -15,14 +15,14 @@ test('from with program caller', function () {
         ->caller->callerId->toBe('call_prog_123');
 });
 
-test('to array with program caller', function () {
+test('to array with program caller', function (): void {
     $response = OutputFunctionToolCall::from(outputFunctionToolCallFromProgram());
 
     expect($response->toArray())
         ->toBe(outputFunctionToolCallFromProgram());
 });
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputFunctionToolCall::from(outputFunctionToolCall());
 
     expect($response)
@@ -36,7 +36,7 @@ test('from', function () {
         ->status->toBe('completed');
 });
 
-test('from without namespace', function () {
+test('from without namespace', function (): void {
     $attributes = outputFunctionToolCall();
 
     unset($attributes['namespace']);
@@ -52,13 +52,13 @@ test('from without namespace', function () {
     expect($response->namespace)->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputFunctionToolCall::from(outputFunctionToolCall());
 
     expect($response['namespace'])->toBe('crm');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputFunctionToolCall::from(outputFunctionToolCall());
 
     expect($response->toArray())

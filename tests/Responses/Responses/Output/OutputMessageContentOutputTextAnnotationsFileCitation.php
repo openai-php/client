@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputMessageContentOutputTextAnnotationsFileCitation;
 
-test('from', function () {
+test('from', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][3];
     $response = OutputMessageContentOutputTextAnnotationsFileCitation::from($annotation);
 
@@ -14,7 +14,7 @@ test('from', function () {
         ->type->toBe('file_citation');
 });
 
-test('from with second file citation', function () {
+test('from with second file citation', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][4];
     $response = OutputMessageContentOutputTextAnnotationsFileCitation::from($annotation);
 
@@ -26,7 +26,7 @@ test('from with second file citation', function () {
         ->type->toBe('file_citation');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][3];
     $response = OutputMessageContentOutputTextAnnotationsFileCitation::from($annotation);
 
@@ -36,7 +36,7 @@ test('as array accessible', function () {
         ->and($response['type'])->toBe('file_citation');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][3];
     $response = OutputMessageContentOutputTextAnnotationsFileCitation::from($annotation);
 

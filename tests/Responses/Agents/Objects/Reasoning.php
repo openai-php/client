@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Objects\Reasoning;
 
-test('from', function () {
+test('from', function (): void {
     $result = Reasoning::from([
         'effort' => 'medium',
         'summary' => 'auto',
@@ -13,7 +13,7 @@ test('from', function () {
         ->summary->toBe('auto');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = Reasoning::from([
         'effort' => null,
         'summary' => null,

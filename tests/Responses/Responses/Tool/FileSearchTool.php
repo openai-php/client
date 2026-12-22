@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\Tool\FileSearchCompoundFilter;
 use OpenAI\Responses\Responses\Tool\FileSearchRankingOption;
 use OpenAI\Responses\Responses\Tool\FileSearchTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = FileSearchTool::from(toolFileSearch());
 
     expect($response)
@@ -22,7 +22,7 @@ test('from', function () {
         ->rankingOptions->scoreThreshold->toBe(0.5);
 });
 
-test('from null filters', function () {
+test('from null filters', function (): void {
     $payload = toolFileSearch();
     $payload['filters'] = null;
     $response = FileSearchTool::from($payload);
@@ -32,7 +32,7 @@ test('from null filters', function () {
         ->filters->toBeNull();
 });
 
-test('from null ranking options', function () {
+test('from null ranking options', function (): void {
     $payload = toolFileSearch();
     $payload['ranking_options'] = null;
     $response = FileSearchTool::from($payload);
@@ -42,7 +42,7 @@ test('from null ranking options', function () {
         ->rankingOptions->toBeNull();
 });
 
-test('from null max num results', function () {
+test('from null max num results', function (): void {
     $payload = toolFileSearch();
     $payload['max_num_results'] = null;
     $response = FileSearchTool::from($payload);
@@ -52,7 +52,7 @@ test('from null max num results', function () {
         ->maxNumResults->toBeNull();
 });
 
-test('from without optional keys', function () {
+test('from without optional keys', function (): void {
     $attributes = toolFileSearch();
 
     unset($attributes['max_num_results'], $attributes['ranking_options']);
@@ -71,7 +71,7 @@ test('from without optional keys', function () {
         ->rankingOptions->toBeNull();
 });
 
-test('from complex nested filters', function () {
+test('from complex nested filters', function (): void {
     $response = FileSearchTool::from(toolFileSearchNestedFilters());
 
     expect($response)
@@ -87,7 +87,7 @@ test('from complex nested filters', function () {
         ->toBeInstanceOf(FileSearchComparisonFilter::class);
 });
 
-test('from results', function () {
+test('from results', function (): void {
     $response = FileSearchTool::from(toolFileSearch());
 
     expect($response)
@@ -95,13 +95,13 @@ test('from results', function () {
         ->type->toBe('file_search');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = FileSearchTool::from(toolFileSearch());
 
     expect($response['type'])->toBe('file_search');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = FileSearchTool::from(toolFileSearch());
 
     expect($response->toArray())

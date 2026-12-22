@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponseUsage;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadRunStepResponseUsage::from(threadRunStepResource()['usage']);
     expect($result)
         ->promptTokens->toBe(123)
@@ -10,14 +10,14 @@ test('from', function () {
         ->totalTokens->toBe(579);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadRunStepResponseUsage::from(threadRunStepResource()['usage']);
 
     expect($result['prompt_tokens'])
         ->toBe(123);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadRunStepResponseUsage::from(threadRunStepResource()['usage']);
 
     expect($result->toArray())

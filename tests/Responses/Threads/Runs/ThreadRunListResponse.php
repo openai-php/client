@@ -4,7 +4,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Threads\Runs\ThreadRunListResponse;
 use OpenAI\Responses\Threads\Runs\ThreadRunResponse;
 
-test('from', function () {
+test('from', function (): void {
     $response = ThreadRunListResponse::from(threadRunListResource(), meta());
 
     expect($response)
@@ -15,13 +15,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ThreadRunListResponse::from(threadRunListResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ThreadRunListResponse::from(threadRunListResource(), meta());
 
     expect($response->toArray())
@@ -29,14 +29,14 @@ test('to array', function () {
         ->toBe(threadRunListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadRunListResponse::fake();
 
     expect($response['data'][0])
         ->id->toBe('run_4RCYyYzX9m41WQicoJtUQAb8');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadRunListResponse::fake([
         'data' => [
             [

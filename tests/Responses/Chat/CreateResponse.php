@@ -5,7 +5,7 @@ use OpenAI\Responses\Chat\CreateResponseChoice;
 use OpenAI\Responses\Chat\CreateResponseUsage;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $completion = CreateResponse::from(chatCompletion(), meta());
 
     expect($completion)
@@ -21,7 +21,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from without id', function () {
+test('from without id', function (): void {
     $completion = CreateResponse::from(chatCompletionWithoutId(), meta());
 
     expect($completion)
@@ -37,7 +37,7 @@ test('from without id', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from without usage', function () {
+test('from without usage', function (): void {
     $completion = CreateResponse::from(chatCompletionWithoutUsage(), meta());
 
     expect($completion)
@@ -53,7 +53,7 @@ test('from without usage', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with system fingerprint', function () {
+test('from with system fingerprint', function (): void {
     $completion = CreateResponse::from(chatCompletionWithSystemFingerprint(), meta());
 
     expect($completion)
@@ -73,7 +73,7 @@ test('from with system fingerprint', function () {
         ->toBe(chatCompletionWithSystemFingerprint());
 });
 
-test('from with service tier', function () {
+test('from with service tier', function (): void {
     $completion = CreateResponse::from(chatCompletionWithServiceTier(), meta());
 
     expect($completion)
@@ -85,13 +85,13 @@ test('from with service tier', function () {
         ->toBe(chatCompletionWithServiceTier());
 });
 
-test('from without service tier', function () {
+test('from without service tier', function (): void {
     $completion = CreateResponse::from(chatCompletion(), meta());
 
     expect($completion->serviceTier)->toBeNull();
 });
 
-test('from function response', function () {
+test('from function response', function (): void {
     $completion = CreateResponse::from(chatCompletionWithFunction(), meta());
 
     expect($completion)
@@ -106,7 +106,7 @@ test('from function response', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from tool calls response', function () {
+test('from tool calls response', function (): void {
     $completion = CreateResponse::from(chatCompletionWithToolCalls(), meta());
 
     expect($completion)
@@ -121,7 +121,7 @@ test('from tool calls response', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from audio modality response', function () {
+test('from audio modality response', function (): void {
     $result = CreateResponse::from(chatCompleteAudioModality(), meta());
 
     expect($result->usage)
@@ -129,7 +129,7 @@ test('from audio modality response', function () {
         ->completionTokensDetails->audioTokens->toBe(100);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $completion = CreateResponse::from(chatCompletion(), meta());
 
     expect(isset($completion['id']))->toBeTrue();
@@ -137,7 +137,7 @@ test('as array accessible', function () {
     expect($completion['id'])->toBe('chatcmpl-123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $completion = CreateResponse::from(chatCompletion(), meta());
 
     expect($completion->toArray())
@@ -145,14 +145,14 @@ test('to array', function () {
         ->toBe(chatCompletion());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
         ->id->toBe('chatcmpl-123');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'id' => 'chatcmpl-111',
         'choices' => [
@@ -173,7 +173,7 @@ test('fake with override', function () {
         ->message->role->toBe('assistant');
 });
 
-test('fake with function call', function () {
+test('fake with function call', function (): void {
     $response = CreateResponse::fake([
         'id' => 'chatcmpl-111',
         'choices' => [
@@ -197,7 +197,7 @@ test('fake with function call', function () {
         ->finishReason->toBe('function_call');
 });
 
-test('fake with tool calls', function () {
+test('fake with tool calls', function (): void {
     $response = CreateResponse::fake([
         'id' => 'chatcmpl-111',
         'choices' => [
@@ -230,7 +230,7 @@ test('fake with tool calls', function () {
         ->function->arguments->toBe("{\n  \"location\": \"Boston, MA\"\n}");
 });
 
-test('from (OpenRouter)', function () {
+test('from (OpenRouter)', function (): void {
     $completion = CreateResponse::from(chatCompletionOpenRouter(), meta());
 
     expect($completion)
@@ -246,7 +246,7 @@ test('from (OpenRouter)', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from (LitemLLM)', function () {
+test('from (LitemLLM)', function (): void {
     $completion = CreateResponse::from(chatCompletionLiteLlmImage(), meta());
 
     expect($completion)
@@ -261,7 +261,7 @@ test('from (LitemLLM)', function () {
         ->usage->toBeInstanceOf(CreateResponseUsage::class);
 });
 
-test('from (OpenRouter OpenAI)', function () {
+test('from (OpenRouter OpenAI)', function (): void {
     $completion = CreateResponse::from(chatCompletionOpenRouterOpenAI(), meta());
 
     expect($completion)
@@ -277,7 +277,7 @@ test('from (OpenRouter OpenAI)', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from (OpenRouter Google)', function () {
+test('from (OpenRouter Google)', function (): void {
     $completion = CreateResponse::from(chatCompletionOpenRouterGoogle(), meta());
 
     expect($completion)
@@ -293,7 +293,7 @@ test('from (OpenRouter Google)', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from (OpenRouter xAI)', function () {
+test('from (OpenRouter xAI)', function (): void {
     $completion = CreateResponse::from(chatCompletionOpenRouterXAI(), meta());
 
     expect($completion)

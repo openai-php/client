@@ -6,7 +6,7 @@ use OpenAI\Responses\Embeddings\CreateResponseUsage;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'embeddings', [
         'model' => 'text-similarity-babbage-001',
         'input' => 'The food was delicious and the waiter...',

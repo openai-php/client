@@ -6,7 +6,7 @@ use OpenAI\Responses\Assistants\AssistantListResponse;
 use OpenAI\Responses\Assistants\AssistantResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an assistant create request', function () {
+it('records an assistant create request', function (): void {
     $fake = new ClientFake([
         AssistantResponse::fake(),
     ]);
@@ -35,7 +35,7 @@ it('records an assistant create request', function () {
     });
 });
 
-it('records an assistant retrieve request', function () {
+it('records an assistant retrieve request', function (): void {
     $fake = new ClientFake([
         AssistantResponse::fake(),
     ]);
@@ -48,7 +48,7 @@ it('records an assistant retrieve request', function () {
     });
 });
 
-it('records an assistant modify request', function () {
+it('records an assistant modify request', function (): void {
     $fake = new ClientFake([
         AssistantResponse::fake(),
     ]);
@@ -64,7 +64,7 @@ it('records an assistant modify request', function () {
     });
 });
 
-it('records an assistant delete request', function () {
+it('records an assistant delete request', function (): void {
     $fake = new ClientFake([
         AssistantDeleteResponse::fake(),
     ]);
@@ -77,7 +77,7 @@ it('records an assistant delete request', function () {
     });
 });
 
-it('records an assistant list request', function () {
+it('records an assistant list request', function (): void {
     $fake = new ClientFake([
         AssistantListResponse::fake(),
     ]);

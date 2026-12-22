@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponseLastError;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreFileResponseLastError::from(vectorStoreFileWithLastErrorResource()['last_error'], meta());
 
     expect($result)
@@ -10,14 +10,14 @@ test('from', function () {
         ->message->toBe('Error scanning file');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreFileResponseLastError::from(vectorStoreFileWithLastErrorResource()['last_error'], meta());
 
     expect($result['message'])
         ->toBe('Error scanning file');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreFileResponseLastError::from(vectorStoreFileWithLastErrorResource()['last_error'], meta());
 
     expect($result->toArray())

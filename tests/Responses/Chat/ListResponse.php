@@ -4,7 +4,7 @@ use OpenAI\Responses\Chat\CreateResponse;
 use OpenAI\Responses\Chat\ListResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = ListResponse::from(chatCompletionList(), meta());
 
     expect($result)
@@ -18,20 +18,20 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ListResponse::from(chatCompletionList(), meta());
 
     expect($result['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ListResponse::from(chatCompletionList(), meta());
 
     expect($result->toArray())
         ->toBe(chatCompletionList());
 });
 
-test('preserves stored completion metadata and custom tool calls', function () {
+test('preserves stored completion metadata and custom tool calls', function (): void {
     $completion = chatCompletionWithCustomToolCall();
     $completion['metadata'] = ['source' => 'support'];
     $list = chatCompletionList();
@@ -43,7 +43,7 @@ test('preserves stored completion metadata and custom tool calls', function () {
         ->and($result->toArray())->toBe($list);
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ListResponse::fake();
 
     expect($response)
@@ -51,7 +51,7 @@ test('fake', function () {
         ->data->{0}->id->toBe('chatcmpl-123');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ListResponse::fake([
         'has_more' => true,
     ]);

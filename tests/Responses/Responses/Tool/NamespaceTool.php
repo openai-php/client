@@ -3,7 +3,7 @@
 use OpenAI\Responses\Responses\Tool\NamespaceTool;
 use OpenAI\Responses\Responses\Tool\NamespaceTools\FunctionTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = NamespaceTool::from(toolNamespace());
 
     expect($response)
@@ -14,13 +14,13 @@ test('from', function () {
         ->type->toBe('namespace');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = NamespaceTool::from(toolNamespace());
 
     expect($response['type'])->toBe('namespace');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = NamespaceTool::from(toolNamespace());
 
     expect($response->toArray())
@@ -28,7 +28,7 @@ test('to array', function () {
         ->toBe(toolNamespace());
 });
 
-test('function tool with programmatic configuration', function () {
+test('function tool with programmatic configuration', function (): void {
     $data = toolNamespace();
     $data['tools'] = [[
         'name' => 'get_inventory',

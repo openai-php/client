@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentEnvironmentTemplateDeleteResponse::from(agentEnvironmentTemplateDeleteResource(), meta());
 
     expect($result)
@@ -11,21 +11,21 @@ test('from', function () {
         ->deleted->toBeTrue();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentEnvironmentTemplateDeleteResponse::from(agentEnvironmentTemplateDeleteResource(), meta());
 
     expect($result['deleted'])
         ->toBe(true);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentEnvironmentTemplateDeleteResponse::from(agentEnvironmentTemplateDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentEnvironmentTemplateDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentEnvironmentTemplateDeleteResponse::fake();
 
     expect($response)

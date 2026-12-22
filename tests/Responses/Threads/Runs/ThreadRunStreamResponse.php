@@ -9,7 +9,7 @@ use OpenAI\Responses\Threads\Runs\ThreadRunResponse;
 use OpenAI\Responses\Threads\Runs\ThreadRunStreamResponse;
 use OpenAI\Responses\Threads\ThreadResponse;
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadRunStreamResponse::fake();
 
     expect($response->getIterator()->current()->response)
@@ -17,7 +17,7 @@ test('fake', function () {
         ->id->toBe('thread_sSbvUX4J1FqlUZBv6BaBbOj4');
 });
 
-test('handles message delta', function () {
+test('handles message delta', function (): void {
     $response = ThreadRunStreamResponse::fake(messageDeltaThreadRunStream());
 
     expect($response->getIterator()->current()->response)
@@ -25,7 +25,7 @@ test('handles message delta', function () {
         ->id->toBe('msg_zKgPBqNcqb7qYP2bBA3tVyTd');
 });
 
-test('handles thread created', function () {
+test('handles thread created', function (): void {
     $response = ThreadRunStreamResponse::fake(runCreatedThreadRunStream());
 
     expect($response->getIterator()->current()->response)
@@ -33,7 +33,7 @@ test('handles thread created', function () {
         ->id->toBe('run_s1X8yAjuUBlwhGrqiahzfnH7');
 });
 
-test('handles thread run step', function () {
+test('handles thread run step', function (): void {
     $response = ThreadRunStreamResponse::fake(runCreatedThreadStepCreatedStream());
 
     expect($response->getIterator()->current()->response)
@@ -41,7 +41,7 @@ test('handles thread run step', function () {
         ->id->toBe('step_3P1u5J5Rs95lypEfvQ3rMdPL');
 });
 
-test('handles message created', function () {
+test('handles message created', function (): void {
     $response = ThreadRunStreamResponse::fake(runCreatedThreadMessageCreatedStream());
 
     expect($response->getIterator()->current()->response)
@@ -49,7 +49,7 @@ test('handles message created', function () {
         ->id->toBe('msg_zKgPBqNcqb7qYP2bBA3tVyTd');
 });
 
-test('handles thread run delta', function () {
+test('handles thread run delta', function (): void {
     $response = ThreadRunStreamResponse::fake(runCreatedThreadRunStepDeltaStream());
 
     expect($response->getIterator()->current()->response)
@@ -57,7 +57,7 @@ test('handles thread run delta', function () {
         ->id->toBe('step_rQmJPtF2uOyGhSCCHqk1zoVd');
 });
 
-test('handles invalid event', function () {
+test('handles invalid event', function (): void {
     $response = ThreadRunStreamResponse::fake(runCreatedThreadInvalidEventStream());
 
     expect(fn () => $response->getIterator()->current()->response)

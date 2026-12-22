@@ -6,7 +6,7 @@ use OpenAI\Responses\Threads\Messages\ThreadMessageListResponse;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a thread message create request', function () {
+it('records a thread message create request', function (): void {
     $fake = new ClientFake([
         ThreadMessageResponse::fake(),
     ]);
@@ -24,7 +24,7 @@ it('records a thread message create request', function () {
     });
 });
 
-it('records a thread message retrieve request', function () {
+it('records a thread message retrieve request', function (): void {
     $fake = new ClientFake([
         ThreadMessageResponse::fake(),
     ]);
@@ -41,7 +41,7 @@ it('records a thread message retrieve request', function () {
     });
 });
 
-it('records a thread message modify request', function () {
+it('records a thread message modify request', function (): void {
     $fake = new ClientFake([
         ThreadMessageResponse::fake(),
     ]);
@@ -66,7 +66,7 @@ it('records a thread message modify request', function () {
     });
 });
 
-it('records a thread message delete request', function () {
+it('records a thread message delete request', function (): void {
     $fake = new ClientFake([
         ThreadMessageDeleteResponse::fake(),
     ]);
@@ -80,7 +80,7 @@ it('records a thread message delete request', function () {
     });
 });
 
-it('records a thread message list request', function () {
+it('records a thread message list request', function (): void {
     $fake = new ClientFake([
         ThreadMessageListResponse::fake(),
     ]);

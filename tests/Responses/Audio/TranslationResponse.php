@@ -4,7 +4,7 @@ use OpenAI\Responses\Audio\TranslationResponse;
 use OpenAI\Responses\Audio\TranslationResponseSegment;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from json', function () {
+test('from json', function (): void {
     $Translation = TranslationResponse::from(audioTranslationJson(), meta());
 
     expect($Translation)
@@ -17,7 +17,7 @@ test('from json', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from verbose json', function () {
+test('from verbose json', function (): void {
     $Translation = TranslationResponse::from(audioTranslationVerboseJson(), meta());
 
     expect($Translation)
@@ -32,7 +32,7 @@ test('from verbose json', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from text', function () {
+test('from text', function (): void {
     $Translation = TranslationResponse::from(audioTranslationText(), meta());
 
     expect($Translation)
@@ -45,7 +45,7 @@ test('from text', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from srt', function () {
+test('from srt', function (): void {
     $Translation = TranslationResponse::from(audioTranslationSrt(), meta());
 
     expect($Translation)
@@ -64,7 +64,7 @@ SRT
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from vtt', function () {
+test('from vtt', function (): void {
     $Translation = TranslationResponse::from(audioTranslationVtt(), meta());
 
     expect($Translation)
@@ -84,13 +84,13 @@ VTT
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $Translation = TranslationResponse::from(audioTranslationJson(), meta());
 
     expect($Translation['text'])->toBe('Hello, how are you?');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $Translation = TranslationResponse::from(audioTranslationVerboseJson(), meta());
 
     expect($Translation->toArray())
@@ -98,14 +98,14 @@ test('to array', function () {
         ->toBe(audioTranslationVerboseJson());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = TranslationResponse::fake();
 
     expect($response)
         ->language->toBe('english');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = TranslationResponse::fake([
         'language' => 'german',
     ]);

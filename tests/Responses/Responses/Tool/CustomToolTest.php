@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\Tool\CustomToolInputs\TextInput;
 use OpenAI\Responses\Responses\Tool\NamespaceTool;
 use OpenAI\Responses\Responses\Tool\NamespaceTools\CustomTool as NamespaceCustomTool;
 
-test('from with custom tool', function () {
+test('from with custom tool', function (): void {
     $response = CustomTool::from(toolCustom());
 
     expect($response)
@@ -18,7 +18,7 @@ test('from with custom tool', function () {
         ->format->type->toBe('text');
 });
 
-test('to array with custom tool', function () {
+test('to array with custom tool', function (): void {
     $response = CustomTool::from(toolCustom());
 
     expect($response->toArray())
@@ -26,7 +26,7 @@ test('to array with custom tool', function () {
         ->toBe(toolCustom());
 });
 
-test('namespace tool with custom tool', function () {
+test('namespace tool with custom tool', function (): void {
     $data = toolNamespace();
     $data['tools'] = [
         toolCustom(),
@@ -43,7 +43,7 @@ test('namespace tool with custom tool', function () {
         ->toBe($data);
 });
 
-test('namespace custom tool with programmatic callers', function () {
+test('namespace custom tool with programmatic callers', function (): void {
     $data = toolNamespace();
     $customTool = toolCustom();
     $customTool['allowed_callers'] = ['programmatic'];

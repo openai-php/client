@@ -4,7 +4,7 @@ use OpenAI\Responses\FineTunes\ListResponse;
 use OpenAI\Responses\FineTunes\RetrieveResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = ListResponse::from(fineTuneListResource(), meta());
 
     expect($response)
@@ -15,13 +15,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ListResponse::from(fineTuneListResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ListResponse::from(fineTuneListResource(), meta());
 
     expect($response->toArray())
@@ -29,7 +29,7 @@ test('to array', function () {
         ->toBe(fineTuneListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ListResponse::fake();
 
     expect($response)
@@ -38,7 +38,7 @@ test('fake', function () {
         ->id->toBe('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ListResponse::fake([
         'data' => [
             [

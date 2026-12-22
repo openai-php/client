@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Completions\CreateResponseUsage;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseUsage::from(completion()['usage']);
 
     expect($result)
@@ -11,7 +11,7 @@ test('from', function () {
         ->totalTokens->toBe(17);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseUsage::from(completion()['usage']);
 
     expect($result->toArray())

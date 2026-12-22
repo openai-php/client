@@ -3,7 +3,7 @@
 use OpenAI\Responses\Files\CreateResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = CreateResponse::from(fileResource(), meta());
 
     expect($response)
@@ -20,7 +20,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with status error', function () {
+test('from with status error', function (): void {
     $response = CreateResponse::from(fileWithErrorStatusResource(), meta());
 
     expect($response)
@@ -37,13 +37,13 @@ test('from with status error', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = CreateResponse::from(fileResource(), meta());
 
     expect($response['id'])->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = CreateResponse::from(fileResource(), meta());
 
     expect($response->toArray())
@@ -51,14 +51,14 @@ test('to array', function () {
         ->toBe(fileResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
         ->id->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'id' => 'file-1234',
     ]);

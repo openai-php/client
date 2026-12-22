@@ -6,7 +6,7 @@ use OpenAI\Responses\Chat\ListMessagesResponseMessage;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'chat/completions/chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2/messages', [
         'after' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-2',
         'limit' => 10,

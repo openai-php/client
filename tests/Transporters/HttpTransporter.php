@@ -25,7 +25,7 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->client = Mockery::mock(ClientInterface::class);
 
     $apiKey = ApiKey::from('foo');
@@ -39,7 +39,7 @@ beforeEach(function () {
     );
 });
 
-test('request object', function (string $requestMethod) {
+test('request object', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(200, ['Content-Type' => 'application/json; charset=utf-8', ...metaHeaders()], json_encode([
@@ -62,7 +62,7 @@ test('request object', function (string $requestMethod) {
     $this->http->$requestMethod($payload);
 })->with('request methods');
 
-test('request object response', function (string $requestMethod) {
+test('request object response', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(200, ['Content-Type' => 'application/json; charset=utf-8', ...metaHeaders()], json_encode([
@@ -91,7 +91,7 @@ test('request object response', function (string $requestMethod) {
     ]);
 })->with('request methods');
 
-test('request object server user errors', function (string $requestMethod) {
+test('request object server user errors', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(401, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -109,7 +109,7 @@ test('request object server user errors', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.')
                 ->and($e->getErrorMessage())->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.')
                 ->and($e->getErrorCode())->toBe('invalid_api_key')
@@ -118,7 +118,7 @@ test('request object server user errors', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('request object mismatched project error', function (string $requestMethod) {
+test('request object mismatched project error', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(401, ['Content-Type' => 'text/plain; charset=utf-8'], json_encode([
@@ -137,7 +137,7 @@ test('request object mismatched project error', function (string $requestMethod)
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('OpenAI-Project header should match project for API key')
                 ->and($e->getErrorMessage())->toBe('OpenAI-Project header should match project for API key')
                 ->and($e->getErrorCode())->toBe('mismatched_project')
@@ -146,7 +146,7 @@ test('request object mismatched project error', function (string $requestMethod)
         });
 })->with('request methods');
 
-test('request object server errors', function () {
+test('request object server errors', function (): void {
     $payload = Payload::create('completions', ['model' => 'gpt-4']);
 
     $response = new Response(401, ['Content-Type' => 'application/json'], json_encode([
@@ -164,7 +164,7 @@ test('request object server errors', function () {
         ->andReturn($response);
 
     expect(fn () => $this->http->requestObject($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('That model is currently overloaded with other requests. You can ...')
                 ->and($e->getErrorMessage())->toBe('That model is currently overloaded with other requests. You can ...')
                 ->and($e->getErrorCode())->toBeNull()
@@ -172,7 +172,7 @@ test('request object server errors', function () {
         });
 });
 
-test('error code may be null', function (string $requestMethod) {
+test('error code may be null', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-42']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -190,7 +190,7 @@ test('error code may be null', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('The model `gpt-42` does not exist')
                 ->and($e->getErrorMessage())->toBe('The model `gpt-42` does not exist')
                 ->and($e->getErrorCode())->toBeNull()
@@ -198,7 +198,7 @@ test('error code may be null', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('error code may be integer', function (string $requestMethod) {
+test('error code may be integer', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-42']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -216,7 +216,7 @@ test('error code may be integer', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('The model `gpt-42` does not exist')
                 ->and($e->getErrorMessage())->toBe('The model `gpt-42` does not exist')
                 ->and($e->getErrorCode())->toBe(123)
@@ -224,7 +224,7 @@ test('error code may be integer', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('error code may be string for no permission', function (string $requestMethod) {
+test('error code may be string for no permission', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-42']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -237,7 +237,7 @@ test('error code may be string for no permission', function (string $requestMeth
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('You have insufficient permissions for this operation. Missing scopes: api.model.read')
                 ->and($e->getErrorMessage())->toBe('You have insufficient permissions for this operation. Missing scopes: api.model.read')
                 ->and($e->getErrorCode())->toBeNull()
@@ -245,7 +245,7 @@ test('error code may be string for no permission', function (string $requestMeth
         });
 })->with('request methods');
 
-test('error code may have only message', function (string $requestMethod) {
+test('error code may have only message', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-42']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -260,7 +260,7 @@ test('error code may have only message', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('The engine is currently overloaded, please try again later')
                 ->and($e->getErrorMessage())->toBe('The engine is currently overloaded, please try again later')
                 ->and($e->getErrorCode())->toBeNull()
@@ -268,7 +268,7 @@ test('error code may have only message', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('error type may be null on 429', function (string $requestMethod) {
+test('error type may be null on 429', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(429, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -289,7 +289,7 @@ test('error type may be null on 429', function (string $requestMethod) {
         ->toThrow(RateLimitException::class);
 })->with('request methods');
 
-test('429 may not follow OpenAI structure', function (string $requestMethod) {
+test('429 may not follow OpenAI structure', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(429, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -305,7 +305,7 @@ test('429 may not follow OpenAI structure', function (string $requestMethod) {
         ->toThrow(RateLimitException::class);
 })->with('request methods');
 
-test('error message may be an array', function (string $requestMethod) {
+test('error message may be an array', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-4']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -326,7 +326,7 @@ test('error message may be an array', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('Invalid schema for function \'get_current_weather\':'.PHP_EOL.'In context=(\'properties\', \'location\'), array schema missing items')
                 ->and($e->getErrorMessage())->toBe('Invalid schema for function \'get_current_weather\':'.PHP_EOL.'In context=(\'properties\', \'location\'), array schema missing items')
                 ->and($e->getErrorCode())->toBeNull()
@@ -334,7 +334,7 @@ test('error message may be an array', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('error may be an nested array', function (string $requestMethod) {
+test('error may be an nested array', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-4']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -354,7 +354,7 @@ test('error may be an nested array', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('The engine is currently overloaded, please try again later')
                 ->and($e->getErrorMessage())->toBe('The engine is currently overloaded, please try again later')
                 ->and($e->getErrorCode())->toBeNull()
@@ -362,7 +362,7 @@ test('error may be an nested array', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('error message may be empty', function (string $requestMethod) {
+test('error message may be empty', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-4']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -380,7 +380,7 @@ test('error message may be empty', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('invalid_api_key')
                 ->and($e->getErrorMessage())->toBe('invalid_api_key')
                 ->and($e->getErrorCode())->toBe('invalid_api_key')
@@ -388,7 +388,7 @@ test('error message may be empty', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('error message may be empty and code is an integer', function (string $requestMethod) {
+test('error message may be empty and code is an integer', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-4']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -406,7 +406,7 @@ test('error message may be empty and code is an integer', function (string $requ
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('123')
                 ->and($e->getErrorMessage())->toBe('123')
                 ->and($e->getErrorCode())->toBe(123)
@@ -414,7 +414,7 @@ test('error message may be empty and code is an integer', function (string $requ
         });
 })->with('request methods');
 
-test('error message and code may be empty', function (string $requestMethod) {
+test('error message and code may be empty', function (string $requestMethod): void {
     $payload = Payload::create('completions', ['model' => 'gpt-4']);
 
     $response = new Response(404, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -432,7 +432,7 @@ test('error message and code may be empty', function (string $requestMethod) {
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('Unknown error')
                 ->and($e->getErrorMessage())->toBe('Unknown error')
                 ->and($e->getErrorCode())->toBeNull()
@@ -440,7 +440,7 @@ test('error message and code may be empty', function (string $requestMethod) {
         });
 })->with('request methods');
 
-test('request object client errors', function (string $requestMethod) {
+test('request object client errors', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $baseUri = BaseUri::from('api.openai.com');
@@ -452,14 +452,14 @@ test('request object client errors', function (string $requestMethod) {
         ->once()
         ->andThrow(new ConnectException('Could not resolve host.', $payload->toRequest($baseUri, $headers, $queryParams)));
 
-    expect(fn () => $this->http->$requestMethod($payload))->toThrow(function (TransporterException $e) {
+    expect(fn () => $this->http->$requestMethod($payload))->toThrow(function (TransporterException $e): void {
         expect($e->getMessage())->toBe('Could not resolve host.')
             ->and($e->getCode())->toBe(0)
             ->and($e->getPrevious())->toBeInstanceOf(ConnectException::class);
     });
 })->with('request methods');
 
-test('request object client error in response', function (string $requestMethod) {
+test('request object client error in response', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $baseUri = BaseUri::from('api.openai.com');
@@ -482,13 +482,13 @@ test('request object client error in response', function (string $requestMethod)
             ]))
         ));
 
-    expect(fn () => $this->http->$requestMethod($payload))->toThrow(function (ErrorException $e) {
+    expect(fn () => $this->http->$requestMethod($payload))->toThrow(function (ErrorException $e): void {
         expect($e->getMessage())
             ->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.');
     });
 })->with('request methods');
 
-test('request object serialization errors', function (string $requestMethod) {
+test('request object serialization errors', function (string $requestMethod): void {
     $payload = Payload::list('models');
 
     $response = new Response(200, ['Content-Type' => 'application/json; charset=utf-8'], 'err');
@@ -501,7 +501,7 @@ test('request object serialization errors', function (string $requestMethod) {
     $this->http->$requestMethod($payload);
 })->with('request methods')->throws(UnserializableResponse::class, 'Syntax error', 0);
 
-test('request object invalid server 404 html', function () {
+test('request object invalid server 404 html', function (): void {
     $payload = Payload::list('models');
 
     $response = new Response(404, ['Content-Type' => 'text/plain; charset=utf-8'], '404 page not found');
@@ -515,7 +515,7 @@ test('request object invalid server 404 html', function () {
     ListResponse::from($response->data(), $response->meta());
 })->throws(UnserializableResponse::class, 'Syntax error', 0);
 
-test('unserializable response has the status code', function (int $statusCode) {
+test('unserializable response has the status code', function (int $statusCode): void {
     $payload = Payload::list('models');
 
     $response = new Response(
@@ -529,14 +529,14 @@ test('unserializable response has the status code', function (int $statusCode) {
         ->once()
         ->andReturn($response);
 
-    expect(fn () => $this->http->requestObject($payload))->toThrow(function (UnserializableResponse $e) use ($statusCode, $response) {
+    expect(fn () => $this->http->requestObject($payload))->toThrow(function (UnserializableResponse $e) use ($statusCode, $response): void {
         expect($e)
             ->getStatusCode()->toBe($statusCode)
             ->response->toBe($response);
     });
 })->with([200, 403, 413]);
 
-test('request string or object text', function () {
+test('request string or object text', function (): void {
     $payload = Payload::upload('audio/transcriptions', []);
 
     $response = new Response(200, ['Content-Type' => 'text/plain; charset=utf-8', ...metaHeaders()], 'Hello, how are you?');
@@ -551,7 +551,7 @@ test('request string or object text', function () {
     expect($response->data())->toBe('Hello, how are you?');
 });
 
-test('request content', function () {
+test('request content', function (): void {
     $payload = Payload::list('models');
 
     $response = new Response(200, [], json_encode([
@@ -574,7 +574,7 @@ test('request content', function () {
     $this->http->requestContent($payload);
 });
 
-test('request content response', function () {
+test('request content response', function (): void {
     $payload = Payload::list('models');
 
     $response = new Response(200, [], 'My response content');
@@ -589,7 +589,7 @@ test('request content response', function () {
     expect($response)->toBe('My response content');
 });
 
-test('request content client errors', function () {
+test('request content client errors', function (): void {
     $payload = Payload::list('models');
 
     $baseUri = BaseUri::from('api.openai.com');
@@ -601,14 +601,14 @@ test('request content client errors', function () {
         ->once()
         ->andThrow(new ConnectException('Could not resolve host.', $payload->toRequest($baseUri, $headers, $queryParams)));
 
-    expect(fn () => $this->http->requestContent($payload))->toThrow(function (TransporterException $e) {
+    expect(fn () => $this->http->requestContent($payload))->toThrow(function (TransporterException $e): void {
         expect($e->getMessage())->toBe('Could not resolve host.')
             ->and($e->getCode())->toBe(0)
             ->and($e->getPrevious())->toBeInstanceOf(ConnectException::class);
     });
 });
 
-test('request content server errors', function () {
+test('request content server errors', function (): void {
     $payload = Payload::list('models');
 
     $response = new Response(401, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -626,7 +626,7 @@ test('request content server errors', function () {
         ->andReturn($response);
 
     expect(fn () => $this->http->requestContent($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.')
                 ->and($e->getErrorMessage())->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.')
                 ->and($e->getErrorCode())->toBe('invalid_api_key')
@@ -634,7 +634,7 @@ test('request content server errors', function () {
         });
 });
 
-test('request server errors', function () {
+test('request server errors', function (): void {
     $payload = Payload::list('models');
 
     $response = new Response(503, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -651,12 +651,12 @@ test('request server errors', function () {
         ->andReturn($response);
 
     expect(fn () => $this->http->requestContent($payload))
-        ->toThrow(function (ServerException $e) {
+        ->toThrow(function (ServerException $e): void {
             expect($e->getMessage())->toBe('Server error (HTTP 503) occurred.');
         });
 });
 
-test('request stream', function () {
+test('request stream', function (): void {
     $payload = Payload::create('completions', []);
 
     $response = new Response(200, [], json_encode([
@@ -682,7 +682,7 @@ test('request stream', function () {
         ->toBeFalse();
 });
 
-test('request stream server errors', function () {
+test('request stream server errors', function (): void {
     $payload = Payload::create('completions', []);
 
     $response = new Response(401, ['Content-Type' => 'application/json; charset=utf-8'], json_encode([
@@ -700,7 +700,7 @@ test('request stream server errors', function () {
         ->andReturn($response);
 
     expect(fn () => $this->http->requestStream($payload))
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.')
                 ->and($e->getErrorMessage())->toBe('Incorrect API key provided: foo. You can find your API key at https://platform.openai.com.')
                 ->and($e->getErrorCode())->toBe('invalid_api_key')
@@ -708,7 +708,7 @@ test('request stream server errors', function () {
         });
 });
 
-test('request stream rate limit error in response', function () {
+test('request stream rate limit error in response', function (): void {
     $payload = Payload::create('completions', []);
 
     $baseUri = BaseUri::from('api.openai.com');
@@ -735,7 +735,7 @@ test('request stream rate limit error in response', function () {
         ->toThrow(RateLimitException::class);
 });
 
-test('request stream server error in response', function () {
+test('request stream server error in response', function (): void {
     $payload = Payload::create('completions', []);
 
     $baseUri = BaseUri::from('api.openai.com');
@@ -759,12 +759,12 @@ test('request stream server error in response', function () {
         ));
 
     expect(fn () => $this->http->requestStream($payload))
-        ->toThrow(function (ServerException $e) {
+        ->toThrow(function (ServerException $e): void {
             expect($e->getMessage())->toBe('Server error (HTTP 503) occurred.');
         });
 });
 
-test('addHeader does not blow out headers when adding one', function () {
+test('addHeader does not blow out headers when adding one', function (): void {
     $payload = Payload::list('models');
 
     $this->http->addHeader('X-Test', '1');
@@ -786,7 +786,7 @@ test('addHeader does not blow out headers when adding one', function () {
     $this->http->requestObject($payload);
 });
 
-test('payload headers are only sent with their own request', function () {
+test('payload headers are only sent with their own request', function (): void {
     $response = fn (): Response => new Response(200, ['Content-Type' => 'application/json; charset=utf-8'], json_encode(['ok' => true]));
 
     $this->client
@@ -813,7 +813,7 @@ test('payload headers are only sent with their own request', function () {
     $this->http->requestObject(Payload::list('models'));
 });
 
-test('response body read failures are transport errors', function (string $requestMethod) {
+test('response body read failures are transport errors', function (string $requestMethod): void {
     $failure = new RuntimeException('Connection closed while reading the response body.');
     $body = new PumpStream(fn (int $length): never => throw $failure);
     $response = new Response(200, ['Content-Type' => 'application/json'], $body);
@@ -821,13 +821,13 @@ test('response body read failures are transport errors', function (string $reque
     $this->client->shouldReceive('sendRequest')->once()->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod(Payload::list('models')))
-        ->toThrow(function (TransporterException $exception) use ($failure) {
+        ->toThrow(function (TransporterException $exception) use ($failure): void {
             expect($exception->getMessage())->toBe($failure->getMessage())
                 ->and($exception->getPrevious())->toBe($failure);
         });
 })->with(['requestObject', 'requestStringOrObject', 'requestContent']);
 
-test('response body read failures preserve rate limit and server errors', function (string $requestMethod, int $status, string $exceptionClass) {
+test('response body read failures preserve rate limit and server errors', function (string $requestMethod, int $status, string $exceptionClass): void {
     $body = new PumpStream(function (int $length): never {
         $this->fail('The body must not be read to classify this HTTP status.');
     });
@@ -839,7 +839,7 @@ test('response body read failures preserve rate limit and server errors', functi
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod(Payload::list('models')))
-        ->toThrow(function (Exception $exception) use ($exceptionClass, $response) {
+        ->toThrow(function (Exception $exception) use ($exceptionClass, $response): void {
             expect($exception)->toBeInstanceOf($exceptionClass)
                 ->and($exception->response)->toBe($response)
                 ->and($exception->response->getHeaderLine('Retry-After'))->toBe('30');
@@ -850,7 +850,7 @@ test('response body read failures preserve rate limit and server errors', functi
     [503, ServerException::class],
 ]);
 
-test('response body read failures preserve client error status', function (string $requestMethod, string $contentType) {
+test('response body read failures preserve client error status', function (string $requestMethod, string $contentType): void {
     $failure = new RuntimeException('Connection closed while reading the error body.');
     $response = new Response(401, ['Content-Type' => $contentType, 'X-Request-Id' => 'req_body_failure'], new PumpStream(fn (int $length): never => throw $failure));
 
@@ -860,7 +860,7 @@ test('response body read failures preserve client error status', function (strin
         ->andReturn($response);
 
     expect(fn () => $this->http->$requestMethod(Payload::list('models')))
-        ->toThrow(function (ErrorException $exception) use ($response, $failure) {
+        ->toThrow(function (ErrorException $exception) use ($response, $failure): void {
             expect($exception->getStatusCode())->toBe(401)
                 ->and($exception->response)->toBe($response)
                 ->and($exception->response->getHeaderLine('X-Request-Id'))->toBe('req_body_failure')
@@ -868,7 +868,7 @@ test('response body read failures preserve client error status', function (strin
         });
 })->with(['requestObject', 'requestStringOrObject', 'requestContent', 'requestStream'])->with(['application/json', 'text/plain']);
 
-test('response body read failures preserve Guzzle client error status', function (string $requestMethod) {
+test('response body read failures preserve Guzzle client error status', function (string $requestMethod): void {
     $failure = new RuntimeException('Connection closed while reading the error body.');
     $response = new Response(403, ['Content-Type' => 'application/json'], new PumpStream(fn (int $length): never => throw $failure));
 
@@ -878,14 +878,14 @@ test('response body read failures preserve Guzzle client error status', function
         ->andThrow(new ClientException('Forbidden', new Psr7Request('GET', 'https://api.openai.com/v1/models'), $response));
 
     expect(fn () => $this->http->$requestMethod(Payload::list('models')))
-        ->toThrow(function (ErrorException $exception) use ($response, $failure) {
+        ->toThrow(function (ErrorException $exception) use ($response, $failure): void {
             expect($exception->getStatusCode())->toBe(403)
                 ->and($exception->response)->toBe($response)
                 ->and($exception->getPrevious())->toBe($failure);
         });
 })->with(['requestObject', 'requestStringOrObject', 'requestContent', 'requestStream']);
 
-test('response body reads rewind seekable streams', function (string $requestMethod) {
+test('response body reads rewind seekable streams', function (string $requestMethod): void {
     $body = Utils::streamFor('["complete"]');
     $body->read(5);
 
@@ -897,19 +897,19 @@ test('response body reads rewind seekable streams', function (string $requestMet
         ->toBe($requestMethod === 'requestContent' ? '["complete"]' : ['complete']);
 })->with(['requestObject', 'requestStringOrObject', 'requestContent']);
 
-test('response body reads preserve empty and binary file downloads', function (string $contents) {
+test('response body reads preserve empty and binary file downloads', function (string $contents): void {
     $this->client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, [], $contents));
 
     expect((new Client($this->http))->files()->download('file_body_read'))->toBe($contents);
 })->with(['', "\x00\xff\x80\r\n"]);
 
-test('response body reads preserve empty text responses', function () {
+test('response body reads preserve empty text responses', function (): void {
     $this->client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, ['Content-Type' => 'text/plain'], ''));
 
     expect($this->http->requestStringOrObject(Payload::list('models'))->data())->toBe('');
 });
 
-test('response body reads leave successful streams unread', function () {
+test('response body reads leave successful streams unread', function (): void {
     $body = new PumpStream(function (int $length): never {
         $this->fail('A successful stream must remain unread until the caller consumes it.');
     });

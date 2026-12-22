@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Images\CreateStreamedResponse;
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateStreamedResponse::fake();
 
     expect($response->getIterator()->current())

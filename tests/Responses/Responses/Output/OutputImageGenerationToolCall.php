@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputImageGenerationToolCall;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputImageGenerationToolCall::from(outputImageGenerationToolCall());
 
     expect($response)
@@ -19,7 +19,7 @@ test('from', function () {
         ->size->toBe('1536x1024');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputImageGenerationToolCall::from(outputImageGenerationToolCall());
 
     expect($response['id'])->toBe('ig_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c')
@@ -34,7 +34,7 @@ test('as array accessible', function () {
         ->and($response['size'])->toBe('1536x1024');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputImageGenerationToolCall::from(outputImageGenerationToolCall());
 
     expect($response->toArray())

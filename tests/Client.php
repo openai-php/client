@@ -10,25 +10,25 @@ use OpenAI\Resources\Completions;
 use OpenAI\Resources\Models;
 use Psr\Http\Message\RequestInterface;
 
-it('has models', function () {
+it('has models', function (): void {
     $openAI = OpenAI::client('foo');
 
     expect($openAI->models())->toBeInstanceOf(Models::class);
 });
 
-it('has completions', function () {
+it('has completions', function (): void {
     $openAI = OpenAI::client('foo');
 
     expect($openAI->completions())->toBeInstanceOf(Completions::class);
 });
 
-it('has batches', function () {
+it('has batches', function (): void {
     $openAI = OpenAI::client('foo');
 
     expect($openAI->batches())->toBeInstanceOf(Batches::class);
 });
 
-it('keeps http headers scoped to the configured client', function () {
+it('keeps http headers scoped to the configured client', function (): void {
     $response = new Response(200, ['Content-Type' => 'application/json'], json_encode(modelList(), JSON_THROW_ON_ERROR));
     $history = [];
     $handler = HandlerStack::create(new MockHandler([$response, $response, $response, $response]));
@@ -54,7 +54,7 @@ it('keeps http headers scoped to the configured client', function () {
         ->and($requests[0]->getHeaderLine('Authorization'))->toBe('Bearer test-key');
 });
 
-it('passes scoped http headers to the existing stream handler', function () {
+it('passes scoped http headers to the existing stream handler', function (): void {
     $requests = [];
     $client = OpenAI::factory()
         ->withHttpClient(new GuzzleClient)

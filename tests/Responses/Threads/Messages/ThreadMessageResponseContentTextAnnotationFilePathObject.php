@@ -3,7 +3,7 @@
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextAnnotationFilePath;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextAnnotationFilePathObject;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFilePathObject::from(threadMessageResource()['content'][0]['text']['annotations'][0]);
 
     expect($result)
@@ -14,14 +14,14 @@ test('from', function () {
         ->filePath->toBeInstanceOf(ThreadMessageResponseContentTextAnnotationFilePath::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFilePathObject::from(threadMessageResource()['content'][0]['text']['annotations'][0]);
 
     expect($result['type'])
         ->toBe('file_path');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFilePathObject::from(threadMessageResource()['content'][0]['text']['annotations'][0]);
 
     expect($result->toArray())

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\WebSearchUserLocation;
 
-test('from', function () {
+test('from', function (): void {
     $response = WebSearchUserLocation::from([
         'type' => 'approximate',
         'city' => 'San Francisco',
@@ -20,7 +20,7 @@ test('from', function () {
         ->timezone->toBe('America/Los_Angeles');
 });
 
-test('from without optional keys', function () {
+test('from without optional keys', function (): void {
     set_error_handler(static fn (int $errno, string $errstr): bool => throw new ErrorException($errstr), E_WARNING);
 
     try {
@@ -40,7 +40,7 @@ test('from without optional keys', function () {
         ->timezone->toBeNull();
 });
 
-test('from null country', function () {
+test('from null country', function (): void {
     $response = WebSearchUserLocation::from([
         'type' => 'approximate',
         'city' => 'London',

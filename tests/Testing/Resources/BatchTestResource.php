@@ -5,7 +5,7 @@ use OpenAI\Responses\Batches\BatchListResponse;
 use OpenAI\Responses\Batches\BatchResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an batch create request', function () {
+it('records an batch create request', function (): void {
     $fake = new ClientFake([
         BatchResponse::fake(),
     ]);
@@ -24,7 +24,7 @@ it('records an batch create request', function () {
     });
 });
 
-it('records an batch retrieve request', function () {
+it('records an batch retrieve request', function (): void {
     $fake = new ClientFake([
         BatchResponse::fake(),
     ]);
@@ -37,7 +37,7 @@ it('records an batch retrieve request', function () {
     });
 });
 
-it('records an batch cancel request', function () {
+it('records an batch cancel request', function (): void {
     $fake = new ClientFake([
         BatchResponse::fake(),
     ]);
@@ -50,7 +50,7 @@ it('records an batch cancel request', function () {
     });
 });
 
-it('records an batch list request', function () {
+it('records an batch list request', function (): void {
     $fake = new ClientFake([
         BatchListResponse::fake(),
     ]);

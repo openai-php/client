@@ -40,7 +40,7 @@ final class StreamResponseReadTrackingStream implements StreamInterface
     }
 }
 
-test('reads large SSE events in chunks without losing buffered events', function () {
+test('reads large SSE events in chunks without losing buffered events', function (): void {
     $largeEncryptedContent = str_repeat('a', 128 * 1024);
 
     $events = [
@@ -92,7 +92,7 @@ test('reads large SSE events in chunks without losing buffered events', function
         ->and($stream->readCalls)->toBeLessThan(10);
 });
 
-test('retries an empty read before EOF without losing the buffered line', function () {
+test('retries an empty read before EOF without losing the buffered line', function (): void {
     $attributes = [
         'type' => 'response.output_item.done',
         'output_index' => 0,
@@ -122,7 +122,7 @@ test('retries an empty read before EOF without losing the buffered line', functi
         ->encryptedContent->toBe('complete content');
 });
 
-test('trims control characters surrounding streamed JSON data', function () {
+test('trims control characters surrounding streamed JSON data', function (): void {
     $attributes = [
         'type' => 'response.output_item.done',
         'output_index' => 0,
@@ -148,7 +148,7 @@ test('trims control characters surrounding streamed JSON data', function () {
         ->encryptedContent->toBe('complete content');
 });
 
-test('keeps the name of an SSE event with comments between data fields', function () {
+test('keeps the name of an SSE event with comments between data fields', function (): void {
     $body = <<<'SSE'
         event: thread.created
         : keep going
@@ -170,7 +170,7 @@ test('keeps the name of an SSE event with comments between data fields', functio
         ->and($events[0]->response->id)->toBe('thread_named');
 });
 
-test('rejects malformed multiline JSON at the end of its event', function () {
+test('rejects malformed multiline JSON at the end of its event', function (): void {
     $frame = "data: {\ndata: invalid\n\n";
     $stream = new StreamResponseReadTrackingStream(Utils::streamFor($frame."data: [DONE]\n"));
     $stream->maximumBytesPerRead = 1;
@@ -223,7 +223,7 @@ final class StreamResponseOpenConnectionStream implements StreamInterface
     }
 }
 
-test('yields an event while the connection stays open for the next one', function (bool $buffered) {
+test('yields an event while the connection stays open for the next one', function (bool $buffered): void {
     $attributes = [
         'type' => 'response.output_item.done',
         'output_index' => 0,

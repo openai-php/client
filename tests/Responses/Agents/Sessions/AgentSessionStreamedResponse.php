@@ -22,7 +22,7 @@ use OpenAI\Responses\Agents\Sessions\Streaming\TurnItem;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentSessionStreamedResponse::fake();
 
     expect($response->getIterator()->current())
@@ -33,7 +33,7 @@ test('fake', function () {
         ->response->session->id->toBe('sess_abc123');
 });
 
-test('maps every event type to its class', function () {
+test('maps every event type to its class', function (): void {
     $classes = array_map(
         fn (AgentSessionStreamedResponse $event): array => [$event->event, $event->response::class],
         iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), false),
@@ -79,7 +79,7 @@ test('maps every event type to its class', function () {
     ]);
 });
 
-test('to array gives back each event as it was streamed', function () {
+test('to array gives back each event as it was streamed', function (): void {
     $events = iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), false);
 
     foreach (agentSessionStreamEvents() as $index => $attributes) {
@@ -90,7 +90,7 @@ test('to array gives back each event as it was streamed', function () {
     }
 });
 
-test('reads the text deltas of a turn', function () {
+test('reads the text deltas of a turn', function (): void {
     $deltas = [];
 
     foreach (AgentSessionStreamedResponse::fake(agentSessionStream()) as $event) {
@@ -113,7 +113,7 @@ test('reads the text deltas of a turn', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('reads a completed turn with its usage', function () {
+test('reads a completed turn with its usage', function (): void {
     $completed = null;
 
     foreach (AgentSessionStreamedResponse::fake(agentSessionStream()) as $event) {
@@ -134,7 +134,7 @@ test('reads a completed turn with its usage', function () {
         ->obfuscation->toBeNull();
 });
 
-test('reads a closed subagent', function () {
+test('reads a closed subagent', function (): void {
     $closed = null;
 
     foreach (AgentSessionStreamedResponse::fake(agentSessionStream()) as $event) {
@@ -153,7 +153,7 @@ test('reads a closed subagent', function () {
         ->subagent->usage->toBeInstanceOf(CreateResponseUsage::class);
 });
 
-test('throws on an error event', function () {
+test('throws on an error event', function (): void {
     $events = AgentSessionStreamedResponse::fake(agentSessionErrorStream())->getIterator();
 
     expect($events->current()->event)->toBe('agent.session.created');
@@ -161,7 +161,7 @@ test('throws on an error event', function () {
     $events->next();
 })->throws(ErrorException::class, 'The session failed.');
 
-test('throws on an unknown event', function () {
+test('throws on an unknown event', function (): void {
     $stream = fopen('php://memory', 'r+');
     fwrite($stream, "data: {\"type\":\"agent.session.unknown\",\"event_id\":\"evt_001\"}\n\n");
     rewind($stream);
@@ -169,15 +169,15 @@ test('throws on an unknown event', function () {
     AgentSessionStreamedResponse::fake($stream)->getIterator()->current();
 })->throws(UnknownEventException::class, 'Unknown agent session streaming event: agent.session.unknown');
 
-test('throws on an event without a type', function () {
+test('throws on an event without a type', function (): void {
     AgentSessionStreamedResponse::fake(agentSessionSseStream([['event_id' => 'evt_001']]))->getIterator()->current();
 })->throws(UnknownEventException::class, 'Missing event type in agent session stream');
 
-test('throws on an event whose type is not a string', function () {
+test('throws on an event whose type is not a string', function (): void {
     AgentSessionStreamedResponse::fake(agentSessionSseStream([['type' => 42, 'event_id' => 'evt_001']]))->getIterator()->current();
 })->throws(UnknownEventException::class, 'Invalid event type in agent session stream');
 
-test('reads the session of an expired session event', function () {
+test('reads the session of an expired session event', function (): void {
     $expired = null;
 
     foreach (AgentSessionStreamedResponse::fake(agentSessionStream()) as $event) {
@@ -192,13 +192,13 @@ test('reads the session of an expired session event', function () {
         ->session->status->toBe('expired');
 });
 
-test('passes the stream meta information to every event', function () {
+test('passes the stream meta information to every event', function (): void {
     foreach (AgentSessionStreamedResponse::fake(agentSessionStream()) as $event) {
         expect($event->response->meta())->toBeInstanceOf(MetaInformation::class);
     }
 });
 
-test('fakes every streamed event and object', function (string $class) {
+test('fakes every streamed event and object', function (string $class): void {
     $fake = $class::fake();
 
     expect($fake)->toBeInstanceOf($class)
@@ -221,7 +221,7 @@ test('fakes every streamed event and object', function (string $class) {
     SubagentObject::class,
 ]);
 
-test('keeps the prompt cache options of a turn as sent', function (array $sent) {
+test('keeps the prompt cache options of a turn as sent', function (array $sent): void {
     $attributes = TurnObject::fake()->toArray();
     unset($attributes['prompt_cache_options']);
     $attributes = [...$attributes, ...$sent];
@@ -234,7 +234,7 @@ test('keeps the prompt cache options of a turn as sent', function (array $sent) 
     'set' => [['prompt_cache_options' => ['ttl' => '12h']]],
 ]);
 
-test('keeps the usage of a subagent as sent', function (array $sent) {
+test('keeps the usage of a subagent as sent', function (array $sent): void {
     $attributes = SubagentObject::fake()->toArray();
     unset($attributes['usage']);
     $attributes = [...$attributes, ...$sent];
@@ -249,7 +249,7 @@ test('keeps the usage of a subagent as sent', function (array $sent) {
     'set' => [['usage' => agentSessionResource()['usage']]],
 ]);
 
-test('keeps the usage of a turn event as sent', function (array $sent) {
+test('keeps the usage of a turn event as sent', function (array $sent): void {
     $attributes = Turn::fake()->toArray();
     unset($attributes['usage'], $attributes['obfuscation']);
     $attributes = [...$attributes, ...$sent];
@@ -261,7 +261,7 @@ test('keeps the usage of a turn event as sent', function (array $sent) {
     'set' => [['usage' => agentSessionResource()['usage']]],
 ]);
 
-test('keeps the status of a reasoning summary part as sent', function (array $sent) {
+test('keeps the status of a reasoning summary part as sent', function (array $sent): void {
     $attributes = ReasoningSummaryPart::fake()->toArray();
     unset($attributes['status']);
     $attributes = [...$attributes, ...$sent];

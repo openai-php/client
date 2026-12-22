@@ -12,7 +12,7 @@ use OpenAI\Testing\Responses\Fixtures\Responses\Tool\ShellContainerReferenceFixt
 use OpenAI\Testing\Responses\Fixtures\Responses\Tool\ShellLocalEnvironmentFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Tool\ShellToolFixture;
 
-test('parses shell tools and environments', function (array $attributes, ?string $environmentClass) {
+test('parses shell tools and environments', function (array $attributes, ?string $environmentClass): void {
     $response = ToolObjects::parse([$attributes])[0];
 
     expect($response)->toBeInstanceOf(ShellTool::class)
@@ -40,7 +40,7 @@ test('parses shell tools and environments', function (array $attributes, ?string
     'omitted environment' => [['type' => 'shell'], null],
 ]);
 
-test('fakes shell tools with typed skill attachments', function () {
+test('fakes shell tools with typed skill attachments', function (): void {
     $response = ShellTool::fake();
 
     expect($response->environment)->toBeInstanceOf(ShellContainerAuto::class);

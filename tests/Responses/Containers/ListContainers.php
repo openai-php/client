@@ -3,7 +3,7 @@
 use OpenAI\Responses\Containers\ListContainers;
 use OpenAI\Responses\Containers\RetrieveContainer;
 
-test('from', function () {
+test('from', function (): void {
     $result = ListContainers::from(listContainersResource(), meta());
 
     expect($result)
@@ -24,7 +24,7 @@ test('from', function () {
         ->name->toBe('Another Test Container');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ListContainers::from(listContainersResource(), meta());
 
     expect($result->toArray())

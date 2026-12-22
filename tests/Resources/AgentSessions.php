@@ -19,7 +19,7 @@ use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'agents/sessions', [
         'environment' => ['type' => 'none'],
         'agent_id' => 'agent_abc123',
@@ -42,7 +42,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create throws an exception if stream option is true', function () {
+test('create throws an exception if stream option is true', function (): void {
     OpenAI::client('foo')->agents()->sessions()->create([
         'environment' => ['type' => 'none'],
         'agent_id' => 'agent_abc123',
@@ -51,7 +51,7 @@ test('create throws an exception if stream option is true', function () {
     ]);
 })->throws(InvalidArgumentException::class, 'Stream option is not supported. Please use the createStreamed() method instead.');
 
-test('create streamed', function () {
+test('create streamed', function (): void {
     $response = new Psr7Response(
         headers: metaHeaders(),
         body: new Stream(agentSessionStream()),
@@ -87,7 +87,7 @@ test('create streamed', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create streamed sends the agents=v1 beta header and always streams', function () {
+test('create streamed sends the agents=v1 beta header and always streams', function (): void {
     $transporter = Mockery::mock(TransporterContract::class);
 
     $transporter
@@ -108,7 +108,7 @@ test('create streamed sends the agents=v1 beta header and always streams', funct
     ]);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'agents/sessions', [
         'agent_id' => 'agent_abc123',
         'limit' => 10,
@@ -132,7 +132,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'agents/sessions/sess_abc123', [], Response::from(agentSessionResource(), metaHeaders()));
 
     $result = $client->agents()->sessions()->retrieve('sess_abc123');
@@ -145,7 +145,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('update', function () {
+test('update', function (): void {
     $client = mockClient('POST', 'agents/sessions/sess_abc123', [
         'agent' => ['reasoning' => ['effort' => 'low']],
     ], Response::from(agentSessionResource(), metaHeaders()));
@@ -162,7 +162,7 @@ test('update', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'agents/sessions/sess_abc123', [], Response::from(agentSessionDeleteResource(), metaHeaders()));
 
     $result = $client->agents()->sessions()->delete('sess_abc123');

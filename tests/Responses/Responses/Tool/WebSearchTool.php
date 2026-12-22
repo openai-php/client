@@ -4,7 +4,7 @@ use OpenAI\Responses\Responses\Tool\WebSearchImageSettings;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
 use OpenAI\Responses\Responses\Tool\WebSearchUserLocation;
 
-test('from', function () {
+test('from', function (): void {
     $response = WebSearchTool::from(toolWebSearchPreview());
 
     expect($response)
@@ -18,7 +18,7 @@ test('from', function () {
         ->imageSettings->caption->toBeTrue();
 });
 
-test('from without image search settings', function () {
+test('from without image search settings', function (): void {
     $payload = toolWebSearchPreview();
     unset($payload['search_content_types'], $payload['image_settings']);
 
@@ -34,7 +34,7 @@ test('from without image search settings', function () {
         ->not->toHaveKeys(['search_content_types', 'image_settings']);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = WebSearchTool::from(toolWebSearchPreview());
 
     expect($response->toArray())

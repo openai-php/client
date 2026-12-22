@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Skills\Versions\SkillVersionResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = SkillVersionResponse::from(skillVersionResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->description->toBe('Add or multiply numbers.');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = SkillVersionResponse::from(skillVersionResource(), meta());
 
     expect($result['skill_id'])
         ->toBe('skill_abc123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = SkillVersionResponse::from(skillVersionResource(), meta());
 
     expect($result->toArray())
         ->toBe(skillVersionResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = SkillVersionResponse::fake();
 
     expect($response)

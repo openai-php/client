@@ -4,7 +4,7 @@ use OpenAI\Responses\Realtime\Session\ClientSecret;
 use OpenAI\Responses\Realtime\Session\TurnDetection;
 use OpenAI\Responses\Realtime\TranscriptionSessionResponse;
 
-test('from', function () {
+test('from', function (): void {
     $response = TranscriptionSessionResponse::from(transcriptionSessionResponseResource());
 
     expect($response)

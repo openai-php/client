@@ -4,7 +4,7 @@ use OpenAI\Responses\Agents\Sessions\AgentSessionResponse;
 use OpenAI\Responses\Agents\Sessions\Objects\SessionAgent;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentSessionResponse::from(agentSessionResource(), meta());
 
     expect($result)
@@ -27,7 +27,7 @@ test('from', function () {
         ->totalTokens->toBe(7377);
 });
 
-test('from with a required action and no usage', function () {
+test('from with a required action and no usage', function (): void {
     $result = AgentSessionResponse::from(agentSessionListResource()['data'][1], meta());
 
     expect($result)
@@ -39,28 +39,28 @@ test('from with a required action and no usage', function () {
         ->toBe(['type' => 'function_call', 'call_id' => 'call_abc123', 'name' => 'get_invoice', 'arguments' => '{"number":"INV-1"}', 'turn_id' => 'turn_abc123']);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentSessionResponse::from(agentSessionResource(), meta());
 
     expect($result['status'])
         ->toBe('idle');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentSessionResponse::from(agentSessionResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentSessionResource());
 });
 
-test('to array with no usage', function () {
+test('to array with no usage', function (): void {
     $attributes = agentSessionListResource()['data'][1];
 
     expect(AgentSessionResponse::from($attributes, meta())->toArray())
         ->toBe($attributes);
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentSessionResponse::fake();
 
     expect($response)
@@ -68,7 +68,7 @@ test('fake', function () {
         ->object->toBe('agent.session');
 });
 
-test('from reads the spend control, review and agent settings', function () {
+test('from reads the spend control, review and agent settings', function (): void {
     $result = AgentSessionResponse::from(agentSessionResource(), meta());
 
     expect($result)
@@ -82,7 +82,7 @@ test('from reads the spend control, review and agent settings', function () {
         ->experimental->toBe(['time_awareness' => false]);
 });
 
-test('from and to array with every optional session field', function () {
+test('from and to array with every optional session field', function (): void {
     $attributes = [
         ...agentSessionResource(),
         'status' => 'requires_action',
@@ -107,7 +107,7 @@ test('from and to array with every optional session field', function () {
         ->and($result->toArray())->toBe($attributes);
 });
 
-test('from and to array without the spend control, review and agent settings', function () {
+test('from and to array without the spend control, review and agent settings', function (): void {
     $attributes = agentSessionResource();
     unset($attributes['spend_control'], $attributes['review'], $attributes['agent']['compaction'], $attributes['agent']['experimental']);
 
@@ -122,7 +122,7 @@ test('from and to array without the spend control, review and agent settings', f
         ->and($result->toArray())->toBe($attributes);
 });
 
-test('keeps the expiry and prompt cache options as sent', function (string $key, mixed $value, bool $sent) {
+test('keeps the expiry and prompt cache options as sent', function (string $key, mixed $value, bool $sent): void {
     $attributes = agentSessionResource();
 
     if ($sent) {

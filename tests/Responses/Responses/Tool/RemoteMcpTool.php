@@ -3,7 +3,7 @@
 use OpenAI\Responses\Responses\Tool\McpToolNamesFilter;
 use OpenAI\Responses\Responses\Tool\RemoteMcpTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = RemoteMcpTool::from(toolRemoteMcp());
 
     expect($response)
@@ -14,7 +14,7 @@ test('from', function () {
         ->allowedCallers->toBe(['direct', 'programmatic']);
 });
 
-test('from results', function () {
+test('from results', function (): void {
     $response = RemoteMcpTool::from(toolRemoteMcp());
 
     expect($response)
@@ -22,7 +22,7 @@ test('from results', function () {
         ->type->toBe('mcp');
 });
 
-test('from connector results', function () {
+test('from connector results', function (): void {
     $response = RemoteMcpTool::from(toolConnectorMcp());
 
     expect($response)
@@ -32,7 +32,7 @@ test('from connector results', function () {
         ->serverLabel->toBe('Dropbox');
 });
 
-test('from object as require_approval', function () {
+test('from object as require_approval', function (): void {
     $payload = toolRemoteMcp();
     $payload['require_approval'] = [
         'never' => [
@@ -46,7 +46,7 @@ test('from object as require_approval', function () {
         ->requireApproval->toBeArray();
 });
 
-test('from object as specific approved tools', function () {
+test('from object as specific approved tools', function (): void {
     $response = RemoteMcpTool::from(toolRemoveMcpRequireApproval());
 
     expect($response)
@@ -54,7 +54,7 @@ test('from object as specific approved tools', function () {
         ->requireApproval->toBeArray();
 });
 
-test('from object as allowed_tools', function () {
+test('from object as allowed_tools', function (): void {
     $payload = toolRemoteMcp();
     $payload['allowed_tools'] = [
         'tool_names' => ['ask_question'],
@@ -66,13 +66,13 @@ test('from object as allowed_tools', function () {
         ->allowedTools->toBeInstanceOf(McpToolNamesFilter::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = RemoteMcpTool::from(toolRemoteMcp());
 
     expect($response['type'])->toBe('mcp');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = RemoteMcpTool::from(toolRemoteMcp());
 
     expect($response->toArray())

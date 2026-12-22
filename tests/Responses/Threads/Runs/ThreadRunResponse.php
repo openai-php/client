@@ -9,7 +9,7 @@ use OpenAI\Responses\Threads\Runs\ThreadRunResponseToolCodeInterpreter;
 use OpenAI\Responses\Threads\Runs\ThreadRunResponseToolFunction;
 use OpenAI\Responses\Threads\Runs\ThreadRunResponseUsage;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadRunResponse::from(threadRunResource(), meta());
 
     expect($result)
@@ -42,7 +42,7 @@ test('from', function () {
         ->responseFormat->toBe('auto');
 });
 
-test('from json object output', function () {
+test('from json object output', function (): void {
     $result = ThreadRunResponse::from(threadRunWithSubmitToolOutputsResource(), meta());
 
     expect($result)
@@ -69,7 +69,7 @@ test('from json object output', function () {
         ->responseFormat->toBeInstanceOf(AssistantResponseResponseFormat::class);
 });
 
-test('from with submit tool outputs', function () {
+test('from with submit tool outputs', function (): void {
     $result = ThreadRunResponse::from(threadRunWithSubmitToolOutputsResource(), meta());
 
     expect($result)
@@ -95,7 +95,7 @@ test('from with submit tool outputs', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with incomplete details', function () {
+test('from with incomplete details', function (): void {
     $result = ThreadRunResponse::from(threadRunWithIncompleteDetails(), meta());
 
     expect($result)
@@ -103,7 +103,7 @@ test('from with incomplete details', function () {
         ->incompleteDetails->reason->toBe('Input tokens exceeded');
 });
 
-test('from with usage', function () {
+test('from with usage', function (): void {
     $result = ThreadRunResponse::from(threadRunWithUsageResource(), meta());
 
     expect($result)
@@ -113,42 +113,42 @@ test('from with usage', function () {
         ->usage->totalTokens->toBe(17);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadRunResponse::from(threadRunResource(), meta());
 
     expect($result['id'])
         ->toBe('run_4RCYyYzX9m41WQicoJtUQAb8');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadRunResponse::from(threadRunResource(), meta());
 
     expect($result->toArray())
         ->toBe(threadRunResource());
 });
 
-test('to array with submit tool outputs', function () {
+test('to array with submit tool outputs', function (): void {
     $result = ThreadRunResponse::from(threadRunWithSubmitToolOutputsResource(), meta());
 
     expect($result->toArray())
         ->toBe(threadRunWithSubmitToolOutputsResource());
 });
 
-test('to array with usage', function () {
+test('to array with usage', function (): void {
     $result = ThreadRunResponse::from(threadRunWithUsageResource(), meta());
 
     expect($result->toArray())
         ->toBe(threadRunWithUsageResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadRunResponse::fake();
 
     expect($response)
         ->id->toBe('run_4RCYyYzX9m41WQicoJtUQAb8');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadRunResponse::fake([
         'id' => 'run_1234',
     ]);

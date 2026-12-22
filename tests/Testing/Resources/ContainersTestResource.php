@@ -7,7 +7,7 @@ use OpenAI\Responses\Containers\ListContainers;
 use OpenAI\Responses\Containers\RetrieveContainer;
 use OpenAI\Testing\ClientFake;
 
-it('records a containers create request', function () {
+it('records a containers create request', function (): void {
     $fake = new ClientFake([
         CreateContainer::from(createContainerResource(), meta()),
     ]);
@@ -22,7 +22,7 @@ it('records a containers create request', function () {
     });
 });
 
-it('records a containers retrieve request', function () {
+it('records a containers retrieve request', function (): void {
     $fake = new ClientFake([
         RetrieveContainer::from(retrieveContainerResource(), meta()),
     ]);
@@ -35,7 +35,7 @@ it('records a containers retrieve request', function () {
     });
 });
 
-it('records a containers delete request', function () {
+it('records a containers delete request', function (): void {
     $fake = new ClientFake([
         DeleteContainer::from(deleteContainerResource(), meta()),
     ]);
@@ -48,7 +48,7 @@ it('records a containers delete request', function () {
     });
 });
 
-it('records a containers list request', function () {
+it('records a containers list request', function (): void {
     $fake = new ClientFake([
         ListContainers::from(listContainersResource(), meta()),
     ]);
@@ -60,7 +60,7 @@ it('records a containers list request', function () {
     });
 });
 
-it('records a containers list request with parameters', function () {
+it('records a containers list request with parameters', function (): void {
     $fake = new ClientFake([
         ListContainers::from(listContainersResource(), meta()),
     ]);

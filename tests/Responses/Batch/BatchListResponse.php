@@ -4,7 +4,7 @@ use OpenAI\Responses\Batches\BatchListResponse;
 use OpenAI\Responses\Batches\BatchResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = BatchListResponse::from(batchListResource(), meta());
 
     expect($response)
@@ -17,13 +17,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = BatchListResponse::from(batchListResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = BatchListResponse::from(batchListResource(), meta());
 
     expect($response->toArray())
@@ -31,14 +31,14 @@ test('to array', function () {
         ->toBe(batchListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = BatchListResponse::fake();
 
     expect($response['data'][0])
         ->id->toBe('batch_abc123');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = BatchListResponse::fake([
         'data' => [
             [

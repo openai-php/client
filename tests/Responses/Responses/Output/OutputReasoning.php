@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputReasoning;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputReasoning::from(outputReasoning());
 
     expect($response)
@@ -14,7 +14,7 @@ test('from', function () {
         ->status->toBe('completed');
 });
 
-test('from no status', function () {
+test('from no status', function (): void {
     $payload = outputReasoning();
     unset($payload['status']);
 
@@ -29,13 +29,13 @@ test('from no status', function () {
         ->status->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputReasoning::from(outputReasoning());
 
     expect($response['id'])->toBe('rs_67ccf190ca3881909d433c50b1f6357e087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputReasoning::from(outputReasoning());
 
     expect($response->toArray())
@@ -43,7 +43,7 @@ test('to array', function () {
         ->toBe(outputReasoning());
 });
 
-test('from with null reasoning item content', function () {
+test('from with null reasoning item content', function (): void {
     $payload = outputReasoning();
     $payload['content'] = null;
 
@@ -53,7 +53,7 @@ test('from with null reasoning item content', function () {
         ->and($response->toArray())->toBe(outputReasoning());
 });
 
-test('from with reasoning item content', function () {
+test('from with reasoning item content', function (): void {
     $payload = outputReasoning();
     $content = [
         [

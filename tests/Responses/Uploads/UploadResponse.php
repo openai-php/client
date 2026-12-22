@@ -3,7 +3,7 @@
 use OpenAI\Responses\Files\RetrieveResponse;
 use OpenAI\Responses\Uploads\UploadResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = UploadResponse::from(uploadResource(), meta());
 
     expect($result)
@@ -18,7 +18,7 @@ test('from', function () {
         ->file->toBeNull();
 });
 
-test('from a completed upload', function () {
+test('from a completed upload', function (): void {
     $result = UploadResponse::from(completedUploadResource(), meta());
 
     expect($result->status)->toBe('completed')
@@ -26,33 +26,33 @@ test('from a completed upload', function () {
         ->and($result->file?->id)->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('from without a file key', function () {
+test('from without a file key', function (): void {
     $attributes = uploadResource();
     unset($attributes['file']);
 
     expect(UploadResponse::from($attributes, meta())->file)->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = UploadResponse::from(completedUploadResource(), meta());
 
     expect($result['file']['id'])->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('to array', function (array $attributes) {
+test('to array', function (array $attributes): void {
     expect(UploadResponse::from($attributes, meta())->toArray())->toBe($attributes);
 })->with([
     'pending' => fn () => uploadResource(),
     'completed' => fn () => completedUploadResource(),
 ]);
 
-test('fake', function () {
+test('fake', function (): void {
     expect(UploadResponse::fake(['status' => 'cancelled']))
         ->toBeInstanceOf(UploadResponse::class)
         ->status->toBe('cancelled');
 });
 
-test('fake a completed upload', function () {
+test('fake a completed upload', function (): void {
     expect(UploadResponse::fake(['status' => 'completed', 'file' => fileResource()])->file)
         ->toBeInstanceOf(RetrieveResponse::class);
 });

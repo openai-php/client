@@ -3,7 +3,7 @@
 use OpenAI\Responses\Chat\CreateResponseChoiceLogprobs;
 use OpenAI\Responses\Chat\CreateResponseChoiceLogprobsContent;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseChoiceLogprobs::from(chatCompletionWithLogprobs()['choices'][0]['logprobs']);
 
     expect($result)
@@ -14,14 +14,14 @@ test('from', function () {
         ->refusal->toBeNull();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseChoiceLogprobs::from(chatCompletionWithLogprobs()['choices'][0]['logprobs']);
 
     expect($result->toArray())
         ->toBe(chatCompletionWithLogprobs()['choices'][0]['logprobs']);
 });
 
-test('from with refusal logprobs', function () {
+test('from with refusal logprobs', function (): void {
     $attributes = chatCompletionWithLogprobs()['choices'][0]['logprobs'];
     $attributes['content'] = null;
     $attributes['refusal'] = [
@@ -37,7 +37,7 @@ test('from with refusal logprobs', function () {
         ->and($result->toArray())->toBe($attributes);
 });
 
-test('from without top_logprobs and refusal', function () {
+test('from without top_logprobs and refusal', function (): void {
     $result = CreateResponseChoiceLogprobs::from([
         'content' => [['token' => 'Hi', 'logprob' => -0.2, 'bytes' => null]],
     ]);

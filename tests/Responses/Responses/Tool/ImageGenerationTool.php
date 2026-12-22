@@ -3,7 +3,7 @@
 use OpenAI\Responses\Responses\Tool\ImageGenerationInputImageMask;
 use OpenAI\Responses\Responses\Tool\ImageGenerationTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = ImageGenerationTool::from(toolImageGeneration());
 
     expect($response)
@@ -20,7 +20,7 @@ test('from', function () {
         ->size->toBe('auto');
 });
 
-test('from non-null input_image_mask', function () {
+test('from non-null input_image_mask', function (): void {
     $payload = toolImageGeneration();
     $payload['input_image_mask'] = [
         'image_url' => 'https://example.com/mask.png',
@@ -33,7 +33,7 @@ test('from non-null input_image_mask', function () {
         ->inputImageMask->toBeInstanceOf(ImageGenerationInputImageMask::class);
 });
 
-test('from results', function () {
+test('from results', function (): void {
     $response = ImageGenerationTool::from(toolImageGeneration());
 
     expect($response)
@@ -41,13 +41,13 @@ test('from results', function () {
         ->type->toBe('image_generation');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ImageGenerationTool::from(toolImageGeneration());
 
     expect($response['type'])->toBe('image_generation');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ImageGenerationTool::from(toolImageGeneration());
 
     expect($response->toArray())

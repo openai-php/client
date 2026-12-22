@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Input\McpApprovalResponse;
 
-test('from', function () {
+test('from', function (): void {
     $response = McpApprovalResponse::from(mcpApprovalResponseItem());
 
     expect($response)
@@ -14,13 +14,13 @@ test('from', function () {
         ->reason->toBeNull();
 });
 
-it('is array accessible', function () {
+it('is array accessible', function (): void {
     $response = McpApprovalResponse::from(mcpApprovalResponseItem());
 
     expect($response['approval_request_id'])->toBe('apr_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $response = McpApprovalResponse::from(mcpApprovalResponseItem());
 
     expect($response->toArray())

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Models\RetrieveResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveResponse::from(model(), meta());
 
     expect($result)
@@ -16,7 +16,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from deprecated', function () {
+test('from deprecated', function (): void {
     $result = RetrieveResponse::from(deprecatedModel(), meta());
 
     expect($result)
@@ -27,7 +27,7 @@ test('from deprecated', function () {
         ->toBe(deprecatedModel());
 });
 
-test('from google', function () {
+test('from google', function (): void {
     $result = RetrieveResponse::from(googleModel(), meta());
 
     expect($result)
@@ -39,7 +39,7 @@ test('from google', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from azure', function () {
+test('from azure', function (): void {
     $result = RetrieveResponse::from(azureModel(), meta());
 
     expect($result)
@@ -51,20 +51,20 @@ test('from azure', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = RetrieveResponse::from(model(), meta());
 
     expect($result['id'])->toBe('text-babbage:001');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveResponse::from(model(), meta());
 
     expect($result->toArray())
         ->toBe(model());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = RetrieveResponse::fake();
 
     expect($response)
@@ -72,7 +72,7 @@ test('fake', function () {
         ->ownedBy->toBe('openai');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = RetrieveResponse::fake([
         'id' => 'text-1234',
         'owned_by' => 'xyz-dev',

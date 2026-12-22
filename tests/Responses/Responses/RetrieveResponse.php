@@ -6,7 +6,7 @@ use OpenAI\Responses\Responses\CreateResponseReasoning;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 use OpenAI\Responses\Responses\RetrieveResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveResponse::from(retrieveResponseResource(), meta());
 
     expect($result)
@@ -42,20 +42,20 @@ test('from', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = RetrieveResponse::from(retrieveResponseResource(), meta());
 
     expect($result['id'])->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveResponse::from(retrieveResponseResource(), meta());
 
     expect($result->toArray())
         ->toBe(retrieveResponseResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = RetrieveResponse::fake();
 
     expect($response)
@@ -64,7 +64,7 @@ test('fake', function () {
         ->status->toBe('completed');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = RetrieveResponse::fake([
         'id' => 'resp_1234',
         'object' => 'custom_response',

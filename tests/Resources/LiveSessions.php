@@ -10,7 +10,7 @@ use OpenAI\Resources\LiveSessions;
 use OpenAI\Responses\Live\Sessions\CreateResponse;
 use OpenAI\Testing\ClientFake;
 
-test('creates a Live session', function (array $transport, array $answer) {
+test('creates a Live session', function (array $transport, array $answer): void {
     $history = [];
     $payload = ['session' => ['id' => 'live_123'], 'transport' => $answer];
     $handler = HandlerStack::create(new MockHandler([
@@ -54,7 +54,7 @@ test('creates a Live session', function (array $transport, array $answer) {
     ],
 ]);
 
-test('hangs up a Live SIP session with an empty response', function () {
+test('hangs up a Live SIP session with an empty response', function (): void {
     $history = [];
     $handler = HandlerStack::create(new MockHandler([new Response(204)]));
     $handler->push(Middleware::history($history));
@@ -71,11 +71,11 @@ test('hangs up a Live SIP session with an empty response', function () {
         ->and((string) $request->getBody())->toBe('');
 });
 
-test('rejects unsuccessful Live hangup responses', function (Response $response, string $message) {
+test('rejects unsuccessful Live hangup responses', function (Response $response, string $message): void {
     $handler = HandlerStack::create(new MockHandler([$response]));
     $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
 
-    expect(fn () => $client->live()->sessions()->hangup('live_123'))->toThrow(function (ErrorException $exception) use ($response, $message) {
+    expect(fn () => $client->live()->sessions()->hangup('live_123'))->toThrow(function (ErrorException $exception) use ($response, $message): void {
         expect($exception->getStatusCode())->toBe($response->getStatusCode())
             ->and($exception->getMessage())->toBe($message);
     });
@@ -85,7 +85,7 @@ test('rejects unsuccessful Live hangup responses', function (Response $response,
     'structured error' => [new Response(404, ['Content-Type' => 'application/json'], '{"error":{"message":"Session not found"}}'), 'Session not found'],
 ]);
 
-test('fakes and records Live session requests', function () {
+test('fakes and records Live session requests', function (): void {
     $response = CreateResponse::fake();
     $client = new ClientFake([$response, '']);
     $parameters = ['session' => ['model' => 'gpt-live-1.1'], 'transport' => ['type' => 'sip']];

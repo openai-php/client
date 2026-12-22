@@ -6,7 +6,7 @@ use OpenAI\Responses\Images\EditResponse;
 use OpenAI\Responses\Images\VariationResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a images create request', function () {
+it('records a images create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -21,7 +21,7 @@ it('records a images create request', function () {
     });
 });
 
-it('records a images edit request', function () {
+it('records a images edit request', function (): void {
     $fake = new ClientFake([
         EditResponse::fake(),
     ]);
@@ -36,7 +36,7 @@ it('records a images edit request', function () {
     });
 });
 
-it('records a images variation request', function () {
+it('records a images variation request', function (): void {
     $fake = new ClientFake([
         VariationResponse::fake(),
     ]);

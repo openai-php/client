@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Audio\TranscriptionResponseWord;
 
-test('from', function () {
+test('from', function (): void {
     $result = TranscriptionResponseWord::from(audioTranscriptionVerboseJson()['words'][0]);
 
     expect($result)
@@ -12,7 +12,7 @@ test('from', function () {
         ->end->toBe(0.9200000166893);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = TranscriptionResponseWord::from(audioTranscriptionVerboseJson()['words'][0]);
 
     expect($result->toArray())

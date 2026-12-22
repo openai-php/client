@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Environments\Objects\Network;
 
-test('from', function () {
+test('from', function (): void {
     $result = Network::from(['access' => 'restricted', 'allowed_domains' => ['pypi.org']]);
 
     expect($result)
@@ -10,7 +10,7 @@ test('from', function () {
         ->allowedDomains->toBe(['pypi.org']);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = Network::from(['access' => 'enabled', 'allowed_domains' => []]);
 
     expect($result->toArray())

@@ -4,7 +4,7 @@ use OpenAI\Responses\Responses\GenericResponseError;
 use OpenAI\Responses\Responses\McpGenericResponseError;
 use OpenAI\Responses\Responses\Output\OutputMcpCall;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputMcpCall::from(outputMcpCall());
 
     expect($response)
@@ -19,7 +19,7 @@ test('from', function () {
         ->output->toBeNull();
 });
 
-test('from without optional keys', function () {
+test('from without optional keys', function (): void {
     $attributes = outputMcpCall();
 
     unset($attributes['approval_request_id'], $attributes['output']);
@@ -38,7 +38,7 @@ test('from without optional keys', function () {
         ->output->toBeNull();
 });
 
-test('from error as http object', function () {
+test('from error as http object', function (): void {
     $response = OutputMcpCall::from(outputMcpErrorCallObject());
 
     expect($response)
@@ -49,7 +49,7 @@ test('from error as http object', function () {
         ->message->toBe('Unauthorized');
 });
 
-test('from error as string', function () {
+test('from error as string', function (): void {
     $response = OutputMcpCall::from(outputMcpErrorCallString());
 
     expect($response)
@@ -61,7 +61,7 @@ test('from error as string', function () {
 
 });
 
-test('from error as mcp tool execution error', function () {
+test('from error as mcp tool execution error', function (): void {
     $response = OutputMcpCall::from(outputMcpErrorCallToolExecution());
 
     expect($response)
@@ -79,13 +79,13 @@ test('from error as mcp tool execution error', function () {
         ->content->toBeArray();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputMcpCall::from(outputMcpCall());
 
     expect($response['id'])->toBe('fs_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputMcpCall::from(outputMcpCall());
 
     expect($response->toArray())

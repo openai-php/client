@@ -3,7 +3,7 @@
 use OpenAI\Responses\VectorStores\VectorStoreResponse;
 use OpenAI\Responses\VectorStores\VectorStoreResponseFileCounts;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreResponse::from(vectorStoreResource(), meta());
 
     expect($result)
@@ -21,14 +21,14 @@ test('from', function () {
         ->metadata->toBeEmpty();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreResponse::from(vectorStoreResource(), meta());
 
     expect($result['usage_bytes'])
         ->toBe(29882);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreResponse::from(vectorStoreResource(), meta());
 
     expect($result->toArray())

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Skills\Versions\SkillVersionDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = SkillVersionDeleteResponse::from(skillVersionDeleteResource(), meta());
 
     expect($result)
@@ -12,21 +12,21 @@ test('from', function () {
         ->version->toBe('1');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = SkillVersionDeleteResponse::from(skillVersionDeleteResource(), meta());
 
     expect($result['version'])
         ->toBe('1');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = SkillVersionDeleteResponse::from(skillVersionDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(skillVersionDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = SkillVersionDeleteResponse::fake();
 
     expect($response)

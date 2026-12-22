@@ -3,7 +3,7 @@
 use OpenAI\Responses\Assistants\AssistantDeleteResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = AssistantDeleteResponse::from(assistantDeleteResource(), meta());
 
     expect($result)
@@ -13,21 +13,21 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AssistantDeleteResponse::from(assistantDeleteResource(), meta());
 
     expect($result['id'])
         ->toBe('asst_SMzoVX8XmCZEg1EbMHoAm8tc');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AssistantDeleteResponse::from(assistantDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(assistantDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AssistantDeleteResponse::fake();
 
     expect($response)
@@ -35,7 +35,7 @@ test('fake', function () {
         ->deleted->toBe(true);
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = AssistantDeleteResponse::fake([
         'id' => 'asst_1234',
         'deleted' => false,

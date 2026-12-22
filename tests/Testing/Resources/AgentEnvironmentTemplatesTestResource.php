@@ -6,7 +6,7 @@ use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateListR
 use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an agent environment templates create request', function () {
+it('records an agent environment templates create request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentTemplateResponse::fake(),
     ]);
@@ -21,7 +21,7 @@ it('records an agent environment templates create request', function () {
     });
 });
 
-it('records an agent environment templates list request', function () {
+it('records an agent environment templates list request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentTemplateListResponse::fake(),
     ]);
@@ -36,7 +36,7 @@ it('records an agent environment templates list request', function () {
     });
 });
 
-it('records an agent environment templates retrieve request', function () {
+it('records an agent environment templates retrieve request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentTemplateResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records an agent environment templates retrieve request', function () {
     });
 });
 
-it('records an agent environment templates update request', function () {
+it('records an agent environment templates update request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentTemplateResponse::fake(),
     ]);
@@ -65,7 +65,7 @@ it('records an agent environment templates update request', function () {
     });
 });
 
-it('records an agent environment templates delete request', function () {
+it('records an agent environment templates delete request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentTemplateDeleteResponse::fake(),
     ]);

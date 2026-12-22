@@ -4,7 +4,7 @@ use OpenAI\Responses\Responses\Input\AcknowledgedSafetyCheck;
 use OpenAI\Responses\Responses\Input\ComputerToolCallOutput;
 use OpenAI\Responses\Responses\Input\ComputerToolCallOutputScreenshot;
 
-test('from', function () {
+test('from', function (): void {
     $response = ComputerToolCallOutput::from(computerToolCallOutputItem());
 
     expect($response)
@@ -17,7 +17,7 @@ test('from', function () {
         ->acknowledgedSafetyChecks->{0}->toBeInstanceOf(AcknowledgedSafetyCheck::class);
 });
 
-test('from a stored item without safety checks or a screenshot url', function () {
+test('from a stored item without safety checks or a screenshot url', function (): void {
     $response = ComputerToolCallOutput::from([
         'id' => 'cuo_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c',
         'type' => 'computer_call_output',
@@ -39,7 +39,7 @@ test('from a stored item without safety checks or a screenshot url', function ()
         ->output->imageUrl->toBeNull();
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $response = ComputerToolCallOutput::from(computerToolCallOutputItem());
 
     expect($response->toArray())->toBe(computerToolCallOutputItem());

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponseCodeToolCall;
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponseToolCallsStepDetails;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadRunStepResponseToolCallsStepDetails::from(threadRunStepWithCodeInterpreterOutputResource()['step_details']);
     expect($result)
         ->type->toBe('tool_calls')
@@ -11,14 +11,14 @@ test('from', function () {
         ->toolCalls->{0}->toBeInstanceOf(ThreadRunStepResponseCodeToolCall::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadRunStepResponseToolCallsStepDetails::from(threadRunStepWithCodeInterpreterOutputResource()['step_details']);
 
     expect($result['type'])
         ->toBe('tool_calls');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadRunStepResponseToolCallsStepDetails::from(threadRunStepWithCodeInterpreterOutputResource()['step_details']);
 
     expect($result->toArray())

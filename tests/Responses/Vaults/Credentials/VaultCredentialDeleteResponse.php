@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Vaults\Credentials\VaultCredentialDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VaultCredentialDeleteResponse::from(vaultCredentialDeleteResource(), meta());
 
     expect($result)
@@ -11,21 +11,21 @@ test('from', function () {
         ->deleted->toBeTrue();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VaultCredentialDeleteResponse::from(vaultCredentialDeleteResource(), meta());
 
     expect($result['deleted'])
         ->toBeTrue();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VaultCredentialDeleteResponse::from(vaultCredentialDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(vaultCredentialDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VaultCredentialDeleteResponse::fake();
 
     expect($response)

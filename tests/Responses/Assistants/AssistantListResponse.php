@@ -4,7 +4,7 @@ use OpenAI\Responses\Assistants\AssistantListResponse;
 use OpenAI\Responses\Assistants\AssistantResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = AssistantListResponse::from(assistantListResource(), meta());
 
     expect($response)
@@ -15,7 +15,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from reasoning models', function () {
+test('from reasoning models', function (): void {
     $response = AssistantListResponse::from(assistantReasoningListResource(), meta());
 
     expect($response)
@@ -23,13 +23,13 @@ test('from reasoning models', function () {
         ->data->each->toBeInstanceOf(AssistantResponse::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = AssistantListResponse::from(assistantListResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = AssistantListResponse::from(assistantListResource(), meta());
 
     expect($response->toArray())
@@ -37,14 +37,14 @@ test('to array', function () {
         ->toBe(assistantListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AssistantListResponse::fake();
 
     expect($response['data'][0])
         ->id->toBe('asst_SMzoVX8XmCZEg1EbMHoAm8tc');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = AssistantListResponse::fake([
         'data' => [
             [

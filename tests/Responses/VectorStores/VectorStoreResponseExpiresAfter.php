@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\VectorStores\VectorStoreResponseExpiresAfter;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreResponseExpiresAfter::from(vectorStoreWithExpiresAfterResource()['expires_after']);
 
     expect($result)
@@ -10,14 +10,14 @@ test('from', function () {
         ->days->toBe(7);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreResponseExpiresAfter::from(vectorStoreWithExpiresAfterResource()['expires_after']);
 
     expect($result['anchor'])
         ->toBe('last_active_at');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreResponseExpiresAfter::from(vectorStoreWithExpiresAfterResource()['expires_after']);
 
     expect($result->toArray())

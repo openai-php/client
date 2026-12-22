@@ -7,7 +7,7 @@ use OpenAI\Responses\Files\ListResponse;
 use OpenAI\Responses\Files\RetrieveResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a files retrieve request', function () {
+it('records a files retrieve request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -20,7 +20,7 @@ it('records a files retrieve request', function () {
     });
 });
 
-it('records a files list request', function () {
+it('records a files list request', function (): void {
     $fake = new ClientFake([
         ListResponse::fake(),
     ]);
@@ -32,7 +32,7 @@ it('records a files list request', function () {
     });
 });
 
-it('records a file list request with parameters', function () {
+it('records a file list request with parameters', function (): void {
     $fake = new ClientFake([
         ListResponse::fake(),
     ]);
@@ -47,7 +47,7 @@ it('records a file list request with parameters', function () {
     });
 });
 
-it('records a files download request', function () {
+it('records a files download request', function (): void {
     $fake = new ClientFake([
         'fake-file-content',
     ]);
@@ -60,7 +60,7 @@ it('records a files download request', function () {
     });
 });
 
-it('records a files delete request', function () {
+it('records a files delete request', function (): void {
     $fake = new ClientFake([
         DeleteResponse::fake(),
     ]);
@@ -73,7 +73,7 @@ it('records a files delete request', function () {
     });
 });
 
-it('records a files upload request', function () {
+it('records a files upload request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

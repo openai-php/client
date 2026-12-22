@@ -7,7 +7,7 @@ use OpenAI\ValueObjects\Transporter\Headers;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
 
-it('has a method', function () {
+it('has a method', function (): void {
     $payload = Payload::create('models', []);
 
     $baseUri = BaseUri::from('api.openai.com/v1');
@@ -17,7 +17,7 @@ it('has a method', function () {
     expect($payload->toRequest($baseUri, $headers, $queryParams)->getMethod())->toBe('POST');
 });
 
-it('has a uri', function () {
+it('has a uri', function (): void {
     $payload = Payload::list('models');
 
     $baseUri = BaseUri::from('api.openai.com/v1');
@@ -34,7 +34,7 @@ it('has a uri', function () {
         ->and($uri->getQuery())->toBe('foo=bar&baz=qux');
 });
 
-test('get verb sends lists and booleans like the official SDKs', function () {
+test('get verb sends lists and booleans like the official SDKs', function (): void {
     $payload = Payload::list('models', [
         'limit' => 10,
         'include' => ['first', 'second value'],
@@ -54,7 +54,7 @@ test('get verb sends lists and booleans like the official SDKs', function () {
         ->toBe('limit=10&include[]=first&include[]=second value&metadata[key]=value&enabled=true&archived=false');
 });
 
-test('get verb does not add an empty query', function () {
+test('get verb does not add an empty query', function (): void {
     $payload = Payload::list('models', ['ids' => [], 'after' => null]);
 
     $baseUri = BaseUri::from('api.openai.com/v1');
@@ -64,7 +64,7 @@ test('get verb does not add an empty query', function () {
         ->toBe('https://api.openai.com/v1/models');
 });
 
-test('get verb does not have a body', function () {
+test('get verb does not have a body', function (): void {
     $payload = Payload::list('models');
 
     $baseUri = BaseUri::from('api.openai.com/v1');
@@ -74,7 +74,7 @@ test('get verb does not have a body', function () {
     expect($payload->toRequest($baseUri, $headers, $queryParams)->getBody()->getContents())->toBe('');
 });
 
-test('post verb has a body', function () {
+test('post verb has a body', function (): void {
     $payload = Payload::create('models', [
         'name' => 'test',
     ]);
@@ -88,7 +88,7 @@ test('post verb has a body', function () {
     ]));
 });
 
-test('builds upload request', function () {
+test('builds upload request', function (): void {
     $payload = Payload::upload('files', [
         'purpose' => 'fine-tune',
         'file' => fileResourceResource(),
@@ -109,7 +109,7 @@ test('builds upload request', function () {
         ->toContain('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}');
 });
 
-test('builds upload request with nested parameters', function () {
+test('builds upload request with nested parameters', function (): void {
     $payload = Payload::upload('files', [
         'purpose' => 'fine-tune',
         'file' => fileResourceResource(),
@@ -130,7 +130,7 @@ test('builds upload request with nested parameters', function () {
         ->toContain("Content-Disposition: form-data; name=\"expires_after[seconds]\"\r\n\r\n2592000\r\n");
 });
 
-test('builds upload request with list parameters', function () {
+test('builds upload request with list parameters', function (): void {
     $payload = Payload::upload('audio/transcriptions', [
         'file' => fileResourceResource(),
         'model' => 'whisper-1',
@@ -148,7 +148,7 @@ test('builds upload request with list parameters', function () {
         ->toContain("Content-Disposition: form-data; name=\"timestamp_granularities[]\"\r\n\r\nsegment\r\n");
 });
 
-test('builds upload request with booleans', function () {
+test('builds upload request with booleans', function (): void {
     $payload = Payload::upload('images/edits', [
         'image' => fileResourceResource(),
         'stream' => false,
@@ -166,7 +166,7 @@ test('builds upload request with booleans', function () {
         ->toContain("Content-Disposition: form-data; name=\"flags[]\"\r\n\r\ntrue\r\n");
 });
 
-test('builds upload request with files keyed by name', function () {
+test('builds upload request with files keyed by name', function (): void {
     $payload = Payload::upload('skills', [
         'files' => ['SKILL.md' => fileResourceResource(), 'calculate.py' => fileResourceResource()],
     ]);
@@ -182,7 +182,7 @@ test('builds upload request with files keyed by name', function () {
         ->not->toContain('files[SKILL.md]');
 });
 
-test('with header sends the header with the request', function () {
+test('with header sends the header with the request', function (): void {
     $payload = Payload::list('agents')->withHeader('OpenAI-Beta', 'agents=v1');
 
     $baseUri = BaseUri::from('api.openai.com/v1');
@@ -195,7 +195,7 @@ test('with header sends the header with the request', function () {
         ->and($request->getHeaderLine('Authorization'))->toBe('Bearer foo');
 });
 
-test('with header leaves the original payload unchanged', function () {
+test('with header leaves the original payload unchanged', function (): void {
     $payload = Payload::list('agents');
     $payload->withHeader('OpenAI-Beta', 'agents=v1');
 
@@ -204,7 +204,7 @@ test('with header leaves the original payload unchanged', function () {
     expect($request->hasHeader('OpenAI-Beta'))->toBeFalse();
 });
 
-test('with header takes priority over a client header with the same name', function () {
+test('with header takes priority over a client header with the same name', function (): void {
     $payload = Payload::list('agents')->withHeader('OpenAI-Beta', 'agents=v1');
 
     $headers = Headers::withAuthorization(ApiKey::from('foo'))->withCustomHeader('OpenAI-Beta', 'assistants=v2');

@@ -16,7 +16,7 @@ use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'agents', [
         'model' => 'gpt-5.4',
         'name' => 'Support Agent',
@@ -49,7 +49,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'agents', [
         'limit' => 10,
     ], Response::from(agentListResource(), metaHeaders()));
@@ -71,7 +71,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'agents/agent_abc123', [], Response::from(agentResource(), metaHeaders()));
 
     $result = $client->agents()->retrieve('agent_abc123');
@@ -85,7 +85,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('update', function () {
+test('update', function (): void {
     $client = mockClient('POST', 'agents/agent_abc123', [
         'name' => 'Support Agent',
     ], Response::from(agentResource(), metaHeaders()));
@@ -103,7 +103,7 @@ test('update', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'agents/agent_abc123', [], Response::from(agentDeleteResource(), metaHeaders()));
 
     $result = $client->agents()->delete('agent_abc123');
@@ -118,7 +118,7 @@ test('delete', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('sends the agents=v1 beta header with the request', function () {
+test('sends the agents=v1 beta header with the request', function (): void {
     $transporter = Mockery::mock(TransporterContract::class);
 
     $transporter

@@ -5,7 +5,7 @@ use OpenAI\Responses\Embeddings\CreateResponseEmbedding;
 use OpenAI\Responses\Embeddings\CreateResponseUsage;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = CreateResponse::from(embeddingList(), meta());
 
     expect($response)
@@ -18,7 +18,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from without usage', function () {
+test('from without usage', function (): void {
     $response = CreateResponse::from(embeddingListWithoutUsage(), meta());
 
     expect($response)
@@ -31,7 +31,7 @@ test('from without usage', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from without model', function () {
+test('from without model', function (): void {
     $response = CreateResponse::from(embeddingListWithoutModel(), meta());
 
     expect($response)
@@ -44,32 +44,32 @@ test('from without model', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = CreateResponse::from(embeddingList(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = CreateResponse::from(embeddingList(), meta());
 
     expect($response->toArray())->toBeArray()->toBe(embeddingList());
 });
 
-test('to array without model', function () {
+test('to array without model', function (): void {
     $response = CreateResponse::from(embeddingListWithoutModel(), meta());
 
     expect($response->toArray())->toBeArray()->toBe(embeddingListWithoutModel());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response['data'][0])
         ->object->toBe('embedding');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'data' => [
             [

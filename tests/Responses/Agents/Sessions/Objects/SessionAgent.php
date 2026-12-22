@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Objects\Reasoning;
 use OpenAI\Responses\Agents\Objects\Text;
 use OpenAI\Responses\Agents\Sessions\Objects\SessionAgent;
 
-test('from', function () {
+test('from', function (): void {
     $result = SessionAgent::from(agentSessionResource()['agent']);
 
     expect($result)
@@ -22,7 +22,7 @@ test('from', function () {
     expect($result->reasoning->effort)->toBe('low');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $attributes = agentSessionResource()['agent'];
 
     expect(SessionAgent::from($attributes)->toArray())

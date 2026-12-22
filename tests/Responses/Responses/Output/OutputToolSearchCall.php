@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputToolSearchCall::from(outputToolSearchCall());
 
     expect($response)
@@ -16,13 +16,13 @@ test('from', function () {
         ->createdBy->toBe('user_123');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputToolSearchCall::from(outputToolSearchCall());
 
     expect($response['id'])->toBe('tsc_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputToolSearchCall::from(outputToolSearchCall());
 
     expect($response->toArray())

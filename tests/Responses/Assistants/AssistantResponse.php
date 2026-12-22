@@ -7,7 +7,7 @@ use OpenAI\Responses\Assistants\AssistantResponseToolFileSearch;
 use OpenAI\Responses\Assistants\AssistantResponseToolResources;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = AssistantResponse::from(assistantWithAllToolsResource(), meta());
 
     expect($result)
@@ -29,7 +29,7 @@ test('from', function () {
         ->responseFormat->toBe('text');
 });
 
-test('from reasoning model', function () {
+test('from reasoning model', function (): void {
     $result = AssistantResponse::from(assistantReasoningModelResource(), meta());
 
     expect($result)
@@ -37,7 +37,7 @@ test('from reasoning model', function () {
         ->reasoningEffort->toBe('high');
 });
 
-test('with file search', function () {
+test('with file search', function (): void {
     $result = AssistantResponse::from(assistantWithToolResources(), meta());
 
     expect($result)
@@ -58,7 +58,7 @@ test('with file search', function () {
         ->responseFormat->toBe('text');
 });
 
-test('with code interpreter', function () {
+test('with code interpreter', function (): void {
     $result = AssistantResponse::from(assistantWithToolResources(), meta());
 
     expect($result)
@@ -79,35 +79,35 @@ test('with code interpreter', function () {
         ->responseFormat->toBe('text');
 });
 
-test('with json object response format', function () {
+test('with json object response format', function (): void {
     $result = AssistantResponse::from(assistantWithJsonObjectResponseFormat(), meta());
 
     expect($result)
         ->responseFormat->toBeInstanceOf(AssistantResponseResponseFormat::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AssistantResponse::from(assistantWithAllToolsResource(), meta());
 
     expect($result['id'])
         ->toBe('asst_SMzoVX8XmCZEg1EbMHoAm8tc');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AssistantResponse::from(assistantWithAllToolsResource(), meta());
 
     expect($result->toArray())
         ->toBe(assistantWithAllToolsResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AssistantResponse::fake();
 
     expect($response)
         ->id->toBe('asst_SMzoVX8XmCZEg1EbMHoAm8tc');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = AssistantResponse::fake([
         'id' => 'asst_1234',
         'metadata' => [

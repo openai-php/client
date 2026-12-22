@@ -6,7 +6,7 @@ use OpenAI\Responses\Vaults\VaultListResponse;
 use OpenAI\Responses\Vaults\VaultResponse;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'vaults', [
         'name' => 'Production',
         'metadata' => ['team' => 'support'],
@@ -29,7 +29,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'vaults', [
         'limit' => 10,
     ], Response::from(vaultListResource(), metaHeaders()));
@@ -51,7 +51,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'vaults/vault_abc123', [], Response::from(vaultResource(), metaHeaders()));
 
     $result = $client->vaults()->retrieve('vault_abc123');
@@ -65,7 +65,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('update', function () {
+test('update', function (): void {
     $client = mockClient('POST', 'vaults/vault_abc123', [
         'name' => 'Production',
     ], Response::from(vaultResource(), metaHeaders()));
@@ -82,7 +82,7 @@ test('update', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'vaults/vault_abc123', [], Response::from(vaultDeleteResource(), metaHeaders()));
 
     $result = $client->vaults()->delete('vault_abc123');

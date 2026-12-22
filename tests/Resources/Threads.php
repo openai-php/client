@@ -7,7 +7,7 @@ use OpenAI\Responses\Threads\ThreadDeleteResponse;
 use OpenAI\Responses\Threads\ThreadResponse;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'threads', [], Response::from(threadResource(), metaHeaders()));
 
     $result = $client->threads()->create();
@@ -24,7 +24,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create and run', function () {
+test('create and run', function (): void {
     $client = mockClient('POST', 'threads/runs', [
         'assistant_id' => 'asst_SMzoVX8XmCZEg1EbMHoAm8tc',
         'thread' => [
@@ -73,7 +73,7 @@ test('create and run', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('modify', function () {
+test('modify', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y', [
         'metadata' => [
             'name' => 'My new thread name',
@@ -98,7 +98,7 @@ test('modify', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y', [], Response::from(threadResource(), metaHeaders()));
 
     $result = $client->threads()->retrieve('thread_agvtHUGezjTCt4SKgQg0NJ2Y');
@@ -116,7 +116,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y', [], Response::from(threadDeleteResource(), metaHeaders()));
 
     $result = $client->threads()->delete('thread_agvtHUGezjTCt4SKgQg0NJ2Y');

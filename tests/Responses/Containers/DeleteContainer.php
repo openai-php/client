@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Containers\DeleteContainer;
 
-test('from', function () {
+test('from', function (): void {
     $result = DeleteContainer::from(deleteContainerResource(), meta());
 
     expect($result)
@@ -11,7 +11,7 @@ test('from', function () {
         ->deleted->toBe(true);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = DeleteContainer::from(deleteContainerResource(), meta());
 
     expect($result->toArray())

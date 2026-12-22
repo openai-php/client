@@ -4,7 +4,7 @@ use OpenAI\Enums\Transporter\ContentType;
 use OpenAI\ValueObjects\ApiKey;
 use OpenAI\ValueObjects\Transporter\Headers;
 
-it('can be created from an API Token', function () {
+it('can be created from an API Token', function (): void {
     $headers = Headers::withAuthorization(ApiKey::from('foo'));
 
     expect($headers->toArray())->toBe([
@@ -12,7 +12,7 @@ it('can be created from an API Token', function () {
     ]);
 });
 
-it('can have content/type', function () {
+it('can have content/type', function (): void {
     $headers = Headers::withAuthorization(ApiKey::from('foo'))
         ->withContentType(ContentType::JSON);
 
@@ -22,7 +22,7 @@ it('can have content/type', function () {
     ]);
 });
 
-it('can have content/type with suffix', function () {
+it('can have content/type with suffix', function (): void {
     $headers = Headers::withAuthorization(ApiKey::from('foo'))
         ->withContentType(ContentType::MULTIPART, '; boundary=---XYZ');
 
@@ -32,7 +32,7 @@ it('can have content/type with suffix', function () {
     ]);
 });
 
-it('can have organization', function () {
+it('can have organization', function (): void {
     $headers = Headers::withAuthorization(ApiKey::from('foo'))
         ->withContentType(ContentType::JSON)
         ->withOrganization('nunomaduro');
@@ -44,7 +44,7 @@ it('can have organization', function () {
     ]);
 });
 
-it('can have project', function () {
+it('can have project', function (): void {
     $headers = Headers::withAuthorization(ApiKey::from('foo'))
         ->withContentType(ContentType::JSON)
         ->withProject('openai_proj');
@@ -56,7 +56,7 @@ it('can have project', function () {
     ]);
 });
 
-it('can have custom header', function () {
+it('can have custom header', function (): void {
     $headers = Headers::withAuthorization(ApiKey::from('foo'))
         ->withContentType(ContentType::JSON)
         ->withCustomHeader('X-Foo', 'bar');

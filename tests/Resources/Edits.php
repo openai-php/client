@@ -6,7 +6,7 @@ use OpenAI\Responses\Edits\CreateResponseUsage;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'edits', [
         'model' => 'text-davinci-edit-001',
         'input' => 'What day of the wek is it?',

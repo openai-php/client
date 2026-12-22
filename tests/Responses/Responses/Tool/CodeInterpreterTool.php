@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\CodeInterpreterTool;
 
-test('from', function () {
+test('from', function (): void {
     $attributes = [
         'container' => 'cntr_123',
         'type' => 'code_interpreter',

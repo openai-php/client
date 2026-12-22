@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Threads\Runs\ThreadRunResponseUsage;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadRunResponseUsage::from(threadRunWithUsageResource()['usage']);
 
     expect($result)
@@ -11,7 +11,7 @@ test('from', function () {
         ->totalTokens->toBe(17);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadRunResponseUsage::from(completion()['usage']);
 
     expect($result->toArray())

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 
-it('can parse custom tool call output', function () {
+it('can parse custom tool call output', function (): void {
     $response = OutputCustomToolCall::from(outputCustomToolCall());
 
     expect($response)

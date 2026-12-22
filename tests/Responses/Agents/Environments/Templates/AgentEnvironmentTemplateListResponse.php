@@ -3,7 +3,7 @@
 use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateListResponse;
 use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentEnvironmentTemplateListResponse::from(agentEnvironmentTemplateListResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->hasMore->toBeFalse();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentEnvironmentTemplateListResponse::from(agentEnvironmentTemplateListResource(), meta());
 
     expect($result['object'])
         ->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentEnvironmentTemplateListResponse::from(agentEnvironmentTemplateListResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentEnvironmentTemplateListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentEnvironmentTemplateListResponse::fake();
 
     expect($response)

@@ -4,7 +4,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Threads\Messages\ThreadMessageListResponse;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponse;
 
-test('from', function () {
+test('from', function (): void {
     $response = ThreadMessageListResponse::from(threadMessageListResource(), meta());
 
     expect($response)
@@ -15,13 +15,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ThreadMessageListResponse::from(threadMessageListResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ThreadMessageListResponse::from(threadMessageListResource(), meta());
 
     expect($response->toArray())
@@ -29,14 +29,14 @@ test('to array', function () {
         ->toBe(threadMessageListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadMessageListResponse::fake();
 
     expect($response['data'][0])
         ->id->toBe('msg_KNsDDwE41BUAHhcPNpDkdHWZ');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadMessageListResponse::fake([
         'data' => [
             [

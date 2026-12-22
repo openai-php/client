@@ -5,7 +5,7 @@ use OpenAI\Responses\ContentProvenanceChecks\CreateResponseC2paResult;
 use OpenAI\Responses\ContentProvenanceChecks\CreateResponseSynthIdResult;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = CreateResponse::from(contentProvenanceCheckResource(), meta());
 
     expect($response)
@@ -32,7 +32,7 @@ test('from', function () {
         ->generatedAt->toBeNull();
 });
 
-test('from a file without a manifest', function () {
+test('from a file without a manifest', function (): void {
     $response = CreateResponse::from([
         'object' => 'content_provenance_check',
         'created_at' => 1778000000,
@@ -47,13 +47,13 @@ test('from a file without a manifest', function () {
         ->generatedAt->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = CreateResponse::from(contentProvenanceCheckResource(), meta());
 
     expect($response['results'][0]['issuer'])->toBe('OpenAI OpCo, LLC');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = CreateResponse::from(contentProvenanceCheckResource(), meta());
 
     expect($response->toArray())
@@ -61,13 +61,13 @@ test('to array', function () {
         ->toBe(contentProvenanceCheckResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response->results[0]->outcome)->toBe('detected');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake(['results' => [['type' => 'c2pa', 'outcome' => 'not_detected', 'validation_state' => 'not_present', 'issuer' => null, 'model' => null, 'generated_at' => null]]]);
 
     expect($response->results[0])

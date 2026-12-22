@@ -3,7 +3,7 @@
 use OpenAI\Responses\VectorStores\Search\VectorStoreSearchResponse;
 use OpenAI\Responses\VectorStores\Search\VectorStoreSearchResponseFile;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreSearchResponse::from(vectorStoreSearchResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->nextPage->toBe(null);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreSearchResponse::from(vectorStoreSearchResource(), meta());
 
     expect($result['search_query'])
         ->toBe('What is the return policy?');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreSearchResponse::from(vectorStoreSearchResource(), meta());
 
     expect($result->toArray())
         ->toBe(vectorStoreSearchResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VectorStoreSearchResponse::fake();
 
     expect($response)
@@ -39,7 +39,7 @@ test('fake', function () {
         ->nextPage->toBe(null);
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = VectorStoreSearchResponse::fake([
         'object' => 'custom_object',
         'search_query' => 'Custom query',

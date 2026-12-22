@@ -5,7 +5,7 @@ use OpenAI\Responses\Batches\BatchResponseErrors;
 use OpenAI\Responses\Batches\BatchResponseRequestCounts;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = BatchResponse::from(batchResource(), meta());
 
     expect($result)
@@ -22,7 +22,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with errors', function () {
+test('from with errors', function (): void {
     $result = BatchResponse::from(batchResourceWithErrors(), meta());
 
     expect($result)
@@ -32,27 +32,27 @@ test('from with errors', function () {
         ->errors->object->toBe('list');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = BatchResponse::from(batchResource(), meta());
 
     expect($result['id'])->toBe('batch_abc123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = BatchResponse::from(batchResource(), meta());
 
     expect($result->toArray())
         ->toBe(batchResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = BatchResponse::fake();
 
     expect($response)
         ->id->toBe('batch_abc123');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = BatchResponse::fake([
         'id' => 'batch_1234',
     ]);

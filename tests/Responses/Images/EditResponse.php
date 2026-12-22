@@ -6,7 +6,7 @@ use OpenAI\Responses\Images\ImageResponseUsage;
 use OpenAI\Responses\Images\ImageResponseUsageInputTokensDetails;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from with url', function () {
+test('from with url', function (): void {
     $response = EditResponse::from(imageEditWithUrl(), meta());
 
     expect($response)
@@ -18,13 +18,13 @@ test('from with url', function () {
         ->usage->toBeNull();
 });
 
-test('as array accessible with url', function () {
+test('as array accessible with url', function (): void {
     $response = EditResponse::from(imageEditWithUrl(), meta());
 
     expect($response['created'])->toBe(1664136088);
 });
 
-test('to array with url', function () {
+test('to array with url', function (): void {
     $response = EditResponse::from(imageEditWithUrl(), meta());
 
     expect($response->toArray())
@@ -32,7 +32,7 @@ test('to array with url', function () {
         ->toBe(imageEditWithUrl());
 });
 
-test('from with b64_json', function () {
+test('from with b64_json', function (): void {
     $response = EditResponse::from(imageEditWithB46Json(), meta());
 
     expect($response)
@@ -44,13 +44,13 @@ test('from with b64_json', function () {
         ->usage->toBeNull();
 });
 
-test('as array accessible with b64_json', function () {
+test('as array accessible with b64_json', function (): void {
     $response = EditResponse::from(imageEditWithB46Json(), meta());
 
     expect($response['created'])->toBe(1664136088);
 });
 
-test('to array with b64_json', function () {
+test('to array with b64_json', function (): void {
     $response = EditResponse::from(imageEditWithB46Json(), meta());
 
     expect($response->toArray())
@@ -58,7 +58,7 @@ test('to array with b64_json', function () {
         ->toBe(imageEditWithB46Json());
 });
 
-test('from with usage', function () {
+test('from with usage', function (): void {
     $response = EditResponse::from(imageEditWithUsage(), meta());
 
     expect($response)
@@ -76,7 +76,7 @@ test('from with usage', function () {
         ->usage->inputTokensDetails->imageTokens->toBe(40);
 });
 
-test('from with doubao usage', function () {
+test('from with doubao usage', function (): void {
     $response = EditResponse::from(imageEditWithDoubaoUsage(), meta());
 
     expect($response)
@@ -91,7 +91,7 @@ test('from with doubao usage', function () {
         ->usage->inputTokensDetails->toBeNull();
 });
 
-test('to array with usage', function () {
+test('to array with usage', function (): void {
     $response = EditResponse::from(imageEditWithUsage(), meta());
 
     expect($response->toArray())
@@ -99,14 +99,14 @@ test('to array with usage', function () {
         ->toBe(imageEditWithUsage());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = EditResponse::fake();
 
     expect($response['data'][0])
         ->url->toBe('https://openai.com/fake-image.png');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = EditResponse::fake([
         'data' => [
             [

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Threads\ThreadResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadResponse::from(threadResource(), meta());
 
     expect($result)
@@ -14,28 +14,28 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadResponse::from(threadResource(), meta());
 
     expect($result['id'])
         ->toBe('thread_agvtHUGezjTCt4SKgQg0NJ2Y');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadResponse::from(threadResource(), meta());
 
     expect($result->toArray())
         ->toBe(threadResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadResponse::fake();
 
     expect($response)
         ->id->toBe('thread_agvtHUGezjTCt4SKgQg0NJ2Y');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadResponse::fake([
         'id' => 'thread_1234',
     ]);

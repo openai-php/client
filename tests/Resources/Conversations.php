@@ -7,7 +7,7 @@ use OpenAI\Responses\Conversations\ConversationResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('responses.conversations create', function () {
+test('responses.conversations create', function (): void {
     $client = mockClient('POST', 'conversations', [
         'metadata' => ['topic' => 'demo'],
         'items' => [
@@ -41,7 +41,7 @@ test('responses.conversations create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('responses.conversations retrieve', function () {
+test('responses.conversations retrieve', function (): void {
     $client = mockClient('GET', 'conversations/conv_123', [], Response::from(conversationResource(), metaHeaders()));
 
     $result = $client->responses()->conversations()->retrieve('conv_123');
@@ -51,7 +51,7 @@ test('responses.conversations retrieve', function () {
         ->id->toBe('conv_123');
 });
 
-test('responses.conversations update', function () {
+test('responses.conversations update', function (): void {
     $client = mockClient('POST', 'conversations/conv_123', [
         'metadata' => ['foo' => 'bar'],
     ], Response::from(conversationResource(), metaHeaders()));
@@ -65,7 +65,7 @@ test('responses.conversations update', function () {
         ->id->toBe('conv_123');
 });
 
-test('responses.conversations delete', function () {
+test('responses.conversations delete', function (): void {
     $client = mockClient('DELETE', 'conversations/conv_123', [], Response::from(conversationDeletedResource(), metaHeaders()));
 
     $result = $client->responses()->conversations()->delete('conv_123');
@@ -80,7 +80,7 @@ test('responses.conversations delete', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('responses.conversations.items create', function () {
+test('responses.conversations.items create', function (): void {
     $client = mockClient('POST', 'conversations/conv_123/items', [
         'items' => [
             [
@@ -124,7 +124,7 @@ test('responses.conversations.items create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('responses.conversations.items list', function () {
+test('responses.conversations.items list', function (): void {
     $client = mockClient('GET', 'conversations/conv_123/items', [
         'limit' => 10,
     ], Response::from(conversationItemListResource(), metaHeaders()));
@@ -138,7 +138,7 @@ test('responses.conversations.items list', function () {
         ->object->toBe('list');
 });
 
-test('responses.conversations.items retrieve', function () {
+test('responses.conversations.items retrieve', function (): void {
     $client = mockClient('GET', 'conversations/conv_123/items/msg_abc', [
         'include' => ['step_details'],
     ], Response::from(conversationItemResource(), metaHeaders()));
@@ -152,7 +152,7 @@ test('responses.conversations.items retrieve', function () {
         ->item->id->toBe('msg_abc');
 });
 
-test('responses.conversations.items delete', function () {
+test('responses.conversations.items delete', function (): void {
     $client = mockClient('DELETE', 'conversations/conv_123/items/msg_abc', [], Response::from(conversationResource(), metaHeaders()));
 
     $result = $client->responses()->conversations()->items()->delete('conv_123', 'msg_abc');

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Threads\Messages\ThreadMessageDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageDeleteResponse::from(threadMessageDeleteResource(), meta());
 
     expect($result)
@@ -13,21 +13,21 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageDeleteResponse::from(threadMessageDeleteResource(), meta());
 
     expect($result['id'])
         ->toBe('msg_KNsDDwE41BUAHhcPNpDkdHWZ');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageDeleteResponse::from(threadMessageDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(threadMessageDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadMessageDeleteResponse::fake();
 
     expect($response)
@@ -35,7 +35,7 @@ test('fake', function () {
         ->deleted->toBe(true);
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadMessageDeleteResponse::fake([
         'id' => 'msg_1234',
         'deleted' => false,

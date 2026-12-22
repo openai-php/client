@@ -14,7 +14,7 @@ use OpenAI\ValueObjects\Transporter\Headers;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockContentClient('POST', 'agents/sessions/sess_abc123/events', [
         'events' => [[
             'type' => 'agent.session.input.message',
@@ -38,7 +38,7 @@ test('create', function () {
     expect($result)->toBeNull();
 });
 
-test('stream', function () {
+test('stream', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(agentSessionStream()),
@@ -62,7 +62,7 @@ test('stream', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('stream passes its query parameters', function () {
+test('stream passes its query parameters', function (): void {
     $response = new Response(
         headers: ['Content-Type' => 'text/event-stream'],
         body: new Stream(agentSessionStream()),
@@ -75,7 +75,7 @@ test('stream passes its query parameters', function () {
     expect($result)->toBeInstanceOf(StreamResponse::class);
 });
 
-test('stream sends the agents=v1 beta header', function () {
+test('stream sends the agents=v1 beta header', function (): void {
     $transporter = Mockery::mock(TransporterContract::class);
 
     $transporter
@@ -92,7 +92,7 @@ test('stream sends the agents=v1 beta header', function () {
     (new Client($transporter))->agents()->sessions()->events()->stream('sess_abc123');
 });
 
-test('stream sends a boolean query parameter as true or false', function (bool $value, string $sent) {
+test('stream sends a boolean query parameter as true or false', function (bool $value, string $sent): void {
     $response = new Response(
         headers: ['Content-Type' => 'text/event-stream'],
         body: new Stream(agentSessionStream()),

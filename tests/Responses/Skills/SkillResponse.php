@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Skills\SkillResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = SkillResponse::from(skillResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->latestVersion->toBe('2');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = SkillResponse::from(skillResource(), meta());
 
     expect($result['default_version'])
         ->toBe('1');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = SkillResponse::from(skillResource(), meta());
 
     expect($result->toArray())
         ->toBe(skillResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = SkillResponse::fake();
 
     expect($response)

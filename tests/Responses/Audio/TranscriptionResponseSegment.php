@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Audio\TranscriptionResponseSegment;
 
-test('from', function () {
+test('from', function (): void {
     $result = TranscriptionResponseSegment::from(audioTranscriptionVerboseJson()['segments'][0]);
 
     expect($result)
@@ -25,7 +25,7 @@ test('from', function () {
         ->speaker->toBeNull();
 });
 
-test('from diarized', function () {
+test('from diarized', function (): void {
     $result = TranscriptionResponseSegment::from(audioTranscriptionDiarizedJson()['segments'][0]);
 
     expect($result)
@@ -46,14 +46,14 @@ test('from diarized', function () {
         ->transient->toBeNull();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = TranscriptionResponseSegment::from(audioTranscriptionVerboseJson()['segments'][0]);
 
     expect($result->toArray())
         ->toBe(audioTranscriptionVerboseJson()['segments'][0]);
 });
 
-test('transient parameter may not returned', function () {
+test('transient parameter may not returned', function (): void {
     $data = audioTranscriptionVerboseJson()['segments'][0];
     unset($data['transient']);
 

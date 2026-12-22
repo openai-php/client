@@ -3,7 +3,7 @@
 use OpenAI\Responses\VectorStores\FileBatches\VectorStoreFileBatchResponse;
 use OpenAI\Responses\VectorStores\VectorStoreResponseFileCounts;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreFileBatchResponse::from(vectorStoreFileBatchResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->fileCounts->toBeInstanceOf(VectorStoreResponseFileCounts::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreFileBatchResponse::from(vectorStoreFileBatchResource(), meta());
 
     expect($result['vector_store_id'])
         ->toBe('vs_abc123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreFileBatchResponse::from(vectorStoreFileBatchResource(), meta());
 
     expect($result->toArray())
         ->toBe(vectorStoreFileBatchResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VectorStoreFileBatchResponse::fake();
 
     expect($response)

@@ -3,7 +3,7 @@
 use OpenAI\Enums\Moderations\Category;
 use OpenAI\Responses\Moderations\CreateResponseCategory;
 
-test('from', function () {
+test('from', function (): void {
     $category = CreateResponseCategory::from([
         'category' => Category::Hate->value,
         'violated' => true,

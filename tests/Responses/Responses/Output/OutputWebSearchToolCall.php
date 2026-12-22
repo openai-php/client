@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\Output\OutputWebSearchToolCallImageResult;
 use OpenAI\Responses\Responses\Output\OutputWebSearchToolCallTextResult;
 use OpenAI\Responses\Responses\Output\WebSearch\OutputWebSearchAction;
 
-test('from with full action', function () {
+test('from with full action', function (): void {
     $response = OutputWebSearchToolCall::from(outputWebSearchToolCall());
 
     expect($response)
@@ -34,13 +34,13 @@ test('from with full action', function () {
         ->caption->toBe('A positive news story');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputWebSearchToolCall::from(outputWebSearchToolCall());
 
     expect($response['id'])->toBe('ws_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array with full action', function () {
+test('to array with full action', function (): void {
     $response = OutputWebSearchToolCall::from(outputWebSearchToolCall());
 
     expect($response->toArray())
@@ -48,7 +48,7 @@ test('to array with full action', function () {
         ->toBe(outputWebSearchToolCall());
 });
 
-test('from without action', function () {
+test('from without action', function (): void {
     $payload = outputWebSearchToolCall();
     unset($payload['action']);
 
@@ -67,7 +67,7 @@ test('from without action', function () {
         ->not->toHaveKey('action');
 });
 
-test('from without results', function () {
+test('from without results', function (): void {
     $payload = outputWebSearchToolCall();
     unset($payload['results']);
 
@@ -83,7 +83,7 @@ test('from without results', function () {
         ->not->toHaveKey('results');
 });
 
-test('from result without optional fields', function () {
+test('from result without optional fields', function (): void {
     $payload = outputWebSearchToolCall();
     unset($payload['results'][0]['thumbnail_url'], $payload['results'][0]['caption']);
 
@@ -99,7 +99,7 @@ test('from result without optional fields', function () {
         ->toBe($payload);
 });
 
-test('from with text search result', function () {
+test('from with text search result', function (): void {
     $payload = outputWebSearchToolCall();
     $payload['results'] = [
         [
@@ -124,7 +124,7 @@ test('from with text search result', function () {
         ->toBe($payload);
 });
 
-test('from with action but without query', function () {
+test('from with action but without query', function (): void {
     $payload = outputWebSearchToolCall();
     unset($payload['action']['query']);
 
@@ -146,7 +146,7 @@ test('from with action but without query', function () {
         ->not->toHaveKey('query');
 });
 
-test('from with action but without query & sources', function () {
+test('from with action but without query & sources', function (): void {
     $payload = outputWebSearchToolCall();
     unset($payload['action']['query']);
     unset($payload['action']['sources']);
@@ -170,7 +170,7 @@ test('from with action but without query & sources', function () {
         ->not->toHaveKey('sources');
 });
 
-test('from with source without url', function () {
+test('from with source without url', function (): void {
     $payload = outputWebSearchToolCall();
     $payload['action']['sources'] = [
         ['type' => 'url'],

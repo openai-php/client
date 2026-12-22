@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Input\CustomToolCallOutput;
 
-test('from', function () {
+test('from', function (): void {
     $response = CustomToolCallOutput::from(customToolCallOutputItem());
 
     expect($response)
@@ -14,13 +14,13 @@ test('from', function () {
         ->caller->callerId->toBe('call_prog_123');
 });
 
-it('is array accessible', function () {
+it('is array accessible', function (): void {
     $response = CustomToolCallOutput::from(customToolCallOutputItem());
 
     expect($response['output'])->toBe('custom-output');
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $response = CustomToolCallOutput::from(customToolCallOutputItem());
 
     expect($response->toArray())

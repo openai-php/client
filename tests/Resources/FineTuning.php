@@ -10,7 +10,7 @@ use OpenAI\Responses\FineTuning\RetrieveJobResponseHyperparameters;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create job', function () {
+test('create job', function (): void {
     $client = mockClient('POST', 'fine_tuning/jobs', [
         'training_file' => 'file-abc123',
         'validation_file' => null,
@@ -52,7 +52,7 @@ test('create job', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list jobs', function () {
+test('list jobs', function (): void {
     $client = mockClient('GET', 'fine_tuning/jobs', [], Response::from(fineTuningJobListResource(), metaHeaders()));
 
     $result = $client->fineTuning()->listJobs();
@@ -66,7 +66,7 @@ test('list jobs', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list jobs with params', function () {
+test('list jobs with params', function (): void {
     $client = mockClient('GET', 'fine_tuning/jobs', ['limit' => 3], Response::from(fineTuningJobListResource(), metaHeaders()));
 
     $result = $client->fineTuning()->listJobs(['limit' => 3]);
@@ -77,7 +77,7 @@ test('list jobs with params', function () {
         ->data->each->toBeInstanceOf(RetrieveJobResponse::class);
 });
 
-test('retrieve job', function () {
+test('retrieve job', function (): void {
     $client = mockClient('GET', 'fine_tuning/jobs/ftjob-AF1WoRqd3aJAHsqc9NY7iL8F', [], Response::from(fineTuningJobRetrieveResource(), metaHeaders()));
 
     $result = $client->fineTuning()->retrieveJob('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F');
@@ -107,7 +107,7 @@ test('retrieve job', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('cancel job', function () {
+test('cancel job', function (): void {
     $client = mockClient('POST', 'fine_tuning/jobs/ftjob-AF1WoRqd3aJAHsqc9NY7iL8F/cancel', [], Response::from([...fineTuningJobRetrieveResource(), 'status' => 'cancelled'], metaHeaders()));
 
     $result = $client->fineTuning()->cancelJob('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F');
@@ -133,7 +133,7 @@ test('cancel job', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list job events', function () {
+test('list job events', function (): void {
     $client = mockClient('GET', 'fine_tuning/jobs/ftjob-AF1WoRqd3aJAHsqc9NY7iL8F/events', [], Response::from(fineTuningJobListEventsResource(), metaHeaders()));
 
     $result = $client->fineTuning()->listJobEvents('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F');
@@ -173,7 +173,7 @@ test('list job events', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list job events with params', function () {
+test('list job events with params', function (): void {
     $client = mockClient('GET', 'fine_tuning/jobs/ftjob-AF1WoRqd3aJAHsqc9NY7iL8F/events', ['limit' => 3], Response::from(fineTuningJobListEventsResource(), metaHeaders()));
 
     $result = $client->fineTuning()->listJobEvents('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F', ['limit' => 3]);

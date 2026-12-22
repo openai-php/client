@@ -5,7 +5,7 @@ use GuzzleHttp\Psr7\Stream;
 use OpenAI\Responses\Audio\SpeechStreamResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from response', function () {
+test('from response', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(speechStream()),
@@ -19,7 +19,7 @@ test('from response', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = SpeechStreamResponse::fake();
 
     foreach ($response as $chunk) {
@@ -27,7 +27,7 @@ test('fake', function () {
     }
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = SpeechStreamResponse::fake('fake audio');
 
     foreach ($response as $chunk) {

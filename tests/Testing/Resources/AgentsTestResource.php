@@ -6,7 +6,7 @@ use OpenAI\Responses\Agents\AgentListResponse;
 use OpenAI\Responses\Agents\AgentResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an agents create request', function () {
+it('records an agents create request', function (): void {
     $fake = new ClientFake([
         AgentResponse::fake(),
     ]);
@@ -21,7 +21,7 @@ it('records an agents create request', function () {
     });
 });
 
-it('records an agents list request', function () {
+it('records an agents list request', function (): void {
     $fake = new ClientFake([
         AgentListResponse::fake(),
     ]);
@@ -36,7 +36,7 @@ it('records an agents list request', function () {
     });
 });
 
-it('records an agents retrieve request', function () {
+it('records an agents retrieve request', function (): void {
     $fake = new ClientFake([
         AgentResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records an agents retrieve request', function () {
     });
 });
 
-it('records an agents update request', function () {
+it('records an agents update request', function (): void {
     $fake = new ClientFake([
         AgentResponse::fake(),
     ]);
@@ -65,7 +65,7 @@ it('records an agents update request', function () {
     });
 });
 
-it('records an agents delete request', function () {
+it('records an agents delete request', function (): void {
     $fake = new ClientFake([
         AgentDeleteResponse::fake(),
     ]);

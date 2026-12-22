@@ -3,7 +3,7 @@
 use OpenAI\Responses\Responses\Output\CodeInterpreter\CodeImageOutput;
 use OpenAI\Responses\Responses\Output\OutputCodeInterpreterToolCall;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputCodeInterpreterToolCall::from(outputCodeInterpreterToolCall());
 
     expect($response)
@@ -17,13 +17,13 @@ test('from', function () {
         ->outputs->toHaveCount(2);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputCodeInterpreterToolCall::from(outputCodeInterpreterToolCall());
 
     expect($response['id'])->toBe('ci_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputCodeInterpreterToolCall::from(outputCodeInterpreterToolCall());
 
     expect($response->toArray())
@@ -31,7 +31,7 @@ test('to array', function () {
         ->toBe(outputCodeInterpreterToolCall());
 });
 
-test('from with image output', function () {
+test('from with image output', function (): void {
     $payload = outputCodeInterpreterToolCall();
     $payload['outputs'] = [
         [
@@ -50,7 +50,7 @@ test('from with image output', function () {
     expect($response->toArray())->toBe($payload);
 });
 
-test('from with null code', function () {
+test('from with null code', function (): void {
     $payload = outputCodeInterpreterToolCall();
     $payload['code'] = null;
 

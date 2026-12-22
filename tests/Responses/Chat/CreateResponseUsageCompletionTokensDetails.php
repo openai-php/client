@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Chat\CreateResponseUsageCompletionTokensDetails;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseUsageCompletionTokensDetails::from(chatCompletion()['usage']['completion_tokens_details']);
 
     expect($result)
@@ -12,7 +12,7 @@ test('from', function () {
         ->rejectedPredictionTokens->toBe(0);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseUsageCompletionTokensDetails::from(chatCompletion()['usage']['completion_tokens_details']);
 
     expect($result->toArray())

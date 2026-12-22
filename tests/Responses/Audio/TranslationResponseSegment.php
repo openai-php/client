@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Audio\TranslationResponseSegment;
 
-test('from', function () {
+test('from', function (): void {
     $result = TranslationResponseSegment::from(audioTranslationVerboseJson()['segments'][0]);
 
     expect($result)
@@ -22,14 +22,14 @@ test('from', function () {
         ->transient->toBeFalse();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = TranslationResponseSegment::from(audioTranslationVerboseJson()['segments'][0]);
 
     expect($result->toArray())
         ->toBe(audioTranslationVerboseJson()['segments'][0]);
 });
 
-test('transient parameter may not returned', function () {
+test('transient parameter may not returned', function (): void {
     $data = audioTranslationVerboseJson()['segments'][0];
     unset($data['transient']);
 

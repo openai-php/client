@@ -4,7 +4,7 @@ use OpenAI\Responses\Responses\Output\OutputMessageContentOutputText;
 use OpenAI\Responses\Responses\Output\OutputMessageContentOutputTextLogprob;
 use OpenAI\Responses\Responses\Output\OutputMessageContentOutputTextTopLogprob;
 
-test('preserves output text logprobs', function (array $logprobs) {
+test('preserves output text logprobs', function (array $logprobs): void {
     $attributes = [
         'annotations' => [],
         'text' => 'Hello',
@@ -44,7 +44,7 @@ test('preserves output text logprobs', function (array $logprobs) {
     'empty' => [[]],
 ]);
 
-test('omits logprobs when absent from output text', function () {
+test('omits logprobs when absent from output text', function (): void {
     $attributes = ['annotations' => [], 'text' => 'Hello', 'type' => 'output_text'];
     $response = OutputMessageContentOutputText::from($attributes);
 

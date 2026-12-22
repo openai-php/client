@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponseFileSearchToolCall;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadRunStepResponseFileSearchToolCall::from(threadRunStepWithCodeInterpreterOutputResource()['step_details']['tool_calls'][2]);
     expect($result)
         ->id->toBe('call_mNs14X7kZF2WDzlPhpQ163Co')
@@ -10,14 +10,14 @@ test('from', function () {
         ->file_search->toBe([]);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadRunStepResponseFileSearchToolCall::from(threadRunStepWithCodeInterpreterOutputResource()['step_details']['tool_calls'][2]);
 
     expect($result['id'])
         ->toBe('call_mNs14X7kZF2WDzlPhpQ163Co');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadRunStepResponseFileSearchToolCall::from(threadRunStepWithCodeInterpreterOutputResource()['step_details']['tool_calls'][2]);
 
     expect($result->toArray())

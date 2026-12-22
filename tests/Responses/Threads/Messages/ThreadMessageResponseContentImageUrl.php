@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentImageUrl;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseContentImageUrl::from(threadMessageResource()['content'][2]['image_url']);
 
     expect($result)
@@ -10,7 +10,7 @@ test('from', function () {
         ->detail->toBe('high');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseContentImageUrl::from(threadMessageResource()['content'][2]['image_url']);
 
     expect($result['url'])
@@ -19,7 +19,7 @@ test('as array accessible', function () {
         ->toBe('high');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseContentImageUrl::from(threadMessageResource()['content'][2]['image_url']);
 
     expect($result->toArray())

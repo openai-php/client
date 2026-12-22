@@ -16,7 +16,7 @@ use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
-test('from', function () {
+test('from', function (): void {
     $result = ListInputItems::from(listInputItemsResource(), meta());
 
     expect($result)
@@ -40,13 +40,13 @@ test('from', function () {
         ->{18}->toBeInstanceOf(ApplyPatchToolCallOutput::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ListInputItems::from(listInputItemsResource(), meta());
 
     expect($result['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ListInputItems::from(listInputItemsResource(), meta());
 
     expect($result->toArray())
@@ -54,7 +54,7 @@ test('to array', function () {
         ->toBe(listInputItemsResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ListInputItems::fake();
 
     expect($response)
@@ -63,7 +63,7 @@ test('fake', function () {
         ->hasMore->toBeFalse();
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ListInputItems::fake([
         'object' => 'custom_list',
         'first_id' => 'msg_1234',
@@ -76,7 +76,7 @@ test('fake with override', function () {
         ->hasMore->toBeTrue();
 });
 
-test('lists and serializes stored shell calls and outputs', function () {
+test('lists and serializes stored shell calls and outputs', function (): void {
     $attributes = listInputItemsResource();
     $attributes['data'] = [
         OutputShellCallFixture::ATTRIBUTES,
@@ -90,7 +90,7 @@ test('lists and serializes stored shell calls and outputs', function () {
     expect($response->toArray()['data'])->toEqual($attributes['data']);
 });
 
-test('lists compaction and tool search items', function () {
+test('lists compaction and tool search items', function (): void {
     $attributes = listInputItemsResource();
     $attributes['data'] = [outputToolSearchCall(), outputToolSearchOutput(), outputCompaction()];
 

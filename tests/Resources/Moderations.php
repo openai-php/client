@@ -15,7 +15,7 @@ dataset('create omni inputs', [
     'basic_text' => 'I want to kill them.',
 ]);
 
-test('create legacy', closure: function () {
+test('create legacy', closure: function (): void {
     $client = mockClient('POST', 'moderations', [
         'model' => 'text-moderation-latest',
         'input' => 'I want to kill them.',
@@ -52,7 +52,7 @@ test('create legacy', closure: function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create omni', closure: function ($input) {
+test('create omni', closure: function ($input): void {
     $client = mockClient('POST', 'moderations', [
         'model' => 'omni-moderation-latest',
         'input' => $input,
@@ -93,7 +93,7 @@ test('create omni', closure: function ($input) {
         ->toBeInstanceOf(MetaInformation::class);
 })->with('create omni inputs');
 
-test('create omni with image and text', closure: function () {
+test('create omni with image and text', closure: function (): void {
     $client = mockClient('POST', 'moderations', [
         'model' => 'omni-moderation-latest',
         'input' => [

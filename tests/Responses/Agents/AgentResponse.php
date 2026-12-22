@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Objects\MultiAgent;
 use OpenAI\Responses\Agents\Objects\Reasoning;
 use OpenAI\Responses\Agents\Objects\Text;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentResponse::from(agentResource(), meta());
 
     expect($result)
@@ -28,7 +28,7 @@ test('from', function () {
     expect($result->tools[2]['type'])->toBe('web_search');
 });
 
-test('from with nullable fields', function () {
+test('from with nullable fields', function (): void {
     $result = AgentResponse::from(agentListResource()['data'][1], meta());
 
     expect($result)
@@ -42,21 +42,21 @@ test('from with nullable fields', function () {
     expect($result->text->format)->toBe(['type' => 'json_schema', 'schema' => ['type' => 'object']]);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentResponse::from(agentResource(), meta());
 
     expect($result['name'])
         ->toBe('Support Agent');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentResponse::from(agentResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentResponse::fake();
 
     expect($response)
@@ -64,7 +64,7 @@ test('fake', function () {
         ->object->toBe('agent');
 });
 
-test('from reads the compaction and experimental settings', function () {
+test('from reads the compaction and experimental settings', function (): void {
     $result = AgentResponse::from(agentResource(), meta());
 
     expect($result)
@@ -72,7 +72,7 @@ test('from reads the compaction and experimental settings', function () {
         ->experimental->toBe(['time_awareness' => false]);
 });
 
-test('from and to array without the compaction and experimental settings', function () {
+test('from and to array without the compaction and experimental settings', function (): void {
     $attributes = agentResource();
     unset($attributes['compaction'], $attributes['experimental']);
 

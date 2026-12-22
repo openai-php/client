@@ -4,7 +4,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Moderations\CreateResponse;
 use OpenAI\Responses\Moderations\CreateResponseResult;
 
-test('from', function () {
+test('from', function (): void {
     $moderation = CreateResponse::from(moderationResource(), meta());
 
     expect($moderation)
@@ -16,13 +16,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $moderation = CreateResponse::from(moderationResource(), meta());
 
     expect($moderation['id'])->toBe('modr-5MWoLO');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $moderation = CreateResponse::from(moderationResource(), meta());
 
     expect($moderation->toArray())
@@ -30,7 +30,7 @@ test('to array', function () {
         ->toBe(moderationResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
@@ -39,7 +39,7 @@ test('fake', function () {
         ->violated->toBeFalse();
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'id' => 'modr-1234',
         'results' => [

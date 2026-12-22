@@ -9,7 +9,7 @@ use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentImageFileObjec
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextObject;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/messages', [], Response::from(threadMessageListResource(), metaHeaders()));
 
     $result = $client->threads()->messages()->list('thread_agvtHUGezjTCt4SKgQg0NJ2Y');
@@ -27,7 +27,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/messages', [
         'role' => 'user',
         'content' => 'How does AI work? Explain it in simple terms.',
@@ -72,7 +72,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('modify', function () {
+test('modify', function (): void {
     $client = mockClient('POST', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/messages/msg_KNsDDwE41BUAHhcPNpDkdHWZ', [
         'metadata' => [
             'name' => 'My new message name',
@@ -107,7 +107,7 @@ test('modify', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/messages/msg_KNsDDwE41BUAHhcPNpDkdHWZ', [], Response::from(threadMessageResource(), metaHeaders()));
 
     $result = $client->threads()->messages()->retrieve('thread_agvtHUGezjTCt4SKgQg0NJ2Y', 'msg_KNsDDwE41BUAHhcPNpDkdHWZ');
@@ -134,7 +134,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/messages/msg_KNsDDwE41BUAHhcPNpDkdHWZ', [], Response::from(threadMessageDeleteResource(), metaHeaders()));
 
     $result = $client->threads()->messages()->delete('thread_agvtHUGezjTCt4SKgQg0NJ2Y', 'msg_KNsDDwE41BUAHhcPNpDkdHWZ');

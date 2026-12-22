@@ -6,7 +6,7 @@ use OpenAI\Responses\Models\ListResponse;
 use OpenAI\Responses\Models\RetrieveResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a model retrieve request', function () {
+it('records a model retrieve request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -19,7 +19,7 @@ it('records a model retrieve request', function () {
     });
 });
 
-it('records a model delete request', function () {
+it('records a model delete request', function (): void {
     $fake = new ClientFake([
         DeleteResponse::fake(),
     ]);
@@ -32,7 +32,7 @@ it('records a model delete request', function () {
     });
 });
 
-it('records a model list request', function () {
+it('records a model list request', function (): void {
     $fake = new ClientFake([
         ListResponse::fake(),
     ]);

@@ -4,7 +4,7 @@ use OpenAI\Resources\Edits;
 use OpenAI\Responses\Edits\CreateResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a edits create request', function () {
+it('records a edits create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

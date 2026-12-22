@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Sessions\AgentSessionDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentSessionDeleteResponse::from(agentSessionDeleteResource(), meta());
 
     expect($result)
@@ -11,21 +11,21 @@ test('from', function () {
         ->deleted->toBeTrue();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentSessionDeleteResponse::from(agentSessionDeleteResource(), meta());
 
     expect($result['deleted'])
         ->toBeTrue();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentSessionDeleteResponse::from(agentSessionDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentSessionDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentSessionDeleteResponse::fake();
 
     expect($response)

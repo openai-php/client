@@ -9,7 +9,7 @@ use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
 
-test('from', function () {
+test('from', function (): void {
     $response = ConversationItemList::from(conversationItemListResource(), meta());
 
     expect($response)
@@ -25,21 +25,21 @@ test('from', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ConversationItemList::from(conversationItemListResource(), meta());
 
     expect($response['object'])
         ->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ConversationItemList::from(conversationItemListResource(), meta());
 
     expect($response->toArray())
         ->toBe(conversationItemListResource());
 });
 
-test('from program items', function () {
+test('from program items', function (): void {
     $attributes = conversationItemListResource();
     $attributes['data'] = [outputProgram(), outputProgramOutput()];
 
@@ -52,7 +52,7 @@ test('from program items', function () {
     expect($response->toArray())->toBe($attributes);
 });
 
-test('from compaction and tool search items', function () {
+test('from compaction and tool search items', function (): void {
     $attributes = conversationItemListResource();
     $attributes['data'] = [outputToolSearchCall(), outputToolSearchOutput(), outputCompaction()];
 

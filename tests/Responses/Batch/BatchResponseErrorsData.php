@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Batches\BatchResponseErrorsData;
 
-test('from', function () {
+test('from', function (): void {
     $response = BatchResponseErrorsData::from(batchResourceWithErrors()['errors']['data'][0]);
 
     expect($response)
@@ -13,13 +13,13 @@ test('from', function () {
         ->line->toBe(99);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = BatchResponseErrorsData::from(batchResourceWithErrors()['errors']['data'][0]);
 
     expect($response['code'])->toBe('123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = BatchResponseErrorsData::from(batchResourceWithErrors()['errors']['data'][0]);
 
     expect($response->toArray())

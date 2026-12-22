@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\FineTunes\RetrieveResponseHyperparams;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveResponseHyperparams::from(fineTuneResource()['hyperparams']);
 
     expect($result)
@@ -13,14 +13,14 @@ test('from', function () {
         ->promptLossWeight->toBe(0.1);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveResponseHyperparams::from(fineTuneResource()['hyperparams']);
 
     expect($result->toArray())
         ->toBe(fineTuneResource()['hyperparams']);
 });
 
-test('from with null values', function () {
+test('from with null values', function (): void {
     $data = [
         ...fineTuneResource()['hyperparams'],
         'batch_size' => null,

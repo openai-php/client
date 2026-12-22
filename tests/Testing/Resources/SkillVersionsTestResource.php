@@ -6,7 +6,7 @@ use OpenAI\Responses\Skills\Versions\SkillVersionListResponse;
 use OpenAI\Responses\Skills\Versions\SkillVersionResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a skill versions create request', function () {
+it('records a skill versions create request', function (): void {
     $fake = new ClientFake([
         SkillVersionResponse::fake(),
     ]);
@@ -22,7 +22,7 @@ it('records a skill versions create request', function () {
     });
 });
 
-it('records a skill versions list request', function () {
+it('records a skill versions list request', function (): void {
     $fake = new ClientFake([
         SkillVersionListResponse::fake(),
     ]);
@@ -35,7 +35,7 @@ it('records a skill versions list request', function () {
     });
 });
 
-it('records a skill versions retrieve request', function () {
+it('records a skill versions retrieve request', function (): void {
     $fake = new ClientFake([
         SkillVersionResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records a skill versions retrieve request', function () {
     });
 });
 
-it('records a skill versions content request', function () {
+it('records a skill versions content request', function (): void {
     $fake = new ClientFake([
         'zip-bundle',
     ]);
@@ -63,7 +63,7 @@ it('records a skill versions content request', function () {
     });
 });
 
-it('records a skill versions delete request', function () {
+it('records a skill versions delete request', function (): void {
     $fake = new ClientFake([
         SkillVersionDeleteResponse::fake(),
     ]);

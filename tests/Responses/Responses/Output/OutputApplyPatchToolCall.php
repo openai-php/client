@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperat
 use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperationUpdateFile;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputApplyPatchToolCall::from(outputApplyPatchToolCall());
 
     expect($response)
@@ -21,7 +21,7 @@ test('from', function () {
         ->createdBy->toBe('user_123');
 });
 
-test('parses every operation type', function (array $operation, string $expectedClass) {
+test('parses every operation type', function (array $operation, string $expectedClass): void {
     $attributes = outputApplyPatchToolCall();
     $attributes['operation'] = $operation;
 
@@ -57,13 +57,13 @@ test('parses every operation type', function (array $operation, string $expected
     ],
 ]);
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputApplyPatchToolCall::from(outputApplyPatchToolCall());
 
     expect($response['type'])->toBe('apply_patch_call');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputApplyPatchToolCall::from(outputApplyPatchToolCall());
 
     expect($response->toArray())

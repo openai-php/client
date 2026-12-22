@@ -2,21 +2,21 @@
 
 use OpenAI\Responses\Threads\Runs\ThreadRunResponseTruncationStrategy;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadRunResponseTruncationStrategy::from(threadRunResource()['truncation_strategy']);
     expect($result)
         ->type->toBe('auto')
         ->lastMessages->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadRunResponseTruncationStrategy::from(threadRunResource()['truncation_strategy']);
 
     expect($result['type'])
         ->toBe('auto');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadRunResponseTruncationStrategy::from(threadRunResource()['truncation_strategy']);
 
     expect($result->toArray())

@@ -4,7 +4,7 @@ use OpenAI\Responses\Chat\CreateResponseUsage;
 use OpenAI\Responses\Chat\CreateResponseUsageCompletionTokensDetails;
 use OpenAI\Responses\Chat\CreateResponseUsagePromptTokensDetails;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseUsage::from(chatCompletion()['usage']);
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ->completionTokensDetails->toBeInstanceOf(CreateResponseUsageCompletionTokensDetails::class);
 });
 
-test('from (OpenRouter)', function () {
+test('from (OpenRouter)', function (): void {
     $result = CreateResponseUsage::from(chatCompletionOpenRouter()['usage']);
 
     expect($result)
@@ -26,7 +26,7 @@ test('from (OpenRouter)', function () {
         ->completionTokensDetails->toBeNull();
 });
 
-test('from (LiteLLM)', function () {
+test('from (LiteLLM)', function (): void {
     $result = CreateResponseUsage::from(chatCompletionLiteLlmImage()['usage']);
 
     expect($result)
@@ -37,7 +37,7 @@ test('from (LiteLLM)', function () {
         ->completionTokensDetails->toBeNull();
 });
 
-test('from (OpenRouter OpenAI)', function () {
+test('from (OpenRouter OpenAI)', function (): void {
     $result = CreateResponseUsage::from(chatCompletionOpenRouterOpenAI()['usage']);
 
     expect($result)
@@ -48,7 +48,7 @@ test('from (OpenRouter OpenAI)', function () {
         ->completionTokensDetails->toBeInstanceOf(CreateResponseUsageCompletionTokensDetails::class);
 });
 
-test('from (OpenRouter Google)', function () {
+test('from (OpenRouter Google)', function (): void {
     $result = CreateResponseUsage::from(chatCompletionOpenRouterGoogle()['usage']);
 
     expect($result)
@@ -59,7 +59,7 @@ test('from (OpenRouter Google)', function () {
         ->completionTokensDetails->toBeNull();
 });
 
-test('from (OpenRouter xAI)', function () {
+test('from (OpenRouter xAI)', function (): void {
     $result = CreateResponseUsage::from(chatCompletionOpenRouterXAI()['usage']);
 
     expect($result)
@@ -70,7 +70,7 @@ test('from (OpenRouter xAI)', function () {
         ->completionTokensDetails->toBeInstanceOf(CreateResponseUsageCompletionTokensDetails::class);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseUsage::from(chatCompletion()['usage']);
 
     expect($result->toArray())

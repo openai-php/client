@@ -9,7 +9,7 @@ use OpenAI\Responses\Chat\ListMessagesResponse;
 use OpenAI\Responses\Chat\ListResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a chat create request', function () {
+it('records a chat create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -29,7 +29,7 @@ it('records a chat create request', function () {
     });
 });
 
-it('records a streamed create create request', function () {
+it('records a streamed create create request', function (): void {
     $fake = new ClientFake([
         CreateStreamedResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records a streamed create create request', function () {
     });
 });
 
-it('records a chat list request', function () {
+it('records a chat list request', function (): void {
     $fake = new ClientFake([
         ListResponse::fake(),
     ]);
@@ -64,7 +64,7 @@ it('records a chat list request', function () {
     });
 });
 
-it('records a chat retrieve request', function () {
+it('records a chat retrieve request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -77,7 +77,7 @@ it('records a chat retrieve request', function () {
     });
 });
 
-it('records a chat update request', function () {
+it('records a chat update request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -93,7 +93,7 @@ it('records a chat update request', function () {
     });
 });
 
-it('records a chat delete request', function () {
+it('records a chat delete request', function (): void {
     $fake = new ClientFake([
         DeleteResponse::fake(),
     ]);
@@ -106,7 +106,7 @@ it('records a chat delete request', function () {
     });
 });
 
-it('records a chat messages list request', function () {
+it('records a chat messages list request', function (): void {
     $fake = new ClientFake([
         ListMessagesResponse::fake(),
     ]);

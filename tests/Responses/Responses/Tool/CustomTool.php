@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\CustomTool;
 
-test('from', function () {
+test('from', function (): void {
     $attributes = toolCustom();
     $attributes['allowed_callers'] = ['programmatic'];
     $response = CustomTool::from($attributes);
@@ -12,7 +12,7 @@ test('from', function () {
         ->allowedCallers->toBe(['programmatic']);
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $attributes = toolCustom();
     $attributes['allowed_callers'] = ['programmatic'];
     $response = CustomTool::from($attributes);

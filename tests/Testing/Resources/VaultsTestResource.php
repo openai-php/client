@@ -6,7 +6,7 @@ use OpenAI\Responses\Vaults\VaultListResponse;
 use OpenAI\Responses\Vaults\VaultResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a vaults create request', function () {
+it('records a vaults create request', function (): void {
     $fake = new ClientFake([
         VaultResponse::fake(),
     ]);
@@ -21,7 +21,7 @@ it('records a vaults create request', function () {
     });
 });
 
-it('records a vaults list request', function () {
+it('records a vaults list request', function (): void {
     $fake = new ClientFake([
         VaultListResponse::fake(),
     ]);
@@ -36,7 +36,7 @@ it('records a vaults list request', function () {
     });
 });
 
-it('records a vaults retrieve request', function () {
+it('records a vaults retrieve request', function (): void {
     $fake = new ClientFake([
         VaultResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records a vaults retrieve request', function () {
     });
 });
 
-it('records a vaults update request', function () {
+it('records a vaults update request', function (): void {
     $fake = new ClientFake([
         VaultResponse::fake(),
     ]);
@@ -65,7 +65,7 @@ it('records a vaults update request', function () {
     });
 });
 
-it('records a vaults delete request', function () {
+it('records a vaults delete request', function (): void {
     $fake = new ClientFake([
         VaultDeleteResponse::fake(),
     ]);

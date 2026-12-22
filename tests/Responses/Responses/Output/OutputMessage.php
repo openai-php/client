@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputMessage;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputMessage::from(outputBasicMessage());
 
     expect($response)
@@ -15,7 +15,7 @@ test('from', function () {
         ->content->toBeArray();
 });
 
-test('from with phase', function () {
+test('from with phase', function (): void {
     $response = OutputMessage::from(outputBasicMessageWithPhase());
 
     expect($response)
@@ -23,7 +23,7 @@ test('from with phase', function () {
         ->phase->toBe('final_answer');
 });
 
-test('from without phase key', function () {
+test('from without phase key', function (): void {
     $data = outputBasicMessage();
     unset($data['phase']);
 
@@ -34,13 +34,13 @@ test('from without phase key', function () {
         ->phase->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputMessage::from(outputBasicMessage());
 
     expect($response['id'])->toBe('msg_67ccf190ca3881909d433c50b1f6357e087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputMessage::from(outputBasicMessage());
 
     expect($response->toArray())
@@ -48,7 +48,7 @@ test('to array', function () {
         ->toBe(outputBasicMessage());
 });
 
-test('to array with phase', function () {
+test('to array with phase', function (): void {
     $response = OutputMessage::from(outputBasicMessageWithPhase());
 
     expect($response->toArray())

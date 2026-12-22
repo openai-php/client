@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Edits\CreateResponseChoice;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseChoice::from(edit()['choices'][0]);
 
     expect($result)
@@ -10,7 +10,7 @@ test('from', function () {
         ->index->toBe(0);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseChoice::from(edit()['choices'][0]);
 
     expect($result->toArray())

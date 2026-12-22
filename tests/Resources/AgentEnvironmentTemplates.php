@@ -9,7 +9,7 @@ use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateRespo
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'agents/environments/templates', [
         'name' => 'Python data tools',
         'packages' => ['python' => ['requests']],
@@ -41,7 +41,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'agents/environments/templates', [
         'limit' => 10,
     ], Response::from(agentEnvironmentTemplateListResource(), metaHeaders()));
@@ -63,7 +63,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'agents/environments/templates/envtmpl_abc123', [], Response::from(agentEnvironmentTemplateResource(), metaHeaders()));
 
     $result = $client->agents()->environments()->templates()->retrieve('envtmpl_abc123');
@@ -77,7 +77,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('update', function () {
+test('update', function (): void {
     $client = mockClient('POST', 'agents/environments/templates/envtmpl_abc123', [
         'desktop' => ['enabled' => true],
     ], Response::from(agentEnvironmentTemplateResource(), metaHeaders()));
@@ -94,7 +94,7 @@ test('update', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'agents/environments/templates/envtmpl_abc123', [], Response::from(agentEnvironmentTemplateDeleteResource(), metaHeaders()));
 
     $result = $client->agents()->environments()->templates()->delete('envtmpl_abc123');

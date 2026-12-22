@@ -10,7 +10,7 @@ use OpenAI\Responses\Uploads\Parts\UploadPartResponse;
 use OpenAI\Responses\Uploads\UploadResponse;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $parameters = [
         'filename' => 'requests.jsonl',
         'purpose' => 'batch',
@@ -28,7 +28,7 @@ test('create', function () {
         ->and($result->meta())->toBeInstanceOf(MetaInformation::class);
 });
 
-test('complete', function () {
+test('complete', function (): void {
     $parameters = ['part_ids' => ['part_1', 'part_2'], 'md5' => '5eb63bbbe01eeed093cb22bb8f5acdc3'];
     $client = mockClient('POST', 'uploads/upload_abc123/complete', $parameters, Response::from(completedUploadResource(), metaHeaders()));
 
@@ -40,7 +40,7 @@ test('complete', function () {
         ->and($result->file?->id)->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('cancel', function () {
+test('cancel', function (): void {
     $client = mockClient('POST', 'uploads/upload_abc123/cancel', [], Response::from([...uploadResource(), 'status' => 'cancelled'], metaHeaders()));
 
     expect($client->uploads()->cancel('upload_abc123'))
@@ -48,7 +48,7 @@ test('cancel', function () {
         ->status->toBe('cancelled');
 });
 
-test('uploads a file in parts', function () {
+test('uploads a file in parts', function (): void {
     $history = [];
     $json = fn (array $body): HttpResponse => new HttpResponse(200, ['Content-Type' => 'application/json'], json_encode($body, JSON_THROW_ON_ERROR));
     $handler = HandlerStack::create(new MockHandler([

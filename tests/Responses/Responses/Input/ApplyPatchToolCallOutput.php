@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Input\ApplyPatchToolCallOutput;
 
-test('from', function () {
+test('from', function (): void {
     $response = ApplyPatchToolCallOutput::from(applyPatchToolCallOutputItem());
 
     expect($response)
@@ -19,7 +19,7 @@ test('from', function () {
         ->output->toBe('Could not apply patch: invalid context.');
 });
 
-test('from without optional output metadata', function () {
+test('from without optional output metadata', function (): void {
     $response = ApplyPatchToolCallOutput::from([
         'id' => 'apco_123',
         'call_id' => 'call_123',
@@ -33,13 +33,13 @@ test('from without optional output metadata', function () {
         ->output->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ApplyPatchToolCallOutput::from(applyPatchToolCallOutputItem());
 
     expect($response['status'])->toBe('failed');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ApplyPatchToolCallOutput::from(applyPatchToolCallOutputItem());
 
     expect($response->toArray())

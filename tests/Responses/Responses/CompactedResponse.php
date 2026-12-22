@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\CompactedResponse;
 use OpenAI\Responses\Responses\Input\InputMessage;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
 
-test('from', function () {
+test('from', function (): void {
     $result = CompactedResponse::from(compactedResponseResource(), meta());
 
     expect($result)
@@ -19,21 +19,21 @@ test('from', function () {
         ->and($result->output[1])->toBeInstanceOf(OutputCompaction::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = CompactedResponse::from(compactedResponseResource(), meta());
 
     expect($result['object'])
         ->toBe('response.compaction');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CompactedResponse::from(compactedResponseResource(), meta());
 
     expect($result->toArray())
         ->toBe(compactedResponseResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CompactedResponse::fake();
 
     expect($response)
@@ -41,7 +41,7 @@ test('fake', function () {
         ->and($response->output[1])->toBeInstanceOf(OutputCompaction::class);
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CompactedResponse::fake([
         'id' => 'resp_1234',
     ]);

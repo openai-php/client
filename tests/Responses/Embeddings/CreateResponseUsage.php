@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Embeddings\CreateResponseUsage;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseUsage::from(embeddingList()['usage']);
 
     expect($result)
@@ -10,7 +10,7 @@ test('from', function () {
         ->totalTokens->toBe(8);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseUsage::from(embeddingList()['usage']);
 
     expect($result->toArray())

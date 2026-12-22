@@ -5,7 +5,7 @@ use OpenAI\Responses\Chat\CreateResponseChoiceAudio;
 use OpenAI\Responses\Chat\CreateResponseChoiceLogprobs;
 use OpenAI\Responses\Chat\CreateResponseMessage;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseChoice::from(chatCompletion()['choices'][0]);
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ->finishReason->toBeIn(['stop', null]);
 });
 
-test('from without logprobs', function () {
+test('from without logprobs', function (): void {
     $result = CreateResponseChoice::from(chatCompletionWithoutLogprobs()['choices'][0]);
 
     expect($result)
@@ -25,7 +25,7 @@ test('from without logprobs', function () {
         ->finishReason->toBeIn(['stop', null]);
 });
 
-test('from with logprobs', function () {
+test('from with logprobs', function (): void {
     $result = CreateResponseChoice::from(chatCompletionWithLogprobs()['choices'][0]);
 
     expect($result)
@@ -35,7 +35,7 @@ test('from with logprobs', function () {
         ->finishReason->toBeIn(['stop', null]);
 });
 
-test('from vision response', function () {
+test('from vision response', function (): void {
     $result = CreateResponseChoice::from(chatCompletionFromVision()['choices'][0]);
 
     expect($result)
@@ -45,7 +45,7 @@ test('from vision response', function () {
         ->finishReason->toBeNull();
 });
 
-test('from audio modality response', function () {
+test('from audio modality response', function (): void {
     $result = CreateResponseChoice::from(chatCompleteAudioModality()['choices'][0]);
 
     expect($result)
@@ -58,7 +58,7 @@ test('from audio modality response', function () {
         ->transcript->toBe('This is a sample transcript of the audio.');
 });
 
-test('from OpenRouter OpenAI response', function () {
+test('from OpenRouter OpenAI response', function (): void {
     $result = CreateResponseChoice::from(chatCompletionOpenRouterOpenAI()['choices'][0]);
 
     expect($result)
@@ -68,7 +68,7 @@ test('from OpenRouter OpenAI response', function () {
         ->finishReason->toBe('stop');
 });
 
-test('from OpenRouter Google response', function () {
+test('from OpenRouter Google response', function (): void {
     $result = CreateResponseChoice::from(chatCompletionOpenRouterGoogle()['choices'][0]);
 
     expect($result)
@@ -78,7 +78,7 @@ test('from OpenRouter Google response', function () {
         ->finishReason->toBe('stop');
 });
 
-test('from OpenRouter xAI response', function () {
+test('from OpenRouter xAI response', function (): void {
     $result = CreateResponseChoice::from(chatCompletionOpenRouterXAI()['choices'][0]);
 
     expect($result)
@@ -88,14 +88,14 @@ test('from OpenRouter xAI response', function () {
         ->finishReason->toBe('stop');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseChoice::from(chatCompletion()['choices'][0]);
 
     expect($result->toArray())
         ->toBe(chatCompletion()['choices'][0]);
 });
 
-test('to array with logprobs', function () {
+test('to array with logprobs', function (): void {
     $result = CreateResponseChoice::from(chatCompletionWithLogprobs()['choices'][0]);
 
     expect($result->toArray())

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Input\InputMessageContentInputFile;
 
-test('from', function () {
+test('from', function (): void {
     $response = InputMessageContentInputFile::from(InputMessageContentInputFileItem());
 
     expect($response)
@@ -13,13 +13,13 @@ test('from', function () {
         ->filename->toBe('file.pdf');
 });
 
-it('is array accessible', function () {
+it('is array accessible', function (): void {
     $response = InputMessageContentInputFile::from(InputMessageContentInputFileItem());
 
     expect($response['file_id'])->toBe('file_0d1b41da7cb4903a0069235a5089408196a847a8f3e7b4fb1c');
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $response = InputMessageContentInputFile::from(InputMessageContentInputFileItem());
 
     expect($response->toArray())
@@ -31,7 +31,7 @@ it('to array', function () {
         ]);
 });
 
-test('from (missing or null)', function () {
+test('from (missing or null)', function (): void {
     $response = InputMessageContentInputFile::from(InputMessageContentInputFileItemMissingOrNull());
 
     expect($response)
@@ -42,13 +42,13 @@ test('from (missing or null)', function () {
         ->filename->toBe('file.pdf');
 });
 
-it('is array accessible (missing or null)', function () {
+it('is array accessible (missing or null)', function (): void {
     $response = InputMessageContentInputFile::from(InputMessageContentInputFileItemMissingOrNull());
 
     expect($response['file_id'])->toBeNull();
 });
 
-it('to array (missing or null)', function () {
+it('to array (missing or null)', function (): void {
     $response = InputMessageContentInputFile::from(InputMessageContentInputFileItemMissingOrNull());
 
     expect($response->toArray())

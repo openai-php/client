@@ -5,7 +5,7 @@ use OpenAI\Responses\FineTuning\RetrieveJobResponseError;
 use OpenAI\Responses\FineTuning\RetrieveJobResponseHyperparameters;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from create response', function () {
+test('from create response', function (): void {
     $result = RetrieveJobResponse::from(fineTuningJobCreateResource(), meta());
 
     expect($result)
@@ -26,7 +26,7 @@ test('from create response', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from retrieve response', function () {
+test('from retrieve response', function (): void {
     $result = RetrieveJobResponse::from(fineTuningJobRetrieveResource(), meta());
 
     expect($result)
@@ -48,7 +48,7 @@ test('from retrieve response', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from retrieve response with missing hyperparameters', function () {
+test('from retrieve response with missing hyperparameters', function (): void {
     $payload = fineTuningJobRetrieveResource();
     unset($payload['hyperparameters']);
     $result = RetrieveJobResponse::from($payload, meta());
@@ -58,7 +58,7 @@ test('from retrieve response with missing hyperparameters', function () {
         ->hyperparameters->toBeNull();
 });
 
-test('from retrieve response with null hyperparameters', function () {
+test('from retrieve response with null hyperparameters', function (): void {
     $payload = fineTuningJobRetrieveResource();
     $payload['hyperparameters'] = null;
     $result = RetrieveJobResponse::from($payload, meta());
@@ -68,7 +68,7 @@ test('from retrieve response with null hyperparameters', function () {
         ->hyperparameters->toBeNull();
 });
 
-test('from a job that failed for a reason not tied to a parameter', function () {
+test('from a job that failed for a reason not tied to a parameter', function (): void {
     $payload = fineTuningFailedJobRetrieveResource();
     $payload['error'] = ['code' => 'server_error', 'param' => null, 'message' => 'The job failed due to an internal error.'];
     $result = RetrieveJobResponse::from($payload, meta());
@@ -87,7 +87,7 @@ test('from a job that failed for a reason not tied to a parameter', function () 
         ->param->toBeNull();
 });
 
-test('from a job with an empty error', function (array $error) {
+test('from a job with an empty error', function (array $error): void {
     $payload = fineTuningJobRetrieveResource();
     $payload['error'] = $error;
 
@@ -97,27 +97,27 @@ test('from a job with an empty error', function (array $error) {
     'null fields' => [['code' => null, 'param' => null, 'message' => null]],
 ]);
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = RetrieveJobResponse::from(fineTuningJobCreateResource(), meta());
 
     expect($result['id'])->toBe('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveJobResponse::from(fineTuningJobRetrieveResource(), meta());
 
     expect($result->toArray())
         ->toBe(fineTuningJobRetrieveResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = RetrieveJobResponse::fake();
 
     expect($response)
         ->id->toBe('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = RetrieveJobResponse::fake([
         'id' => 'ft-1234',
     ]);

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Objects\Text;
 
-test('from', function () {
+test('from', function (): void {
     $result = Text::from([
         'format' => ['type' => 'text'],
         'verbosity' => 'medium',
@@ -13,7 +13,7 @@ test('from', function () {
         ->verbosity->toBe('medium');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = Text::from([
         'format' => ['type' => 'json_schema', 'schema' => ['type' => 'object']],
         'verbosity' => 'low',

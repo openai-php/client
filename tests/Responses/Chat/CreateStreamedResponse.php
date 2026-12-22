@@ -4,7 +4,7 @@ use OpenAI\Responses\Chat\CreateResponseUsage;
 use OpenAI\Responses\Chat\CreateStreamedResponse;
 use OpenAI\Responses\Chat\CreateStreamedResponseChoice;
 
-test('from', function () {
+test('from', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
 
     expect($completion)
@@ -17,7 +17,7 @@ test('from', function () {
         ->choices->each->toBeInstanceOf(CreateStreamedResponseChoice::class);
 });
 
-test('from without id', function () {
+test('from without id', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithoutId());
 
     expect($completion)
@@ -30,7 +30,7 @@ test('from without id', function () {
         ->choices->each->toBeInstanceOf(CreateStreamedResponseChoice::class);
 });
 
-test('from with system fingerprint', function () {
+test('from with system fingerprint', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithSystemFingerprint());
 
     expect($completion)
@@ -39,13 +39,13 @@ test('from with system fingerprint', function () {
         ->and($completion->toArray())->toBe(chatCompletionStreamFirstChunkWithSystemFingerprint());
 });
 
-test('from without system fingerprint', function () {
+test('from without system fingerprint', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
 
     expect($completion->systemFingerprint)->toBeNull();
 });
 
-test('from with service tier', function () {
+test('from with service tier', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithServiceTier());
 
     expect($completion)
@@ -54,13 +54,13 @@ test('from with service tier', function () {
         ->and($completion->toArray())->toBe(chatCompletionStreamFirstChunkWithServiceTier());
 });
 
-test('from without service tier', function () {
+test('from without service tier', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
 
     expect($completion->serviceTier)->toBeNull();
 });
 
-test('from usage chunk', function () {
+test('from usage chunk', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamUsageChunk());
 
     expect($completion)
@@ -76,13 +76,13 @@ test('from usage chunk', function () {
         ->usage->totalTokens->toBe(21);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
 
     expect($completion['id'])->toBe('chatcmpl-6wdIE4DsUtqf1srdMTsfkJp0VWZgz');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
 
     expect($completion->toArray())
@@ -90,21 +90,21 @@ test('to array', function () {
         ->toBe(chatCompletionStreamFirstChunk());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateStreamedResponse::fake();
 
     expect($response->getIterator()->current())
         ->id->toBe('chatcmpl-6yo21W6LVo8Tw2yBf7aGf2g17IeIl');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateStreamedResponse::fake(chatCompletionStream());
 
     expect($response->getIterator()->current())
         ->id->toBe('chatcmpl-6wdIE4DsUtqf1srdMTsfkJp0VWZgz');
 });
 
-test('fake with ping', function () {
+test('fake with ping', function (): void {
     $response = CreateStreamedResponse::fake(chatCompletionStreamPing());
 
     expect($response->getIterator()->current())

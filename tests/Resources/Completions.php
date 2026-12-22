@@ -10,7 +10,7 @@ use OpenAI\Responses\Completions\CreateStreamedResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\StreamResponse;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'completions', [
         'model' => 'da-vince',
         'prompt' => 'hi',
@@ -46,7 +46,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create throws an exception if stream option is true', function () {
+test('create throws an exception if stream option is true', function (): void {
     OpenAI::client('foo')->completions()->create([
         'model' => 'da-vince',
         'prompt' => 'hi',
@@ -54,7 +54,7 @@ test('create throws an exception if stream option is true', function () {
     ]);
 })->throws(InvalidArgumentException::class);
 
-test('create streamed', function () {
+test('create streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(completionStream()),

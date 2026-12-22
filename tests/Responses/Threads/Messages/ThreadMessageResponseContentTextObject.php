@@ -3,7 +3,7 @@
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentText;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextObject;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseContentTextObject::from(threadMessageResource()['content'][0]);
 
     expect($result)
@@ -11,14 +11,14 @@ test('from', function () {
         ->text->toBeInstanceOf(ThreadMessageResponseContentText::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseContentTextObject::from(threadMessageResource()['content'][0]);
 
     expect($result['type'])
         ->toBe('text');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseContentTextObject::from(threadMessageResource()['content'][0]);
 
     expect($result->toArray())

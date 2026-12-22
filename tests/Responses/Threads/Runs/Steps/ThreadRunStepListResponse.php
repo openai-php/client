@@ -4,7 +4,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepListResponse;
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponse;
 
-test('from', function () {
+test('from', function (): void {
     $response = ThreadRunStepListResponse::from(threadRunStepListResource(), meta());
 
     expect($response)
@@ -15,13 +15,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ThreadRunStepListResponse::from(threadRunStepListResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ThreadRunStepListResponse::from(threadRunStepListResource(), meta());
 
     expect($response->toArray())
@@ -29,14 +29,14 @@ test('to array', function () {
         ->toBe(threadRunStepListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadRunStepListResponse::fake();
 
     expect($response['data'][0])
         ->id->toBe('step_1spQXgbAabXFm1YXrwiGIMUz');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadRunStepListResponse::fake([
         'data' => [
             [

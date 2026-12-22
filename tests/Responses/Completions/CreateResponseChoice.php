@@ -3,7 +3,7 @@
 use OpenAI\Responses\Completions\CreateResponseChoice;
 use OpenAI\Responses\Completions\CreateResponseChoiceLogprobs;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseChoice::from(completion()['choices'][0]);
 
     expect($result)
@@ -13,7 +13,7 @@ test('from', function () {
         ->finishReason->toBeIn(['length', null]);
 });
 
-test('from with missing logprobs', function () {
+test('from with missing logprobs', function (): void {
     $payload = completion()['choices'][0];
     unset($payload['logprobs']);
     $result = CreateResponseChoice::from($payload);
@@ -25,14 +25,14 @@ test('from with missing logprobs', function () {
         ->finishReason->toBeIn(['length', null]);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseChoice::from(completion()['choices'][0]);
 
     expect($result->toArray())
         ->toBe(completion()['choices'][0]);
 });
 
-test('from with logprobs', function () {
+test('from with logprobs', function (): void {
     $result = CreateResponseChoice::from(completionWithLogprobs()['choices'][0]);
 
     expect($result)
@@ -42,7 +42,7 @@ test('from with logprobs', function () {
         ->finishReason->toBeIn(['length', null]);
 });
 
-test('to array with logprobs', function () {
+test('to array with logprobs', function (): void {
     $result = CreateResponseChoice::from(completionWithLogprobs()['choices'][0]);
 
     expect($result->toArray())

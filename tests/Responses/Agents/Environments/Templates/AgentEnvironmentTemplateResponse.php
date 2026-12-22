@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Environments\Objects\Network;
 use OpenAI\Responses\Agents\Environments\Objects\Packages;
 use OpenAI\Responses\Agents\Environments\Templates\AgentEnvironmentTemplateResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentEnvironmentTemplateResponse::from(agentEnvironmentTemplateResource(), meta());
 
     expect($result)
@@ -23,7 +23,7 @@ test('from', function () {
         ->skills->toHaveCount(2);
 });
 
-test('from with nested objects and defaults', function () {
+test('from with nested objects and defaults', function (): void {
     $result = AgentEnvironmentTemplateResponse::from(agentEnvironmentTemplateResource(), meta());
 
     expect($result->network)
@@ -40,21 +40,21 @@ test('from with nested objects and defaults', function () {
     expect($bare->network->access)->toBe('enabled');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentEnvironmentTemplateResponse::from(agentEnvironmentTemplateResource(), meta());
 
     expect($result['name'])
         ->toBe('Python data tools');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentEnvironmentTemplateResponse::from(agentEnvironmentTemplateResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentEnvironmentTemplateResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentEnvironmentTemplateResponse::fake();
 
     expect($response)

@@ -10,7 +10,7 @@ use OpenAI\Responses\Responses\ListInputItems;
 use OpenAI\Responses\Responses\RetrieveResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a response create request', function () {
+it('records a response create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -37,7 +37,7 @@ it('records a response create request', function () {
     });
 });
 
-it('records a response retrieve request', function () {
+it('records a response retrieve request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -50,7 +50,7 @@ it('records a response retrieve request', function () {
     });
 });
 
-it('records a response cancel request', function () {
+it('records a response cancel request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -63,7 +63,7 @@ it('records a response cancel request', function () {
     });
 });
 
-it('records a response delete request', function () {
+it('records a response delete request', function (): void {
     $fake = new ClientFake([
         DeleteResponse::fake(),
     ]);
@@ -76,7 +76,7 @@ it('records a response delete request', function () {
     });
 });
 
-it('records a response list request', function () {
+it('records a response list request', function (): void {
     $fake = new ClientFake([
         ListInputItems::fake(),
     ]);
@@ -89,7 +89,7 @@ it('records a response list request', function () {
     });
 });
 
-it('records a response compact request', function () {
+it('records a response compact request', function (): void {
     $fake = new ClientFake([
         CompactedResponse::fake(),
     ]);
@@ -105,7 +105,7 @@ it('records a response compact request', function () {
     });
 });
 
-it('records an input tokens count request', function () {
+it('records an input tokens count request', function (): void {
     $fake = new ClientFake([
         InputTokenCountResponse::fake(),
     ]);

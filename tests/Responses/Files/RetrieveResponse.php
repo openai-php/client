@@ -3,7 +3,7 @@
 use OpenAI\Responses\Files\RetrieveResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveResponse::from(fileResource(), meta());
 
     expect($result)
@@ -18,7 +18,7 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with status error', function () {
+test('from with status error', function (): void {
     $result = RetrieveResponse::from(fileWithErrorStatusResource(), meta());
 
     expect($result)
@@ -35,7 +35,7 @@ test('from with status error', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with byte is null', function () {
+test('from with byte is null', function (): void {
     $data = fileResource();
     $data['bytes'] = null;
 
@@ -53,7 +53,7 @@ test('from with byte is null', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from with status_details missing', function () {
+test('from with status_details missing', function (): void {
     $data = fileResource();
     unset($data['status_details']);
 
@@ -64,27 +64,27 @@ test('from with status_details missing', function () {
         ->statusDetails->toBeNull();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = RetrieveResponse::from(fileResource(), meta());
 
     expect($result['id'])->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveResponse::from(fileResource(), meta());
 
     expect($result->toArray())
         ->toBe(fileResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = RetrieveResponse::fake();
 
     expect($response)
         ->id->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = RetrieveResponse::fake([
         'id' => 'file-1234',
     ]);

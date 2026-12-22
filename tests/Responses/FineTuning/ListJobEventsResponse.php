@@ -4,7 +4,7 @@ use OpenAI\Responses\FineTuning\ListJobEventsResponse;
 use OpenAI\Responses\FineTuning\ListJobEventsResponseEvent;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = ListJobEventsResponse::from(fineTuningJobListEventsResource(), meta());
 
     expect($response)
@@ -16,13 +16,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ListJobEventsResponse::from(fineTuningJobListEventsResource(), meta());
 
     expect($response['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ListJobEventsResponse::from(fineTuningJobListEventsResource(), meta());
 
     expect($response->toArray())
@@ -30,7 +30,7 @@ test('to array', function () {
         ->toBe(fineTuningJobListEventsResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ListJobEventsResponse::fake();
 
     expect($response)
@@ -39,7 +39,7 @@ test('fake', function () {
         ->level->toBe('info');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ListJobEventsResponse::fake([
         'data' => [
             [

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Completions\CreateResponseChoiceLogprobs;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseChoiceLogprobs::from(completionWithLogprobs()['choices'][0]['logprobs']);
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ->textOffset->{0}->toBe(0);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseChoiceLogprobs::from(completionWithLogprobs()['choices'][0]['logprobs']);
 
     expect($result->toArray())

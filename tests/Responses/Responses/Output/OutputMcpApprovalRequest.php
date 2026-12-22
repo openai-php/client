@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputMcpApprovalRequest;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputMcpApprovalRequest::from(outputMcpApprovalRequest());
 
     expect($response)
@@ -13,13 +13,13 @@ test('from', function () {
         ->arguments->toBe('');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputMcpApprovalRequest::from(outputMcpApprovalRequest());
 
     expect($response['id'])->toBe('fs_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputMcpApprovalRequest::from(outputMcpApprovalRequest());
 
     expect($response->toArray())

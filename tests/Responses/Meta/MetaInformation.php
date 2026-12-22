@@ -6,7 +6,7 @@ use OpenAI\Responses\Meta\MetaInformationCustom;
 use OpenAI\Responses\Meta\MetaInformationOpenAI;
 use OpenAI\Responses\Meta\MetaInformationRateLimit;
 
-test('from response headers', function () {
+test('from response headers', function (): void {
     $meta = MetaInformation::from((new Response(headers: metaHeaders()))->getHeaders());
 
     expect($meta)
@@ -27,7 +27,7 @@ test('from response headers', function () {
         ->tokenLimit->reset->toBe('2ms');
 });
 
-test('includes custom headers', function () {
+test('includes custom headers', function (): void {
     $headers = metaHeaders();
     $headers['x-custom-foo'] = ['bar'];
     $headers['Another-Header'] = ['baz'];
@@ -44,7 +44,7 @@ test('includes custom headers', function () {
     expect($meta['custom']['x-custom-foo'])->toBe('bar');
 });
 
-test('from response headers without "x-request-id"', function () {
+test('from response headers without "x-request-id"', function (): void {
     $headers = metaHeaders();
     unset($headers['x-request-id']);
 
@@ -55,7 +55,7 @@ test('from response headers without "x-request-id"', function () {
         ->requestId->toBeNull();
 });
 
-test('from azure response headers', function () {
+test('from azure response headers', function (): void {
     $meta = MetaInformation::from((new Response(headers: metaHeadersFromAzure()))->getHeaders());
 
     expect($meta)
@@ -76,7 +76,7 @@ test('from azure response headers', function () {
         ->tokenLimit->reset->toBeNull();
 });
 
-test('from azure response headers without rate limit headers ', function () {
+test('from azure response headers without rate limit headers ', function (): void {
     $headers = metaHeadersFromAzure();
     unset($headers['x-ratelimit-remaining-requests']);
     unset($headers['x-ratelimit-remaining-tokens']);
@@ -89,7 +89,7 @@ test('from azure response headers without rate limit headers ', function () {
         ->tokenLimit->toBeNull();
 });
 
-test('from azure response headers without processing time', function () {
+test('from azure response headers without processing time', function (): void {
     $headers = metaHeadersFromAzure();
     unset($headers['openai-processing-ms']);
 
@@ -101,7 +101,7 @@ test('from azure response headers without processing time', function () {
         ->openai->processingMs->toBeNull();
 });
 
-test('from response headers in different cases', function () {
+test('from response headers in different cases', function (): void {
     $meta = MetaInformation::from((new Response(headers: metaHeadersWithDifferentCases()))->getHeaders());
 
     expect($meta)
@@ -116,7 +116,7 @@ test('from response headers in different cases', function () {
         ->tokenLimit->toBeNull();
 });
 
-test('from response headers with custom headers', function () {
+test('from response headers with custom headers', function (): void {
     $meta = MetaInformation::from((new Response(headers: metaHeadersWithCustomCases()))->getHeaders());
 
     expect($meta)
@@ -132,13 +132,13 @@ test('from response headers with custom headers', function () {
         ->toHaveKey('custom-header-two');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $meta = MetaInformation::from(metaHeaders());
 
     expect($meta['x-request-id'])->toBe('3813fa4fa3f17bdf0d7654f0f49ebab4');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $meta = MetaInformation::from(metaHeaders());
 
     expect($meta->toArray())
@@ -159,7 +159,7 @@ test('to array', function () {
         ]);
 });
 
-test('to array from azure', function () {
+test('to array from azure', function (): void {
     $meta = MetaInformation::from(metaHeadersFromAzure());
 
     expect($meta->toArray())

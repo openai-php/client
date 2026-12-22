@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Containers\Files\ContainerFileResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = ContainerFileResponse::from(containerFileResource(), meta());
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ->source->toBe('user');
 });
 
-test('from response with null bytes', function () {
+test('from response with null bytes', function (): void {
     $result = ContainerFileResponse::from(containerFileResourceAssistant(), meta());
 
     expect($result)
@@ -28,14 +28,14 @@ test('from response with null bytes', function () {
         ->source->toBe('assistant');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ContainerFileResponse::from(containerFileResource(), meta());
 
     expect($result['container_id'])
         ->toBe('cntr_682e0e7318108198aa783fd921ff305e08e78805b9fdbb04');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ContainerFileResponse::from(containerFileResource(), meta());
 
     expect($result->toArray())

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextAnnotationFileCitation;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextAnnotationFileCitationObject;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFileCitationObject::from(threadMessageResource()['content'][0]['text']['annotations'][1]);
 
     expect($result)
@@ -14,14 +14,14 @@ test('from', function () {
         ->fileCitation->toBeInstanceOf(ThreadMessageResponseContentTextAnnotationFileCitation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFileCitationObject::from(threadMessageResource()['content'][0]['text']['annotations'][1]);
 
     expect($result['type'])
         ->toBe('file_citation');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseContentTextAnnotationFileCitationObject::from(threadMessageResource()['content'][0]['text']['annotations'][1]);
 
     expect($result->toArray())

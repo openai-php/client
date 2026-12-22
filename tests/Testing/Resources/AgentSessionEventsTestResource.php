@@ -4,7 +4,7 @@ use OpenAI\Resources\AgentSessionEvents;
 use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an agent session events create request', function () {
+it('records an agent session events create request', function (): void {
     $fake = new ClientFake([
         '',
     ]);
@@ -20,7 +20,7 @@ it('records an agent session events create request', function () {
     });
 });
 
-it('records an agent session events stream request', function () {
+it('records an agent session events stream request', function (): void {
     $fake = new ClientFake([
         AgentSessionStreamedResponse::fake(),
     ]);

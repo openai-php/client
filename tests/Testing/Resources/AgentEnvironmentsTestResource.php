@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Environments\AgentEnvironmentListResponse;
 use OpenAI\Responses\Agents\Environments\AgentEnvironmentResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an agent environments create request', function () {
+it('records an agent environments create request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentResponse::fake(),
     ]);
@@ -20,7 +20,7 @@ it('records an agent environments create request', function () {
     });
 });
 
-it('records an agent environments list request', function () {
+it('records an agent environments list request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentListResponse::fake(),
     ]);
@@ -35,7 +35,7 @@ it('records an agent environments list request', function () {
     });
 });
 
-it('records an agent environments retrieve request', function () {
+it('records an agent environments retrieve request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentResponse::fake(),
     ]);

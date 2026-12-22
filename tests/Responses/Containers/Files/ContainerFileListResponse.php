@@ -3,7 +3,7 @@
 use OpenAI\Responses\Containers\Files\ContainerFileListResponse;
 use OpenAI\Responses\Containers\Files\ContainerFileResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = ContainerFileListResponse::from(containerFileListResource(), meta());
 
     expect($result)
@@ -15,14 +15,14 @@ test('from', function () {
         ->hasMore->toBeFalse();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ContainerFileListResponse::from(containerFileListResource(), meta());
 
     expect($result['first_id'])
         ->toBe('cfile_682e0e8a43c88191a7978f477a09bdf5');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ContainerFileListResponse::from(containerFileListResource(), meta());
 
     expect($result->toArray())

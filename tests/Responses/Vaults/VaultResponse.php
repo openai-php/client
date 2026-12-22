@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Vaults\VaultResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VaultResponse::from(vaultResource(), meta());
 
     expect($result)
@@ -13,7 +13,7 @@ test('from', function () {
         ->metadata->toBe(['team' => 'support']);
 });
 
-test('from with a null name', function () {
+test('from with a null name', function (): void {
     $result = VaultResponse::from(vaultListResource()['data'][1], meta());
 
     expect($result)
@@ -21,21 +21,21 @@ test('from with a null name', function () {
         ->metadata->toBe([]);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VaultResponse::from(vaultResource(), meta());
 
     expect($result['name'])
         ->toBe('Production');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VaultResponse::from(vaultResource(), meta());
 
     expect($result->toArray())
         ->toBe(vaultResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VaultResponse::fake();
 
     expect($response)

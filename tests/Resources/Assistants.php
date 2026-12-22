@@ -14,7 +14,7 @@ use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'assistants', [], Response::from(assistantListResource(), metaHeaders()));
 
     $result = $client->assistants()->list();
@@ -32,7 +32,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'assistants', [
         'instructions' => 'You are a personal math tutor.',
         'name' => 'Math Tutor',
@@ -68,7 +68,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('modify', function () {
+test('modify', function (): void {
     $client = mockClient('POST', 'assistants/asst_SMzoVX8XmCZEg1EbMHoAm8tc', [
         'name' => 'Math Tutors',
     ], Response::from(assistantResource(), metaHeaders()));
@@ -98,7 +98,7 @@ test('modify', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'assistants/asst_SMzoVX8XmCZEg1EbMHoAm8tc', [], Response::from(assistantResource(), metaHeaders()));
 
     $result = $client->assistants()->retrieve('asst_SMzoVX8XmCZEg1EbMHoAm8tc');
@@ -124,7 +124,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'assistants/asst_SMzoVX8XmCZEg1EbMHoAm8tc', [], Response::from(assistantDeleteResource(), metaHeaders()));
 
     $result = $client->assistants()->delete('asst_SMzoVX8XmCZEg1EbMHoAm8tc');
@@ -139,7 +139,7 @@ test('delete', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('sends the assistants=v2 beta header with the request', function () {
+test('sends the assistants=v2 beta header with the request', function (): void {
     $transporter = Mockery::mock(TransporterContract::class);
 
     $transporter

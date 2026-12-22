@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputMessageContentOutputTextAnnotationsContainerFile;
 
-test('from', function () {
+test('from', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][5];
     $response = OutputMessageContentOutputTextAnnotationsContainerFile::from($annotation);
 
@@ -16,7 +16,7 @@ test('from', function () {
         ->containerId->toBe('cntr_61vcf2b258d88128b3fc109db6fv61e406ebfd5bc0cbcbce');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][5];
     $response = OutputMessageContentOutputTextAnnotationsContainerFile::from($annotation);
 
@@ -28,7 +28,7 @@ test('as array accessible', function () {
         ->and($response['container_id'])->toBe('cntr_61vcf2b258d88128b3fc109db6fv61e406ebfd5bc0cbcbce');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $annotation = outputAnnotationMessage()['content'][0]['annotations'][5];
     $response = OutputMessageContentOutputTextAnnotationsContainerFile::from($annotation);
 

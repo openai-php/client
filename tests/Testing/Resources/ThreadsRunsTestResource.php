@@ -5,7 +5,7 @@ use OpenAI\Responses\Threads\Runs\ThreadRunListResponse;
 use OpenAI\Responses\Threads\Runs\ThreadRunResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a thread run create request', function () {
+it('records a thread run create request', function (): void {
     $fake = new ClientFake([
         ThreadRunResponse::fake(),
     ]);
@@ -24,7 +24,7 @@ it('records a thread run create request', function () {
     });
 });
 
-it('records a thread run retrieve request', function () {
+it('records a thread run retrieve request', function (): void {
     $fake = new ClientFake([
         ThreadRunResponse::fake(),
     ]);
@@ -41,7 +41,7 @@ it('records a thread run retrieve request', function () {
     });
 });
 
-it('records a thread run modify request', function () {
+it('records a thread run modify request', function (): void {
     $fake = new ClientFake([
         ThreadRunResponse::fake(),
     ]);
@@ -66,7 +66,7 @@ it('records a thread run modify request', function () {
     });
 });
 
-it('records a thread run cancel request', function () {
+it('records a thread run cancel request', function (): void {
     $fake = new ClientFake([
         ThreadRunResponse::fake(),
     ]);
@@ -83,7 +83,7 @@ it('records a thread run cancel request', function () {
     });
 });
 
-it('records a thread run submit tool outputs request', function () {
+it('records a thread run submit tool outputs request', function (): void {
     $fake = new ClientFake([
         ThreadRunResponse::fake(),
     ]);
@@ -114,7 +114,7 @@ it('records a thread run submit tool outputs request', function () {
     });
 });
 
-it('records a thread run list request', function () {
+it('records a thread run list request', function (): void {
     $fake = new ClientFake([
         ThreadRunListResponse::fake(),
     ]);

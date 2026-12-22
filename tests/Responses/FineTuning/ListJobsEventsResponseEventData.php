@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\FineTuning\ListJobEventsResponseEventData;
 
-test('from', function () {
+test('from', function (): void {
     $result = ListJobEventsResponseEventData::from(fineTuningJobMetricsEventResource()['data']);
 
     expect($result)
@@ -12,7 +12,7 @@ test('from', function () {
         ->trainMeanTokenAccuracy->toBe(0.94999998807907);
 });
 
-test('from metrics without a training loss', function () {
+test('from metrics without a training loss', function (): void {
     $data = fineTuningJobReinforcementMetricsEventResource()['data'];
     $result = ListJobEventsResponseEventData::from($data);
 
@@ -25,7 +25,7 @@ test('from metrics without a training loss', function () {
     expect($result['critic_rewards_mean'])->toBe(0.4375);
 });
 
-test('from data without metrics', function () {
+test('from data without metrics', function (): void {
     $data = ['blocked' => true, 'results' => [['category' => 'violence', 'flagged' => true]]];
     $result = ListJobEventsResponseEventData::from($data);
 
@@ -36,7 +36,7 @@ test('from data without metrics', function () {
         ->toArray()->toBe($data);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ListJobEventsResponseEventData::from(fineTuningJobMetricsEventResource()['data']);
 
     expect($result->toArray())

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Containers\Objects\ExpiresAfter;
 use OpenAI\Responses\Containers\RetrieveContainer;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveContainer::from(retrieveContainerResource(), meta());
 
     expect($result)
@@ -20,7 +20,7 @@ test('from', function () {
         ->minutes->toBe(60);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveContainer::from(retrieveContainerResource(), meta());
 
     expect($result->toArray())

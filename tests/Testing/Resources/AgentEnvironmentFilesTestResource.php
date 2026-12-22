@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Environments\Files\AgentEnvironmentFileListResponse;
 use OpenAI\Responses\Agents\Environments\Files\AgentEnvironmentFileResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an agent environment files create request', function () {
+it('records an agent environment files create request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentFileResponse::fake(),
     ]);
@@ -23,7 +23,7 @@ it('records an agent environment files create request', function () {
     });
 });
 
-it('records an agent environment files list request', function () {
+it('records an agent environment files list request', function (): void {
     $fake = new ClientFake([
         AgentEnvironmentFileListResponse::fake(),
     ]);

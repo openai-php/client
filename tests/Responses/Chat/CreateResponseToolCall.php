@@ -4,7 +4,7 @@ use OpenAI\Responses\Chat\CreateResponseToolCall;
 use OpenAI\Responses\Chat\CreateResponseToolCallCustom;
 use OpenAI\Responses\Chat\CreateResponseToolCallFunction;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseToolCall::from(chatCompletionWithToolCalls()['choices'][0]['message']['tool_calls'][0]);
 
     expect($result)
@@ -13,14 +13,14 @@ test('from', function () {
         ->function->toBeInstanceOf(CreateResponseToolCallFunction::class);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseToolCall::from(chatCompletionWithToolCalls()['choices'][0]['message']['tool_calls'][0]);
 
     expect($result->toArray())
         ->toBe(chatCompletionWithToolCalls()['choices'][0]['message']['tool_calls'][0]);
 });
 
-test('from a custom tool call', function () {
+test('from a custom tool call', function (): void {
     $result = CreateResponseToolCall::from(chatCompletionWithCustomToolCall()['choices'][0]['message']['tool_calls'][0]);
 
     expect($result)
@@ -32,7 +32,7 @@ test('from a custom tool call', function () {
         ->custom->input->toBe('print("hello world")');
 });
 
-test('to array of a custom tool call', function () {
+test('to array of a custom tool call', function (): void {
     $result = CreateResponseToolCall::from(chatCompletionWithCustomToolCall()['choices'][0]['message']['tool_calls'][0]);
 
     expect($result->toArray())

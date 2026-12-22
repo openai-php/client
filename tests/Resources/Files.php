@@ -7,7 +7,7 @@ use OpenAI\Responses\Files\RetrieveResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'files', [], Response::from(fileListResource(), metaHeaders()));
 
     $result = $client->files()->list();
@@ -22,7 +22,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'files/file-XjGxS3KTG0uNmNOK362iJua3', [], Response::from(fileResource(), metaHeaders()));
 
     $result = $client->files()->retrieve('file-XjGxS3KTG0uNmNOK362iJua3');
@@ -40,7 +40,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('download', function () {
+test('download', function (): void {
     $client = mockContentClient('GET', 'files/file-XjGxS3KTG0uNmNOK362iJua3/content', [], fileContentResource());
 
     $result = $client->files()->download('file-XjGxS3KTG0uNmNOK362iJua3');
@@ -48,7 +48,7 @@ test('download', function () {
     expect($result)->toBeString()->toBe(fileContentResource());
 });
 
-test('upload', function () {
+test('upload', function (): void {
     $client = mockClient('POST', 'files', [
         'purpose' => 'fine-tune',
         'file' => fileResourceResource(),
@@ -72,7 +72,7 @@ test('upload', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'files/file-XjGxS3KTG0uNmNOK362iJua3', [], Response::from(fileDeleteResource(), metaHeaders()));
 
     $result = $client->files()->delete('file-XjGxS3KTG0uNmNOK362iJua3');

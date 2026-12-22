@@ -6,7 +6,7 @@ use OpenAI\Responses\Containers\Files\ContainerFileListResponse;
 use OpenAI\Responses\Containers\Files\ContainerFileResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a container files create request', function () {
+it('records a container files create request', function (): void {
     $fake = new ClientFake([
         ContainerFileResponse::from(containerFileResource(), meta()),
     ]);
@@ -22,7 +22,7 @@ it('records a container files create request', function () {
     });
 });
 
-it('records a container files list request', function () {
+it('records a container files list request', function (): void {
     $fake = new ClientFake([
         ContainerFileListResponse::from(containerFileListResource(), meta()),
     ]);
@@ -35,7 +35,7 @@ it('records a container files list request', function () {
     });
 });
 
-it('records a container files list request with parameters', function () {
+it('records a container files list request with parameters', function (): void {
     $fake = new ClientFake([
         ContainerFileListResponse::from(containerFileListResource(), meta()),
     ]);
@@ -51,7 +51,7 @@ it('records a container files list request with parameters', function () {
     });
 });
 
-it('records a container files retrieve request', function () {
+it('records a container files retrieve request', function (): void {
     $fake = new ClientFake([
         ContainerFileResponse::from(containerFileResource(), meta()),
     ]);
@@ -65,7 +65,7 @@ it('records a container files retrieve request', function () {
     });
 });
 
-it('records a container files content request', function () {
+it('records a container files content request', function (): void {
     $fake = new ClientFake([
         'file-content',
     ]);
@@ -79,7 +79,7 @@ it('records a container files content request', function () {
     });
 });
 
-it('records a container files delete request', function () {
+it('records a container files delete request', function (): void {
     $fake = new ClientFake([
         ContainerFileDeleteResponse::from(containerFileDeleteResource(), meta()),
     ]);

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\ApplyPatchTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = ApplyPatchTool::from(toolApplyPatch());
 
     expect($response)
@@ -14,13 +14,13 @@ test('from', function () {
         ]);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ApplyPatchTool::from(toolApplyPatch());
 
     expect($response['type'])->toBe('apply_patch');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ApplyPatchTool::from(toolApplyPatch());
 
     expect($response->toArray())

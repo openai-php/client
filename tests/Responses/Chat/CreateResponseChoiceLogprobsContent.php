@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Chat\CreateResponseChoiceLogprobsContent;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseChoiceLogprobsContent::from(chatCompletionWithLogprobs()['choices'][0]['logprobs']['content'][0]);
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ]);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseChoiceLogprobsContent::from(chatCompletionWithLogprobs()['choices'][0]['logprobs']['content'][0]);
 
     expect($result->toArray())

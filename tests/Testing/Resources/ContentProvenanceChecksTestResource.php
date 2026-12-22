@@ -4,7 +4,7 @@ use OpenAI\Resources\ContentProvenanceChecks;
 use OpenAI\Responses\ContentProvenanceChecks\CreateResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a content provenance check create request', function () {
+it('records a content provenance check create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

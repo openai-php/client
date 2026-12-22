@@ -9,7 +9,7 @@ function transcriptLogprobsMeta(): MetaInformation
     return MetaInformation::from([]);
 }
 
-test('transcript delta keeps the logprob values returned by the api', function () {
+test('transcript delta keeps the logprob values returned by the api', function (): void {
     $response = TranscriptTextDelta::from([
         'delta' => 'Hello',
         'logprobs' => [
@@ -28,7 +28,7 @@ test('transcript delta keeps the logprob values returned by the api', function (
         ]);
 });
 
-test('transcript done keeps the logprob values returned by the api', function () {
+test('transcript done keeps the logprob values returned by the api', function (): void {
     $response = TranscriptTextDone::from([
         'text' => 'Hello',
         'logprobs' => [

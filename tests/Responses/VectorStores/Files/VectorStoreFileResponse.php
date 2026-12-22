@@ -4,7 +4,7 @@ use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponse;
 use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponseChunkingStrategyOther;
 use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponseChunkingStrategyStatic;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreFileResponse::from(vectorStoreFileResource(), meta());
 
     expect($result)
@@ -22,7 +22,7 @@ test('from', function () {
         ->chunkingStrategy->chunkOverlapTokens->toBe(400);
 });
 
-test('from while missing attributes', function () {
+test('from while missing attributes', function (): void {
     $payload = vectorStoreFileResource();
     unset($payload['attributes']);
     $result = VectorStoreFileResponse::from($payload, meta());
@@ -31,7 +31,7 @@ test('from while missing attributes', function () {
         ->attributes->toBe([]);
 });
 
-test('from while missing chunking strategy', function () {
+test('from while missing chunking strategy', function (): void {
     $payload = vectorStoreFileResource();
     unset($payload['chunking_strategy']);
 
@@ -44,7 +44,7 @@ test('from while missing chunking strategy', function () {
         ->toBeNull();
 });
 
-test('from with other chunking strategy', function () {
+test('from with other chunking strategy', function (): void {
     $payload = vectorStoreFileResource();
     $payload['chunking_strategy'] = ['type' => 'other'];
 
@@ -56,14 +56,14 @@ test('from with other chunking strategy', function () {
         ->toBe(['type' => 'other']);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreFileResponse::from(vectorStoreFileResource(), meta());
 
     expect($result['vector_store_id'])
         ->toBe('vs_xds05V7ep0QMGI5JmYnWsJwb');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreFileResponse::from(vectorStoreFileResource(), meta());
 
     expect($result->toArray())

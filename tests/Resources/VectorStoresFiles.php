@@ -11,7 +11,7 @@ use OpenAI\Testing\ClientFake;
 use OpenAI\Testing\Responses\Fixtures\VectorStores\Files\VectorStoreFileContentResponseFixture;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('retrieves parsed contents of a vector store file', function () {
+test('retrieves parsed contents of a vector store file', function (): void {
     $body = VectorStoreFileContentResponseFixture::ATTRIBUTES;
     $body['has_more'] = true;
     $body['next_page'] = 'page_opaque';
@@ -34,7 +34,7 @@ test('retrieves parsed contents of a vector store file', function () {
         ->and($result->toArray())->toBe($body);
 });
 
-test('retrieves an empty page of parsed file contents', function () {
+test('retrieves an empty page of parsed file contents', function (): void {
     $body = ['object' => 'vector_store.file_content.page', 'data' => [], 'has_more' => false];
     $client = mockClient(
         'GET',
@@ -50,7 +50,7 @@ test('retrieves an empty page of parsed file contents', function () {
         ->and($result->nextPage)->toBeNull();
 });
 
-test('parses vector store file chunks with optional fields', function () {
+test('parses vector store file chunks with optional fields', function (): void {
     $chunk = VectorStoreFileContentResponseChunk::from(['type' => 'text']);
     expect($chunk->toArray())->toBe(['type' => 'text', 'text' => null]);
 
@@ -58,7 +58,7 @@ test('parses vector store file chunks with optional fields', function () {
     expect($chunk->toArray())->toBe(['type' => null, 'text' => 'UTF-8 text: política de devolución']);
 });
 
-test('fakes parsed vector store file contents', function () {
+test('fakes parsed vector store file contents', function (): void {
     $response = VectorStoreFileContentResponse::fake();
     $client = new ClientFake([$response]);
 
@@ -72,7 +72,7 @@ test('fakes parsed vector store file contents', function () {
     );
 });
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'vector_stores/vs_xds05V7ep0QMGI5JmYnWsJwb/files', [], Response::from(vectorStoreFileResource(), metaHeaders()));
 
     $result = $client->vectorStores()->files()->create('vs_xds05V7ep0QMGI5JmYnWsJwb', []);
@@ -91,7 +91,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'vector_stores/vs_xds05V7ep0QMGI5JmYnWsJwb/files', [], Response::from(vectorStoreFileListResource(), metaHeaders()));
 
     $result = $client->vectorStores()->files()->list('vs_xds05V7ep0QMGI5JmYnWsJwb');
@@ -109,7 +109,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'vector_stores/vs_8VE2cQq1jTFlH7FizhYCzUz0/files/file-HuwUghQzWasTZeX3uRRawY5R', [], Response::from(vectorStoreFileResource(), metaHeaders()));
 
     $result = $client->vectorStores()->files()->retrieve('vs_8VE2cQq1jTFlH7FizhYCzUz0', 'file-HuwUghQzWasTZeX3uRRawY5R');
@@ -128,7 +128,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('updateAttributes', function () {
+test('updateAttributes', function (): void {
     $client = mockClient('POST', 'vector_stores/vs_8VE2cQq1jTFlH7FizhYCzUz0/files/file-HuwUghQzWasTZeX3uRRawY5R', [
         'attributes' => [
             'key1' => 'value1',
@@ -157,7 +157,7 @@ test('updateAttributes', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'vector_stores/vs_xzlnkCbIQE50B9A8RzmcFmtP/files/file-HuwUghQzWasTZeX3uRRawY5R', [], Response::from(vectorStoreFileDeleteResource(), metaHeaders()));
 
     $result = $client->vectorStores()->files()->delete('vs_xzlnkCbIQE50B9A8RzmcFmtP', 'file-HuwUghQzWasTZeX3uRRawY5R');

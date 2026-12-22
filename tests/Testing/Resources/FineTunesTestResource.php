@@ -7,7 +7,7 @@ use OpenAI\Responses\FineTunes\RetrieveResponse;
 use OpenAI\Responses\FineTunes\RetrieveStreamedResponseEvent;
 use OpenAI\Testing\ClientFake;
 
-it('records a fine tunes create request', function () {
+it('records a fine tunes create request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -24,7 +24,7 @@ it('records a fine tunes create request', function () {
     });
 });
 
-it('records a fine tunes retrieve request', function () {
+it('records a fine tunes retrieve request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -37,7 +37,7 @@ it('records a fine tunes retrieve request', function () {
     });
 });
 
-it('records a fine tunes cancel request', function () {
+it('records a fine tunes cancel request', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -50,7 +50,7 @@ it('records a fine tunes cancel request', function () {
     });
 });
 
-it('records a fine tunes list request', function () {
+it('records a fine tunes list request', function (): void {
     $fake = new ClientFake([
         ListResponse::fake(),
     ]);
@@ -62,7 +62,7 @@ it('records a fine tunes list request', function () {
     });
 });
 
-it('records a fine tunes list events request', function () {
+it('records a fine tunes list events request', function (): void {
     $fake = new ClientFake([
         ListEventsResponse::fake(),
     ]);
@@ -75,7 +75,7 @@ it('records a fine tunes list events request', function () {
     });
 });
 
-it('records a streamed fine tunes list events request', function () {
+it('records a streamed fine tunes list events request', function (): void {
     $fake = new ClientFake([
         RetrieveStreamedResponseEvent::fake(),
     ]);

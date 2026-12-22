@@ -6,7 +6,7 @@ use OpenAI\Responses\Audio\TranscriptionResponse;
 use OpenAI\Responses\Audio\TranslationResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a speech request', function () {
+it('records a speech request', function (): void {
     $fake = new ClientFake([
         'fake-mp3-content',
     ]);
@@ -27,7 +27,7 @@ it('records a speech request', function () {
     });
 });
 
-it('records a streamed speech request', function () {
+it('records a streamed speech request', function (): void {
     $fake = new ClientFake([
         SpeechStreamResponse::fake(),
     ]);
@@ -48,7 +48,7 @@ it('records a streamed speech request', function () {
     });
 });
 
-it('records an audio transcription request', function () {
+it('records an audio transcription request', function (): void {
     $fake = new ClientFake([
         TranscriptionResponse::fake(),
     ]);
@@ -65,7 +65,7 @@ it('records an audio transcription request', function () {
     });
 });
 
-it('records an audio translation request', function () {
+it('records an audio translation request', function (): void {
     $fake = new ClientFake([
         TranslationResponse::fake(),
     ]);

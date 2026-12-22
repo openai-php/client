@@ -3,7 +3,7 @@
 use OpenAI\Responses\Moderations\CreateResponseCategory;
 use OpenAI\Responses\Moderations\CreateResponseResult;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseResult::from(moderationResource()['results'][0]);
 
     expect($result)
@@ -12,7 +12,7 @@ test('from', function () {
         ->each->toBeInstanceOf(CreateResponseCategory::class);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseResult::from(moderationResource()['results'][0]);
 
     expect($result->toArray())

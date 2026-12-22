@@ -5,7 +5,7 @@ use OpenAI\Responses\Completions\CreateResponseChoice;
 use OpenAI\Responses\Completions\CreateResponseUsage;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $completion = CreateResponse::from(completion(), meta());
 
     expect($completion)
@@ -20,13 +20,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $completion = CreateResponse::from(completion(), meta());
 
     expect($completion['id'])->toBe('cmpl-5uS6a68SwurhqAqLBpZtibIITICna');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $completion = CreateResponse::from(completion(), meta());
 
     expect($completion->toArray())
@@ -34,14 +34,14 @@ test('to array', function () {
         ->toBe(completion());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
         ->id->toBe('cmpl-uqkvlQyYK7bGYrRHQ0eXlWi7');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'id' => 'cmpl-1234',
         'choices' => [
@@ -58,7 +58,7 @@ test('fake with override', function () {
         ->index->toBe(0);
 });
 
-test('fake can not add inexistent properties', function () {
+test('fake can not add inexistent properties', function (): void {
     $response = CreateResponse::fake([
         'id' => 'cmpl-1234',
         'something' => 'else',
@@ -69,14 +69,14 @@ test('fake can not add inexistent properties', function () {
         ->something->toBeNull();
 });
 
-test('from with system fingerprint', function () {
+test('from with system fingerprint', function (): void {
     $completion = CreateResponse::from(completionWithSystemFingerprint(), meta());
 
     expect($completion->systemFingerprint)->toBe('fp_44709d6fcb')
         ->and($completion->toArray())->toBe(completionWithSystemFingerprint());
 });
 
-test('from without system fingerprint', function () {
+test('from without system fingerprint', function (): void {
     $completion = CreateResponse::from(completion(), meta());
 
     expect($completion->systemFingerprint)->toBeNull()

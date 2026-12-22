@@ -21,7 +21,7 @@ use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Tool\ShellToolFixture;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'responses', [
         'model' => 'gpt-4o',
         'tools' => [['type' => 'web_search_preview']],
@@ -88,7 +88,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create with stored prompt.', function () {
+test('create with stored prompt.', function (): void {
     $client = mockClient('POST', 'responses', [
         'model' => 'gpt-4o',
         'input' => 'what was a positive news story from today?',
@@ -105,7 +105,7 @@ test('create with stored prompt.', function () {
         ->prompt->toBeInstanceOf(ReferencePromptObject::class);
 });
 
-test('create throws an exception if stream option is true', function () {
+test('create throws an exception if stream option is true', function (): void {
     OpenAI::client('foo')->responses()->create([
         'model' => 'gpt-3.5-turbo',
         'messages' => ['role' => 'user', 'content' => 'Hello!'],
@@ -113,7 +113,7 @@ test('create throws an exception if stream option is true', function () {
     ]);
 })->throws(InvalidArgumentException::class, 'Stream option is not supported. Please use the createStreamed() method instead.');
 
-test('create streamed', function () {
+test('create streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(responseCompletionStream()),
@@ -185,7 +185,7 @@ test('create streamed', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create streamed image generation', function () {
+test('create streamed image generation', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(responseImageGenerationStream()),
@@ -231,7 +231,7 @@ test('create streamed image generation', function () {
     }
 });
 
-test('create streamed code interpreter', function () {
+test('create streamed code interpreter', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(responseCodeInterpreterStream()),
@@ -278,7 +278,7 @@ test('create streamed code interpreter', function () {
     }
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c', [
     ], OpenAI\ValueObjects\Transporter\Response::from(deleteResponseResource(), metaHeaders()));
 
@@ -294,7 +294,7 @@ test('delete', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('compact', function () {
+test('compact', function (): void {
     $client = mockClient('POST', 'responses/compact', [
         'model' => 'gpt-5.1-codex-max',
         'previous_response_id' => 'resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c',
@@ -326,7 +326,7 @@ test('compact', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('input tokens count', function () {
+test('input tokens count', function (): void {
     $client = mockClient('POST', 'responses/input_tokens', [
         'model' => 'gpt-5',
         'input' => 'Tell me a joke.',
@@ -346,7 +346,7 @@ test('input tokens count', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c/input_items', [
     ], OpenAI\ValueObjects\Transporter\Response::from(listInputItemsResource(), metaHeaders()));
 
@@ -364,7 +364,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c', [
     ], OpenAI\ValueObjects\Transporter\Response::from(retrieveResponseResource(), metaHeaders()));
 
@@ -381,7 +381,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve streamed', function () {
+test('retrieve streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(responseCompletionStream()),
@@ -449,7 +449,7 @@ test('retrieve streamed', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('cancel', function () {
+test('cancel', function (): void {
     $client = mockClient('POST', 'responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c/cancel', [
     ], OpenAI\ValueObjects\Transporter\Response::from(retrieveResponseResource(), metaHeaders()));
 
@@ -466,7 +466,7 @@ test('cancel', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('creates responses with hosted skills and an existing remote MCP tool', function () {
+test('creates responses with hosted skills and an existing remote MCP tool', function (): void {
     $parameters = [
         'model' => 'gpt-5.4',
         'input' => 'Use sandbox-word-count to count the supplied words.',

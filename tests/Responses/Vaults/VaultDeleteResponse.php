@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Vaults\VaultDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VaultDeleteResponse::from(vaultDeleteResource(), meta());
 
     expect($result)
@@ -11,21 +11,21 @@ test('from', function () {
         ->deleted->toBeTrue();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VaultDeleteResponse::from(vaultDeleteResource(), meta());
 
     expect($result['deleted'])
         ->toBeTrue();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VaultDeleteResponse::from(vaultDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(vaultDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VaultDeleteResponse::fake();
 
     expect($response)

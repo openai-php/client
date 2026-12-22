@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Skills\SkillDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = SkillDeleteResponse::from(skillDeleteResource(), meta());
 
     expect($result)
@@ -11,21 +11,21 @@ test('from', function () {
         ->deleted->toBeTrue();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = SkillDeleteResponse::from(skillDeleteResource(), meta());
 
     expect($result['deleted'])
         ->toBe(true);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = SkillDeleteResponse::from(skillDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(skillDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = SkillDeleteResponse::fake();
 
     expect($response)

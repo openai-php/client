@@ -4,7 +4,7 @@ use OpenAI\Responses\Chat\ListMessagesResponse;
 use OpenAI\Responses\Chat\ListMessagesResponseMessage;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = ListMessagesResponse::from(chatCompletionMessages(), meta());
 
     expect($result)
@@ -17,20 +17,20 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ListMessagesResponse::from(chatCompletionMessages(), meta());
 
     expect($result['object'])->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ListMessagesResponse::from(chatCompletionMessages(), meta());
 
     expect($result->toArray())
         ->toBe(chatCompletionMessages());
 });
 
-test('preserves audio and file content parts', function () {
+test('preserves audio and file content parts', function (): void {
     $page = chatCompletionMessages();
     $page['data'][0]['content_parts'] = [
         ['type' => 'input_audio', 'input_audio' => ['data' => 'YXVkaW8=', 'format' => 'wav']],
@@ -47,7 +47,7 @@ test('preserves audio and file content parts', function () {
         ->toBe($page);
 });
 
-test('handles an empty page with no cursors', function () {
+test('handles an empty page with no cursors', function (): void {
     $page = [
         'object' => 'list',
         'data' => [],
@@ -61,7 +61,7 @@ test('handles an empty page with no cursors', function () {
     expect($result->toArray())->toBe($page);
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ListMessagesResponse::fake();
 
     expect($response)
@@ -69,7 +69,7 @@ test('fake', function () {
         ->data->{0}->role->toBe('user');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ListMessagesResponse::fake([
         'has_more' => true,
     ]);

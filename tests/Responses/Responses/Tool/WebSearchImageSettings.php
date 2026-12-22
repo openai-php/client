@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\WebSearchImageSettings;
 
-test('from', function () {
+test('from', function (): void {
     $response = WebSearchImageSettings::from([
         'max_results' => 3,
         'caption' => true,
@@ -14,7 +14,7 @@ test('from', function () {
         ->caption->toBeTrue();
 });
 
-test('from without optional keys', function () {
+test('from without optional keys', function (): void {
     $response = WebSearchImageSettings::from([]);
 
     expect($response)
@@ -24,7 +24,7 @@ test('from without optional keys', function () {
         ->toArray()->toBe([]);
 });
 
-test('preserves a disabled caption setting', function () {
+test('preserves a disabled caption setting', function (): void {
     $response = WebSearchImageSettings::from([
         'caption' => false,
     ]);

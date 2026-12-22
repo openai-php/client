@@ -3,7 +3,7 @@
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\VectorStores\VectorStoreDeleteResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreDeleteResponse::from(vectorStoreDeleteResource(), meta());
 
     expect($result)
@@ -13,21 +13,21 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreDeleteResponse::from(vectorStoreDeleteResource(), meta());
 
     expect($result['id'])
         ->toBe('vs_xzlnkCbIQE50B9A8RzmcFmtP');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreDeleteResponse::from(vectorStoreDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(vectorStoreDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VectorStoreDeleteResponse::fake();
 
     expect($response)
@@ -35,7 +35,7 @@ test('fake', function () {
         ->deleted->toBe(true);
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = VectorStoreDeleteResponse::fake([
         'id' => 'vz_1234',
         'deleted' => false,

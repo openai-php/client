@@ -3,7 +3,7 @@
 use OpenAI\Responses\Agents\AgentListResponse;
 use OpenAI\Responses\Agents\AgentResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentListResponse::from(agentListResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->hasMore->toBeFalse();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentListResponse::from(agentListResource(), meta());
 
     expect($result['object'])
         ->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentListResponse::from(agentListResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentListResponse::fake();
 
     expect($response)

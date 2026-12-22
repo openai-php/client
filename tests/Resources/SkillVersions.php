@@ -6,7 +6,7 @@ use OpenAI\Responses\Skills\Versions\SkillVersionListResponse;
 use OpenAI\Responses\Skills\Versions\SkillVersionResponse;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'skills/skill_abc123/versions', [
         'files' => fileResourceResource(),
         'default' => 'true',
@@ -31,7 +31,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'skills/skill_abc123/versions', [
         'order' => 'desc',
     ], Response::from(skillVersionListResource(), metaHeaders()));
@@ -53,7 +53,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'skills/skill_abc123/versions/1', [], Response::from(skillVersionResource(), metaHeaders()));
 
     $result = $client->skills()->versions()->retrieve('skill_abc123', '1');
@@ -67,7 +67,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('content', function () {
+test('content', function (): void {
     $client = mockContentClient('GET', 'skills/skill_abc123/versions/1/content', [], 'zip-bundle');
 
     $result = $client->skills()->versions()->content('skill_abc123', '1');
@@ -75,7 +75,7 @@ test('content', function () {
     expect($result)->toBe('zip-bundle');
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'skills/skill_abc123/versions/1', [], Response::from(skillVersionDeleteResource(), metaHeaders()));
 
     $result = $client->skills()->versions()->delete('skill_abc123', '1');

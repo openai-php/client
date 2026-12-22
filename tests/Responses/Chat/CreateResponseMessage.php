@@ -5,7 +5,7 @@ use OpenAI\Responses\Chat\CreateResponseFunctionCall;
 use OpenAI\Responses\Chat\CreateResponseMessage;
 use OpenAI\Responses\Chat\CreateResponseToolCall;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseMessage::from(chatCompletion()['choices'][0]['message']);
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ->functionCall->toBeNull();
 });
 
-test('from function response', function () {
+test('from function response', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithFunction()['choices'][0]['message']);
 
     expect($result)
@@ -25,7 +25,7 @@ test('from function response', function () {
         ->functionCall->toBeInstanceOf(CreateResponseFunctionCall::class);
 });
 
-test('from tool calls response', function () {
+test('from tool calls response', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithToolCalls()['choices'][0]['message']);
 
     expect($result)
@@ -38,7 +38,7 @@ test('from tool calls response', function () {
         ->extraContent->toBeNull();
 });
 
-test('from tool calls response with extra content', function () {
+test('from tool calls response with extra content', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithToolCallsAndExtraContent()['choices'][0]['message']);
 
     expect($result)
@@ -55,7 +55,7 @@ test('from tool calls response with extra content', function () {
         ->extraContent->google->thought_signature->toBe('trlgKnhMpYSC7CFXKw3CceUZ');
 });
 
-test('from annotations response', function () {
+test('from annotations response', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithAnnotations()['choices'][0]['message']);
 
     expect($result)
@@ -66,7 +66,7 @@ test('from annotations response', function () {
         ->annotations->each->toBeInstanceOf(CreateResponseChoiceAnnotations::class);
 });
 
-test('from function response without content', function () {
+test('from function response without content', function (): void {
     $result = CreateResponseMessage::from(chatCompletionMessageWithFunctionAndNoContent());
 
     expect($result)
@@ -75,7 +75,7 @@ test('from function response without content', function () {
         ->functionCall->toBeInstanceOf(CreateResponseFunctionCall::class);
 });
 
-test('from reasoning', function () {
+test('from reasoning', function (): void {
     $result = CreateResponseMessage::from(chatCompletionReasoningContent()['choices'][0]['message']);
 
     expect($result)
@@ -85,49 +85,49 @@ test('from reasoning', function () {
         ->functionCall->toBeNull();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseMessage::from(chatCompletionReasoningContent()['choices'][0]['message']);
 
     expect($result->toArray())
         ->toBe(chatCompletionReasoningContent()['choices'][0]['message']);
 });
 
-test('to array from reasoning', function () {
+test('to array from reasoning', function (): void {
     $result = CreateResponseMessage::from(chatCompletion()['choices'][0]['message']);
 
     expect($result->toArray())
         ->toBe(chatCompletion()['choices'][0]['message']);
 });
 
-test('to array from function response', function () {
+test('to array from function response', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithFunction()['choices'][0]['message']);
 
     expect($result->toArray())
         ->toBe(chatCompletionWithFunction()['choices'][0]['message']);
 });
 
-test('to array from tool calls response', function () {
+test('to array from tool calls response', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithToolCalls()['choices'][0]['message']);
 
     expect($result->toArray())
         ->toBe(chatCompletionWithToolCalls()['choices'][0]['message']);
 });
 
-test('to array from tool calls response with extra content', function () {
+test('to array from tool calls response with extra content', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithToolCallsAndExtraContent()['choices'][0]['message']);
 
     expect($result->toArray())
         ->toBe(chatCompletionWithToolCallsAndExtraContent()['choices'][0]['message']);
 });
 
-test('to array from annotations response', function () {
+test('to array from annotations response', function (): void {
     $result = CreateResponseMessage::from(chatCompletionWithAnnotations()['choices'][0]['message']);
 
     expect($result->toArray())
         ->toBe(chatCompletionWithAnnotations()['choices'][0]['message']);
 });
 
-test('from refusal', function () {
+test('from refusal', function (): void {
     $message = ['role' => 'assistant', 'content' => null, 'refusal' => "I'm sorry, I can't help with that."];
     $result = CreateResponseMessage::from($message);
 
@@ -137,11 +137,11 @@ test('from refusal', function () {
         ->and($result->toArray())->toBe($message);
 });
 
-test('refusal is null when absent', function () {
+test('refusal is null when absent', function (): void {
     expect(CreateResponseMessage::from(chatCompletion()['choices'][0]['message'])->refusal)->toBeNull();
 });
 
-test('from reasoning aliases', function (array $reasoning, ?string $expected) {
+test('from reasoning aliases', function (array $reasoning, ?string $expected): void {
     $result = CreateResponseMessage::from([
         'role' => 'assistant',
         'content' => null,

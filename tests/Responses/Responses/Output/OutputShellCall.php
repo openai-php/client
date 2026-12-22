@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\Tool\ShellContainerReference;
 use OpenAI\Responses\Responses\Tool\ShellLocalEnvironment;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 
-test('parses shell calls with optional execution limits and environments', function (array $attributes) {
+test('parses shell calls with optional execution limits and environments', function (array $attributes): void {
     $response = OutputShellCall::from($attributes);
 
     expect($response->toArray())->toEqual($attributes);
@@ -15,7 +15,7 @@ test('parses shell calls with optional execution limits and environments', funct
     'minimal input call' => [['type' => 'shell_call', 'call_id' => 'call_123', 'action' => ['commands' => ['echo hello']]]],
 ]);
 
-test('fakes shell calls and parses nullable limits and caller metadata', function () {
+test('fakes shell calls and parses nullable limits and caller metadata', function (): void {
     $hosted = OutputShellCall::fake();
     expect($hosted->environment)->toBeInstanceOf(ShellContainerReference::class);
     expect($hosted->toArray())->toEqual(OutputShellCallFixture::ATTRIBUTES);

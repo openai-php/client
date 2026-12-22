@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Environments\AgentEnvironmentResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'agents/environments', [
         'environment' => [
             'type' => 'openai_hosted',
@@ -34,7 +34,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'agents/environments', [
         'limit' => 10,
     ], Response::from(agentEnvironmentListResource(), metaHeaders()));
@@ -56,7 +56,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'agents/environments/env_abc123', [], Response::from(agentEnvironmentResource(), metaHeaders()));
 
     $result = $client->agents()->environments()->retrieve('env_abc123');

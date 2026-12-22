@@ -3,7 +3,7 @@
 use OpenAI\Responses\Vaults\Credentials\VaultCredentialListResponse;
 use OpenAI\Responses\Vaults\Credentials\VaultCredentialResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VaultCredentialListResponse::from(vaultCredentialListResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->hasMore->toBeFalse();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VaultCredentialListResponse::from(vaultCredentialListResource(), meta());
 
     expect($result['object'])
         ->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VaultCredentialListResponse::from(vaultCredentialListResource(), meta());
 
     expect($result->toArray())
         ->toBe(vaultCredentialListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VaultCredentialListResponse::fake();
 
     expect($response)

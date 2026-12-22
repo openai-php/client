@@ -3,7 +3,7 @@
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentImageUrl;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentImageUrlObject;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseContentImageUrlObject::from(threadMessageResource()['content'][2]);
 
     expect($result)
@@ -11,7 +11,7 @@ test('from', function () {
         ->imageFile->toBeInstanceOf(ThreadMessageResponseContentImageUrl::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseContentImageUrlObject::from(threadMessageResource()['content'][2]);
 
     expect($result['type'])
@@ -20,7 +20,7 @@ test('as array accessible', function () {
         ->toBeArray();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseContentImageUrlObject::from(threadMessageResource()['content'][2]);
 
     expect($result->toArray())

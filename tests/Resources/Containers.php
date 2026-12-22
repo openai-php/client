@@ -8,7 +8,7 @@ use OpenAI\Responses\Containers\RetrieveContainer;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'containers', [
         'name' => 'Test Container',
     ], Response::from(createContainerResource(), metaHeaders()));
@@ -35,7 +35,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'containers/container_abc123', [],
         Response::from(retrieveContainerResource(), metaHeaders()));
 
@@ -59,7 +59,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'containers/container_abc123', [],
         Response::from(deleteContainerResource(), metaHeaders()));
 
@@ -75,7 +75,7 @@ test('delete', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'containers', [],
         Response::from(listContainersResource(), metaHeaders()));
 
@@ -103,7 +103,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list with parameters', function () {
+test('list with parameters', function (): void {
     $client = mockClient('GET', 'containers', ['limit' => 2],
         Response::from(listContainersResource(), metaHeaders()));
 

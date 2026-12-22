@@ -8,7 +8,7 @@ use OpenAI\Responses\Responses\RetrieveResponse;
 use OpenAI\Testing\ClientFake;
 use PHPUnit\Framework\ExpectationFailedException;
 
-it('returns a fake response for create', function () {
+it('returns a fake response for create', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake([
             'model' => 'gpt-4o',
@@ -27,7 +27,7 @@ it('returns a fake response for create', function () {
     expect($response['tools'][0]['type'])->toBe('web_search_preview');
 });
 
-it('returns a fake response for retrieve', function () {
+it('returns a fake response for retrieve', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake([
             'id' => 'resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c',
@@ -41,7 +41,7 @@ it('returns a fake response for retrieve', function () {
         ->object->toBe('response');
 });
 
-it('returns a fake response for delete', function () {
+it('returns a fake response for delete', function (): void {
     $fake = new ClientFake([
         DeleteResponse::fake(),
     ]);
@@ -53,7 +53,7 @@ it('returns a fake response for delete', function () {
         ->deleted->toBeTrue();
 });
 
-it('returns a fake response for list', function () {
+it('returns a fake response for list', function (): void {
     $fake = new ClientFake([
         ListInputItems::fake(),
     ]);
@@ -63,7 +63,7 @@ it('returns a fake response for list', function () {
     expect($response->data)->toBeArray();
 });
 
-it('asserts a create request was sent', function () {
+it('asserts a create request was sent', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -82,7 +82,7 @@ it('asserts a create request was sent', function () {
     });
 });
 
-it('asserts a retrieve request was sent', function () {
+it('asserts a retrieve request was sent', function (): void {
     $fake = new ClientFake([
         RetrieveResponse::fake(),
     ]);
@@ -95,7 +95,7 @@ it('asserts a retrieve request was sent', function () {
     });
 });
 
-it('asserts a delete request was sent', function () {
+it('asserts a delete request was sent', function (): void {
     $fake = new ClientFake([
         DeleteResponse::fake(),
     ]);
@@ -108,7 +108,7 @@ it('asserts a delete request was sent', function () {
     });
 });
 
-it('asserts a list request was sent', function () {
+it('asserts a list request was sent', function (): void {
     $fake = new ClientFake([
         ListInputItems::fake(),
     ]);
@@ -121,7 +121,7 @@ it('asserts a list request was sent', function () {
     });
 });
 
-it('throws an exception if there are no more fake responses', function () {
+it('throws an exception if there are no more fake responses', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -147,7 +147,7 @@ it('throws an exception if there are no more fake responses', function () {
     ]);
 })->throws('No fake responses left');
 
-it('throws an exception if a request was not sent', function () {
+it('throws an exception if a request was not sent', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

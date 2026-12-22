@@ -18,11 +18,11 @@ dataset('raw response methods', [
     }],
 ]);
 
-test('raw response methods reject HTTP errors without an OpenAI error payload', function (Closure $call, Response $response) {
+test('raw response methods reject HTTP errors without an OpenAI error payload', function (Closure $call, Response $response): void {
     $handler = HandlerStack::create(new MockHandler([$response]));
     $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
 
-    expect(fn () => $call($client))->toThrow(function (ErrorException $exception) use ($response) {
+    expect(fn () => $call($client))->toThrow(function (ErrorException $exception) use ($response): void {
         expect($exception->getStatusCode())->toBe($response->getStatusCode())
             ->and($exception->response->getHeaderLine('x-request-id'))->toBe('req_raw');
     });
@@ -31,7 +31,7 @@ test('raw response methods reject HTTP errors without an OpenAI error payload', 
     'empty not found' => [new Response(404, ['x-request-id' => 'req_raw'])],
 ]);
 
-test('successful speech returns the original audio bytes', function () {
+test('successful speech returns the original audio bytes', function (): void {
     $bytes = "ID3\x00\xff";
     $handler = HandlerStack::create(new MockHandler([new Response(200, ['Content-Type' => 'audio/mpeg'], $bytes)]));
     $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
@@ -39,7 +39,7 @@ test('successful speech returns the original audio bytes', function () {
     expect($client->audio()->speech(['model' => 'tts-1', 'voice' => 'alloy', 'input' => 'Hello']))->toBe($bytes);
 });
 
-test('an agent session event accepts a successful empty response', function () {
+test('an agent session event accepts a successful empty response', function (): void {
     $handler = HandlerStack::create(new MockHandler([new Response(204)]));
     $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
 

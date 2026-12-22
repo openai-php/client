@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Input\LocalShellCallOutput;
 
-test('from', function () {
+test('from', function (): void {
     $response = LocalShellCallOutput::from(localShellCallOutputItem());
 
     expect($response)
@@ -13,13 +13,13 @@ test('from', function () {
         ->status->toBe('completed');
 });
 
-it('is array accessible', function () {
+it('is array accessible', function (): void {
     $response = LocalShellCallOutput::from(localShellCallOutputItem());
 
     expect($response['output'])->toBe('hello');
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $response = LocalShellCallOutput::from(localShellCallOutputItem());
 
     expect($response->toArray())

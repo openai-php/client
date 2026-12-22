@@ -7,7 +7,7 @@ use OpenAI\Responses\VectorStores\VectorStoreResponse;
 use OpenAI\Responses\VectorStores\VectorStoreResponseFileCounts;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'vector_stores', [], Response::from(vectorStoreResource(), metaHeaders()));
 
     $result = $client->vectorStores()->create([]);
@@ -31,7 +31,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'vector_stores', [], Response::from(vectorStoreListResource(), metaHeaders()));
 
     $result = $client->vectorStores()->list();
@@ -49,7 +49,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('modify', function () {
+test('modify', function (): void {
     $client = mockClient('POST', 'vector_stores/vs_8VE2cQq1jTFlH7FizhYCzUz0', [
         'metadata' => [
             'modified_by' => 'Jane Doe',
@@ -81,7 +81,7 @@ test('modify', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'vector_stores/vs_8VE2cQq1jTFlH7FizhYCzUz0', [], Response::from(vectorStoreResource(), metaHeaders()));
 
     $result = $client->vectorStores()->retrieve('vs_8VE2cQq1jTFlH7FizhYCzUz0');
@@ -105,7 +105,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'vector_stores/vs_xzlnkCbIQE50B9A8RzmcFmtP', [], Response::from(vectorStoreDeleteResource(), metaHeaders()));
 
     $result = $client->vectorStores()->delete('vs_xzlnkCbIQE50B9A8RzmcFmtP');

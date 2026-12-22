@@ -5,7 +5,7 @@ use OpenAI\Responses\Edits\CreateResponseChoice;
 use OpenAI\Responses\Edits\CreateResponseUsage;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = CreateResponse::from(edit(), meta());
 
     expect($response)
@@ -18,13 +18,13 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = CreateResponse::from(edit(), meta());
 
     expect($response['created'])->toBe(1664135921);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = CreateResponse::from(edit(), meta());
 
     expect($response->toArray())
@@ -32,14 +32,14 @@ test('to array', function () {
         ->toBe(edit());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
         ->object->toBe('edit');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'choices' => [
             [

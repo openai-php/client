@@ -7,7 +7,7 @@ use OpenAI\Responses\Completions\CreateResponse;
 use OpenAI\Testing\ClientFake;
 use PHPUnit\Framework\ExpectationFailedException;
 
-it('returns a fake response', function () {
+it('returns a fake response', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake([
             'choices' => [
@@ -26,7 +26,7 @@ it('returns a fake response', function () {
     expect($completion['choices'][0]['text'])->toBe('awesome!');
 });
 
-it('records calls made through a client configured with http headers', function () {
+it('records calls made through a client configured with http headers', function (): void {
     $fake = new ClientFake([CreateResponse::fake()]);
 
     $fake->withHttpHeaders(['X-Request-Id' => 'test-request'])->completions()->create([
@@ -37,7 +37,7 @@ it('records calls made through a client configured with http headers', function 
     $fake->assertSent(Completions::class, 1);
 });
 
-it('returns fake meta data', function () {
+it('returns fake meta data', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -61,7 +61,7 @@ it('returns fake meta data', function () {
         ->tokenLimit->reset->toBe('2ms');
 });
 
-it('throws fake exceptions', function () {
+it('throws fake exceptions', function (): void {
     $fake = new ClientFake([
         new ErrorException([
             'message' => 'The model `gpt-1` does not exist',
@@ -76,7 +76,7 @@ it('throws fake exceptions', function () {
     ]);
 })->throws(ErrorException::class, 'The model `gpt-1` does not exist');
 
-it('throws an exception if there is no more fake response', function () {
+it('throws an exception if there is no more fake response', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -92,7 +92,7 @@ it('throws an exception if there is no more fake response', function () {
     ]);
 })->throws('No fake responses left');
 
-it('allows to add more responses', function () {
+it('allows to add more responses', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake([
             'id' => 'cmpl-1',
@@ -122,7 +122,7 @@ it('allows to add more responses', function () {
         ->id->toBe('cmpl-2');
 });
 
-it('asserts a request was sent', function () {
+it('asserts a request was sent', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -139,7 +139,7 @@ it('asserts a request was sent', function () {
     });
 });
 
-it('throws an exception if a request was not sent', function () {
+it('throws an exception if a request was not sent', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -151,7 +151,7 @@ it('throws an exception if a request was not sent', function () {
     });
 })->throws(ExpectationFailedException::class);
 
-it('asserts a request was sent on the resource', function () {
+it('asserts a request was sent on the resource', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -168,7 +168,7 @@ it('asserts a request was sent on the resource', function () {
     });
 });
 
-it('asserts a request was sent n times', function () {
+it('asserts a request was sent n times', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
         CreateResponse::fake(),
@@ -187,7 +187,7 @@ it('asserts a request was sent n times', function () {
     $fake->assertSent(Completions::class, 2);
 });
 
-it('throws an exception if a request was not sent n times', function () {
+it('throws an exception if a request was not sent n times', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
         CreateResponse::fake(),
@@ -201,13 +201,13 @@ it('throws an exception if a request was not sent n times', function () {
     $fake->assertSent(Completions::class, 2);
 })->throws(ExpectationFailedException::class);
 
-it('asserts a request was not sent', function () {
+it('asserts a request was not sent', function (): void {
     $fake = new ClientFake;
 
     $fake->assertNotSent(Completions::class);
 });
 
-it('throws an exception if an unexpected request was sent', function () {
+it('throws an exception if an unexpected request was sent', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -220,7 +220,7 @@ it('throws an exception if an unexpected request was sent', function () {
     $fake->assertNotSent(Completions::class);
 })->throws(ExpectationFailedException::class);
 
-it('asserts a request was not sent on the resource', function () {
+it('asserts a request was not sent on the resource', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -228,13 +228,13 @@ it('asserts a request was not sent on the resource', function () {
     $fake->completions()->assertNotSent();
 });
 
-it('asserts no request was sent', function () {
+it('asserts no request was sent', function (): void {
     $fake = new ClientFake;
 
     $fake->assertNothingSent();
 });
 
-it('throws an exception if any request was sent when non was expected', function () {
+it('throws an exception if any request was sent when non was expected', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputProgramOutput::from(outputProgramOutput());
 
     expect($response)
@@ -14,13 +14,13 @@ test('from', function () {
         ->status->toBe('completed');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputProgramOutput::from(outputProgramOutput());
 
     expect($response['result'])->toBe(outputProgramOutput()['result']);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputProgramOutput::from(outputProgramOutput());
 
     expect($response->toArray())

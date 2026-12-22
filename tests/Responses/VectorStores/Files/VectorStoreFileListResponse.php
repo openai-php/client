@@ -4,7 +4,7 @@ use OpenAI\Responses\VectorStores\Files\VectorStoreFileListResponse;
 use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponse;
 use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponseChunkingStrategyStatic;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreFileListResponse::from(vectorStoreFileListResource(), meta());
 
     expect($result)
@@ -16,7 +16,7 @@ test('from', function () {
         ->hasMore->toBe(false);
 });
 
-test('from while a file is missing chunking strategy', function () {
+test('from while a file is missing chunking strategy', function (): void {
     $payload = vectorStoreFileListResource();
     unset($payload['data'][0]['chunking_strategy']);
 
@@ -28,14 +28,14 @@ test('from while a file is missing chunking strategy', function () {
         ->toBeInstanceOf(VectorStoreFileResponseChunkingStrategyStatic::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreFileListResponse::from(vectorStoreFileListResource(), meta());
 
     expect($result['first_id'])
         ->toBe('file-HuwUghQzWasTZeX3uRRawY5R');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreFileListResponse::from(vectorStoreFileListResource(), meta());
 
     expect($result->toArray())

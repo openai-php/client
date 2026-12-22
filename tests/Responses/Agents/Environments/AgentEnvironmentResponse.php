@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Environments\AgentEnvironmentResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentEnvironmentResponse::from(agentEnvironmentResource(), meta());
 
     expect($result)
@@ -15,7 +15,7 @@ test('from', function () {
         ->skills->toHaveCount(2);
 });
 
-test('from with each file and skill type', function () {
+test('from with each file and skill type', function (): void {
     $result = AgentEnvironmentResponse::from(agentEnvironmentResource(), meta());
 
     expect($result->files[0]['type'])->toBe('file_id');
@@ -24,21 +24,21 @@ test('from with each file and skill type', function () {
     expect($result->skills[1]['type'])->toBe('inline');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentEnvironmentResponse::from(agentEnvironmentResource(), meta());
 
     expect($result['status'])
         ->toBe('ready');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentEnvironmentResponse::from(agentEnvironmentResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentEnvironmentResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentEnvironmentResponse::fake();
 
     expect($response)

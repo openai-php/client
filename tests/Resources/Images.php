@@ -17,7 +17,7 @@ use OpenAI\Responses\Images\VariationResponseData;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\StreamResponse;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'images/generations', [
         'prompt' => 'A cute baby sea otter',
         'n' => 1,
@@ -46,7 +46,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create with usage', function () {
+test('create with usage', function (): void {
     $client = mockClient('POST', 'images/generations', [
         'prompt' => 'A cute baby sea otter',
         'n' => 1,
@@ -81,7 +81,7 @@ test('create with usage', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create streamed', function () {
+test('create streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(imageCreateStream()),
@@ -135,7 +135,7 @@ test('create streamed', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('edit', function () {
+test('edit', function (): void {
     $client = mockClient('POST', 'images/edits', [
         'image' => fileResourceResource(),
         'mask' => fileResourceResource(),
@@ -168,7 +168,7 @@ test('edit', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('edit with usage', function () {
+test('edit with usage', function (): void {
     $client = mockClient('POST', 'images/edits', [
         'image' => fileResourceResource(),
         'mask' => fileResourceResource(),
@@ -207,7 +207,7 @@ test('edit with usage', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('edit streamed', function () {
+test('edit streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(imageEditStream()),
@@ -265,7 +265,7 @@ test('edit streamed', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('variation', function () {
+test('variation', function (): void {
     $client = mockClient('POST', 'images/variations', [
         'image' => fileResourceResource(),
         'n' => 1,
@@ -294,7 +294,7 @@ test('variation', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('variation with usage', function () {
+test('variation with usage', function (): void {
     $client = mockClient('POST', 'images/variations', [
         'image' => fileResourceResource(),
         'n' => 1,

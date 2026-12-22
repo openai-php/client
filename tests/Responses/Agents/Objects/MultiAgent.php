@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Objects\MultiAgent;
 
-test('from', function () {
+test('from', function (): void {
     $result = MultiAgent::from([
         'enabled' => true,
         'max_concurrent_subagents' => 6,
@@ -13,7 +13,7 @@ test('from', function () {
         ->maxConcurrentSubagents->toBe(6);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = MultiAgent::from([
         'enabled' => false,
         'max_concurrent_subagents' => null,

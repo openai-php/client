@@ -4,7 +4,7 @@ use OpenAI\Resources\Moderations;
 use OpenAI\Responses\Moderations\CreateResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a moderations create request', function () {
+it('records a moderations create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);
@@ -21,7 +21,7 @@ it('records a moderations create request', function () {
     });
 });
 
-it('records a multi-modal moderations create request', function () {
+it('records a multi-modal moderations create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

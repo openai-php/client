@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\LocalShellTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = LocalShellTool::from(toolLocalShell());
 
     expect($response)
@@ -10,13 +10,13 @@ test('from', function () {
         ->type->toBe('local_shell');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = LocalShellTool::from(toolLocalShell());
 
     expect($response['type'])->toBe('local_shell');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = LocalShellTool::from(toolLocalShell());
 
     expect($response->toArray())
@@ -24,7 +24,7 @@ test('to array', function () {
         ->toBe(toolLocalShell());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = LocalShellTool::fake();
 
     expect($response)

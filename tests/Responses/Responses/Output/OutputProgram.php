@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Output\OutputProgram;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputProgram::from(outputProgram());
 
     expect($response)
@@ -14,13 +14,13 @@ test('from', function () {
         ->fingerprint->toBe('opaque_replay_state');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputProgram::from(outputProgram());
 
     expect($response['call_id'])->toBe('call_prog_123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputProgram::from(outputProgram());
 
     expect($response->toArray())

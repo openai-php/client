@@ -6,7 +6,7 @@ use OpenAI\Responses\Vaults\Credentials\VaultCredentialListResponse;
 use OpenAI\Responses\Vaults\Credentials\VaultCredentialResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a vault credentials create request', function () {
+it('records a vault credentials create request', function (): void {
     $fake = new ClientFake([
         VaultCredentialResponse::fake(),
     ]);
@@ -22,7 +22,7 @@ it('records a vault credentials create request', function () {
     });
 });
 
-it('records a vault credentials list request', function () {
+it('records a vault credentials list request', function (): void {
     $fake = new ClientFake([
         VaultCredentialListResponse::fake(),
     ]);
@@ -35,7 +35,7 @@ it('records a vault credentials list request', function () {
     });
 });
 
-it('records a vault credentials retrieve request', function () {
+it('records a vault credentials retrieve request', function (): void {
     $fake = new ClientFake([
         VaultCredentialResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records a vault credentials retrieve request', function () {
     });
 });
 
-it('records a vault credentials update request', function () {
+it('records a vault credentials update request', function (): void {
     $fake = new ClientFake([
         VaultCredentialResponse::fake(),
     ]);
@@ -66,7 +66,7 @@ it('records a vault credentials update request', function () {
     });
 });
 
-it('records a vault credentials delete request', function () {
+it('records a vault credentials delete request', function (): void {
     $fake = new ClientFake([
         VaultCredentialDeleteResponse::fake(),
     ]);

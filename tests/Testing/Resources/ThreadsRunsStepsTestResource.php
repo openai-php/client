@@ -5,7 +5,7 @@ use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepListResponse;
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a thread run step retrieve request', function () {
+it('records a thread run step retrieve request', function (): void {
     $fake = new ClientFake([
         ThreadRunStepResponse::fake(),
     ]);
@@ -24,7 +24,7 @@ it('records a thread run step retrieve request', function () {
     });
 });
 
-it('records a thread run step list request', function () {
+it('records a thread run step list request', function (): void {
     $fake = new ClientFake([
         ThreadRunStepListResponse::fake(),
     ]);

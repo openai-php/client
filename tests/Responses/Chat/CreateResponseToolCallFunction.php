@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Chat\CreateResponseToolCallFunction;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseToolCallFunction::from(chatCompletionWithToolCalls()['choices'][0]['message']['tool_calls'][0]['function']);
 
     expect($result)
@@ -10,7 +10,7 @@ test('from', function () {
         ->arguments->toBe("{\n  \"location\": \"Boston, MA\"\n}");
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseToolCallFunction::from(chatCompletionWithToolCalls()['choices'][0]['message']['tool_calls'][0]['function']);
 
     expect($result->toArray())

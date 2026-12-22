@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\FineTunes\RetrieveResponseFile;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveResponseFile::from(fileResource());
 
     expect($result)
@@ -18,7 +18,7 @@ test('from', function () {
         ->statusDetails->toBeNull();
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveResponseFile::from(fileResource());
 
     expect($result->toArray())

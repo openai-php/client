@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Agents\Environments\Objects\Packages;
 
-test('from', function () {
+test('from', function (): void {
     $result = Packages::from(['npm' => ['typescript'], 'python' => ['requests'], 'system' => ['jq']]);
 
     expect($result)
@@ -11,7 +11,7 @@ test('from', function () {
         ->system->toBe(['jq']);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = Packages::from(['npm' => [], 'python' => [], 'system' => []]);
 
     expect($result->toArray())

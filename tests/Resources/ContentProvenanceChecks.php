@@ -10,7 +10,7 @@ use OpenAI\Responses\ContentProvenanceChecks\CreateResponseC2paResult;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'content_provenance_checks', [
         'file' => fileResourceResource(),
     ], Response::from(contentProvenanceCheckResource(), metaHeaders()), validateParams: false);
@@ -29,7 +29,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create sends the file as multipart form data', function () {
+test('create sends the file as multipart form data', function (): void {
     $history = [];
     $stack = HandlerStack::create(new MockHandler([
         new PsrResponse(200, ['Content-Type' => 'application/json'], json_encode(contentProvenanceCheckResource())),

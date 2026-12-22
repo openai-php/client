@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Chat\CreateResponseUsagePromptTokensDetails;
 
-test('from', function () {
+test('from', function (): void {
     $result = CreateResponseUsagePromptTokensDetails::from(chatCompletion()['usage']['prompt_tokens_details']);
 
     expect($result)
@@ -10,7 +10,7 @@ test('from', function () {
         ->cacheWriteTokens->toBe(1);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = CreateResponseUsagePromptTokensDetails::from(chatCompletion()['usage']['prompt_tokens_details']);
 
     expect($result->toArray())

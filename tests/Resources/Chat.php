@@ -14,7 +14,7 @@ use OpenAI\Responses\Chat\ListResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\StreamResponse;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'chat/completions', [
         'model' => 'gpt-3.5-turbo',
         'messages' => ['role' => 'user', 'content' => 'Hello!'],
@@ -51,7 +51,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create throws an exception if stream option is true', function () {
+test('create throws an exception if stream option is true', function (): void {
     OpenAI::client('foo')->chat()->create([
         'model' => 'gpt-3.5-turbo',
         'messages' => ['role' => 'user', 'content' => 'Hello!'],
@@ -59,7 +59,7 @@ test('create throws an exception if stream option is true', function () {
     ]);
 })->throws(InvalidArgumentException::class, 'Stream option is not supported. Please use the createStreamed() method instead.');
 
-test('create streamed', function () {
+test('create streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(chatCompletionStream()),
@@ -109,7 +109,7 @@ test('create streamed', function () {
     }
 });
 
-test('handles ping messages in stream', function () {
+test('handles ping messages in stream', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(chatCompletionStreamPing()),
@@ -132,7 +132,7 @@ test('handles ping messages in stream', function () {
     }
 });
 
-test('streams a chat completion split across SSE data fields', function () {
+test('streams a chat completion split across SSE data fields', function (): void {
     $first = json_encode(chatCompletionStreamFirstChunk(), JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
     $first = 'data: '.str_replace("\n", "\r\ndata: ", $first);
     $second = json_encode(chatCompletionStreamUsageChunk(), JSON_THROW_ON_ERROR);
@@ -154,7 +154,7 @@ test('streams a chat completion split across SSE data fields', function () {
         ->and($chunks[1]->usage)->not->toBeNull();
 });
 
-test('handles keepalive messages in stream', function () {
+test('handles keepalive messages in stream', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(chatCompletionStreamKeepAlive()),
@@ -177,7 +177,7 @@ test('handles keepalive messages in stream', function () {
     }
 });
 
-test('handles error messages in stream', function () {
+test('handles error messages in stream', function (): void {
     $response = new Response(
         body: new Stream(chatCompletionStreamError())
     );
@@ -194,7 +194,7 @@ test('handles error messages in stream', function () {
     ]);
 
     expect(fn () => $result->getIterator()->current())
-        ->toThrow(function (ErrorException $e) {
+        ->toThrow(function (ErrorException $e): void {
             expect($e->getMessage())->toBe('The server had an error while processing your request. Sorry about that!')
                 ->and($e->getErrorMessage())->toBe('The server had an error while processing your request. Sorry about that!')
                 ->and($e->getErrorCode())->toBeNull()
@@ -202,7 +202,7 @@ test('handles error messages in stream', function () {
         });
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'chat/completions', [
         'model' => 'gpt-4o',
         'metadata' => ['topic' => 'greeting'],
@@ -246,7 +246,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'chat/completions/chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', [], OpenAI\ValueObjects\Transporter\Response::from(chatCompletionStored(), metaHeaders()));
 
     $result = $client->chat()->retrieve('chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2');
@@ -268,7 +268,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('update', function () {
+test('update', function (): void {
     $client = mockClient('POST', 'chat/completions/chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', [
         'metadata' => ['topic' => 'greeting'],
     ], OpenAI\ValueObjects\Transporter\Response::from(chatCompletionStored(), metaHeaders()));
@@ -286,7 +286,7 @@ test('update', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $client = mockClient('DELETE', 'chat/completions/chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', [], OpenAI\ValueObjects\Transporter\Response::from(chatCompletionDeleted(), metaHeaders()));
 
     $result = $client->chat()->delete('chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2');

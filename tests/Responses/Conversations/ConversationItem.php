@@ -10,7 +10,7 @@ use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
-test('from', function () {
+test('from', function (): void {
     $response = ConversationItem::from(conversationItemResource());
 
     expect($response)
@@ -19,21 +19,21 @@ test('from', function () {
         ->item->id->toBe('msg_abc');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ConversationItem::from(conversationItemResource());
 
     expect($response['id'])
         ->toBe('msg_abc');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ConversationItem::from(conversationItemResource());
 
     expect($response->toArray())
         ->toBe(conversationItemResource());
 });
 
-test('from a message with reasoning text', function () {
+test('from a message with reasoning text', function (): void {
     $attributes = conversationItemResource();
     $attributes['content'] = [['text' => 'The user asks about the weather.', 'type' => 'reasoning_text']];
 
@@ -45,7 +45,7 @@ test('from a message with reasoning text', function () {
         ->and($response->toArray())->toBe($attributes);
 });
 
-test('from program item', function () {
+test('from program item', function (): void {
     $response = ConversationItem::from(outputProgram());
 
     expect($response)
@@ -54,7 +54,7 @@ test('from program item', function () {
         ->toArray()->toBe(outputProgram());
 });
 
-test('from program output item', function () {
+test('from program output item', function (): void {
     $response = ConversationItem::from(outputProgramOutput());
 
     expect($response)
@@ -63,7 +63,7 @@ test('from program output item', function () {
         ->toArray()->toBe(outputProgramOutput());
 });
 
-test('from with apply patch call', function () {
+test('from with apply patch call', function (): void {
     $response = ConversationItem::from(outputApplyPatchToolCall());
 
     expect($response->item)
@@ -71,7 +71,7 @@ test('from with apply patch call', function () {
         ->callId->toBe('call_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('from with apply patch call output', function () {
+test('from with apply patch call output', function (): void {
     $response = ConversationItem::from(applyPatchToolCallOutputItem());
 
     expect($response->item)
@@ -79,7 +79,7 @@ test('from with apply patch call output', function () {
         ->status->toBe('failed');
 });
 
-test('parses shell conversation items', function () {
+test('parses shell conversation items', function (): void {
     foreach ([
         OutputShellCallFixture::ATTRIBUTES,
         OutputShellCallOutputFixture::ATTRIBUTES,

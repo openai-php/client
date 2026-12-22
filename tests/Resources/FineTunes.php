@@ -12,7 +12,7 @@ use OpenAI\Responses\FineTunes\RetrieveStreamedResponseEvent;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\StreamResponse;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'fine-tunes', [
         'training_file' => 'file-XjGxS3KTG0uNmNOK362iJua3',
         'validation_file' => 'file-XjGxS3KTG0uNmNOK362iJua3',
@@ -67,7 +67,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'fine-tunes', [], OpenAI\ValueObjects\Transporter\Response::from(fineTuneListResource(), metaHeaders()));
 
     $result = $client->fineTunes()->list();
@@ -81,7 +81,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'fine-tunes/ft-AF1WoRqd3aJAHsqc9NY7iL8F', [], OpenAI\ValueObjects\Transporter\Response::from(fineTuneResource(), metaHeaders()));
 
     $result = $client->fineTunes()->retrieve('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
@@ -133,7 +133,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('cancel', function () {
+test('cancel', function (): void {
     $client = mockClient('POST', 'fine-tunes/ft-AF1WoRqd3aJAHsqc9NY7iL8F/cancel', [], OpenAI\ValueObjects\Transporter\Response::from([...fineTuneResource(), 'status' => 'cancelled'], metaHeaders()));
 
     $result = $client->fineTunes()->cancel('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
@@ -162,7 +162,7 @@ test('cancel', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list events', function () {
+test('list events', function (): void {
     $client = mockClient('GET', 'fine-tunes/ft-AF1WoRqd3aJAHsqc9NY7iL8F/events', [], OpenAI\ValueObjects\Transporter\Response::from(fineTuneListEventsResource(), metaHeaders()));
 
     $result = $client->fineTunes()->listEvents('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
@@ -183,7 +183,7 @@ test('list events', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list events streamed', function () {
+test('list events streamed', function (): void {
     $response = new Response(
         headers: metaHeaders(),
         body: new Stream(fineTuneListEventsStream()),

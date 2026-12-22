@@ -3,7 +3,7 @@
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputToolSearchOutput::from(outputToolSearchOutput());
 
     expect($response)
@@ -19,13 +19,13 @@ test('from', function () {
         ->createdBy->toBe('user_123');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputToolSearchOutput::from(outputToolSearchOutput());
 
     expect($response['id'])->toBe('tso_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputToolSearchOutput::from(outputToolSearchOutput());
 
     expect($response->toArray())
@@ -33,7 +33,7 @@ test('to array', function () {
         ->toBe(outputToolSearchOutput());
 });
 
-test('preserves defer_loading for supported tools', function (string $type, ?bool $deferLoading) {
+test('preserves defer_loading for supported tools', function (string $type, ?bool $deferLoading): void {
     $tool = match ($type) {
         'function', 'namespace.function' => toolFunctionProgrammatic(),
         'custom', 'namespace.custom' => toolCustom(),

@@ -6,7 +6,7 @@ use OpenAI\Responses\Batches\BatchResponseRequestCounts;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'batches', [], Response::from(batchListResource(), metaHeaders()));
 
     $result = $client->batches()->list();
@@ -24,7 +24,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'batches', [
         'input_file_id' => 'file-abc123',
         'endpoint' => '/v1/chat/completions',
@@ -53,7 +53,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'batches/batch_abc123', [], Response::from(batchResource(), metaHeaders()));
 
     $result = $client->batches()->retrieve('batch_abc123');
@@ -74,7 +74,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('cancel', function () {
+test('cancel', function (): void {
     $client = mockClient('POST', 'batches/batch_abc123/cancel', [], Response::from(batchResource(), metaHeaders()));
 
     $result = $client->batches()->cancel('batch_abc123');

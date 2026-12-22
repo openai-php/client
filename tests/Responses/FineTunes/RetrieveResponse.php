@@ -6,7 +6,7 @@ use OpenAI\Responses\FineTunes\RetrieveResponseFile;
 use OpenAI\Responses\FineTunes\RetrieveResponseHyperparams;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = RetrieveResponse::from(fineTuneResource(), meta());
 
     expect($result)
@@ -31,27 +31,27 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = RetrieveResponse::from(fineTuneResource(), meta());
 
     expect($result['id'])->toBe('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = RetrieveResponse::from(fineTuneResource(), meta());
 
     expect($result->toArray())
         ->toBe(fineTuneResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = RetrieveResponse::fake();
 
     expect($response)
         ->id->toBe('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = RetrieveResponse::fake([
         'id' => 'ft-1234',
     ]);

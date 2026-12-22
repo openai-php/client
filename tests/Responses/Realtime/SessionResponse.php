@@ -4,7 +4,7 @@ use OpenAI\Responses\Realtime\Session\ClientSecret;
 use OpenAI\Responses\Realtime\Session\TurnDetection;
 use OpenAI\Responses\Realtime\SessionResponse;
 
-test('from', function () {
+test('from', function (): void {
     $response = SessionResponse::from(sessionResponseResource());
 
     expect($response)

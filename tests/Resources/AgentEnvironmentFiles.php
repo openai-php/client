@@ -5,7 +5,7 @@ use OpenAI\Responses\Agents\Environments\Files\AgentEnvironmentFileResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $client = mockClient('POST', 'agents/environments/env_abc123/files', [
         'type' => 'inline',
         'path' => '/workspace/hello.txt',
@@ -29,7 +29,7 @@ test('create', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'agents/environments/env_abc123/files', [
         'path' => '/workspace',
         'page' => 'cursor_abc123',

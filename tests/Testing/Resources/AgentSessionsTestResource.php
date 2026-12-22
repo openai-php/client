@@ -7,7 +7,7 @@ use OpenAI\Responses\Agents\Sessions\AgentSessionResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records an agent sessions create request', function () {
+it('records an agent sessions create request', function (): void {
     $fake = new ClientFake([
         AgentSessionResponse::fake(),
     ]);
@@ -23,7 +23,7 @@ it('records an agent sessions create request', function () {
     });
 });
 
-it('records an agent sessions create streamed request', function () {
+it('records an agent sessions create streamed request', function (): void {
     $fake = new ClientFake([
         AgentSessionStreamedResponse::fake(),
     ]);
@@ -39,7 +39,7 @@ it('records an agent sessions create streamed request', function () {
     });
 });
 
-it('records an agent sessions list request', function () {
+it('records an agent sessions list request', function (): void {
     $fake = new ClientFake([
         AgentSessionListResponse::fake(),
     ]);
@@ -54,7 +54,7 @@ it('records an agent sessions list request', function () {
     });
 });
 
-it('records an agent sessions retrieve request', function () {
+it('records an agent sessions retrieve request', function (): void {
     $fake = new ClientFake([
         AgentSessionResponse::fake(),
     ]);
@@ -67,7 +67,7 @@ it('records an agent sessions retrieve request', function () {
     });
 });
 
-it('records an agent sessions update request', function () {
+it('records an agent sessions update request', function (): void {
     $fake = new ClientFake([
         AgentSessionResponse::fake(),
     ]);
@@ -83,7 +83,7 @@ it('records an agent sessions update request', function () {
     });
 });
 
-it('records an agent sessions delete request', function () {
+it('records an agent sessions delete request', function (): void {
     $fake = new ClientFake([
         AgentSessionDeleteResponse::fake(),
     ]);

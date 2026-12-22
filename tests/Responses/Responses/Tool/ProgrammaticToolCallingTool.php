@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Tool\ProgrammaticToolCallingTool;
 
-test('from', function () {
+test('from', function (): void {
     $response = ProgrammaticToolCallingTool::from(toolProgrammaticToolCalling());
 
     expect($response)
@@ -10,13 +10,13 @@ test('from', function () {
         ->type->toBe('programmatic_tool_calling');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ProgrammaticToolCallingTool::from(toolProgrammaticToolCalling());
 
     expect($response['type'])->toBe('programmatic_tool_calling');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ProgrammaticToolCallingTool::from(toolProgrammaticToolCalling());
 
     expect($response->toArray())

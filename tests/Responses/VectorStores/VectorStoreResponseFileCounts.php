@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\VectorStores\VectorStoreResponseFileCounts;
 
-test('from', function () {
+test('from', function (): void {
     $result = VectorStoreResponseFileCounts::from(vectorStoreResource()['file_counts']);
 
     expect($result)
@@ -13,14 +13,14 @@ test('from', function () {
         ->total->toBe(1);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VectorStoreResponseFileCounts::from(vectorStoreResource()['file_counts']);
 
     expect($result['total'])
         ->toBe(1);
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VectorStoreResponseFileCounts::from(vectorStoreResource()['file_counts']);
 
     expect($result->toArray())

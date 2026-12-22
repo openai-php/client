@@ -3,7 +3,7 @@
 use OpenAI\Responses\Vaults\VaultListResponse;
 use OpenAI\Responses\Vaults\VaultResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VaultListResponse::from(vaultListResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->hasMore->toBeFalse();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VaultListResponse::from(vaultListResource(), meta());
 
     expect($result['object'])
         ->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VaultListResponse::from(vaultListResource(), meta());
 
     expect($result->toArray())
         ->toBe(vaultListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VaultListResponse::fake();
 
     expect($response)

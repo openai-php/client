@@ -6,7 +6,7 @@ use OpenAI\Responses\Threads\ThreadDeleteResponse;
 use OpenAI\Responses\Threads\ThreadResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a thread create request', function () {
+it('records a thread create request', function (): void {
     $fake = new ClientFake([
         ThreadResponse::fake(),
     ]);
@@ -19,7 +19,7 @@ it('records a thread create request', function () {
     });
 });
 
-it('records a thread create and run request', function () {
+it('records a thread create and run request', function (): void {
     $fake = new ClientFake([
         ThreadRunResponse::fake(),
     ]);
@@ -52,7 +52,7 @@ it('records a thread create and run request', function () {
     });
 });
 
-it('records a thread retrieve request', function () {
+it('records a thread retrieve request', function (): void {
     $fake = new ClientFake([
         ThreadResponse::fake(),
     ]);
@@ -65,7 +65,7 @@ it('records a thread retrieve request', function () {
     });
 });
 
-it('records a thread modify request', function () {
+it('records a thread modify request', function (): void {
     $fake = new ClientFake([
         ThreadResponse::fake(),
     ]);
@@ -85,7 +85,7 @@ it('records a thread modify request', function () {
     });
 });
 
-it('records a thread delete request', function () {
+it('records a thread delete request', function (): void {
     $fake = new ClientFake([
         ThreadDeleteResponse::fake(),
     ]);

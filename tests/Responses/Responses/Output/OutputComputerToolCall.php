@@ -5,7 +5,7 @@ use OpenAI\Responses\Responses\Output\ComputerAction\OutputComputerActionScreens
 use OpenAI\Responses\Responses\Output\ComputerAction\OutputComputerActionType;
 use OpenAI\Responses\Responses\Output\OutputComputerToolCall;
 
-test('from', function () {
+test('from', function (): void {
     $response = OutputComputerToolCall::from(outputComputerToolCall());
 
     expect($response)
@@ -18,7 +18,7 @@ test('from', function () {
         ->pendingSafetyChecks->toBeArray();
 });
 
-test('from a batch of actions without pending safety checks', function () {
+test('from a batch of actions without pending safety checks', function (): void {
     $response = OutputComputerToolCall::from([
         'id' => 'cu_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c',
         'type' => 'computer_call',
@@ -37,7 +37,7 @@ test('from a batch of actions without pending safety checks', function () {
         ->pendingSafetyChecks->toBe([]);
 });
 
-test('from a single action', function () {
+test('from a single action', function (): void {
     $attributes = outputComputerToolCall();
     $attributes['action'] = $attributes['actions'][0];
     unset($attributes['actions']);
@@ -49,7 +49,7 @@ test('from a single action', function () {
         ->actions->{0}->toBeInstanceOf(OutputComputerActionClick::class);
 });
 
-test('from without actions', function () {
+test('from without actions', function (): void {
     $attributes = outputComputerToolCall();
     unset($attributes['actions']);
 
@@ -57,7 +57,7 @@ test('from without actions', function () {
         ->actions->toBe([]);
 });
 
-test('to array keeps every action of a batch', function () {
+test('to array keeps every action of a batch', function (): void {
     $attributes = outputComputerToolCall();
     $attributes['actions'][] = ['type' => 'screenshot'];
 
@@ -65,13 +65,13 @@ test('to array keeps every action of a batch', function () {
         ->toBe($attributes);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = OutputComputerToolCall::from(outputComputerToolCall());
 
     expect($response['id'])->toBe('cu_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = OutputComputerToolCall::from(outputComputerToolCall());
 
     expect($response->toArray())

@@ -7,7 +7,7 @@ use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentImageFileObjec
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentImageUrlObject;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseContentTextObject;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponse::from(threadMessageResource(), meta());
 
     expect($result)
@@ -28,28 +28,28 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponse::from(threadMessageResource(), meta());
 
     expect($result['id'])
         ->toBe('msg_KNsDDwE41BUAHhcPNpDkdHWZ');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponse::from(threadMessageResource(), meta());
 
     expect($result->toArray())
         ->toBe(threadMessageResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = ThreadMessageResponse::fake();
 
     expect($response)
         ->id->toBe('msg_KNsDDwE41BUAHhcPNpDkdHWZ');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = ThreadMessageResponse::fake([
         'id' => 'msg_1234',
     ]);

@@ -6,7 +6,7 @@ use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponse;
 use OpenAI\Responses\Threads\Runs\Steps\ThreadRunStepResponseMessageCreationStepDetails;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('list', function () {
+test('list', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs/run_vqUh7mLCAIYjudfN34dMQx4b/steps', [], Response::from(threadRunStepListResource(), metaHeaders()));
 
     $result = $client->threads()->runs()->steps()->list('thread_agvtHUGezjTCt4SKgQg0NJ2Y', 'run_vqUh7mLCAIYjudfN34dMQx4b');
@@ -24,7 +24,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $client = mockClient('GET', 'threads/thread_agvtHUGezjTCt4SKgQg0NJ2Y/runs/run_vqUh7mLCAIYjudfN34dMQx4b/steps/step_1spQXgbAabXFm1YXrwiGIMUz', [], Response::from(threadRunStepResource(), metaHeaders()));
 
     $result = $client->threads()->runs()->steps()->retrieve('thread_agvtHUGezjTCt4SKgQg0NJ2Y', 'run_vqUh7mLCAIYjudfN34dMQx4b', 'step_1spQXgbAabXFm1YXrwiGIMUz');

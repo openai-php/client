@@ -9,7 +9,7 @@ use OpenAI\Responses\Decisions\ScoreAnswer;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create', function () {
+test('create', function (): void {
     $params = [
         'model' => 'gpt-6-luna',
         'input' => 'Please refund my order.',
@@ -70,7 +70,7 @@ test('create', function () {
     expect($result->meta())->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create with unnamed questions and boolean choices', function () {
+test('create with unnamed questions and boolean choices', function (): void {
     $params = [
         'model' => 'gpt-6-luna',
         'input' => 'Please refund my order.',

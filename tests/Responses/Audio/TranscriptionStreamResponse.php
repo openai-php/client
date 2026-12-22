@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Audio\TranscriptionStreamResponse;
 
-test('fake', function () {
+test('fake', function (): void {
     $response = TranscriptionStreamResponse::fake();
 
     expect($response->getIterator()->current())

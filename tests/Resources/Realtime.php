@@ -11,7 +11,7 @@ use OpenAI\Responses\Realtime\TranscriptionSessionResponse;
 use OpenAI\Testing\Responses\Fixtures\Realtime\ClientSecretResponseFixture;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('creates a GA realtime client secret', function (array $parameters, array $session) {
+test('creates a GA realtime client secret', function (array $parameters, array $session): void {
     $history = [];
     $answer = ['value' => 'ek_temporary', 'expires_at' => 1756310470, 'session' => $session];
     $handler = HandlerStack::create(new MockHandler([
@@ -67,7 +67,7 @@ test('creates a GA realtime client secret', function (array $parameters, array $
     ],
 ]);
 
-test('token', function () {
+test('token', function (): void {
     $client = mockClient('POST', 'realtime/sessions', [], Response::from(sessionResponseResource(), metaHeaders()));
 
     $result = $client->realtime()->token();
@@ -77,7 +77,7 @@ test('token', function () {
         ->clientSecret->value->toBe('ek_secret_123');
 });
 
-test('transcription token', function () {
+test('transcription token', function (): void {
     $client = mockClient('POST', 'realtime/transcription_sessions', [], Response::from(transcriptionSessionResponseResource(), metaHeaders()));
 
     $result = $client->realtime()->transcribeToken();

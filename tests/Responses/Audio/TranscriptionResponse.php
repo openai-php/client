@@ -5,7 +5,7 @@ use OpenAI\Responses\Audio\TranscriptionResponseSegment;
 use OpenAI\Responses\Audio\TranscriptionResponseWord;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from json', function () {
+test('from json', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionJson(), meta());
 
     expect($transcription)
@@ -19,7 +19,7 @@ test('from json', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from verbose json', function () {
+test('from verbose json', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionVerboseJson(), meta());
 
     expect($transcription)
@@ -37,7 +37,7 @@ test('from verbose json', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from diarized json', function () {
+test('from diarized json', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionDiarizedJson(), meta());
 
     expect($transcription)
@@ -54,7 +54,7 @@ test('from diarized json', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from text', function () {
+test('from text', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionText(), meta());
 
     expect($transcription)
@@ -68,7 +68,7 @@ test('from text', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from srt', function () {
+test('from srt', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionSrt(), meta());
 
     expect($transcription)
@@ -88,7 +88,7 @@ SRT
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('from vtt', function () {
+test('from vtt', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionVtt(), meta());
 
     expect($transcription)
@@ -109,13 +109,13 @@ VTT
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionJson(), meta());
 
     expect($transcription['text'])->toBe('Hello, how are you?');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $transcription = TranscriptionResponse::from(audioTranscriptionVerboseJson(), meta());
 
     expect($transcription->toArray())
@@ -123,14 +123,14 @@ test('to array', function () {
         ->toBe(audioTranscriptionVerboseJson());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = TranscriptionResponse::fake();
 
     expect($response)
         ->language->toBe('english');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = TranscriptionResponse::fake([
         'language' => 'german',
     ]);

@@ -3,7 +3,7 @@
 use OpenAI\Responses\Agents\Environments\Files\AgentEnvironmentFileListResponse;
 use OpenAI\Responses\Agents\Environments\Files\AgentEnvironmentFileResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = AgentEnvironmentFileListResponse::from(agentEnvironmentFileListResource(), meta());
 
     expect($result)
@@ -14,21 +14,21 @@ test('from', function () {
         ->next->toBe('cursor_abc123');
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = AgentEnvironmentFileListResponse::from(agentEnvironmentFileListResource(), meta());
 
     expect($result['next'])
         ->toBe('cursor_abc123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = AgentEnvironmentFileListResponse::from(agentEnvironmentFileListResource(), meta());
 
     expect($result->toArray())
         ->toBe(agentEnvironmentFileListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = AgentEnvironmentFileListResponse::fake();
 
     expect($response)

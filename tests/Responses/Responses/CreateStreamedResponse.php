@@ -37,7 +37,7 @@ use OpenAI\Responses\Responses\Tool\WebSearchTool;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateStreamedResponse::fake();
 
     expect($response->getIterator()->current()->response)
@@ -47,7 +47,7 @@ test('fake', function () {
         ->response->id->toBe('resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654');
 });
 
-test('from', function () {
+test('from', function (): void {
     $response = CreateStreamedResponse::fake(responseCompletionSteamCreatedEvent());
 
     expect($response->getIterator()->current())
@@ -59,7 +59,7 @@ test('from', function () {
         ->response->response->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 });
 
-test('output text delta event keeps logprobs', function () {
+test('output text delta event keeps logprobs', function (): void {
     $response = CreateStreamedResponse::fake(responseOutputTextDeltaLogprobsEvent());
 
     $event = $response->getIterator()->current();
@@ -77,7 +77,7 @@ test('output text delta event keeps logprobs', function () {
         ->and($event->response->toArray())->toHaveKey('logprobs');
 });
 
-test('output text done event keeps logprobs', function () {
+test('output text done event keeps logprobs', function (): void {
     $response = CreateStreamedResponse::fake(responseOutputTextDoneLogprobsEvent());
 
     $event = $response->getIterator()->current();
@@ -90,7 +90,7 @@ test('output text done event keeps logprobs', function () {
         ->and($event->response->toArray())->toHaveKey('logprobs');
 });
 
-test('output text events without logprobs', function () {
+test('output text events without logprobs', function (): void {
     $response = CreateStreamedResponse::fake(responseCompletionSteamCreatedEvent());
 
     expect(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta()))
@@ -98,7 +98,7 @@ test('output text events without logprobs', function () {
         ->and(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta())->toArray())->not->toHaveKey('logprobs');
 });
 
-test('refusal delta event keeps the sequence number', function () {
+test('refusal delta event keeps the sequence number', function (): void {
     $response = CreateStreamedResponse::fake(responseRefusalDeltaEvent());
     $event = $response->getIterator()->current();
 
@@ -109,7 +109,7 @@ test('refusal delta event keeps the sequence number', function () {
         ->and($event->response->toArray())->toHaveKey('sequence_number', 4);
 });
 
-test('refusal done event keeps the sequence number', function () {
+test('refusal done event keeps the sequence number', function (): void {
     $response = CreateStreamedResponse::fake(responseRefusalDoneEvent());
     $event = $response->getIterator()->current();
 
@@ -120,7 +120,7 @@ test('refusal done event keeps the sequence number', function () {
         ->and($event->response->toArray())->toHaveKey('sequence_number', 5);
 });
 
-test('reasoning text delta event', function () {
+test('reasoning text delta event', function (): void {
     $response = CreateStreamedResponse::fake(responseReasoningTextDeltaEvent());
 
     expect($response->getIterator()->current())
@@ -134,7 +134,7 @@ test('reasoning text delta event', function () {
         ->response->sequenceNumber->toBe(5);
 });
 
-test('reasoning text done event', function () {
+test('reasoning text done event', function (): void {
     $response = CreateStreamedResponse::fake(responseReasoningTextDoneEvent());
 
     expect($response->getIterator()->current())
@@ -148,7 +148,7 @@ test('reasoning text done event', function () {
         ->response->sequenceNumber->toBe(10);
 });
 
-test('apply patch call operation diff delta event', function () {
+test('apply patch call operation diff delta event', function (): void {
     $response = CreateStreamedResponse::fake(responseApplyPatchCallOperationDiffDeltaEvent());
 
     expect($response->getIterator()->current())
@@ -162,7 +162,7 @@ test('apply patch call operation diff delta event', function () {
         ->response->obfuscation->toBe('obfuscated_123');
 });
 
-test('apply patch call operation diff done event', function () {
+test('apply patch call operation diff done event', function (): void {
     $response = CreateStreamedResponse::fake(responseApplyPatchCallOperationDiffDoneEvent());
 
     expect($response->getIterator()->current())
@@ -175,7 +175,7 @@ test('apply patch call operation diff done event', function () {
         ->response->sequenceNumber->toBe(3);
 });
 
-test('rate limits updated event', function () {
+test('rate limits updated event', function (): void {
     $response = CreateStreamedResponse::fake(responseRateLimitsUpdatedEvent());
 
     expect($response->getIterator()->current())
@@ -187,7 +187,7 @@ test('rate limits updated event', function () {
         ]);
 });
 
-test('output item done event with compaction item', function () {
+test('output item done event with compaction item', function (): void {
     $response = CreateStreamedResponse::fake(responseOutputItemCompactionDoneEvent());
 
     expect($response->getIterator()->current())
@@ -202,7 +202,7 @@ test('output item done event with compaction item', function () {
         ->response->item->createdBy->toBe('user_123');
 });
 
-test('output item done event keeps reasoning item content', function () {
+test('output item done event keeps reasoning item content', function (): void {
     $item = outputReasoning();
     $item = [
         'id' => $item['id'],
@@ -232,7 +232,7 @@ test('output item done event keeps reasoning item content', function () {
         ->and($response->response->item->toArray())->toBe($item);
 });
 
-test('output item added event with program item', function () {
+test('output item added event with program item', function (): void {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.added',
         'output_index' => 0,
@@ -247,7 +247,7 @@ test('output item added event with program item', function () {
         ->response->item->toBeInstanceOf(OutputProgram::class);
 });
 
-test('output item done event with program function call', function () {
+test('output item done event with program function call', function (): void {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.done',
         'output_index' => 1,
@@ -263,7 +263,7 @@ test('output item done event with program function call', function () {
         ->response->item->caller->callerId->toBe('call_prog_123');
 });
 
-test('output item done event with program output item', function () {
+test('output item done event with program output item', function (): void {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.done',
         'output_index' => 2,
@@ -278,7 +278,7 @@ test('output item done event with program output item', function () {
         ->response->item->toBeInstanceOf(OutputProgramOutput::class);
 });
 
-test('output item done event with local shell call item', function () {
+test('output item done event with local shell call item', function (): void {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.done',
         'output_index' => 0,
@@ -294,7 +294,7 @@ test('output item done event with local shell call item', function () {
         ->response->item->callId->toBe('call_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
-test('output item added event with tool search call item', function () {
+test('output item added event with tool search call item', function (): void {
     $response = CreateStreamedResponse::fake(responseOutputItemToolSearchCallAddedEvent());
 
     expect($response->getIterator()->current())
@@ -309,7 +309,7 @@ test('output item added event with tool search call item', function () {
         ->response->item->type->toBe('tool_search_call');
 });
 
-test('output item done event with tool search output item', function () {
+test('output item done event with tool search output item', function (): void {
     $response = CreateStreamedResponse::fake(responseOutputItemToolSearchOutputDoneEvent());
 
     expect($response->getIterator()->current())
@@ -325,7 +325,7 @@ test('output item done event with tool search output item', function () {
         ->response->item->type->toBe('tool_search_output');
 });
 
-test('output item done event with apply patch call item', function () {
+test('output item done event with apply patch call item', function (): void {
     $response = CreateStreamedResponse::fake(responseOutputItemApplyPatchCallDoneEvent());
 
     expect($response->getIterator()->current())
@@ -340,7 +340,7 @@ test('output item done event with apply patch call item', function () {
         ->response->item->type->toBe('apply_patch_call');
 });
 
-test('streams shell commands and output through the completed response', function () {
+test('streams shell commands and output through the completed response', function (): void {
     $stream = CreateStreamedResponse::fake(responseShellEvents());
     $events = iterator_to_array($stream->getIterator());
 
@@ -371,7 +371,7 @@ test('streams shell commands and output through the completed response', functio
     }
 });
 
-test('streams a custom tool call and its input', function () {
+test('streams a custom tool call and its input', function (): void {
     $stream = CreateStreamedResponse::fake(responseCustomToolCallEvents());
     $events = iterator_to_array($stream->getIterator());
 
@@ -425,7 +425,7 @@ test('streams a custom tool call and its input', function () {
     ]);
 });
 
-test('fake custom tool call input events', function () {
+test('fake custom tool call input events', function (): void {
     expect(CustomToolCallInputDelta::fake())
         ->delta->toBe('print("hello')
         ->itemId->toBe('ctc_123');
@@ -435,7 +435,7 @@ test('fake custom tool call input events', function () {
         ->itemId->toBe('ctc_123');
 });
 
-test('streams compaction progress before the compaction item', function () {
+test('streams compaction progress before the compaction item', function (): void {
     $stream = CreateStreamedResponse::fake(responseCompactionCompactingEvents());
     $events = iterator_to_array($stream->getIterator());
 
@@ -465,13 +465,13 @@ test('streams compaction progress before the compaction item', function () {
         ->encryptedContent->toBe('encrypted_string_value');
 });
 
-test('fake compaction compacting event', function () {
+test('fake compaction compacting event', function (): void {
     expect(CompactionCompacting::fake())
         ->type->toBe('response.compaction.compacting')
         ->itemId->toBe('cmp_123');
 });
 
-test('content part events keep reasoning text', function (string $type) {
+test('content part events keep reasoning text', function (string $type): void {
     $attributes = [
         'type' => $type,
         'content_index' => 0,
@@ -507,7 +507,7 @@ dataset('events with an optional sequence number', [
     'error' => [['type' => 'error', 'code' => 'server_error', 'message' => 'The server had an error.', 'param' => null]],
 ]);
 
-test('events keep the sequence number needed to resume the stream', function (array $attributes) {
+test('events keep the sequence number needed to resume the stream', function (array $attributes): void {
     $attributes['sequence_number'] = 7;
 
     $response = CreateStreamedResponse::from([...$attributes, '__meta' => meta()]);
@@ -516,21 +516,21 @@ test('events keep the sequence number needed to resume the stream', function (ar
         ->and($response->toArray())->toEqual(['event' => $attributes['type'], 'data' => $attributes]);
 })->with('events with an optional sequence number');
 
-test('events without a sequence number still parse', function (array $attributes) {
+test('events without a sequence number still parse', function (array $attributes): void {
     $response = CreateStreamedResponse::from([...$attributes, '__meta' => meta()]);
 
     expect($response->response->sequenceNumber)->toBeNull()
         ->and($response->toArray())->toEqual(['event' => $attributes['type'], 'data' => $attributes]);
 })->with('events with an optional sequence number');
 
-test('throws on a missing event type', function () {
+test('throws on a missing event type', function (): void {
     CreateStreamedResponse::from(['__meta' => MetaInformation::from([])]);
 })->throws(UnknownEventException::class, 'Missing event type in streamed response');
 
-test('throws on a non-string event type', function () {
+test('throws on a non-string event type', function (): void {
     CreateStreamedResponse::from(['type' => ['response.created'], '__meta' => MetaInformation::from([])]);
 })->throws(UnknownEventException::class, 'Invalid event type in streamed response');
 
-test('throws on an unknown event type', function () {
+test('throws on an unknown event type', function (): void {
     CreateStreamedResponse::from(['type' => 'response.unknown', '__meta' => MetaInformation::from([])]);
 })->throws(UnknownEventException::class, 'Unknown Responses streaming event: response.unknown');

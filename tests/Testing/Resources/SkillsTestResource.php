@@ -6,7 +6,7 @@ use OpenAI\Responses\Skills\SkillListResponse;
 use OpenAI\Responses\Skills\SkillResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a skills create request', function () {
+it('records a skills create request', function (): void {
     $fake = new ClientFake([
         SkillResponse::fake(),
     ]);
@@ -21,7 +21,7 @@ it('records a skills create request', function () {
     });
 });
 
-it('records a skills list request', function () {
+it('records a skills list request', function (): void {
     $fake = new ClientFake([
         SkillListResponse::fake(),
     ]);
@@ -36,7 +36,7 @@ it('records a skills list request', function () {
     });
 });
 
-it('records a skills retrieve request', function () {
+it('records a skills retrieve request', function (): void {
     $fake = new ClientFake([
         SkillResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records a skills retrieve request', function () {
     });
 });
 
-it('records a skills update request', function () {
+it('records a skills update request', function (): void {
     $fake = new ClientFake([
         SkillResponse::fake(),
     ]);
@@ -65,7 +65,7 @@ it('records a skills update request', function () {
     });
 });
 
-it('records a skills content request', function () {
+it('records a skills content request', function (): void {
     $fake = new ClientFake([
         'zip-bundle',
     ]);
@@ -78,7 +78,7 @@ it('records a skills content request', function () {
     });
 });
 
-it('records a skills delete request', function () {
+it('records a skills delete request', function (): void {
     $fake = new ClientFake([
         SkillDeleteResponse::fake(),
     ]);

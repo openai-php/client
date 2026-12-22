@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Vaults\Credentials\VaultCredentialResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = VaultCredentialResponse::from(vaultCredentialResource(), meta());
 
     expect($result)
@@ -16,7 +16,7 @@ test('from', function () {
         ->auth->toBe(['type' => 'static_bearer', 'mcp_server_url' => 'https://example.com/mcp']);
 });
 
-test('from with each auth type', function () {
+test('from with each auth type', function (): void {
     $credentials = vaultCredentialListResource()['data'];
 
     $oauth = VaultCredentialResponse::from($credentials[1], meta());
@@ -28,21 +28,21 @@ test('from with each auth type', function () {
     expect($environment->auth['networking'])->toBe(['type' => 'limited', 'allowed_hosts' => ['api.billing.example.com']]);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = VaultCredentialResponse::from(vaultCredentialResource(), meta());
 
     expect($result['vault_id'])
         ->toBe('vault_abc123');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = VaultCredentialResponse::from(vaultCredentialResource(), meta());
 
     expect($result->toArray())
         ->toBe(vaultCredentialResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = VaultCredentialResponse::fake();
 
     expect($response)

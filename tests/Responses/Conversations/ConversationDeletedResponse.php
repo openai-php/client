@@ -3,7 +3,7 @@
 use OpenAI\Responses\Conversations\ConversationDeletedResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $response = ConversationDeletedResponse::from(conversationDeletedResource(), meta());
 
     expect($response)
@@ -16,14 +16,14 @@ test('from', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = ConversationDeletedResponse::from(conversationDeletedResource(), meta());
 
     expect($response['object'])
         ->toBe('conversation.deleted');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = ConversationDeletedResponse::from(conversationDeletedResource(), meta());
 
     expect($response->toArray())

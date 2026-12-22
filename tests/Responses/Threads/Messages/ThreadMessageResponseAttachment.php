@@ -3,7 +3,7 @@
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseAttachment;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponseAttachmentFileSearchTool;
 
-test('from', function () {
+test('from', function (): void {
     $result = ThreadMessageResponseAttachment::from(threadMessageResource()['attachments'][0]);
 
     expect($result)
@@ -14,14 +14,14 @@ test('from', function () {
 
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = ThreadMessageResponseAttachment::from(threadMessageResource()['attachments'][0]);
 
     expect($result['file_id'])
         ->toBe('file-DhxjnFCaSHc4ZELRGKwTMFtI');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = ThreadMessageResponseAttachment::from(threadMessageResource()['attachments'][0]);
 
     expect($result->toArray())

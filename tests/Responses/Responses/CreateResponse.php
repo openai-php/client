@@ -26,7 +26,7 @@ use OpenAI\Testing\Enums\OverrideStrategy;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
-test('from', function () {
+test('from', function (): void {
     $response = CreateResponse::from(createResponseResource(), meta());
 
     expect($response)
@@ -59,13 +59,13 @@ test('from', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $response = CreateResponse::from(createResponseResource(), meta());
 
     expect($response['id'])->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $response = CreateResponse::from(createResponseResource(), meta());
 
     $expected = createResponseResource();
@@ -76,7 +76,7 @@ test('to array', function () {
         ->toBe($expected);
 });
 
-test('to array with no messages', function () {
+test('to array with no messages', function (): void {
     $payload = createResponseResource();
     $payload['output'] = [
         outputMessageOnlyRefusal(),
@@ -89,14 +89,14 @@ test('to array with no messages', function () {
         ->outputText->toBeNull();
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
         ->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 });
 
-test('fake with the "replace" and "merge" strategy override', function () {
+test('fake with the "replace" and "merge" strategy override', function (): void {
     $attributes = [
         'output' => [
             [
@@ -132,7 +132,7 @@ test('fake with the "replace" and "merge" strategy override', function () {
         ->outputText->toBe('This is the fake test output As of today, March 9, 2025, one notable positive news story...');
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = CreateResponse::fake([
         'id' => 'resp_1234',
         'object' => 'custom_response',
@@ -153,7 +153,7 @@ test('fake with override', function () {
         ->text->toBe('This is a basic message.');
 });
 
-test('from with missing store field defaults to true', function () {
+test('from with missing store field defaults to true', function (): void {
     $response = CreateResponse::fake();
 
     expect($response)
@@ -161,7 +161,7 @@ test('from with missing store field defaults to true', function () {
         ->store->toBeTrue();
 });
 
-test('from with null store field defaults to true', function () {
+test('from with null store field defaults to true', function (): void {
     $response = CreateResponse::fake(['store' => null]);
 
     expect($response)
@@ -169,7 +169,7 @@ test('from with null store field defaults to true', function () {
         ->store->toBeTrue();
 });
 
-test('from with false store field', function () {
+test('from with false store field', function (): void {
     $response = CreateResponse::fake(['store' => false]);
 
     expect($response)
@@ -177,7 +177,7 @@ test('from with false store field', function () {
         ->store->toBeFalse();
 });
 
-test('from with missing text field', function () {
+test('from with missing text field', function (): void {
     $response = CreateResponse::fake(['text' => null]);
 
     expect($response)
@@ -185,7 +185,7 @@ test('from with missing text field', function () {
         ->text->toBeNull();
 });
 
-test('from with null text field', function () {
+test('from with null text field', function (): void {
     $response = CreateResponse::fake(['text' => null]);
 
     expect($response)
@@ -193,7 +193,7 @@ test('from with null text field', function () {
         ->text->toBeNull();
 });
 
-test('to array with null text field', function () {
+test('to array with null text field', function (): void {
     $response = CreateResponse::fake(['text' => null]);
 
     $array = $response->toArray();
@@ -203,7 +203,7 @@ test('to array with null text field', function () {
         ->text->toBeNull();
 });
 
-test('programmatic tool calling output', function () {
+test('programmatic tool calling output', function (): void {
     $payload = createResponseResource();
     $payload['output'] = [
         outputProgram(),
@@ -237,7 +237,7 @@ test('programmatic tool calling output', function () {
         ->toBe($payload['tool_choice']);
 });
 
-test('from with apply patch tool choice', function () {
+test('from with apply patch tool choice', function (): void {
     $payload = createResponseResource();
     $payload['tool_choice'] = ['type' => 'apply_patch'];
 
@@ -248,7 +248,7 @@ test('from with apply patch tool choice', function () {
         ->type->toBe('apply_patch');
 });
 
-test('from with hosted tool choice', function (string $type) {
+test('from with hosted tool choice', function (string $type): void {
     $payload = createResponseResource();
     $payload['tool_choice'] = ['type' => $type];
 
@@ -264,7 +264,7 @@ test('from with hosted tool choice', function (string $type) {
     }
 })->with(['code_interpreter', 'computer', 'computer_use', 'image_generation', 'web_search_preview_2025_03_11']);
 
-test('from with custom tool choice', function () {
+test('from with custom tool choice', function (): void {
     $payload = createResponseResource();
     $payload['tool_choice'] = ['name' => 'code_exec', 'type' => 'custom'];
 
@@ -279,7 +279,7 @@ test('from with custom tool choice', function () {
         ->toBe($payload['tool_choice']);
 });
 
-test('from with mcp tool choice', function () {
+test('from with mcp tool choice', function (): void {
     $payload = createResponseResource();
     $payload['tool_choice'] = ['server_label' => 'deepwiki', 'type' => 'mcp', 'name' => 'ask_question'];
 
@@ -295,7 +295,7 @@ test('from with mcp tool choice', function () {
         ->toBe($payload['tool_choice']);
 });
 
-test('from with allowed tools tool choice', function () {
+test('from with allowed tools tool choice', function (): void {
     $payload = createResponseResource();
     $payload['tool_choice'] = [
         'mode' => 'required',
@@ -319,7 +319,7 @@ test('from with allowed tools tool choice', function () {
         ->toBe($payload['tool_choice']);
 });
 
-test('parses the local shell tool and the dated web search tool', function () {
+test('parses the local shell tool and the dated web search tool', function (): void {
     $attributes = createResponseResource();
     $attributes['tools'] = [
         ['type' => 'local_shell'],
@@ -336,7 +336,7 @@ test('parses the local shell tool and the dated web search tool', function () {
     }
 });
 
-test('parses shell tools independently of shell output', function () {
+test('parses shell tools independently of shell output', function (): void {
     $attributes = createResponseResource();
     $attributes['tools'] = [['type' => 'shell', 'environment' => ['type' => 'container_reference', 'container_id' => 'cntr_123']]];
     $attributes['output'] = [];
@@ -351,7 +351,7 @@ test('parses shell tools independently of shell output', function () {
     }
 });
 
-test('parses shell output independently of shell tools', function () {
+test('parses shell output independently of shell tools', function (): void {
     $attributes = createResponseResource();
     $attributes['tools'] = [];
     $attributes['output'] = [
@@ -369,7 +369,7 @@ test('parses shell output independently of shell tools', function () {
     }
 });
 
-test('parses the computer tool and its batched actions', function () {
+test('parses the computer tool and its batched actions', function (): void {
     $attributes = createResponseResource();
     $attributes['tools'] = [['type' => 'computer']];
     $attributes['output'] = [[

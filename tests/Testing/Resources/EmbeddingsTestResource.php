@@ -4,7 +4,7 @@ use OpenAI\Resources\Embeddings;
 use OpenAI\Responses\Embeddings\CreateResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a embeddings create request', function () {
+it('records a embeddings create request', function (): void {
     $fake = new ClientFake([
         CreateResponse::fake(),
     ]);

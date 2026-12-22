@@ -3,7 +3,7 @@
 use OpenAI\Responses\Skills\Versions\SkillVersionListResponse;
 use OpenAI\Responses\Skills\Versions\SkillVersionResponse;
 
-test('from', function () {
+test('from', function (): void {
     $result = SkillVersionListResponse::from(skillVersionListResource(), meta());
 
     expect($result)
@@ -15,21 +15,21 @@ test('from', function () {
         ->hasMore->toBeFalse();
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = SkillVersionListResponse::from(skillVersionListResource(), meta());
 
     expect($result['object'])
         ->toBe('list');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = SkillVersionListResponse::from(skillVersionListResource(), meta());
 
     expect($result->toArray())
         ->toBe(skillVersionListResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = SkillVersionListResponse::fake();
 
     expect($response)

@@ -6,7 +6,7 @@ use OpenAI\Responses\Containers\Files\ContainerFileResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\ValueObjects\Transporter\Response;
 
-test('create with file_id', function () {
+test('create with file_id', function (): void {
     $containerId = 'container_abc123';
 
     $client = mockClient('POST', "containers/$containerId/files", [
@@ -31,7 +31,7 @@ test('create with file_id', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('create with file upload', function () {
+test('create with file upload', function (): void {
     $containerId = 'container_upload123';
 
     $client = mockClient('POST', "containers/$containerId/files", [
@@ -46,7 +46,7 @@ test('create with file upload', function () {
         ->toBeInstanceOf(ContainerFileResponse::class);
 });
 
-test('create with both file_id and file throws', function () {
+test('create with both file_id and file throws', function (): void {
     $containerId = 'container_both123';
 
     OpenAI::client('foo')->containers()->files()->create($containerId, [
@@ -55,7 +55,7 @@ test('create with both file_id and file throws', function () {
     ]);
 })->throws(InvalidArgumentException::class, 'You cannot set both "file_id" and "file" parameters.');
 
-test('list', function () {
+test('list', function (): void {
     $containerId = 'container_list123';
 
     $client = mockClient('GET', "containers/$containerId/files", [], Response::from(containerFileListResource(), metaHeaders()));
@@ -75,7 +75,7 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('list with parameters', function () {
+test('list with parameters', function (): void {
     $containerId = 'container_list_params';
 
     $client = mockClient('GET', "containers/$containerId/files", ['limit' => 1], Response::from(containerFileListResource(), metaHeaders()));
@@ -90,7 +90,7 @@ test('list with parameters', function () {
         ->data->toBeArray()->toHaveCount(1);
 });
 
-test('retrieve', function () {
+test('retrieve', function (): void {
     $containerId = 'container_retrieve123';
     $fileId = 'cfile_682e0e8a43c88191a7978f477a09bdf5';
 
@@ -112,7 +112,7 @@ test('retrieve', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('content', function () {
+test('content', function (): void {
     $containerId = 'container_content123';
     $fileId = 'cfile_682e0e8a43c88191a7978f477a09bdf5';
 
@@ -123,7 +123,7 @@ test('content', function () {
     expect($result)->toBe('file-content');
 });
 
-test('delete', function () {
+test('delete', function (): void {
     $containerId = 'container_delete123';
     $fileId = 'cfile_682e0e8a43c88191a7978f477a09bdf5';
 

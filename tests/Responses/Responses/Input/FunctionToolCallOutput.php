@@ -2,7 +2,7 @@
 
 use OpenAI\Responses\Responses\Input\FunctionToolCallOutput;
 
-test('from', function () {
+test('from', function (): void {
     $response = FunctionToolCallOutput::from(functionToolCallOutputItem());
 
     expect($response)
@@ -12,7 +12,7 @@ test('from', function () {
         ->caller->callerId->toBe('call_prog_123');
 });
 
-it('to array', function () {
+it('to array', function (): void {
     $response = FunctionToolCallOutput::from(functionToolCallOutputItem());
 
     expect($response->toArray())->toBe(functionToolCallOutputItem());

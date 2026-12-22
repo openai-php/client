@@ -3,7 +3,7 @@
 use OpenAI\Responses\Files\DeleteResponse;
 use OpenAI\Responses\Meta\MetaInformation;
 
-test('from', function () {
+test('from', function (): void {
     $result = DeleteResponse::from(fileDeleteResource(), meta());
 
     expect($result)
@@ -13,20 +13,20 @@ test('from', function () {
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
-test('as array accessible', function () {
+test('as array accessible', function (): void {
     $result = DeleteResponse::from(fileDeleteResource(), meta());
 
     expect($result['id'])->toBe('file-XjGxS3KTG0uNmNOK362iJua3');
 });
 
-test('to array', function () {
+test('to array', function (): void {
     $result = DeleteResponse::from(fileDeleteResource(), meta());
 
     expect($result->toArray())
         ->toBe(fileDeleteResource());
 });
 
-test('fake', function () {
+test('fake', function (): void {
     $response = DeleteResponse::fake();
 
     expect($response)
@@ -34,7 +34,7 @@ test('fake', function () {
         ->deleted->toBe(true);
 });
 
-test('fake with override', function () {
+test('fake with override', function (): void {
     $response = DeleteResponse::fake([
         'id' => 'file-1234',
         'deleted' => false,

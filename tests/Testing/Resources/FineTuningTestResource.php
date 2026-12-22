@@ -6,7 +6,7 @@ use OpenAI\Responses\FineTuning\ListJobsResponse;
 use OpenAI\Responses\FineTuning\RetrieveJobResponse;
 use OpenAI\Testing\ClientFake;
 
-it('records a fine tuning job create request', function () {
+it('records a fine tuning job create request', function (): void {
     $fake = new ClientFake([
         RetrieveJobResponse::fake(),
     ]);
@@ -23,7 +23,7 @@ it('records a fine tuning job create request', function () {
     });
 });
 
-it('records a fine tuning job retrieve request', function () {
+it('records a fine tuning job retrieve request', function (): void {
     $fake = new ClientFake([
         RetrieveJobResponse::fake(),
     ]);
@@ -36,7 +36,7 @@ it('records a fine tuning job retrieve request', function () {
     });
 });
 
-it('records a fine tuning job cancel request', function () {
+it('records a fine tuning job cancel request', function (): void {
     $fake = new ClientFake([
         RetrieveJobResponse::fake(),
     ]);
@@ -49,7 +49,7 @@ it('records a fine tuning job cancel request', function () {
     });
 });
 
-it('records a fine tuning job list request', function () {
+it('records a fine tuning job list request', function (): void {
     $fake = new ClientFake([
         ListJobsResponse::fake(),
     ]);
@@ -61,7 +61,7 @@ it('records a fine tuning job list request', function () {
     });
 });
 
-it('records a fine tuning list job events request', function () {
+it('records a fine tuning list job events request', function (): void {
     $fake = new ClientFake([
         ListJobEventsResponse::fake(),
     ]);

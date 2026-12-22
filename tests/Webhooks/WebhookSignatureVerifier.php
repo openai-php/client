@@ -5,7 +5,7 @@ use OpenAI\Exceptions\WebhookVerificationException;
 use OpenAI\Webhooks\WebhookSignatureVerifier;
 use Psr\Http\Message\ServerRequestInterface;
 
-it('should handle valid signatures', function () {
+it('should handle valid signatures', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -26,7 +26,7 @@ it('should handle valid signatures', function () {
         );
 });
 
-it('should bail on invalid signatures', function () {
+it('should bail on invalid signatures', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -47,7 +47,7 @@ it('should bail on invalid signatures', function () {
         );
 });
 
-it('should bail on missing webhook-id header', function () {
+it('should bail on missing webhook-id header', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -68,7 +68,7 @@ it('should bail on missing webhook-id header', function () {
         );
 });
 
-it('should bail on missing webhook-timestamp header', function () {
+it('should bail on missing webhook-timestamp header', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -89,7 +89,7 @@ it('should bail on missing webhook-timestamp header', function () {
         );
 });
 
-it('should bail on missing webhook-signature header', function () {
+it('should bail on missing webhook-signature header', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -109,7 +109,7 @@ it('should bail on missing webhook-signature header', function () {
         );
 });
 
-it('should bail on past timestamp', function () {
+it('should bail on past timestamp', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time() - 200;
@@ -131,7 +131,7 @@ it('should bail on past timestamp', function () {
         );
 });
 
-it('should bail on future timestamp', function () {
+it('should bail on future timestamp', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time() + 200;
@@ -153,7 +153,7 @@ it('should bail on future timestamp', function () {
         );
 });
 
-it('should handle multiple signatures', function () {
+it('should handle multiple signatures', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -180,7 +180,7 @@ it('should handle multiple signatures', function () {
         );
 });
 
-it('should bail on a signature entry without a signature', function () {
+it('should bail on a signature entry without a signature', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -201,7 +201,7 @@ it('should bail on a signature entry without a signature', function () {
         );
 });
 
-it('should skip malformed signature entries', function () {
+it('should skip malformed signature entries', function (): void {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
@@ -230,7 +230,7 @@ it('should skip malformed signature entries', function () {
     }
 });
 
-it('should handle secret prefixes', function () {
+it('should handle secret prefixes', function (): void {
     $secret = 'MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
     $timestamp = time();
