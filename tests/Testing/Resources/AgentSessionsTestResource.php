@@ -33,7 +33,7 @@ it('records an agent sessions create streamed request', function (): void {
         'input' => 'Hello',
     ]);
 
-    $fake->assertSent(AgentSessions::class, function ($method, $parameters) {
+    $fake->assertSent(AgentSessions::class, function ($method, $parameters): bool {
         return $method === 'createStreamed' &&
             $parameters['input'] === 'Hello';
     });

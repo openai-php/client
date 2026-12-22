@@ -93,7 +93,7 @@ test('create streamed sends the agents=v1 beta header and always streams', funct
     $transporter
         ->shouldReceive('requestStream')
         ->once()
-        ->withArgs(function (Payload $payload) {
+        ->withArgs(function (Payload $payload): bool {
             $request = $payload->toRequest(BaseUri::from('api.openai.com/v1'), Headers::withAuthorization(ApiKey::from('foo')), QueryParams::create());
 
             return $request->getHeaderLine('OpenAI-Beta') === 'agents=v1'
