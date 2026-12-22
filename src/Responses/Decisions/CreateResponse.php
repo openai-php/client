@@ -94,7 +94,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             ),
         ];
 
-        if ($this->usage !== null) {
+        if ($this->usage instanceof CreateResponseUsage) {
             $data['usage'] = $this->usage->toArray();
         }
 

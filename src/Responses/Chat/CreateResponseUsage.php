@@ -39,11 +39,11 @@ final readonly class CreateResponseUsage
             'total_tokens' => $this->totalTokens,
         ];
 
-        if ($this->promptTokensDetails) {
+        if ($this->promptTokensDetails instanceof CreateResponseUsagePromptTokensDetails) {
             $result['prompt_tokens_details'] = $this->promptTokensDetails->toArray();
         }
 
-        if ($this->completionTokensDetails) {
+        if ($this->completionTokensDetails instanceof CreateResponseUsageCompletionTokensDetails) {
             $result['completion_tokens_details'] = $this->completionTokensDetails->toArray();
         }
 

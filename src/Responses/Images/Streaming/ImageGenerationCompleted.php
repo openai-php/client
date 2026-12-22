@@ -72,7 +72,7 @@ final class ImageGenerationCompleted implements ResponseContract, ResponseHasMet
             'output_format' => $this->outputFormat,
         ];
 
-        if ($this->usage !== null) {
+        if ($this->usage instanceof ImageResponseUsage) {
             $result['usage'] = $this->usage->toArray();
         }
 
