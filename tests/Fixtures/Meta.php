@@ -2,6 +2,9 @@
 
 use OpenAI\Responses\Meta\MetaInformation;
 
+/**
+ * @return array<string, string[]>
+ */
 function metaHeaders(): array
 {
     return [
@@ -20,6 +23,9 @@ function metaHeaders(): array
     ];
 }
 
+/**
+ * @return array<string, string[]>
+ */
 function metaHeadersFromAzure(): array
 {
     return [
@@ -31,6 +37,9 @@ function metaHeadersFromAzure(): array
     ];
 }
 
+/**
+ * @return array<string, string[]>
+ */
 function metaHeadersWithDifferentCases(): array
 {
     return [

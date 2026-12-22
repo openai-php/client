@@ -552,6 +552,9 @@ function chatCompletionWithSystemFingerprint(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function chatCompletionWithServiceTier(): array
 {
     return [
@@ -822,6 +825,9 @@ function chatCompleteAudioModality(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamFirstChunk(): array
 {
     return [
@@ -841,6 +847,9 @@ function chatCompletionStreamFirstChunk(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamFirstChunkWithSystemFingerprint(): array
 {
     return [
@@ -861,6 +870,9 @@ function chatCompletionStreamFirstChunkWithSystemFingerprint(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamFirstChunkWithServiceTier(): array
 {
     return [
@@ -881,6 +893,9 @@ function chatCompletionStreamFirstChunkWithServiceTier(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamFirstChunkWithoutId(): array
 {
     return [
@@ -899,6 +914,9 @@ function chatCompletionStreamFirstChunkWithoutId(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamContentChunk(): array
 {
     return [
@@ -918,6 +936,9 @@ function chatCompletionStreamContentChunk(): array
     ];
 }
 
+/**
+ * @return array<string, int[]|int|string>
+ */
 function chatCompletionStreamUsageChunk(): array
 {
     return [
@@ -934,6 +955,9 @@ function chatCompletionStreamUsageChunk(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function chatCompletionStreamFunctionCallChunk(): array
 {
     return [
@@ -957,6 +981,9 @@ function chatCompletionStreamFunctionCallChunk(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function chatCompletionStreamToolCallsChunk(): array
 {
     return [
@@ -986,6 +1013,9 @@ function chatCompletionStreamToolCallsChunk(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int>>|int|string>
+ */
 function chatCompletionStreamVisionContentChunk(): array
 {
     return [
@@ -1004,6 +1034,9 @@ function chatCompletionStreamVisionContentChunk(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamReasoningChunk(): array
 {
     return [
