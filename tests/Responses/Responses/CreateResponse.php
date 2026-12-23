@@ -89,6 +89,21 @@ test('to array with no messages', function () {
         ->outputText->toBeNull();
 });
 
+test('output text joins the text parts without adding characters', function () {
+    $text = fn (string $text): array => ['type' => 'output_text', 'text' => $text, 'annotations' => []];
+
+    $payload = createResponseResource();
+    $payload['output'] = [
+        [...outputBasicMessage(), 'content' => [$text('{"city":"Tam'), $text('pa"}')]],
+        [...outputBasicMessage(), 'content' => [$text("\nDone.")]],
+    ];
+
+    $response = CreateResponse::from($payload, meta());
+
+    expect($response->outputText)
+        ->toBe("{\"city\":\"Tampa\"}\nDone.");
+});
+
 test('fake', function () {
     $response = CreateResponse::fake();
 
@@ -129,7 +144,7 @@ test('fake with the "replace" and "merge" strategy override', function () {
 
     expect($response)
         ->output->toBeArray()->toHaveCount(2)
-        ->outputText->toBe('This is the fake test output As of today, March 9, 2025, one notable positive news story...');
+        ->outputText->toBe('This is the fake test outputAs of today, March 9, 2025, one notable positive news story...');
 });
 
 test('fake with override', function () {
