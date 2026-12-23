@@ -37,7 +37,7 @@ final readonly class CreateStreamedResponseChoice
             'finish_reason' => $this->finishReason,
         ];
 
-        if ($this->logprobs !== null) {
+        if ($this->logprobs instanceof CreateResponseChoiceLogprobs) {
             $result['logprobs'] = $this->logprobs->toArray();
         }
 

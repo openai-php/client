@@ -66,7 +66,7 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
             ),
         ];
 
-        if ($this->usage !== null) {
+        if ($this->usage instanceof ImageResponseUsage) {
             $result['usage'] = $this->usage->toArray();
         }
 

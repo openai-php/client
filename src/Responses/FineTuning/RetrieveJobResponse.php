@@ -96,7 +96,7 @@ final class RetrieveJobResponse implements ResponseContract, ResponseHasMetaInfo
             'error' => $this->error?->toArray(),
         ];
 
-        if ($this->hyperparameters) {
+        if ($this->hyperparameters instanceof RetrieveJobResponseHyperparameters) {
             $result['hyperparameters'] = $this->hyperparameters->toArray();
         }
 
