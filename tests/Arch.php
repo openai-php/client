@@ -51,6 +51,7 @@ test('value objects')->expect('OpenAI\ValueObjects')->toOnlyUse([
     'Http\Message\MultipartStream\MultipartStreamBuilder',
     'Psr\Http\Message\RequestInterface',
     'Psr\Http\Message\StreamInterface',
+    'Psr\Http\Message\UploadedFileInterface',
     'OpenAI\Enums',
     'OpenAI\Contracts',
     'OpenAI\Exceptions',
@@ -74,4 +75,5 @@ test('openai')->expect('OpenAI')->toOnlyUse([
     'Psr\Http\Message\RequestInterface',
     'Psr\Http\Message\ResponseInterface',
     'Psr\Http\Message\StreamInterface',
+    'Psr\Http\Message\UploadedFileInterface',
 ])->ignoring('OpenAI\Testing');

@@ -67,6 +67,26 @@ function fileResourceResource()
 }
 
 /**
+ * An upload as Symfony and Laravel hand it over: the contents sit in a nameless temporary file,
+ * and the name the user gave it is only known to the object.
+ */
+function frameworkUploadedFile(string $clientName): SplFileInfo
+{
+    return new class(__DIR__.'/MyFile.jsonl', $clientName) extends SplFileInfo
+    {
+        public function __construct(string $path, private readonly string $clientName)
+        {
+            parent::__construct($path);
+        }
+
+        public function getClientOriginalName(): string
+        {
+            return $this->clientName;
+        }
+    };
+}
+
+/**
  * @return array<string, mixed>
  */
 function fileDeleteResource(): array
