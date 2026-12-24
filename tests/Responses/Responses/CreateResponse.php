@@ -6,6 +6,8 @@ use OpenAI\Responses\Responses\CreateResponseFormat;
 use OpenAI\Responses\Responses\CreateResponseReasoning;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 use OpenAI\Responses\Responses\Output\ComputerAction\OutputComputerActionScreenshot;
+use OpenAI\Responses\Responses\Output\OutputClockCall;
+use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputComputerToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
@@ -13,6 +15,7 @@ use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\RetrieveResponse;
+use OpenAI\Responses\Responses\Tool\ClockTool;
 use OpenAI\Responses\Responses\Tool\ComputerTool;
 use OpenAI\Responses\Responses\Tool\LocalShellTool;
 use OpenAI\Responses\Responses\Tool\ProgrammaticToolCallingTool;
@@ -235,6 +238,22 @@ test('programmatic tool calling output', function () {
 
     expect($response->toArray()['tool_choice'])
         ->toBe($payload['tool_choice']);
+});
+
+test('clock tool output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [outputClockCall(), outputClockCallOutput()];
+    $payload['tools'] = [toolClock()];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputClockCall::class)
+            ->and($response->output[1])->toBeInstanceOf(OutputClockCallOutput::class)
+            ->and($response->tools[0])->toBeInstanceOf(ClockTool::class)
+            ->and($response->toArray()['output'])->toBe($payload['output'])
+            ->and($response->toArray()['tools'])->toBe($payload['tools']);
+    }
 });
 
 test('from with apply patch tool choice', function () {

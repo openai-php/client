@@ -6,6 +6,7 @@ use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperationCreateFile;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
+use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
@@ -276,6 +277,21 @@ test('output item done event with program output item', function () {
         ->event->toBe('response.output_item.done')
         ->response->toBeInstanceOf(OutputItem::class)
         ->response->item->toBeInstanceOf(OutputProgramOutput::class);
+});
+
+test('output item done event with clock call output item', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 2,
+        'sequence_number' => 3,
+        'item' => outputClockCallOutput(),
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf(OutputClockCallOutput::class);
 });
 
 test('output item done event with local shell call item', function () {
