@@ -2,14 +2,14 @@
 
 namespace OpenAI\Responses\Meta;
 
-final class MetaInformationOpenAI
+final readonly class MetaInformationOpenAI
 {
     private function __construct(
-        public readonly ?string $model,
-        public readonly ?string $organization,
-        public readonly ?string $project,
-        public readonly ?string $version,
-        public readonly ?int $processingMs,
+        public ?string $model,
+        public ?string $organization,
+        public ?string $project,
+        public ?string $version,
+        public ?int $processingMs,
     ) {}
 
     /**

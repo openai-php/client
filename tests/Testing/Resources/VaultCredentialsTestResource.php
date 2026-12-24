@@ -15,7 +15,7 @@ it('records a vault credentials create request', function () {
         'name' => 'Docs MCP token',
     ]);
 
-    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $parameters) {
+    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $parameters): bool {
         return $method === 'create' &&
             $vaultId === 'vault_abc123' &&
             $parameters['name'] === 'Docs MCP token';
@@ -29,7 +29,7 @@ it('records a vault credentials list request', function () {
 
     $fake->vaults()->credentials()->list('vault_abc123');
 
-    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId) {
+    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId): bool {
         return $method === 'list' &&
             $vaultId === 'vault_abc123';
     });
@@ -42,7 +42,7 @@ it('records a vault credentials retrieve request', function () {
 
     $fake->vaults()->credentials()->retrieve('vault_abc123', 'credential_abc123');
 
-    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $credentialId) {
+    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $credentialId): bool {
         return $method === 'retrieve' &&
             $vaultId === 'vault_abc123' &&
             $credentialId === 'credential_abc123';
@@ -58,7 +58,7 @@ it('records a vault credentials update request', function () {
         'name' => 'Rotated token',
     ]);
 
-    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $credentialId, $parameters) {
+    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $credentialId, $parameters): bool {
         return $method === 'update' &&
             $vaultId === 'vault_abc123' &&
             $credentialId === 'credential_abc123' &&
@@ -73,7 +73,7 @@ it('records a vault credentials delete request', function () {
 
     $fake->vaults()->credentials()->delete('vault_abc123', 'credential_abc123');
 
-    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $credentialId) {
+    $fake->assertSent(VaultCredentials::class, function ($method, $vaultId, $credentialId): bool {
         return $method === 'delete' &&
             $vaultId === 'vault_abc123' &&
             $credentialId === 'credential_abc123';

@@ -9,17 +9,17 @@ namespace OpenAI\Responses\Decisions;
  *
  * @phpstan-type ScoreAnswerType array{type: 'score', name: string|null, score: float, probabilities: array<int, ScoreProbabilityType>, confidence: float}
  */
-final class ScoreAnswer
+final readonly class ScoreAnswer
 {
     /**
      * @param  array<int, ScoreProbability>  $probabilities
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $name,
-        public readonly float $score,
-        public readonly array $probabilities,
-        public readonly float $confidence,
+        public string $type,
+        public ?string $name,
+        public float $score,
+        public array $probabilities,
+        public float $confidence,
     ) {}
 
     /**

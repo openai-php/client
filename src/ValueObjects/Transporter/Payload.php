@@ -16,7 +16,7 @@ use Psr\Http\Message\StreamInterface;
 /**
  * @internal
  */
-final class Payload
+final readonly class Payload
 {
     /**
      * Creates a new Request value object.
@@ -25,11 +25,11 @@ final class Payload
      * @param  array<string, string>  $headers
      */
     private function __construct(
-        private readonly ContentType $contentType,
-        private readonly Method $method,
-        private readonly ResourceUri $uri,
-        private readonly ?array $parameters = [],
-        private readonly array $headers = [],
+        private ContentType $contentType,
+        private Method $method,
+        private ResourceUri $uri,
+        private ?array $parameters = [],
+        private array $headers = [],
     ) {
         // ..
     }

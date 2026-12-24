@@ -96,6 +96,6 @@ test('fakes and records Live session requests', function () {
     expect($result)->toBe($response)
         ->and($result['transport'])->toBe(['type' => 'sip']);
 
-    $client->assertSent(LiveSessions::class, fn ($method, $arguments) => $method === 'create' && $arguments === $parameters);
-    $client->assertSent(LiveSessions::class, fn ($method, $id) => $method === 'hangup' && $id === 'live_123');
+    $client->assertSent(LiveSessions::class, fn ($method, $arguments): bool => $method === 'create' && $arguments === $parameters);
+    $client->assertSent(LiveSessions::class, fn ($method, $id): bool => $method === 'hangup' && $id === 'live_123');
 });

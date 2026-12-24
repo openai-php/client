@@ -15,7 +15,7 @@ it('records a vaults create request', function () {
         'name' => 'Production',
     ]);
 
-    $fake->assertSent(Vaults::class, function ($method, $parameters) {
+    $fake->assertSent(Vaults::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['name'] === 'Production';
     });
@@ -30,7 +30,7 @@ it('records a vaults list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(Vaults::class, function ($method, $parameters) {
+    $fake->assertSent(Vaults::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 10;
     });
@@ -43,7 +43,7 @@ it('records a vaults retrieve request', function () {
 
     $fake->vaults()->retrieve('vault_abc123');
 
-    $fake->assertSent(Vaults::class, function ($method, $id) {
+    $fake->assertSent(Vaults::class, function ($method, $id): bool {
         return $method === 'retrieve' &&
             $id === 'vault_abc123';
     });
@@ -58,7 +58,7 @@ it('records a vaults update request', function () {
         'name' => 'Staging',
     ]);
 
-    $fake->assertSent(Vaults::class, function ($method, $id, $parameters) {
+    $fake->assertSent(Vaults::class, function ($method, $id, $parameters): bool {
         return $method === 'update' &&
             $id === 'vault_abc123' &&
             $parameters['name'] === 'Staging';
@@ -72,7 +72,7 @@ it('records a vaults delete request', function () {
 
     $fake->vaults()->delete('vault_abc123');
 
-    $fake->assertSent(Vaults::class, function ($method, $id) {
+    $fake->assertSent(Vaults::class, function ($method, $id): bool {
         return $method === 'delete' &&
             $id === 'vault_abc123';
     });

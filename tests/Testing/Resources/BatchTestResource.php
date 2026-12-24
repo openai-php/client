@@ -16,7 +16,7 @@ it('records an batch create request', function () {
         'completion_window' => '24h',
     ]);
 
-    $fake->assertSent(Batches::class, function ($method, $parameters) {
+    $fake->assertSent(Batches::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['input_file_id'] === 'file-abc123' &&
             $parameters['endpoint'] === '/v1/chat/completions' &&
@@ -31,7 +31,7 @@ it('records an batch retrieve request', function () {
 
     $fake->batches()->retrieve('batch_abc123');
 
-    $fake->assertSent(Batches::class, function ($method, $batchId) {
+    $fake->assertSent(Batches::class, function ($method, $batchId): bool {
         return $method === 'retrieve' &&
             $batchId === 'batch_abc123';
     });
@@ -44,7 +44,7 @@ it('records an batch cancel request', function () {
 
     $fake->batches()->cancel('batch_abc123');
 
-    $fake->assertSent(Batches::class, function ($method, $batchId) {
+    $fake->assertSent(Batches::class, function ($method, $batchId): bool {
         return $method === 'cancel' &&
             $batchId === 'batch_abc123';
     });
@@ -59,7 +59,7 @@ it('records an batch list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(Batches::class, function ($method) {
+    $fake->assertSent(Batches::class, function ($method): bool {
         return $method === 'list';
     });
 });

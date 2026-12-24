@@ -56,7 +56,7 @@ final class RemoteMcpTool implements ResponseContract
                 function (array $approvalAttributes): McpToolNamesFilter {
                     return McpToolNamesFilter::from($approvalAttributes);
                 },
-                array_filter($requireApproval, fn (?array $item) => $item !== null)
+                array_filter($requireApproval, fn (?array $item): bool => $item !== null)
             );
         }
 

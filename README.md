@@ -1258,6 +1258,41 @@ $response->agent->model; // 'gpt-5.4-mini'
 $response->toArray(); // ['id' => 'sess_abc123', ...]
 ```
 
+#### `createStreamed`
+
+Creates a session and streams its events as they happen. An `error` event throws an `OpenAI\Exceptions\ErrorException`.
+
+A session goes `idle` between turns whether or not the turn succeeded, so wait for the root turn to end: its `subagentId` is `null`, while subagents report turns of their own.
+
+```php
+use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDelta;
+use OpenAI\Responses\Agents\Sessions\Streaming\Turn;
+
+$stream = $client->agents()->sessions()->createStreamed([
+    'agent_id' => 'agent_abc123',
+    'environment' => ['type' => 'none'],
+    'input' => 'Summarise the latest invoice.',
+]);
+
+foreach ($stream as $response) {
+    if ($response->response instanceof OutputTextDelta) {
+        echo $response->response->delta;
+    }
+
+    if (! $response->response instanceof Turn || $response->response->turn->subagentId !== null) {
+        continue;
+    }
+
+    if ($response->event === 'agent.session.turn.completed') {
+        break;
+    }
+
+    if (in_array($response->event, ['agent.session.turn.failed', 'agent.session.turn.cancelled'], true)) {
+        throw new RuntimeException($response->response->turn->error['message'] ?? 'The turn did not complete.');
+    }
+}
+```
+
 #### `list`
 
 Lists the sessions in the current project.
@@ -1331,6 +1366,35 @@ $client->agents()->sessions()->events()->create('sess_abc123', [
         ],
     ],
 ]);
+```
+
+#### `stream`
+
+Streams the live events of a session. The connection stays open between turns, so stop reading once the turn you're waiting for ends. Open the stream before sending input, so the turn's first events aren't missed.
+
+```php
+use OpenAI\Responses\Agents\Sessions\Streaming\Turn;
+
+$stream = $client->agents()->sessions()->events()->stream('sess_abc123');
+
+$client->agents()->sessions()->events()->create('sess_abc123', [
+    'events' => [
+        [
+            'type' => 'agent.session.input.message',
+            'input' => [['role' => 'user', 'content' => [['type' => 'input_text', 'text' => 'And the one before that?']]]],
+        ],
+    ],
+]);
+
+foreach ($stream as $response) {
+    if ($response->response instanceof Turn && $response->response->turn->subagentId === null
+        && in_array($response->event, ['agent.session.turn.completed', 'agent.session.turn.failed', 'agent.session.turn.cancelled'], true)) {
+        $response->response->turn->status; // 'completed'
+        $response->response->usage?->totalTokens; // 7377
+
+        break;
+    }
+}
 ```
 
 ### `Agents Memory Stores` Resource

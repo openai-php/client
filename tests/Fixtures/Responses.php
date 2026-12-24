@@ -298,6 +298,9 @@ function inputTokenCountResource(): array
     ];
 }
 
+/**
+ * @return array<string, bool|string>
+ */
 function deleteResponseResource(): array
 {
     return [

@@ -71,7 +71,7 @@ final class WebSearchTool implements ResponseContract
             $data['search_content_types'] = $this->searchContentTypes;
         }
 
-        if ($this->imageSettings !== null) {
+        if ($this->imageSettings instanceof WebSearchImageSettings) {
             $data['image_settings'] = $this->imageSettings->toArray();
         }
 

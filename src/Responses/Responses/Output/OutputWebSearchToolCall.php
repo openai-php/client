@@ -74,7 +74,7 @@ final class OutputWebSearchToolCall implements ResponseContract
             'type' => $this->type,
         ];
 
-        if ($this->action !== null) {
+        if ($this->action instanceof OutputWebSearchAction) {
             $data['action'] = $this->action->toArray();
         }
 

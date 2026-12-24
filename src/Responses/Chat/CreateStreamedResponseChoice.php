@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateStreamedResponseChoice
+final readonly class CreateStreamedResponseChoice
 {
     private function __construct(
-        public readonly int $index,
-        public readonly CreateStreamedResponseDelta $delta,
-        public readonly ?CreateResponseChoiceLogprobs $logprobs,
-        public readonly ?string $finishReason,
+        public int $index,
+        public CreateStreamedResponseDelta $delta,
+        public ?CreateResponseChoiceLogprobs $logprobs,
+        public ?string $finishReason,
     ) {}
 
     /**
@@ -37,7 +37,7 @@ final class CreateStreamedResponseChoice
             'finish_reason' => $this->finishReason,
         ];
 
-        if ($this->logprobs !== null) {
+        if ($this->logprobs instanceof CreateResponseChoiceLogprobs) {
             $result['logprobs'] = $this->logprobs->toArray();
         }
 
