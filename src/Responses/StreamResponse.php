@@ -83,7 +83,7 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
 
             unset($data);
 
-            /** @var array{error?: array{message: string|array<int, string>, type: string, code: string}, type?: string} $attributes */
+            /** @var array{error?: array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}, type?: string} $attributes */
             if (isset($attributes['error'])) {
                 throw new ErrorException($attributes['error'], $this->response);
             }
