@@ -7,12 +7,12 @@ namespace OpenAI\Responses\Decisions;
 /**
  * @phpstan-type ScoreProbabilityType array{value: int, label: string, probability: float}
  */
-final class ScoreProbability
+final readonly class ScoreProbability
 {
     private function __construct(
-        public readonly int $value,
-        public readonly string $label,
-        public readonly float $probability,
+        public int $value,
+        public string $label,
+        public float $probability,
     ) {}
 
     /**

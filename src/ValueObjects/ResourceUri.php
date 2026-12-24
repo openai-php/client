@@ -10,12 +10,12 @@ use OpenAI\Exceptions\InvalidArgumentException;
 /**
  * @internal
  */
-final class ResourceUri implements StringableContract
+final readonly class ResourceUri implements StringableContract
 {
     /**
      * Creates a new ResourceUri value object.
      */
-    private function __construct(private readonly string $uri)
+    private function __construct(private string $uri)
     {
         // Prevent percent-encoded dot segments slipping past
         $path = rawurldecode(substr($uri, 0, strcspn($uri, '?#')));

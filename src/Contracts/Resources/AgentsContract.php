@@ -71,4 +71,11 @@ interface AgentsContract
      * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores
      */
     public function historyStores(): AgentHistoryStoresContract;
+
+    /**
+     * Manage the memory stores where agents keep notes across sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores
+     */
+    public function memoryStores(): AgentMemoryStoresContract;
 }

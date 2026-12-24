@@ -25,7 +25,7 @@ final class McpGenericResponseError implements ResponseContract
     /**
      * @param  array<string, mixed>|null  $content
      */
-    protected function __construct(
+    private function __construct(
         public readonly string $type,
         public readonly ?array $content = null,
     ) {}

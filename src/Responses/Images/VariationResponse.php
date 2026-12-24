@@ -66,7 +66,7 @@ final class VariationResponse implements ResponseContract, ResponseHasMetaInform
             ),
         ];
 
-        if ($this->usage !== null) {
+        if ($this->usage instanceof ImageResponseUsage) {
             $result['usage'] = $this->usage->toArray();
         }
 

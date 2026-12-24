@@ -6,6 +6,7 @@ namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\AgentEnvironmentsContract;
 use OpenAI\Contracts\Resources\AgentHistoryStoresContract;
+use OpenAI\Contracts\Resources\AgentMemoryStoresContract;
 use OpenAI\Contracts\Resources\AgentsContract;
 use OpenAI\Contracts\Resources\AgentSessionsContract;
 use OpenAI\Responses\Agents\AgentDeleteResponse;
@@ -132,5 +133,15 @@ final class Agents implements AgentsContract
     public function historyStores(): AgentHistoryStoresContract
     {
         return new AgentHistoryStores($this->transporter);
+    }
+
+    /**
+     * Manage the memory stores where agents keep notes across sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores
+     */
+    public function memoryStores(): AgentMemoryStoresContract
+    {
+        return new AgentMemoryStores($this->transporter);
     }
 }

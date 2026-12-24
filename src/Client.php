@@ -37,12 +37,12 @@ use OpenAI\Resources\Uploads;
 use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
 
-final class Client implements ClientContract
+final readonly class Client implements ClientContract
 {
     /**
      * Creates a Client instance with the given API token.
      */
-    public function __construct(private readonly TransporterContract $transporter)
+    public function __construct(private TransporterContract $transporter)
     {
         // ..
     }

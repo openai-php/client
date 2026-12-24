@@ -16,7 +16,7 @@ use Psr\Http\Message\StreamInterface;
 /**
  * @internal
  */
-final class Payload
+final readonly class Payload
 {
     /**
      * Creates a new Request value object.
@@ -25,11 +25,11 @@ final class Payload
      * @param  array<string, string>  $headers
      */
     private function __construct(
-        private readonly ContentType $contentType,
-        private readonly Method $method,
-        private readonly ResourceUri $uri,
-        private readonly ?array $parameters = [],
-        private readonly array $headers = [],
+        private ContentType $contentType,
+        private Method $method,
+        private ResourceUri $uri,
+        private ?array $parameters = [],
+        private array $headers = [],
     ) {
         // ..
     }
@@ -130,14 +130,16 @@ final class Payload
 
     /**
      * Creates a new Payload value object from the given parameters.
+     *
+     * @param  array<string, mixed>  $parameters
      */
-    public static function delete(string $resource, string $id): self
+    public static function delete(string $resource, string $id, array $parameters = []): self
     {
         $contentType = ContentType::JSON;
         $method = Method::DELETE;
         $uri = ResourceUri::delete($resource, $id);
 
-        return new self($contentType, $method, $uri);
+        return new self($contentType, $method, $uri, $parameters);
     }
 
     /**
@@ -160,7 +162,7 @@ final class Payload
         $uri = $baseUri->toString().$this->uri->toString();
 
         $queryParams = $queryParams->toArray();
-        if ($this->method === Method::GET) {
+        if ($this->method === Method::GET || $this->method === Method::DELETE) {
             $queryParams = [...$queryParams, ...($this->parameters ?? [])];
         }
 

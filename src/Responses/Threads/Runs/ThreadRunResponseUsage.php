@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Threads\Runs;
 
-final class ThreadRunResponseUsage
+final readonly class ThreadRunResponseUsage
 {
     private function __construct(
-        public readonly int $promptTokens,
-        public readonly ?int $completionTokens,
-        public readonly int $totalTokens,
+        public int $promptTokens,
+        public ?int $completionTokens,
+        public int $totalTokens,
     ) {}
 
     /**

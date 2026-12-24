@@ -17,7 +17,7 @@ it('records a speech request', function () {
         'voice' => 'alloy',
     ]);
 
-    $fake->assertSent(Audio::class, function ($method, $parameters) {
+    $fake->assertSent(Audio::class, function ($method, $parameters): bool {
         return $method === 'speech' &&
             $parameters === [
                 'model' => 'tts-1',
@@ -38,7 +38,7 @@ it('records a streamed speech request', function () {
         'voice' => 'alloy',
     ]);
 
-    $fake->assertSent(Audio::class, function ($method, $parameters) {
+    $fake->assertSent(Audio::class, function ($method, $parameters): bool {
         return $method === 'speechStreamed' &&
             $parameters === [
                 'model' => 'tts-1',
@@ -58,7 +58,7 @@ it('records an audio transcription request', function () {
         'response_format' => 'verbose_json',
     ]);
 
-    $fake->assertSent(Audio::class, function ($method, $parameters) {
+    $fake->assertSent(Audio::class, function ($method, $parameters): bool {
         return $method === 'transcribe' &&
             $parameters['model'] === 'whisper-1' &&
             $parameters['response_format'] === 'verbose_json';
@@ -75,7 +75,7 @@ it('records an audio translation request', function () {
         'response_format' => 'verbose_json',
     ]);
 
-    $fake->assertSent(Audio::class, function ($method, $parameters) {
+    $fake->assertSent(Audio::class, function ($method, $parameters): bool {
         return $method === 'translate' &&
             $parameters['model'] === 'whisper-1' &&
             $parameters['response_format'] === 'verbose_json';

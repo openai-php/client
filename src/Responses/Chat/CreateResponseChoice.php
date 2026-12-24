@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseChoice
+final readonly class CreateResponseChoice
 {
     private function __construct(
-        public readonly int $index,
-        public readonly CreateResponseMessage $message,
-        public readonly ?CreateResponseChoiceLogprobs $logprobs,
-        public readonly ?string $finishReason,
+        public int $index,
+        public CreateResponseMessage $message,
+        public ?CreateResponseChoiceLogprobs $logprobs,
+        public ?string $finishReason,
     ) {}
 
     /**

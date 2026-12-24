@@ -13,7 +13,7 @@ it('records a content provenance check create request', function () {
         'file' => 'file contents',
     ]);
 
-    $fake->assertSent(ContentProvenanceChecks::class, function ($method, $parameters) {
+    $fake->assertSent(ContentProvenanceChecks::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['file'] === 'file contents';
     });

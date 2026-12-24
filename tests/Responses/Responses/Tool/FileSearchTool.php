@@ -87,6 +87,25 @@ test('from complex nested filters', function () {
         ->toBeInstanceOf(FileSearchComparisonFilter::class);
 });
 
+test('from comparison filters with list and decimal values', function (array $filter) {
+    $payload = toolFileSearch();
+    $payload['filters'] = $filter;
+
+    $nested = toolFileSearch();
+    $nested['filters'] = ['filters' => [$filter], 'type' => 'and'];
+
+    expect(FileSearchTool::from($payload))
+        ->filters->toBeInstanceOf(FileSearchComparisonFilter::class)
+        ->filters->type->toBe($filter['type'])
+        ->filters->value->toBe($filter['value'])
+        ->toArray()->toBe($payload)
+        ->and(FileSearchTool::from($nested)->toArray())->toBe($nested);
+})->with([
+    'in' => [['key' => 'region', 'type' => 'in', 'value' => ['eu', 'us']]],
+    'nin' => [['key' => 'year', 'type' => 'nin', 'value' => [2024, 2025]]],
+    'decimal' => [['key' => 'score', 'type' => 'gte', 'value' => 0.5]],
+]);
+
 test('from results', function () {
     $response = FileSearchTool::from(toolFileSearch());
 

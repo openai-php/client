@@ -7,11 +7,11 @@ namespace OpenAI\Responses\Decisions;
 /**
  * @phpstan-type ChoiceProbabilityType array{value: string|bool, probability: float}
  */
-final class ChoiceProbability
+final readonly class ChoiceProbability
 {
     private function __construct(
-        public readonly string|bool $value,
-        public readonly float $probability,
+        public string|bool $value,
+        public float $probability,
     ) {}
 
     /**

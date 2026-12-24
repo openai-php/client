@@ -44,6 +44,8 @@ If you or your business relies on this package, it's important to support the de
   - [Agents Sessions Events Resource](#agents-sessions-events-resource)
   - [Agents History Stores Resource](#agents-history-stores-resource)
   - [Agents History Stores Sessions Resource](#agents-history-stores-sessions-resource)
+  - [Agents Memory Stores Resource](#agents-memory-stores-resource)
+  - [Agents Memory Stores Notes Resource](#agents-memory-stores-notes-resource)
   - [Vaults Resource](#vaults-resource)
   - [Vaults Credentials Resource](#vaults-credentials-resource)
   - [Chat Resource](#chat-resource)
@@ -1258,6 +1260,41 @@ $response->agent->model; // 'gpt-5.4-mini'
 $response->toArray(); // ['id' => 'sess_abc123', ...]
 ```
 
+#### `createStreamed`
+
+Creates a session and streams its events as they happen. An `error` event throws an `OpenAI\Exceptions\ErrorException`.
+
+A session goes `idle` between turns whether or not the turn succeeded, so wait for the root turn to end: its `subagentId` is `null`, while subagents report turns of their own.
+
+```php
+use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDelta;
+use OpenAI\Responses\Agents\Sessions\Streaming\Turn;
+
+$stream = $client->agents()->sessions()->createStreamed([
+    'agent_id' => 'agent_abc123',
+    'environment' => ['type' => 'none'],
+    'input' => 'Summarise the latest invoice.',
+]);
+
+foreach ($stream as $response) {
+    if ($response->response instanceof OutputTextDelta) {
+        echo $response->response->delta;
+    }
+
+    if (! $response->response instanceof Turn || $response->response->turn->subagentId !== null) {
+        continue;
+    }
+
+    if ($response->event === 'agent.session.turn.completed') {
+        break;
+    }
+
+    if (in_array($response->event, ['agent.session.turn.failed', 'agent.session.turn.cancelled'], true)) {
+        throw new RuntimeException($response->response->turn->error['message'] ?? 'The turn did not complete.');
+    }
+}
+```
+
 #### `list`
 
 Lists the sessions in the current project.
@@ -1331,6 +1368,35 @@ $client->agents()->sessions()->events()->create('sess_abc123', [
         ],
     ],
 ]);
+```
+
+#### `stream`
+
+Streams the live events of a session. The connection stays open between turns, so stop reading once the turn you're waiting for ends. Open the stream before sending input, so the turn's first events aren't missed.
+
+```php
+use OpenAI\Responses\Agents\Sessions\Streaming\Turn;
+
+$stream = $client->agents()->sessions()->events()->stream('sess_abc123');
+
+$client->agents()->sessions()->events()->create('sess_abc123', [
+    'events' => [
+        [
+            'type' => 'agent.session.input.message',
+            'input' => [['role' => 'user', 'content' => [['type' => 'input_text', 'text' => 'And the one before that?']]]],
+        ],
+    ],
+]);
+
+foreach ($stream as $response) {
+    if ($response->response instanceof Turn && $response->response->turn->subagentId === null
+        && in_array($response->event, ['agent.session.turn.completed', 'agent.session.turn.failed', 'agent.session.turn.cancelled'], true)) {
+        $response->response->turn->status; // 'completed'
+        $response->response->usage?->totalTokens; // 7377
+
+        break;
+    }
+}
 ```
 
 ### `Agents History Stores` Resource
@@ -1424,6 +1490,145 @@ foreach ($response->data as $session) {
 }
 
 $response->next; // 'cursor_abc123'
+```
+
+### `Agents Memory Stores` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates a memory store, where agents keep notes that last across sessions.
+
+```php
+$response = $client->agents()->memoryStores()->create([
+    'name' => 'Support memory',
+    'metadata' => ['team' => 'support'],
+]);
+
+$response->id; // 'memstore_abc123'
+$response->name; // 'Support memory'
+$response->metadata; // ['team' => 'support']
+
+$response->toArray(); // ['id' => 'memstore_abc123', ...]
+```
+
+#### `list`
+
+Lists the memory stores in the current project. Pass `next` from the previous page as `page` to continue.
+
+```php
+$response = $client->agents()->memoryStores()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'memstore_abc123'
+    $result->name; // 'Support memory'
+}
+
+$response->next; // null
+```
+
+#### `retrieve`
+
+Retrieves a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->retrieve('memstore_abc123');
+
+$response->name; // 'Support memory'
+```
+
+#### `update`
+
+Updates a memory store's name or metadata.
+
+```php
+$response = $client->agents()->memoryStores()->update('memstore_abc123', [
+    'name' => 'Customer memory',
+]);
+
+$response->name; // 'Customer memory'
+```
+
+#### `delete`
+
+Deletes a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->delete('memstore_abc123');
+
+$response->id; // 'memstore_abc123'
+$response->deleted; // true
+```
+
+### `Agents Memory Stores Notes` Resource
+
+#### `create`
+
+Creates a note in a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->create('memstore_abc123', [
+    'path' => 'customers/acme/preferences.md',
+    'content' => 'The customer prefers email over phone calls.',
+]);
+
+$response->id; // 'note_abc123'
+$response->path; // 'customers/acme/preferences.md'
+$response->revision; // 1
+```
+
+#### `list`
+
+Lists the notes in a memory store. The list holds each note's path and revision, without its content.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->list('memstore_abc123', [
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->path; // 'customers/acme/preferences.md'
+    $result->revision; // 1
+}
+```
+
+#### `retrieve`
+
+Retrieves a note with its content.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->retrieve('memstore_abc123', 'note_abc123');
+
+$response->content; // 'The customer prefers email over phone calls.'
+```
+
+#### `update`
+
+Updates a note. Pass the revision you last read as `expected_revision`, so a change made in the meantime isn't overwritten.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->update('memstore_abc123', 'note_abc123', [
+    'content' => 'The customer prefers email, never phone calls.',
+    'expected_revision' => 1,
+]);
+
+$response->revision; // 2
+```
+
+#### `delete`
+
+Deletes a note. Like `update`, it needs the revision you last read.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->delete('memstore_abc123', 'note_abc123', [
+    'expected_revision' => 2,
+]);
+
+$response->deleted; // true
 ```
 
 ### `Vaults` Resource

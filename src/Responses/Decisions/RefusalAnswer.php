@@ -7,11 +7,11 @@ namespace OpenAI\Responses\Decisions;
 /**
  * @phpstan-type RefusalAnswerType array{type: 'refusal', name: string|null}
  */
-final class RefusalAnswer
+final readonly class RefusalAnswer
 {
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $name,
+        public string $type,
+        public ?string $name,
     ) {}
 
     /**
