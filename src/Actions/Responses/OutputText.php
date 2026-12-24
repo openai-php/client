@@ -30,6 +30,6 @@ final class OutputText
             }
         }
 
-        return $texts === [] ? null : implode(' ', $texts);
+        return $texts === [] ? null : implode('', $texts);
     }
 }
