@@ -42,6 +42,8 @@ If you or your business relies on this package, it's important to support the de
   - [Agents Environments Files Resource](#agents-environments-files-resource)
   - [Agents Sessions Resource](#agents-sessions-resource)
   - [Agents Sessions Events Resource](#agents-sessions-events-resource)
+  - [Agents History Stores Resource](#agents-history-stores-resource)
+  - [Agents History Stores Sessions Resource](#agents-history-stores-sessions-resource)
   - [Agents Memory Stores Resource](#agents-memory-stores-resource)
   - [Agents Memory Stores Notes Resource](#agents-memory-stores-notes-resource)
   - [Vaults Resource](#vaults-resource)
@@ -1397,6 +1399,99 @@ foreach ($stream as $response) {
 }
 ```
 
+### `Agents History Stores` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+A history store indexes past agent sessions, so an agent with the `history` tool can search and read them. Point the tool at a store with `['type' => 'history', 'store_id' => 'histstore_abc123']`, or leave out `store_id` to have one created for you.
+
+#### `create`
+
+Creates a history store.
+
+```php
+$response = $client->agents()->historyStores()->create([
+    'name' => 'Support history',
+    'metadata' => ['team' => 'support'],
+]);
+
+$response->id; // 'histstore_abc123'
+$response->name; // 'Support history'
+$response->metadata; // ['team' => 'support']
+
+$response->toArray(); // ['id' => 'histstore_abc123', ...]
+```
+
+#### `list`
+
+Lists the history stores in the current project. Pass `next` from the previous page as `page` to continue.
+
+```php
+$response = $client->agents()->historyStores()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'histstore_abc123'
+    $result->name; // 'Support history'
+}
+
+$response->next; // null
+```
+
+#### `retrieve`
+
+Retrieves a history store.
+
+```php
+$response = $client->agents()->historyStores()->retrieve('histstore_abc123');
+
+$response->name; // 'Support history'
+```
+
+#### `update`
+
+Updates a history store's name or metadata.
+
+```php
+$response = $client->agents()->historyStores()->update('histstore_abc123', [
+    'name' => 'Customer history',
+]);
+
+$response->name; // 'Customer history'
+```
+
+#### `delete`
+
+Deletes a history store. The sessions it indexed are not deleted.
+
+```php
+$response = $client->agents()->historyStores()->delete('histstore_abc123');
+
+$response->id; // 'histstore_abc123'
+$response->deleted; // true
+```
+
+### `Agents History Stores Sessions` Resource
+
+#### `list`
+
+Lists the sessions enrolled in a history store. A page can hold fewer than `limit` sessions, or none, while `has_more` is still `true`, so keep passing `next` as `page` until it is `null`.
+
+```php
+$response = $client->agents()->historyStores()->sessions()->list('histstore_abc123', [
+    'limit' => 10,
+]);
+
+foreach ($response->data as $session) {
+    $session->id; // 'sess_abc123'
+    $session->status; // 'idle'
+}
+
+$response->next; // 'cursor_abc123'
+```
+
 ### `Agents Memory Stores` Resource
 
 > [!NOTE]
@@ -1456,6 +1551,17 @@ $response = $client->agents()->memoryStores()->update('memstore_abc123', [
 ]);
 
 $response->name; // 'Customer memory'
+```
+
+#### `delete`
+
+Deletes a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->delete('memstore_abc123');
+
+$response->id; // 'memstore_abc123'
+$response->deleted; // true
 ```
 
 ### `Agents Memory Stores Notes` Resource
