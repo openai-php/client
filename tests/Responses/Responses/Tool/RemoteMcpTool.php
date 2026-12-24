@@ -66,6 +66,26 @@ test('from object as allowed_tools', function () {
         ->allowedTools->toBeInstanceOf(McpToolNamesFilter::class);
 });
 
+test('from read only filters', function (array $filter) {
+    $payload = toolRemoteMcp();
+    $payload['require_approval'] = ['never' => $filter];
+    $payload['allowed_tools'] = $filter;
+
+    $response = RemoteMcpTool::from($payload);
+
+    expect($response)
+        ->allowedTools->toBeInstanceOf(McpToolNamesFilter::class)
+        ->allowedTools->readOnly->toBeTrue()
+        ->allowedTools->toolNames->toBe($filter['tool_names'] ?? null)
+        ->toArray()->toBe($payload)
+        ->and($response->requireApproval['never'])
+        ->toBeInstanceOf(McpToolNamesFilter::class)
+        ->readOnly->toBeTrue();
+})->with([
+    'read only' => [['read_only' => true]],
+    'read only with tool names' => [['tool_names' => ['ask_question'], 'read_only' => true]],
+]);
+
 test('as array accessible', function () {
     $response = RemoteMcpTool::from(toolRemoteMcp());
 
