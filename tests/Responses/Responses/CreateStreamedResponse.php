@@ -8,12 +8,14 @@ use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperat
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
+use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
 use OpenAI\Responses\Responses\Output\OutputLocalShellCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Responses\Responses\Output\OutputReasoning;
+use OpenAI\Responses\Responses\Output\OutputReasoningDeadline;
 use OpenAI\Responses\Responses\Output\OutputReasoningText;
 use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
@@ -279,20 +281,24 @@ test('output item done event with program output item', function () {
         ->response->item->toBeInstanceOf(OutputProgramOutput::class);
 });
 
-test('output item done event with clock call output item', function () {
+test('output item done event with clock item', function (array $item, string $class) {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.done',
         'output_index' => 2,
         'sequence_number' => 3,
-        'item' => outputClockCallOutput(),
+        'item' => $item,
         '__meta' => meta(),
     ]);
 
     expect($response)
         ->event->toBe('response.output_item.done')
         ->response->toBeInstanceOf(OutputItem::class)
-        ->response->item->toBeInstanceOf(OutputClockCallOutput::class);
-});
+        ->response->item->toBeInstanceOf($class);
+})->with([
+    'clock call output' => [fn (): array => outputClockCallOutput(), OutputClockCallOutput::class],
+    'reasoning deadline' => [fn (): array => outputReasoningDeadline(), OutputReasoningDeadline::class],
+    'current time reminder' => [fn (): array => outputCurrentTimeReminder(), OutputCurrentTimeReminder::class],
+]);
 
 test('output item done event with local shell call item', function () {
     $response = CreateStreamedResponse::from([
