@@ -9,7 +9,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type ContentInputFileType array{type: 'input_file', file_data: ?string, file_id: ?string, filename: ?string, file_url?: string}
+ * @phpstan-type ContentInputFileType array{type: 'input_file', file_data: ?string, file_id: ?string, filename: ?string, file_url?: string, detail?: 'auto'|'low'|'high'}
  *
  * @implements ResponseContract<ContentInputFileType>
  */
@@ -24,13 +24,15 @@ final class InputMessageContentInputFile implements ResponseContract
 
     /**
      * @param  'input_file'  $type
+     * @param  'auto'|'low'|'high'|null  $detail
      */
     private function __construct(
         public readonly string $type,
         public readonly ?string $fileData,
         public readonly ?string $fileId,
         public readonly ?string $filename,
-        public readonly ?string $fileUrl = null,
+        public readonly ?string $fileUrl,
+        public readonly ?string $detail,
     ) {}
 
     /**
@@ -44,6 +46,7 @@ final class InputMessageContentInputFile implements ResponseContract
             fileId: $attributes['file_id'] ?? null,
             filename: $attributes['filename'] ?? null,
             fileUrl: $attributes['file_url'] ?? null,
+            detail: $attributes['detail'] ?? null,
         );
     }
 
@@ -61,6 +64,10 @@ final class InputMessageContentInputFile implements ResponseContract
 
         if ($this->fileUrl !== null) {
             $data['file_url'] = $this->fileUrl;
+        }
+
+        if ($this->detail !== null) {
+            $data['detail'] = $this->detail;
         }
 
         return $data;
