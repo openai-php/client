@@ -9,6 +9,7 @@ use Http\Message\MultipartStream\MultipartStreamBuilder;
 use OpenAI\Contracts\Request;
 use OpenAI\Enums\Transporter\ContentType;
 use OpenAI\Enums\Transporter\Method;
+use OpenAI\ValueObjects\File;
 use OpenAI\ValueObjects\ResourceUri;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\StreamInterface;
@@ -180,7 +181,7 @@ final readonly class Payload
             if ($this->contentType === ContentType::MULTIPART) {
                 $streamBuilder = new MultipartStreamBuilder($psr17Factory);
 
-                /** @var array<string, StreamInterface|string|int|float|bool|array<int|string, StreamInterface|string|int|float|bool>> $parameters */
+                /** @var array<string, File|StreamInterface|string|int|float|bool|array<int|string, File|StreamInterface|string|int|float|bool>> $parameters */
                 $parameters = $this->parameters;
 
                 foreach ($parameters as $key => $value) {
@@ -194,8 +195,22 @@ final readonly class Payload
                                 $nestedValue = $this->stringify($nestedValue);
                             }
 
-                            $streamBuilder->addResource(is_string($nestedKey) && is_string($nestedValue) ? $key.'['.$nestedKey.']' : $key.'[]', $nestedValue);
+                            $nestedName = is_string($nestedKey) && is_string($nestedValue) ? $key.'['.$nestedKey.']' : $key.'[]';
+
+                            if ($nestedValue instanceof File) {
+                                $streamBuilder->addResource($nestedName, $nestedValue->contents, ['filename' => $nestedValue->filename]);
+
+                                continue;
+                            }
+
+                            $streamBuilder->addResource($nestedName, $nestedValue);
                         }
+
+                        continue;
+                    }
+
+                    if ($value instanceof File) {
+                        $streamBuilder->addResource($key, $value->contents, ['filename' => $value->filename]);
 
                         continue;
                     }

@@ -1,7 +1,9 @@
 <?php
 
+use Http\Discovery\Psr17Factory;
 use OpenAI\Enums\Transporter\ContentType;
 use OpenAI\ValueObjects\ApiKey;
+use OpenAI\ValueObjects\File;
 use OpenAI\ValueObjects\Transporter\BaseUri;
 use OpenAI\ValueObjects\Transporter\Headers;
 use OpenAI\ValueObjects\Transporter\Payload;
@@ -203,6 +205,46 @@ test('builds upload request with files keyed by name', function () {
     expect($request->getBody()->getContents())
         ->toContain('Content-Disposition: form-data; name="files[]"; filename="MyFile.jsonl"')
         ->not->toContain('files[SKILL.md]');
+});
+
+test('builds upload request with a named file', function (mixed $contents) {
+    $payload = Payload::upload('files', [
+        'purpose' => 'fine-tune',
+        'file' => File::from($contents, 'training.jsonl'),
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="file"; filename="training.jsonl"')
+        ->toContain('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}');
+})->with([
+    'a string' => [fn (): string => '{"prompt": "<prompt text>", "completion": "<ideal generated text>"}'],
+    'a resource' => [fn () => fileResourceResource()],
+    'a stream' => [fn () => (new Psr17Factory)->createStream('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}')],
+]);
+
+test('builds upload request with a list of named files', function () {
+    $payload = Payload::upload('skills', [
+        'files' => [
+            File::from('# Basic math', 'basic_math/SKILL.md'),
+            File::from('print(1 + 1)', 'basic_math/calculate.py'),
+        ],
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="files[]"; filename="SKILL.md"')
+        ->toContain('Content-Disposition: form-data; name="files[]"; filename="calculate.py"');
 });
 
 test('with header sends the header with the request', function () {

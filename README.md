@@ -2299,6 +2299,28 @@ $response->status_details; // null
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
 ```
 
+The file name sent to the API is taken from the resource or stream, so `fopen('my-file.jsonl', 'r')` is uploaded as `my-file.jsonl`. Contents that have no name of their own, such as a string or a temporary stream, are sent without one, and the API may reject them because it cannot tell the file type. Wrap them in `OpenAI\ValueObjects\File` to give them a name:
+
+```php
+use OpenAI\ValueObjects\File;
+
+$response = $client->files()->upload([
+        'purpose' => 'fine-tune',
+        'file' => File::from($contents, 'my-file.jsonl'), // $contents is a string, a resource or a PSR-7 stream
+    ]);
+```
+
+`File` works for any uploaded file parameter (`file`, `image`, `mask`, `files`, `data`, ...), including lists of files. It can also rename a file that already has a name.
+
+If you already work with PSR-7 streams, you can instead set the name on the stream itself:
+
+```php
+$response = $client->files()->upload([
+        'purpose' => 'fine-tune',
+        'file' => \GuzzleHttp\Psr7\Utils::streamFor($contents, ['metadata' => ['uri' => 'my-file.jsonl']]),
+    ]);
+```
+
 #### `download`
 
 Returns the contents of the specified file.
