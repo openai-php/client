@@ -186,3 +186,54 @@ test('from with source without url', function () {
         ->type->toBe('url')
         ->url->toBeNull();
 });
+
+test('from with multiple queries', function () {
+    $payload = outputWebSearchToolCall();
+    $payload['action']['queries'] = ['positive news today', 'good news today'];
+
+    $response = OutputWebSearchToolCall::from($payload);
+
+    expect($response->action)
+        ->queries->toBe(['positive news today', 'good news today'])
+        ->url->toBeNull()
+        ->pattern->toBeNull();
+
+    expect($response->toArray())
+        ->toBe($payload);
+});
+
+test('from with an open page action', function () {
+    $payload = outputWebSearchToolCall();
+    $payload['action'] = [
+        'type' => 'open_page',
+        'url' => 'https://example.com/news/positive-story',
+    ];
+
+    $response = OutputWebSearchToolCall::from($payload);
+
+    expect($response->action)
+        ->type->toBe('open_page')
+        ->url->toBe('https://example.com/news/positive-story');
+
+    expect($response->toArray())
+        ->toBe($payload);
+});
+
+test('from with a find in page action', function () {
+    $payload = outputWebSearchToolCall();
+    $payload['action'] = [
+        'type' => 'find_in_page',
+        'url' => 'https://example.com/news/positive-story',
+        'pattern' => 'positive',
+    ];
+
+    $response = OutputWebSearchToolCall::from($payload);
+
+    expect($response->action)
+        ->type->toBe('find_in_page')
+        ->url->toBe('https://example.com/news/positive-story')
+        ->pattern->toBe('positive');
+
+    expect($response->toArray())
+        ->toBe($payload);
+});
