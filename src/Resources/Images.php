@@ -5,15 +5,19 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\ImagesContract;
-use OpenAI\Events\RequestHandled;
 use OpenAI\Responses\Images\CreateResponse;
+use OpenAI\Responses\Images\CreateStreamedResponse;
 use OpenAI\Responses\Images\EditResponse;
+use OpenAI\Responses\Images\EditStreamedResponse;
 use OpenAI\Responses\Images\VariationResponse;
+use OpenAI\Responses\StreamResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
 final class Images extends Resource implements ImagesContract
 {
+    use Concerns\Streamable;
+
     /**
      * Creates an image given a prompt.
      *
@@ -23,16 +27,33 @@ final class Images extends Resource implements ImagesContract
      */
     public function create(array $parameters): CreateResponse
     {
+        $this->ensureNotStreamed($parameters);
+
         $payload = Payload::create('images/generations', $parameters);
 
-        /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int, output_tokens: int, input_tokens_details: array{text_tokens: int, image_tokens: int}}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = CreateResponse::from($responseRaw->data(), $responseRaw->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
+    }
 
-        $this->event(new RequestHandled($payload, $response));
+    /**
+     * Creates a streamed image given a prompt.
+     *
+     * @see https://platform.openai.com/docs/api-reference/images/create
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return StreamResponse<CreateStreamedResponse>
+     */
+    public function createStreamed(array $parameters): StreamResponse
+    {
+        $parameters = $this->setStreamParameter($parameters);
 
-        return $response;
+        $payload = Payload::create('images/generations', $parameters);
+
+        $response = $this->transporter->requestStream($payload);
+
+        return $this->handled($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**
@@ -46,14 +67,28 @@ final class Images extends Resource implements ImagesContract
     {
         $payload = Payload::upload('images/edits', $parameters);
 
-        /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string}>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int, output_tokens: int, input_tokens_details: array{text_tokens: int, image_tokens: int}}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = EditResponse::from($responseRaw->data(), $responseRaw->meta());
+        return $this->handled($payload, EditResponse::from($response->data(), $response->meta()));
+    }
 
-        $this->event(new RequestHandled($payload, $response));
+    /**
+     * Creates a streamed image edit given a prompt.
+     *
+     * @see https://platform.openai.com/docs/api-reference/images/create
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return StreamResponse<EditStreamedResponse>
+     */
+    public function editStreamed(array $parameters): StreamResponse
+    {
+        $parameters = $this->setStreamParameter($parameters, 'true'); // Ensure the parameter is a string for upload
 
-        return $response;
+        $payload = Payload::upload('images/edits', $parameters);
+        $response = $this->transporter->requestStream($payload);
+
+        return $this->handled($payload, new StreamResponse(EditStreamedResponse::class, $response));
     }
 
     /**
@@ -67,13 +102,9 @@ final class Images extends Resource implements ImagesContract
     {
         $payload = Payload::upload('images/variations', $parameters);
 
-        /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string}>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int, output_tokens: int, input_tokens_details: array{text_tokens: int, image_tokens: int}}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = VariationResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, VariationResponse::from($response->data(), $response->meta()));
     }
 }

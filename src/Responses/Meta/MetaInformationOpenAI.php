@@ -2,24 +2,25 @@
 
 namespace OpenAI\Responses\Meta;
 
-final class MetaInformationOpenAI
+final readonly class MetaInformationOpenAI
 {
     private function __construct(
-        public readonly ?string $model,
-        public readonly ?string $organization,
-        public readonly ?string $version,
-        public readonly ?int $processingMs,
-    ) {
-    }
+        public ?string $model,
+        public ?string $organization,
+        public ?string $project,
+        public ?string $version,
+        public ?int $processingMs,
+    ) {}
 
     /**
-     * @param  array{model: ?string, organization: ?string, version: ?string, processingMs: ?int}  $attributes
+     * @param  array{model: ?string, organization: ?string, project: ?string, version: ?string, processingMs: ?int}  $attributes
      */
     public static function from(array $attributes): self
     {
         return new self(
             $attributes['model'],
             $attributes['organization'],
+            $attributes['project'],
             $attributes['version'],
             $attributes['processingMs'],
         );

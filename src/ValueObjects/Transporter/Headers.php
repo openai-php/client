@@ -10,14 +10,14 @@ use OpenAI\ValueObjects\ApiKey;
 /**
  * @internal
  */
-final class Headers
+final readonly class Headers
 {
     /**
      * Creates a new Headers value object.
      *
      * @param  array<string, string>  $headers
      */
-    private function __construct(private readonly array $headers)
+    private function __construct(private array $headers)
     {
         // ..
     }
@@ -63,14 +63,29 @@ final class Headers
     }
 
     /**
+     * Creates a new Headers value object, with the given project, and the existing headers.
+     */
+    public function withProject(string $project): self
+    {
+        return new self([
+            ...$this->headers,
+            'OpenAI-Project' => $project,
+        ]);
+    }
+
+    /**
      * Creates a new Headers value object, with the newly added header, and the existing headers.
      */
     public function withCustomHeader(string $name, string $value): self
     {
-        return new self([
-            ...$this->headers,
-            $name => $value,
-        ]);
+        $headers = $this->headers;
+        foreach (array_keys($headers) as $existingName) {
+            if (strcasecmp($existingName, $name) === 0) {
+                unset($headers[$existingName]);
+            }
+        }
+
+        return new self([...$headers, $name => $value]);
     }
 
     /**

@@ -13,7 +13,7 @@ it('records a model retrieve request', function () {
 
     $fake->models()->retrieve('gpt-3.5-turbo-instruct');
 
-    $fake->assertSent(Models::class, function ($method, $parameters) {
+    $fake->assertSent(Models::class, function ($method, $parameters): bool {
         return $method === 'retrieve' &&
             $parameters === 'gpt-3.5-turbo-instruct';
     });
@@ -26,7 +26,7 @@ it('records a model delete request', function () {
 
     $fake->models()->delete('curie:ft-acmeco-2021-03-03-21-44-20');
 
-    $fake->assertSent(Models::class, function ($method, $parameters) {
+    $fake->assertSent(Models::class, function ($method, $parameters): bool {
         return $method === 'delete' &&
             $parameters === 'curie:ft-acmeco-2021-03-03-21-44-20';
     });
@@ -39,7 +39,7 @@ it('records a model list request', function () {
 
     $fake->models()->list();
 
-    $fake->assertSent(Models::class, function ($method) {
+    $fake->assertSent(Models::class, function ($method): bool {
         return $method === 'list';
     });
 });

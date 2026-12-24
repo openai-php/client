@@ -14,7 +14,7 @@ it('records a embeddings create request', function () {
         'input' => 'The food was delicious and the waiter...',
     ]);
 
-    $fake->assertSent(Embeddings::class, function ($method, $parameters) {
+    $fake->assertSent(Embeddings::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'text-similarity-babbage-001' &&
             $parameters['input'] === 'The food was delicious and the waiter...';

@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\AssistantsContract;
-use OpenAI\Contracts\Resources\AssistantsFilesContract;
-use OpenAI\Events\RequestHandled;
 use OpenAI\Responses\Assistants\AssistantDeleteResponse;
 use OpenAI\Responses\Assistants\AssistantListResponse;
 use OpenAI\Responses\Assistants\AssistantResponse;
@@ -18,22 +16,18 @@ final class Assistants extends Resource implements AssistantsContract
     /**
      * Create an assistant with a model and instructions.
      *
-     * @see https://platform.openai.com/docs/api-reference/assistants/object
+     * @see https://platform.openai.com/docs/api-reference/assistants/createAssistant
      *
      * @param  array<string, mixed>  $parameters
      */
     public function create(array $parameters): AssistantResponse
     {
-        $payload = Payload::create('assistants', $parameters);
+        $payload = Payload::create('assistants', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, name: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, name: ?string, reasoning_effort?: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, tool_resources: array{code_interpreter?: array{file_ids: array<int,string>}, file_search?: array{vector_store_ids: array<int,string>}}, metadata: array<string, string>, temperature: ?float, top_p: ?float, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = AssistantResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, AssistantResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -43,16 +37,12 @@ final class Assistants extends Resource implements AssistantsContract
      */
     public function retrieve(string $id): AssistantResponse
     {
-        $payload = Payload::retrieve('assistants', $id);
+        $payload = Payload::retrieve('assistants', $id)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, name: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, name: ?string, reasoning_effort?: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, tool_resources: array{code_interpreter?: array{file_ids: array<int,string>}, file_search?: array{vector_store_ids: array<int,string>}}, metadata: array<string, string>, temperature: ?float, top_p: ?float, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = AssistantResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, AssistantResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -64,16 +54,12 @@ final class Assistants extends Resource implements AssistantsContract
      */
     public function modify(string $id, array $parameters): AssistantResponse
     {
-        $payload = Payload::modify('assistants', $id, $parameters);
+        $payload = Payload::modify('assistants', $id, $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, name: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, name: ?string, reasoning_effort?: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, tool_resources: array{code_interpreter?: array{file_ids: array<int,string>}, file_search?: array{vector_store_ids: array<int,string>}}, metadata: array<string, string>, temperature: ?float, top_p: ?float, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = AssistantResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, AssistantResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -83,16 +69,12 @@ final class Assistants extends Resource implements AssistantsContract
      */
     public function delete(string $id): AssistantDeleteResponse
     {
-        $payload = Payload::delete('assistants', $id);
+        $payload = Payload::delete('assistants', $id)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, deleted: bool}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, deleted: bool}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = AssistantDeleteResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, AssistantDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -104,25 +86,11 @@ final class Assistants extends Resource implements AssistantsContract
      */
     public function list(array $parameters = []): AssistantListResponse
     {
-        $payload = Payload::list('assistants', $parameters);
+        $payload = Payload::list('assistants', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, name: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}>, first_id: ?string, last_id: ?string, has_more: bool}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, name: ?string, reasoning_effort?: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, tool_resources: array{code_interpreter?: array{file_ids: array<int,string>}, file_search?: array{vector_store_ids: array<int,string>}}, metadata: array<string, string>, temperature: ?float, top_p: ?float, response_format: string|array{type: 'text'|'json_object'}}>, first_id: ?string, last_id: ?string, has_more: bool}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = AssistantListResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
-    }
-
-    /**
-     * Manage files attached to an assistant.
-     *
-     * @see https://platform.openai.com/docs/api-reference/assistants
-     */
-    public function files(): AssistantsFilesContract
-    {
-        return new AssistantsFiles($this->transporter, $this->events);
+        return $this->handled($payload, AssistantListResponse::from($response->data(), $response->meta()));
     }
 }

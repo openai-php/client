@@ -8,12 +8,12 @@ use OpenAI\Contracts\ResponseContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
 
 /**
- * @implements ResponseContract<array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>
+ * @implements ResponseContract<array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>
  */
 final class RetrieveResponseFile implements ResponseContract
 {
     /**
-     * @use ArrayAccessible<array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>
+     * @use ArrayAccessible<array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>
      */
     use ArrayAccessible;
 
@@ -25,17 +25,17 @@ final class RetrieveResponseFile implements ResponseContract
         public readonly string $object,
         public readonly int $bytes,
         public readonly int $createdAt,
+        public readonly ?int $expiresAt,
         public readonly string $filename,
         public readonly string $purpose,
         public readonly string $status,
         public readonly array|string|null $statusDetails,
-    ) {
-    }
+    ) {}
 
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}  $attributes
+     * @param  array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -44,10 +44,11 @@ final class RetrieveResponseFile implements ResponseContract
             $attributes['object'],
             $attributes['bytes'],
             $attributes['created_at'],
+            $attributes['expires_at'] ?? null,
             $attributes['filename'],
             $attributes['purpose'],
             $attributes['status'],
-            $attributes['status_details'],
+            $attributes['status_details'] ?? null,
         );
     }
 
@@ -61,6 +62,7 @@ final class RetrieveResponseFile implements ResponseContract
             'object' => $this->object,
             'bytes' => $this->bytes,
             'created_at' => $this->createdAt,
+            'expires_at' => $this->expiresAt,
             'filename' => $this->filename,
             'purpose' => $this->purpose,
             'status' => $this->status,

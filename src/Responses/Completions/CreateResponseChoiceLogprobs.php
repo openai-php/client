@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Completions;
 
-final class CreateResponseChoiceLogprobs
+final readonly class CreateResponseChoiceLogprobs
 {
     /**
      * @param  array<int, string>  $tokens
@@ -13,12 +13,11 @@ final class CreateResponseChoiceLogprobs
      * @param  array<int, int>  $textOffset
      */
     private function __construct(
-        public readonly array $tokens,
-        public readonly array $tokenLogprobs,
-        public readonly ?array $topLogprobs,
-        public readonly array $textOffset,
-    ) {
-    }
+        public array $tokens,
+        public array $tokenLogprobs,
+        public ?array $topLogprobs,
+        public array $textOffset,
+    ) {}
 
     /**
      * @param  array{tokens: array<int, string>, token_logprobs: array<int, float>, top_logprobs: array<int, string>|null, text_offset: array<int, int>}  $attributes

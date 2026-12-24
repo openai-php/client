@@ -16,7 +16,7 @@ it('records a fine tuning job create request', function () {
         'model' => 'gpt-3.5-turbo-0613',
     ]);
 
-    $fake->assertSent(FineTuning::class, function ($method, $parameters) {
+    $fake->assertSent(FineTuning::class, function ($method, $parameters): bool {
         return $method === 'createJob' &&
             $parameters['model'] === 'gpt-3.5-turbo-0613' &&
             $parameters['training_file'] === 'file-abc123';
@@ -30,7 +30,7 @@ it('records a fine tuning job retrieve request', function () {
 
     $fake->fineTuning()->retrieveJob('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
 
-    $fake->assertSent(FineTuning::class, function ($method, $parameters) {
+    $fake->assertSent(FineTuning::class, function ($method, $parameters): bool {
         return $method === 'retrieveJob' &&
             $parameters === 'ft-AF1WoRqd3aJAHsqc9NY7iL8F';
     });
@@ -43,7 +43,7 @@ it('records a fine tuning job cancel request', function () {
 
     $fake->fineTuning()->cancelJob('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
 
-    $fake->assertSent(FineTuning::class, function ($method, $parameters) {
+    $fake->assertSent(FineTuning::class, function ($method, $parameters): bool {
         return $method === 'cancelJob' &&
             $parameters === 'ft-AF1WoRqd3aJAHsqc9NY7iL8F';
     });
@@ -56,7 +56,7 @@ it('records a fine tuning job list request', function () {
 
     $fake->fineTuning()->listJobs();
 
-    $fake->assertSent(FineTuning::class, function ($method) {
+    $fake->assertSent(FineTuning::class, function ($method): bool {
         return $method === 'listJobs';
     });
 });
@@ -68,7 +68,7 @@ it('records a fine tuning list job events request', function () {
 
     $fake->fineTuning()->listJobEvents('ft-AF1WoRqd3aJAHsqc9NY7iL8F');
 
-    $fake->assertSent(FineTuning::class, function ($method, $parameters) {
+    $fake->assertSent(FineTuning::class, function ($method, $parameters): bool {
         return $method === 'listJobEvents' &&
             $parameters === 'ft-AF1WoRqd3aJAHsqc9NY7iL8F';
     });

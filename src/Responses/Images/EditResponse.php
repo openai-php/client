@@ -12,12 +12,12 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string}>}>
+ * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}}>
  */
 final class EditResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
-     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string}>}>
+     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}}>
      */
     use ArrayAccessible;
 
@@ -31,13 +31,13 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
         public readonly int $created,
         public readonly array $data,
         private readonly MetaInformation $meta,
-    ) {
-    }
+        public readonly ?ImageResponseUsage $usage = null,
+    ) {}
 
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string}>}  $attributes
+     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}}}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
@@ -49,6 +49,7 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
             $attributes['created'],
             $results,
             $meta,
+            isset($attributes['usage']) ? ImageResponseUsage::from($attributes['usage']) : null,
         );
     }
 
@@ -57,12 +58,18 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
      */
     public function toArray(): array
     {
-        return [
+        $result = [
             'created' => $this->created,
             'data' => array_map(
                 static fn (EditResponseData $result): array => $result->toArray(),
                 $this->data,
             ),
         ];
+
+        if ($this->usage instanceof ImageResponseUsage) {
+            $result['usage'] = $this->usage->toArray();
+        }
+
+        return $result;
     }
 }

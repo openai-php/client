@@ -1,17 +1,26 @@
 <?php
 
+declare(strict_types=1);
+
 namespace OpenAI\Events;
 
 use OpenAI\Contracts\ResponseContract;
 use OpenAI\Contracts\ResponseStreamContract;
 use OpenAI\ValueObjects\Transporter\Payload;
 
-class RequestHandled
+/**
+ * Dispatched after a request to the API has been handled successfully.
+ */
+final readonly class RequestHandled
 {
-    // @phpstan-ignore-next-line
+    /**
+     * @param  Payload  $payload  The payload that has been sent to the API.
+     * @param  ResponseContract<*>|ResponseStreamContract<*>|string  $response  The response returned to the caller.
+     */
     public function __construct(
-        public readonly Payload $payload,
-        public readonly ResponseContract|ResponseStreamContract|string $response,
+        public Payload $payload,
+        public ResponseContract|ResponseStreamContract|string $response,
     ) {
+        // ..
     }
 }

@@ -32,6 +32,20 @@ test('from metrics event', function () {
         ->type->toBe('metrics');
 });
 
+test('from an event without data', function () {
+    $payload = fineTuningJobMessageEventResource();
+    unset($payload['data']);
+
+    expect(ListJobEventsResponseEvent::from($payload)->data)->toBeNull();
+});
+
+test('to array with metrics of another training method', function () {
+    $result = ListJobEventsResponseEvent::from(fineTuningJobReinforcementMetricsEventResource());
+
+    expect($result->toArray())
+        ->toBe(fineTuningJobReinforcementMetricsEventResource());
+});
+
 test('to array', function () {
     $result = ListJobEventsResponseEvent::from(fineTuningJobMessageEventResource());
 

@@ -2,14 +2,13 @@
 
 namespace OpenAI\Responses\Meta;
 
-final class MetaInformationRateLimit
+final readonly class MetaInformationRateLimit
 {
     private function __construct(
-        public readonly ?int $limit,
-        public readonly int $remaining,
-        public readonly ?string $reset,
-    ) {
-    }
+        public ?int $limit,
+        public int $remaining,
+        public ?string $reset,
+    ) {}
 
     /**
      * @param  array{limit: ?int, remaining: int, reset: ?string}  $attributes

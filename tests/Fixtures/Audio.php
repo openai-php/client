@@ -12,10 +12,10 @@ function audioTranscriptionVerboseJson(): array
         'segments' => [
             [
                 'id' => 0,
-                'seek' => 0,
                 'start' => 0.0,
                 'end' => 4.0,
                 'text' => ' Hello, how are you?',
+                'seek' => 0,
                 'tokens' => [
                     50364,
                     2425,
@@ -31,6 +31,51 @@ function audioTranscriptionVerboseJson(): array
                 'compression_ratio' => 0.7037037037037037,
                 'no_speech_prob' => 0.1076972484588623,
                 'transient' => false,
+            ],
+        ],
+        'words' => [
+            [
+                'word' => 'Hello',
+                'start' => 0.31999999284744,
+                'end' => 0.9200000166893,
+            ],
+            [
+                'word' => 'how',
+                'start' => 1.0,
+                'end' => 1.5599999427795,
+            ],
+            [
+                'word' => 'are',
+                'start' => 1.5599999427795,
+                'end' => 1.8799999952316,
+            ],
+            [
+                'word' => 'you',
+                'start' => 1.8799999952316,
+                'end' => 2.1600000858307,
+            ],
+        ],
+        'text' => 'Hello, how are you?',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function audioTranscriptionDiarizedJson(): array
+{
+    return [
+        'task' => 'transcribe',
+        'language' => 'english',
+        'duration' => 2.95,
+        'segments' => [
+            [
+                'id' => 'seg_0',
+                'start' => 0.0,
+                'end' => 4.0,
+                'text' => ' Hello, how are you?',
+                'speaker' => 'A',
+                'type' => 'transcript.text.segment',
             ],
         ],
         'text' => 'Hello, how are you?',
@@ -165,4 +210,20 @@ function audioFileContent(): string
 function speechStream()
 {
     return fopen(__DIR__.'/Streams/Speech.mp3', 'r');
+}
+
+/**
+ * @return resource
+ */
+function audioTranscriptionStream()
+{
+    return fopen(__DIR__.'/Streams/AudioTranscriptionTranscribe.txt', 'r');
+}
+
+/**
+ * @return resource
+ */
+function audioTranscriptionDiarizedStream()
+{
+    return fopen(__DIR__.'/Streams/AudioTranscriptionTranscribeDiarized.txt', 'r');
 }

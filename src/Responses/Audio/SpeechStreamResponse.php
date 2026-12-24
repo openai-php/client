@@ -12,10 +12,10 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * @implements ResponseStreamContract<string>
  */
-final class SpeechStreamResponse implements ResponseHasMetaInformationContract, ResponseStreamContract
+final readonly class SpeechStreamResponse implements ResponseHasMetaInformationContract, ResponseStreamContract
 {
     public function __construct(
-        private readonly ResponseInterface $response,
+        private ResponseInterface $response,
     ) {
         //
     }
@@ -32,19 +32,20 @@ final class SpeechStreamResponse implements ResponseHasMetaInformationContract, 
 
     public function meta(): MetaInformation
     {
-        // @phpstan-ignore-next-line
         return MetaInformation::from($this->response->getHeaders());
     }
 
     public static function fake(?string $content = null, ?MetaInformation $meta = null): static
     {
-        $psr17Factory = new Psr17Factory();
+        $psr17Factory = new Psr17Factory;
         $response = $psr17Factory->createResponse()
             ->withBody($psr17Factory->createStream($content ?? (string) file_get_contents(__DIR__.'/../../Testing/Responses/Fixtures/Audio/speech-streamed.mp3')));
 
-        if ($meta instanceof \OpenAI\Responses\Meta\MetaInformation) {
+        if ($meta instanceof MetaInformation) {
             foreach ($meta->toArray() as $key => $value) {
-                $response = $response->withHeader($key, (string) $value);
+                if (is_scalar($value)) {
+                    $response = $response->withHeader($key, (string) $value);
+                }
             }
         }
 

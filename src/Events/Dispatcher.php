@@ -1,17 +1,29 @@
 <?php
 
+declare(strict_types=1);
+
 namespace OpenAI\Events;
 
 use OpenAI\Contracts\DispatcherContract;
 use Psr\EventDispatcher\EventDispatcherInterface;
 
-class Dispatcher implements DispatcherContract
+/**
+ * @internal
+ */
+final readonly class Dispatcher implements DispatcherContract
 {
+    /**
+     * Creates a new dispatcher that forwards the events to the given PSR-14 event dispatcher.
+     */
     public function __construct(
-        private readonly EventDispatcherInterface $events
+        private EventDispatcherInterface $events
     ) {
+        // ..
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public function dispatch(object $event): void
     {
         $this->events->dispatch($event);

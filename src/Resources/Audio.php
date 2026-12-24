@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\AudioContract;
-use OpenAI\Events\RequestHandled;
 use OpenAI\Responses\Audio\SpeechStreamResponse;
 use OpenAI\Responses\Audio\TranscriptionResponse;
+use OpenAI\Responses\Audio\TranscriptionStreamResponse;
 use OpenAI\Responses\Audio\TranslationResponse;
+use OpenAI\Responses\StreamResponse;
+use OpenAI\ValueObjects\Transporter\AdaptableResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
-use OpenAI\ValueObjects\Transporter\Response;
 
 final class Audio extends Resource implements AudioContract
 {
+    use Concerns\Streamable;
+
     /**
      * Generates audio from the input text.
      *
@@ -23,13 +26,11 @@ final class Audio extends Resource implements AudioContract
      */
     public function speech(array $parameters): string
     {
+        $this->ensureNotStreamed($parameters, 'speechStreamed');
+
         $payload = Payload::create('audio/speech', $parameters);
 
-        $response = $this->transporter->requestContent($payload);
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -43,13 +44,9 @@ final class Audio extends Resource implements AudioContract
     {
         $payload = Payload::create('audio/speech', $parameters);
 
-        $responseRaw = $this->transporter->requestStream($payload);
+        $response = $this->transporter->requestStream($payload);
 
-        $response = new SpeechStreamResponse($responseRaw);
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, new SpeechStreamResponse($response));
     }
 
     /**
@@ -61,16 +58,33 @@ final class Audio extends Resource implements AudioContract
      */
     public function transcribe(array $parameters): TranscriptionResponse
     {
+        $this->ensureNotStreamed($parameters, 'transcribeStreamed');
+
         $payload = Payload::upload('audio/transcriptions', $parameters);
 
-        /** @var Response<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, text: string}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var AdaptableResponse<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, words: array<int, array{word: string, start: float, end: float}>, text: string}> $response */
+        $response = $this->transporter->requestStringOrObject($payload);
 
-        $response = TranscriptionResponse::from($responseRaw->data(), $responseRaw->meta());
+        return $this->handled($payload, TranscriptionResponse::from($response->data(), $response->meta()));
+    }
 
-        $this->event(new RequestHandled($payload, $response));
+    /**
+     * Transcribes audio input the streamed events.
+     *
+     * @see https://platform.openai.com/docs/api-reference/audio/createTranscription#audio-createtranscription-stream
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return StreamResponse<TranscriptionStreamResponse>
+     */
+    public function transcribeStreamed(array $parameters): StreamResponse
+    {
+        $parameters = $this->setStreamParameter($parameters);
 
-        return $response;
+        $payload = Payload::upload('audio/transcriptions', $parameters);
+
+        $response = $this->transporter->requestStream($payload);
+
+        return $this->handled($payload, new StreamResponse(TranscriptionStreamResponse::class, $response));
     }
 
     /**
@@ -84,13 +98,9 @@ final class Audio extends Resource implements AudioContract
     {
         $payload = Payload::upload('audio/translations', $parameters);
 
-        /** @var Response<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, text: string}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var AdaptableResponse<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, text: string}> $response */
+        $response = $this->transporter->requestStringOrObject($payload);
 
-        $response = TranslationResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, TranslationResponse::from($response->data(), $response->meta()));
     }
 }

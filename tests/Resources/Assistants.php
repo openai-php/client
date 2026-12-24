@@ -1,10 +1,17 @@
 <?php
 
+use OpenAI\Client;
+use OpenAI\Contracts\TransporterContract;
 use OpenAI\Responses\Assistants\AssistantDeleteResponse;
 use OpenAI\Responses\Assistants\AssistantListResponse;
 use OpenAI\Responses\Assistants\AssistantResponse;
 use OpenAI\Responses\Assistants\AssistantResponseToolCodeInterpreter;
 use OpenAI\Responses\Meta\MetaInformation;
+use OpenAI\ValueObjects\ApiKey;
+use OpenAI\ValueObjects\Transporter\BaseUri;
+use OpenAI\ValueObjects\Transporter\Headers;
+use OpenAI\ValueObjects\Transporter\Payload;
+use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 
 test('list', function () {
@@ -51,8 +58,11 @@ test('create', function () {
         ->instructions->toBe('You are a personal math tutor.')
         ->tools->toBeArray()->toHaveCount(1)
         ->tools->each->toBeInstanceOf(AssistantResponseToolCodeInterpreter::class)
-        ->fileIds->toBeArray()->toBeEmpty()
-        ->metadata->toBeArray()->toBeEmpty();
+        ->toolResources->toBeNull()
+        ->metadata->toBeArray()->toBeEmpty()
+        ->temperature->toBe(0.7)
+        ->topP->toBe(1.0)
+        ->responseFormat->toBe('text');
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -78,8 +88,11 @@ test('modify', function () {
         ->instructions->toBe('You are a personal math tutor.')
         ->tools->toBeArray()->toHaveCount(1)
         ->tools->each->toBeInstanceOf(AssistantResponseToolCodeInterpreter::class)
-        ->fileIds->toBeArray()->toBeEmpty()
-        ->metadata->toBeArray()->toBeEmpty();
+        ->toolResources->toBeNull()
+        ->metadata->toBeArray()->toBeEmpty()
+        ->temperature->toBe(0.7)
+        ->topP->toBe(1.0)
+        ->responseFormat->toBe('text');
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -101,8 +114,11 @@ test('retrieve', function () {
         ->instructions->toBe('You are a personal math tutor.')
         ->tools->toBeArray()->toHaveCount(1)
         ->tools->each->toBeInstanceOf(AssistantResponseToolCodeInterpreter::class)
-        ->fileIds->toBeArray()->toBeEmpty()
-        ->metadata->toBeArray()->toBeEmpty();
+        ->toolResources->toBeNull()
+        ->metadata->toBeArray()->toBeEmpty()
+        ->temperature->toBe(0.7)
+        ->topP->toBe(1.0)
+        ->responseFormat->toBe('text');
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -121,4 +137,20 @@ test('delete', function () {
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
+});
+
+test('sends the assistants=v2 beta header with the request', function () {
+    $transporter = Mockery::mock(TransporterContract::class);
+
+    $transporter
+        ->shouldReceive('requestObject')
+        ->once()
+        ->withArgs(function (Payload $payload): bool {
+            $request = $payload->toRequest(BaseUri::from('api.openai.com/v1'), Headers::withAuthorization(ApiKey::from('foo')), QueryParams::create());
+
+            return $request->getHeaderLine('OpenAI-Beta') === 'assistants=v2';
+        })
+        ->andReturn(Response::from(assistantListResource(), metaHeaders()));
+
+    (new Client($transporter, nullDispatcher()))->assistants()->list();
 });

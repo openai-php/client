@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\FineTunesContract;
-use OpenAI\Events\RequestHandled;
 use OpenAI\Responses\FineTunes\ListEventsResponse;
 use OpenAI\Responses\FineTunes\ListResponse;
 use OpenAI\Responses\FineTunes\RetrieveResponse;
@@ -29,14 +28,10 @@ final class FineTunes extends Resource implements FineTunesContract
     {
         $payload = Payload::create('fine-tunes', $parameters);
 
-        /** @var Response<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>  $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>  $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = RetrieveResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -48,14 +43,10 @@ final class FineTunes extends Resource implements FineTunesContract
     {
         $payload = Payload::list('fine-tunes');
 
-        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ListResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -67,14 +58,10 @@ final class FineTunes extends Resource implements FineTunesContract
     {
         $payload = Payload::retrieve('fine-tunes', $fineTuneId);
 
-        /** @var Response<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>  $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>  $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = RetrieveResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -86,14 +73,10 @@ final class FineTunes extends Resource implements FineTunesContract
     {
         $payload = Payload::cancel('fine-tunes', $fineTuneId);
 
-        /** @var Response<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>  $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>  $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = RetrieveResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -105,14 +88,10 @@ final class FineTunes extends Resource implements FineTunesContract
     {
         $payload = Payload::retrieve('fine-tunes', $fineTuneId, '/events');
 
-        /** @var Response<array{object: string, data: array<int, array{object: string, created_at: int, level: string, message: string}>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{object: string, data: array<int, array{object: string, created_at: int, level: string, message: string}>}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ListEventsResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ListEventsResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -126,12 +105,8 @@ final class FineTunes extends Resource implements FineTunesContract
     {
         $payload = Payload::retrieve('fine-tunes', $fineTuneId, '/events?stream=true');
 
-        $responseRaw = $this->transporter->requestStream($payload);
+        $response = $this->transporter->requestStream($payload);
 
-        $response = new StreamResponse(RetrieveStreamedResponseEvent::class, $responseRaw);
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, new StreamResponse(RetrieveStreamedResponseEvent::class, $response));
     }
 }

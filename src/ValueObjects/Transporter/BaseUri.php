@@ -9,12 +9,12 @@ use OpenAI\Contracts\StringableContract;
 /**
  * @internal
  */
-final class BaseUri implements StringableContract
+final readonly class BaseUri implements StringableContract
 {
     /**
      * Creates a new Base URI value object.
      */
-    private function __construct(private readonly string $baseUri)
+    private function __construct(private string $baseUri)
     {
         // ..
     }

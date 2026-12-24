@@ -10,6 +10,45 @@ function model(): array
         'object' => 'model',
         'created' => 1642018370,
         'owned_by' => 'openai',
+        'shutdown_date' => null,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function deprecatedModel(): array
+{
+    return [
+        'id' => 'gpt-4o-2024-08-06',
+        'object' => 'model',
+        'created' => 1722814719,
+        'owned_by' => 'system',
+        'shutdown_date' => '2027-01-14',
+    ];
+}
+
+/**
+ * @return array<string, string>
+ */
+function googleModel(): array
+{
+    return [
+        'id' => 'text-davinci-003',
+        'object' => 'model',
+        'owned_by' => 'google',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function azureModel(): array
+{
+    return [
+        'id' => 'gpt-35-turbo',
+        'object' => 'model',
+        'created_at' => 1700000000,
     ];
 }
 
@@ -22,7 +61,7 @@ function modelList(): array
         'object' => 'list',
         'data' => [
             model(),
-            model(),
+            deprecatedModel(),
         ],
     ];
 }

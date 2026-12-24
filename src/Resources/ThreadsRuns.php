@@ -6,14 +6,17 @@ namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\ThreadsRunsContract;
 use OpenAI\Contracts\Resources\ThreadsRunsStepsContract;
-use OpenAI\Events\RequestHandled;
+use OpenAI\Responses\StreamResponse;
 use OpenAI\Responses\Threads\Runs\ThreadRunListResponse;
 use OpenAI\Responses\Threads\Runs\ThreadRunResponse;
+use OpenAI\Responses\Threads\Runs\ThreadRunStreamResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
 final class ThreadsRuns extends Resource implements ThreadsRunsContract
 {
+    use Concerns\Streamable;
+
     /**
      * Create a run.
      *
@@ -23,16 +26,31 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
      */
     public function create(string $threadId, array $parameters): ThreadRunResponse
     {
-        $payload = Payload::create('threads/'.$threadId.'/runs', $parameters);
+        $payload = Payload::create('threads/'.$threadId.'/runs', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, metadata: array<string, string>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, incomplete_details: ?array{reason: string}, temperature: float|int|null, top_p: null|float|int, max_prompt_tokens: ?int, max_completion_tokens: ?int, truncation_strategy: array{type: string, last_messages: ?int}, tool_choice: string|array{type: string, function?: array{name: string}}, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ThreadRunResponse::from($responseRaw->data(), $responseRaw->meta());
+        return $this->handled($payload, ThreadRunResponse::from($response->data(), $response->meta()));
+    }
 
-        $this->event(new RequestHandled($payload, $response));
+    /**
+     * Creates a streamed run
+     *
+     * @see https://platform.openai.com/docs/api-reference/runs/createRun
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return StreamResponse<ThreadRunStreamResponse>
+     */
+    public function createStreamed(string $threadId, array $parameters): StreamResponse
+    {
+        $parameters = $this->setStreamParameter($parameters);
 
-        return $response;
+        $payload = Payload::create('threads/'.$threadId.'/runs', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
+
+        $response = $this->transporter->requestStream($payload);
+
+        return $this->handled($payload, new StreamResponse(ThreadRunStreamResponse::class, $response));
     }
 
     /**
@@ -42,16 +60,12 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
      */
     public function retrieve(string $threadId, string $runId): ThreadRunResponse
     {
-        $payload = Payload::retrieve('threads/'.$threadId.'/runs', $runId);
+        $payload = Payload::retrieve('threads/'.$threadId.'/runs', $runId)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, metadata: array<string, string>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, incomplete_details: ?array{reason: string}, temperature: float|int|null, top_p: null|float|int, max_prompt_tokens: ?int, max_completion_tokens: ?int, truncation_strategy: array{type: string, last_messages: ?int}, tool_choice: string|array{type: string, function?: array{name: string}}, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ThreadRunResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ThreadRunResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -63,16 +77,12 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
      */
     public function modify(string $threadId, string $runId, array $parameters): ThreadRunResponse
     {
-        $payload = Payload::modify('threads/'.$threadId.'/runs', $runId, $parameters);
+        $payload = Payload::modify('threads/'.$threadId.'/runs', $runId, $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, metadata: array<string, string>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, incomplete_details: ?array{reason: string}, temperature: float|int|null, top_p: null|float|int, max_prompt_tokens: ?int, max_completion_tokens: ?int, truncation_strategy: array{type: string, last_messages: ?int}, tool_choice: string|array{type: string, function?: array{name: string}}, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ThreadRunResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ThreadRunResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -84,16 +94,32 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
      */
     public function submitToolOutputs(string $threadId, string $runId, array $parameters): ThreadRunResponse
     {
-        $payload = Payload::create('threads/'.$threadId.'/runs/'.$runId.'/submit_tool_outputs', $parameters);
+        $payload = Payload::create('threads/'.$threadId.'/runs/'.$runId.'/submit_tool_outputs', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, metadata: array<string, string>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, incomplete_details: ?array{reason: string}, temperature: float|int|null, top_p: null|float|int, max_prompt_tokens: ?int, max_completion_tokens: ?int, truncation_strategy: array{type: string, last_messages: ?int}, tool_choice: string|array{type: string, function?: array{name: string}}, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ThreadRunResponse::from($responseRaw->data(), $responseRaw->meta());
+        return $this->handled($payload, ThreadRunResponse::from($response->data(), $response->meta()));
+    }
 
-        $this->event(new RequestHandled($payload, $response));
+    /**
+     * This endpoint can be used to submit the outputs from the tool calls once they're all completed.
+     * And stream back the response
+     *
+     * @see https://platform.openai.com/docs/api-reference/runs/submitToolOutputs
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return StreamResponse<ThreadRunStreamResponse>
+     */
+    public function submitToolOutputsStreamed(string $threadId, string $runId, array $parameters): StreamResponse
+    {
+        $parameters = $this->setStreamParameter($parameters);
 
-        return $response;
+        $payload = Payload::create('threads/'.$threadId.'/runs/'.$runId.'/submit_tool_outputs', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
+
+        $response = $this->transporter->requestStream($payload);
+
+        return $this->handled($payload, new StreamResponse(ThreadRunStreamResponse::class, $response));
     }
 
     /**
@@ -103,16 +129,12 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
      */
     public function cancel(string $threadId, string $runId): ThreadRunResponse
     {
-        $payload = Payload::cancel('threads/'.$threadId.'/runs', $runId);
+        $payload = Payload::cancel('threads/'.$threadId.'/runs', $runId)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, metadata: array<string, string>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, incomplete_details: ?array{reason: string}, temperature: float|int|null, top_p: null|float|int, max_prompt_tokens: ?int, max_completion_tokens: ?int, truncation_strategy: array{type: string, last_messages: ?int}, tool_choice: string|array{type: string, function?: array{name: string}}, response_format: string|array{type: 'text'|'json_object'}}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ThreadRunResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ThreadRunResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -124,16 +146,12 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
      */
     public function list(string $threadId, array $parameters = []): ThreadRunListResponse
     {
-        $payload = Payload::list('threads/'.$threadId.'/runs', $parameters);
+        $payload = Payload::list('threads/'.$threadId.'/runs', $parameters)->withHeader('OpenAI-Beta', 'assistants=v2');
 
-        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'retrieval'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, file_ids: array<int, string>, metadata: array<string, string>}>, first_id: ?string, last_id: ?string, has_more: bool}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, thread_id: string, assistant_id: string, status: string, required_action?: array{type: string, submit_tool_outputs: array{tool_calls: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>}}, last_error: ?array{code: string, message: string}, expires_at: ?int, started_at: ?int, cancelled_at: ?int, failed_at: ?int, completed_at: ?int, model: string, instructions: ?string, tools: array<int, array{type: 'code_interpreter'}|array{type: 'file_search'}|array{type: 'function', function: array{description: string, name: string, parameters: array<string, mixed>}}>, metadata: array<string, string>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, incomplete_details: ?array{reason: string}, temperature: float|int|null, top_p: null|float|int, max_prompt_tokens: ?int, max_completion_tokens: ?int, truncation_strategy: array{type: string, last_messages: ?int}, tool_choice: string|array{type: string, function?: array{name: string}}, response_format: string|array{type: 'text'|'json_object'}}>, first_id: ?string, last_id: ?string, has_more: bool}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ThreadRunListResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ThreadRunListResponse::from($response->data(), $response->meta()));
     }
 
     /**

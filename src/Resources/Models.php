@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OpenAI\Resources;
 
 use OpenAI\Contracts\Resources\ModelsContract;
-use OpenAI\Events\RequestHandled;
 use OpenAI\Responses\Models\DeleteResponse;
 use OpenAI\Responses\Models\ListResponse;
 use OpenAI\Responses\Models\RetrieveResponse;
@@ -23,14 +22,10 @@ final class Models extends Resource implements ModelsContract
     {
         $payload = Payload::list('models');
 
-        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created: int, owned_by: string}>}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created: int, owned_by: string, shutdown_date?: ?string}>}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = ListResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, ListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -42,14 +37,10 @@ final class Models extends Resource implements ModelsContract
     {
         $payload = Payload::retrieve('models', $model);
 
-        /** @var Response<array{id: string, object: string, created: int, owned_by: string}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, created: int, owned_by: string, shutdown_date?: ?string}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = RetrieveResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -61,13 +52,9 @@ final class Models extends Resource implements ModelsContract
     {
         $payload = Payload::delete('models', $model);
 
-        /** @var Response<array{id: string, object: string, deleted: bool}> $responseRaw */
-        $responseRaw = $this->transporter->requestObject($payload);
+        /** @var Response<array{id: string, object: string, deleted: bool}> $response */
+        $response = $this->transporter->requestObject($payload);
 
-        $response = DeleteResponse::from($responseRaw->data(), $responseRaw->meta());
-
-        $this->event(new RequestHandled($payload, $response));
-
-        return $response;
+        return $this->handled($payload, DeleteResponse::from($response->data(), $response->meta()));
     }
 }
