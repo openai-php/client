@@ -34,6 +34,7 @@ use OpenAI\Resources\Responses;
 use OpenAI\Resources\Skills;
 use OpenAI\Resources\Threads;
 use OpenAI\Resources\Uploads;
+use OpenAI\Resources\Usage;
 use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
 
@@ -182,6 +183,16 @@ final readonly class Client implements ClientContract
     public function files(): Files
     {
         return new Files($this->transporter);
+    }
+
+    /**
+     * Get the usage and the costs of an organization. This requires an admin API key.
+     *
+     * @see https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage
+     */
+    public function usage(): Usage
+    {
+        return new Usage($this->transporter);
     }
 
     /**

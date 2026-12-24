@@ -26,6 +26,7 @@ use OpenAI\Contracts\Resources\ResponsesContract;
 use OpenAI\Contracts\Resources\SkillsContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
 use OpenAI\Contracts\Resources\UploadsContract;
+use OpenAI\Contracts\Resources\UsageContract;
 use OpenAI\Contracts\Resources\VaultsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
 
@@ -138,6 +139,13 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/files
      */
     public function files(): FilesContract;
+
+    /**
+     * Get the usage and the costs of an organization. This requires an admin API key.
+     *
+     * @see https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage
+     */
+    public function usage(): UsageContract;
 
     /**
      * Upload large files in several parts.

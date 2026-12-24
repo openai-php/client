@@ -66,6 +66,7 @@ If you or your business relies on this package, it's important to support the de
   - [Batches Resource](#batches-resource)
   - [Live Sessions](#live-sessions)
   - [Realtime Ephemeral Keys](#realtime-ephemeral-keys)
+  - [Organization Usage and Costs](#organization-usage-and-costs)
   - [Completions Resource (legacy)](#completions-resource-legacy)
   - [Image variations (deprecated)](#image-variations-deprecated)
   - [Assistants Resource (deprecated)](#assistants-resource-deprecated)
@@ -3332,6 +3333,101 @@ $response = $client->realtime()->transcribeToken();
 
 $response->clientSecret->value // 'et-1234567890abcdefg'
 $response->clientSecret->expiresAt // 1717703267
+```
+
+### Organization Usage and Costs
+
+Get the [usage and the costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage) of your organization. These endpoints need an [admin API key](https://platform.openai.com/settings/organization/admin-keys) instead of a standard one. Create a separate client for them:
+
+```php
+$client = OpenAI::client($yourAdminApiKey);
+```
+
+#### `costs`
+
+Get the costs per day. They can be grouped by `project_id`, `line_item` and other fields.
+
+```php
+$response = $client->usage()->costs([
+    'start_time' => strtotime('-30 days'),
+    'limit' => 30,
+    'group_by' => ['line_item'],
+]);
+
+foreach ($response->data as $bucket) {
+    $bucket->startTime; // 1796256000
+    $bucket->endTime; // 1796342400
+
+    foreach ($bucket->results as $result) {
+        $result->amount->value; // 0.06
+        $result->amount->currency; // 'usd'
+        $result->lineItem; // 'gpt-6.3-astra, input_tokens'
+    }
+}
+
+$response->hasMore; // true
+$response->nextPage; // 'page_AAAAAGdGxdEiJdKOAAAAAGcqsYA='
+
+$response->toArray(); // ['object' => 'page', 'data' => [...], ...]
+```
+
+Pass `nextPage` as `page` to get the next buckets, with the same filters and grouping:
+
+```php
+$parameters = ['start_time' => strtotime('-90 days'), 'limit' => 30];
+$total = 0.0;
+
+do {
+    $response = $client->usage()->costs($parameters);
+
+    foreach ($response->data as $bucket) {
+        foreach ($bucket->results as $result) {
+            $total += $result->amount->value;
+        }
+    }
+
+    $parameters['page'] = $response->nextPage;
+} while ($response->hasMore);
+```
+
+#### `completions`
+
+Get the tokens that were used for generating text, per minute, hour or day.
+
+```php
+$response = $client->usage()->completions([
+    'start_time' => strtotime('-7 days'),
+    'bucket_width' => '1d',
+    'group_by' => ['project_id', 'model'],
+]);
+
+foreach ($response->data[0]->results as $result) {
+    $result->projectId; // 'proj_abc'
+    $result->model; // 'gpt-6.3-astra'
+    $result->inputTokens; // 5000
+    $result->inputCachedTokens; // 1800
+    $result->outputTokens; // 1000
+    $result->numModelRequests; // 5
+}
+```
+
+A field such as `projectId` or `model` is `null` if the results aren't grouped by it.
+
+#### Other usage
+
+The usage of the other products works in the same way:
+
+```php
+$client->usage()->decisions($parameters);
+$client->usage()->embeddings($parameters);
+$client->usage()->moderations($parameters);
+$client->usage()->images($parameters);
+$client->usage()->audioSpeeches($parameters);
+$client->usage()->audioTranscriptions($parameters);
+$client->usage()->vectorStores($parameters);
+$client->usage()->codeInterpreterSessions($parameters);
+$client->usage()->fileSearchCalls($parameters);
+$client->usage()->webSearchCalls($parameters);
 ```
 
 ### `Completions` Resource (legacy)
