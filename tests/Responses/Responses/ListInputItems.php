@@ -6,9 +6,13 @@ use OpenAI\Responses\Responses\Input\CustomToolCallOutput;
 use OpenAI\Responses\Responses\Input\FunctionToolCallOutput;
 use OpenAI\Responses\Responses\ListInputItems;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
+use OpenAI\Responses\Responses\Output\OutputClockCall;
+use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
+use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
+use OpenAI\Responses\Responses\Output\OutputReasoningDeadline;
 use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
@@ -99,5 +103,18 @@ test('lists compaction and tool search items', function () {
     expect($response->data[0])->toBeInstanceOf(OutputToolSearchCall::class);
     expect($response->data[1])->toBeInstanceOf(OutputToolSearchOutput::class);
     expect($response->data[2])->toBeInstanceOf(OutputCompaction::class);
+    expect($response->toArray()['data'])->toEqual($attributes['data']);
+});
+
+test('lists clock call items', function () {
+    $attributes = listInputItemsResource();
+    $attributes['data'] = [outputClockCall(), outputClockCallOutput(), outputReasoningDeadline(), outputCurrentTimeReminder()];
+
+    $response = ListInputItems::from($attributes, meta());
+
+    expect($response->data[0])->toBeInstanceOf(OutputClockCall::class);
+    expect($response->data[1])->toBeInstanceOf(OutputClockCallOutput::class);
+    expect($response->data[2])->toBeInstanceOf(OutputReasoningDeadline::class);
+    expect($response->data[3])->toBeInstanceOf(OutputCurrentTimeReminder::class);
     expect($response->toArray()['data'])->toEqual($attributes['data']);
 });

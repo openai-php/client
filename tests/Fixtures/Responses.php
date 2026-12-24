@@ -919,6 +919,66 @@ function outputProgramOutput(): array
 /**
  * @return array<string, mixed>
  */
+function outputClockCall(): array
+{
+    return [
+        'type' => 'clock_call',
+        'id' => 'cc_123',
+        'call_id' => 'call_clock_123',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputClockCallOutput(): array
+{
+    return [
+        'type' => 'clock_call_output',
+        'id' => 'cco_123',
+        'call_id' => 'call_clock_123',
+        'output' => '2026-12-24T05:30:00Z',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputReasoningDeadline(): array
+{
+    return [
+        'type' => 'reasoning_deadline',
+        'id' => 'rd_123',
+        'deadline' => '2026-12-25T05:30:00Z',
+        'reason' => 'activated',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputCurrentTimeReminder(): array
+{
+    return [
+        'type' => 'current_time_reminder',
+        'id' => 'ctr_123',
+        'current_time' => '2026-12-24T05:30:00Z',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function toolClock(): array
+{
+    return [
+        'type' => 'clock',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function outputApplyPatchToolCall(): array
 {
     return [
