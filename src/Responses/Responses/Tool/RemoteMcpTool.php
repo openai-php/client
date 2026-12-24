@@ -61,8 +61,8 @@ final class RemoteMcpTool implements ResponseContract
         }
 
         $allowedTools = $attributes['allowed_tools'] ?? null;
-        if ($allowedTools !== null && isset($allowedTools['tool_names']) && is_array($allowedTools['tool_names'])) {
-            $allowedTools = McpToolNamesFilter::from($allowedTools);
+        if (isset($allowedTools['tool_names']) || isset($allowedTools['read_only'])) {
+            $allowedTools = McpToolNamesFilter::from($allowedTools); // @phpstan-ignore argument.type
         }
 
         return new self(
