@@ -42,6 +42,8 @@ If you or your business relies on this package, it's important to support the de
   - [Agents Environments Files Resource](#agents-environments-files-resource)
   - [Agents Sessions Resource](#agents-sessions-resource)
   - [Agents Sessions Events Resource](#agents-sessions-events-resource)
+  - [Agents Memory Stores Resource](#agents-memory-stores-resource)
+  - [Agents Memory Stores Notes Resource](#agents-memory-stores-notes-resource)
   - [Vaults Resource](#vaults-resource)
   - [Vaults Credentials Resource](#vaults-credentials-resource)
   - [Chat Resource](#chat-resource)
@@ -1393,6 +1395,134 @@ foreach ($stream as $response) {
         break;
     }
 }
+```
+
+### `Agents Memory Stores` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates a memory store, where agents keep notes that last across sessions.
+
+```php
+$response = $client->agents()->memoryStores()->create([
+    'name' => 'Support memory',
+    'metadata' => ['team' => 'support'],
+]);
+
+$response->id; // 'memstore_abc123'
+$response->name; // 'Support memory'
+$response->metadata; // ['team' => 'support']
+
+$response->toArray(); // ['id' => 'memstore_abc123', ...]
+```
+
+#### `list`
+
+Lists the memory stores in the current project. Pass `next` from the previous page as `page` to continue.
+
+```php
+$response = $client->agents()->memoryStores()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'memstore_abc123'
+    $result->name; // 'Support memory'
+}
+
+$response->next; // null
+```
+
+#### `retrieve`
+
+Retrieves a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->retrieve('memstore_abc123');
+
+$response->name; // 'Support memory'
+```
+
+#### `update`
+
+Updates a memory store's name or metadata.
+
+```php
+$response = $client->agents()->memoryStores()->update('memstore_abc123', [
+    'name' => 'Customer memory',
+]);
+
+$response->name; // 'Customer memory'
+```
+
+### `Agents Memory Stores Notes` Resource
+
+#### `create`
+
+Creates a note in a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->create('memstore_abc123', [
+    'path' => 'customers/acme/preferences.md',
+    'content' => 'The customer prefers email over phone calls.',
+]);
+
+$response->id; // 'note_abc123'
+$response->path; // 'customers/acme/preferences.md'
+$response->revision; // 1
+```
+
+#### `list`
+
+Lists the notes in a memory store. The list holds each note's path and revision, without its content.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->list('memstore_abc123', [
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->path; // 'customers/acme/preferences.md'
+    $result->revision; // 1
+}
+```
+
+#### `retrieve`
+
+Retrieves a note with its content.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->retrieve('memstore_abc123', 'note_abc123');
+
+$response->content; // 'The customer prefers email over phone calls.'
+```
+
+#### `update`
+
+Updates a note. Pass the revision you last read as `expected_revision`, so a change made in the meantime isn't overwritten.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->update('memstore_abc123', 'note_abc123', [
+    'content' => 'The customer prefers email, never phone calls.',
+    'expected_revision' => 1,
+]);
+
+$response->revision; // 2
+```
+
+#### `delete`
+
+Deletes a note. Like `update`, it needs the revision you last read.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->delete('memstore_abc123', 'note_abc123', [
+    'expected_revision' => 2,
+]);
+
+$response->deleted; // true
 ```
 
 ### `Vaults` Resource

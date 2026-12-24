@@ -74,6 +74,29 @@ test('get verb does not have a body', function () {
     expect($payload->toRequest($baseUri, $headers, $queryParams)->getBody()->getContents())->toBe('');
 });
 
+test('delete verb sends its parameters as the query', function () {
+    $payload = Payload::delete('agents/memory_stores/mem_123/notes', 'note_123', ['expected_revision' => 2]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'))->withContentType(ContentType::JSON);
+
+    $request = $payload->toRequest($baseUri, $headers, QueryParams::create());
+
+    expect($request->getMethod())->toBe('DELETE')
+        ->and((string) $request->getUri())->toBe('https://api.openai.com/v1/agents/memory_stores/mem_123/notes/note_123?expected_revision=2')
+        ->and($request->getBody()->getContents())->toBe('');
+});
+
+test('delete verb without parameters has no query', function () {
+    $payload = Payload::delete('models', 'gpt-test');
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'))->withContentType(ContentType::JSON);
+
+    expect((string) $payload->toRequest($baseUri, $headers, QueryParams::create())->getUri())
+        ->toBe('https://api.openai.com/v1/models/gpt-test');
+});
+
 test('post verb has a body', function () {
     $payload = Payload::create('models', [
         'name' => 'test',
