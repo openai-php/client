@@ -59,3 +59,25 @@ it('to array (missing or null)', function () {
             'filename' => 'file.pdf',
         ]);
 });
+
+test('from a file url', function () {
+    $response = InputMessageContentInputFile::from([
+        'type' => 'input_file',
+        'file_url' => 'https://example.com/file.pdf',
+    ]);
+
+    expect($response)
+        ->fileUrl->toBe('https://example.com/file.pdf')
+        ->fileData->toBeNull()
+        ->fileId->toBeNull()
+        ->filename->toBeNull();
+
+    expect($response->toArray())
+        ->toBe([
+            'type' => 'input_file',
+            'file_data' => null,
+            'file_id' => null,
+            'filename' => null,
+            'file_url' => 'https://example.com/file.pdf',
+        ]);
+});
