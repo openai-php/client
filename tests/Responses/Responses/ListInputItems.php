@@ -44,6 +44,20 @@ test('from', function () {
         ->{18}->toBeInstanceOf(ApplyPatchToolCallOutput::class);
 });
 
+test('from a message with a file url and an image file id', function () {
+    $attributes = listInputItemsResource();
+    $attributes['data'] = [inputMessage()];
+    $attributes['data'][0]['content'] = [
+        ['type' => 'input_file', 'file_url' => 'https://example.com/file.pdf'],
+        ['type' => 'input_image', 'detail' => 'auto', 'file_id' => 'file_abc'],
+    ];
+
+    $result = ListInputItems::from($attributes, meta());
+
+    expect($result->data[0]->content[0]->fileUrl)->toBe('https://example.com/file.pdf');
+    expect($result->data[0]->content[1]->fileId)->toBe('file_abc');
+});
+
 test('as array accessible', function () {
     $result = ListInputItems::from(listInputItemsResource(), meta());
 

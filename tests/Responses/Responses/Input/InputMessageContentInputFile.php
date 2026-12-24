@@ -59,3 +59,42 @@ it('to array (missing or null)', function () {
             'filename' => 'file.pdf',
         ]);
 });
+
+test('from a file url', function () {
+    $response = InputMessageContentInputFile::from([
+        'type' => 'input_file',
+        'file_url' => 'https://example.com/file.pdf',
+        'detail' => 'high',
+    ]);
+
+    expect($response)
+        ->fileUrl->toBe('https://example.com/file.pdf')
+        ->detail->toBe('high')
+        ->fileData->toBeNull()
+        ->fileId->toBeNull()
+        ->filename->toBeNull();
+
+    expect($response->toArray())
+        ->toBe([
+            'type' => 'input_file',
+            'file_data' => null,
+            'file_id' => null,
+            'filename' => null,
+            'file_url' => 'https://example.com/file.pdf',
+            'detail' => 'high',
+        ]);
+});
+
+test('from a file id', function () {
+    $response = InputMessageContentInputFile::from([
+        'type' => 'input_file',
+        'file_id' => 'file_0d1b41da7cb4903a0069235a5089408196a847a8f3e7b4fb1c',
+        'filename' => 'file.pdf',
+    ]);
+
+    expect($response->fileId)->toBe('file_0d1b41da7cb4903a0069235a5089408196a847a8f3e7b4fb1c');
+
+    expect($response->toArray())
+        ->not->toHaveKey('file_url')
+        ->not->toHaveKey('detail');
+});
