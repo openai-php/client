@@ -32,3 +32,28 @@ test('to array', function () {
         ->toBeArray()
         ->toBe(outputToolSearchOutput());
 });
+
+test('preserves defer_loading for supported tools', function (string $type, ?bool $deferLoading) {
+    $tool = match ($type) {
+        'function', 'namespace.function' => toolFunctionProgrammatic(),
+        'custom', 'namespace.custom' => toolCustom(),
+        'mcp' => toolRemoteMcp(),
+    };
+
+    if ($deferLoading === null) {
+        unset($tool['defer_loading']);
+    } else {
+        $tool['defer_loading'] = $deferLoading;
+    }
+
+    if (str_starts_with($type, 'namespace.')) {
+        $namespace = toolNamespace();
+        $namespace['tools'] = [$tool];
+        $tool = $namespace;
+    }
+
+    $attributes = outputToolSearchOutput();
+    $attributes['tools'] = [$tool];
+
+    expect(OutputToolSearchOutput::from($attributes)->toArray())->toBe($attributes);
+})->with(['function', 'namespace.function', 'custom', 'namespace.custom', 'mcp'])->with([true, false, null]);

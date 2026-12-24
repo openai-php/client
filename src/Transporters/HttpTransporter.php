@@ -22,7 +22,9 @@ use OpenAI\ValueObjects\Transporter\QueryParams;
 use OpenAI\ValueObjects\Transporter\Response;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
 
 /**
  * @internal
@@ -31,6 +33,8 @@ final class HttpTransporter implements TransporterContract
 {
     /**
      * Creates a new Http Transporter instance.
+     *
+     * @param  Closure(RequestInterface): ResponseInterface  $streamHandler
      */
     public function __construct(
         private readonly ClientInterface $client,
@@ -61,10 +65,9 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $contents = (string) $response->getBody();
-
         $this->throwIfRateLimit($response);
         $this->throwIfServerError($response);
+        $contents = $this->readResponseBody($response);
         $this->throwIfJsonError($response, $contents);
 
         try {
@@ -86,10 +89,9 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $contents = (string) $response->getBody();
-
         $this->throwIfRateLimit($response);
         $this->throwIfServerError($response);
+        $contents = $this->readResponseBody($response);
         $this->throwIfJsonError($response, $contents);
 
         if (str_contains($response->getHeaderLine('Content-Type'), ContentType::TEXT_PLAIN->value)) {
@@ -109,17 +111,22 @@ final class HttpTransporter implements TransporterContract
     /**
      * {@inheritDoc}
      */
-    public function requestContent(Payload $payload): string
+    public function requestContent(Payload $payload, bool $requireSuccess = false): string
     {
         $request = $payload->toRequest($this->baseUri, $this->headers, $this->queryParams);
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $contents = (string) $response->getBody();
-
         $this->throwIfRateLimit($response);
         $this->throwIfServerError($response);
+        $contents = $this->readResponseBody($response);
         $this->throwIfJsonError($response, $contents);
+
+        $statusCode = $response->getStatusCode();
+
+        if ($requireSuccess && ($statusCode < 200 || $statusCode >= 300)) {
+            throw new ErrorException("Unexpected HTTP status {$statusCode}.", $response);
+        }
 
         return $contents;
     }
@@ -131,7 +138,7 @@ final class HttpTransporter implements TransporterContract
     {
         $request = $payload->toRequest($this->baseUri, $this->headers, $this->queryParams);
 
-        $response = $this->sendRequest(fn () => ($this->streamHandler)($request));
+        $response = $this->sendRequest(fn (): ResponseInterface => ($this->streamHandler)($request));
 
         $this->throwIfRateLimit($response);
         $this->throwIfServerError($response);
@@ -140,6 +147,9 @@ final class HttpTransporter implements TransporterContract
         return $response;
     }
 
+    /**
+     * @param  Closure(): ResponseInterface  $callable
+     */
     private function sendRequest(Closure $callable): ResponseInterface
     {
         try {
@@ -148,10 +158,29 @@ final class HttpTransporter implements TransporterContract
             if ($clientException instanceof BadResponseException) {
                 $this->throwIfRateLimit($clientException->getResponse());
                 $this->throwIfServerError($clientException->getResponse());
-                $this->throwIfJsonError($clientException->getResponse(), (string) $clientException->getResponse()->getBody());
+                $this->throwIfJsonError($clientException->getResponse(), $clientException->getResponse());
             }
 
             throw new TransporterException($clientException);
+        }
+    }
+
+    private function readResponseBody(ResponseInterface $response): string
+    {
+        try {
+            $body = $response->getBody();
+
+            if ($body->isSeekable()) {
+                $body->rewind();
+            }
+
+            return $body->getContents();
+        } catch (RuntimeException $exception) {
+            if ($response->getStatusCode() >= 400) {
+                throw new ErrorException("Unable to read response body (HTTP {$response->getStatusCode()}).", $response, $exception);
+            }
+
+            throw new TransporterException($exception);
         }
     }
 
@@ -180,7 +209,7 @@ final class HttpTransporter implements TransporterContract
         }
 
         if ($contents instanceof ResponseInterface) {
-            $contents = (string) $contents->getBody();
+            $contents = $this->readResponseBody($contents);
         }
 
         try {

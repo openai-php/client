@@ -1,5 +1,10 @@
 <?php
 
+use OpenAI\Client;
+use OpenAI\Exceptions\ErrorException;
+use OpenAI\Exceptions\UnknownEventException;
+use OpenAI\Responses\Meta\MetaInformation;
+
 test('contracts')
     ->expect('OpenAI\Contracts')
     ->toOnlyUse([
@@ -33,8 +38,8 @@ test('responses')->expect('OpenAI\Responses')->toOnlyUse([
     'Http\Discovery\Psr17Factory',
     'OpenAI\Actions',
     'OpenAI\Enums',
-    'OpenAI\Exceptions\ErrorException',
-    'OpenAI\Exceptions\UnknownEventException',
+    ErrorException::class,
+    UnknownEventException::class,
     'OpenAI\Contracts',
     'OpenAI\Testing\Responses\Concerns',
     'Psr\Http\Message\ResponseInterface',
@@ -49,10 +54,10 @@ test('value objects')->expect('OpenAI\ValueObjects')->toOnlyUse([
     'OpenAI\Enums',
     'OpenAI\Contracts',
     'OpenAI\Exceptions',
-    'OpenAI\Responses\Meta\MetaInformation',
+    MetaInformation::class,
 ]);
 
-test('client')->expect('OpenAI\Client')->toOnlyUse([
+test('client')->expect(Client::class)->toOnlyUse([
     'OpenAI\Resources',
     'OpenAI\Contracts',
 ]);

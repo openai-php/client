@@ -9,6 +9,7 @@ use OpenAI\Contracts\Resources\BatchesContract;
 use OpenAI\Contracts\Resources\ChatContract;
 use OpenAI\Contracts\Resources\CompletionsContract;
 use OpenAI\Contracts\Resources\ContainersContract;
+use OpenAI\Contracts\Resources\ContentProvenanceChecksContract;
 use OpenAI\Contracts\Resources\ConversationsContract;
 use OpenAI\Contracts\Resources\DecisionsContract;
 use OpenAI\Contracts\Resources\EditsContract;
@@ -17,12 +18,14 @@ use OpenAI\Contracts\Resources\FilesContract;
 use OpenAI\Contracts\Resources\FineTunesContract;
 use OpenAI\Contracts\Resources\FineTuningContract;
 use OpenAI\Contracts\Resources\ImagesContract;
+use OpenAI\Contracts\Resources\LiveContract;
 use OpenAI\Contracts\Resources\ModelsContract;
 use OpenAI\Contracts\Resources\ModerationsContract;
 use OpenAI\Contracts\Resources\RealtimeContract;
 use OpenAI\Contracts\Resources\ResponsesContract;
 use OpenAI\Contracts\Resources\SkillsContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
+use OpenAI\Contracts\Resources\UploadsContract;
 use OpenAI\Contracts\Resources\VaultsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
 
@@ -49,6 +52,13 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/conversations
      */
     public function conversations(): ConversationsContract;
+
+    /**
+     * Manage Live sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/live
+     */
+    public function live(): LiveContract;
 
     /**
      * Communicate with a GPT-4o class model in real time using WebRTC or WebSockets. Supports text and audio inputs and outputs, along with audio transcriptions.
@@ -130,6 +140,13 @@ interface ClientContract
     public function files(): FilesContract;
 
     /**
+     * Upload large files in several parts.
+     *
+     * @see https://developers.openai.com/api/reference/resources/uploads
+     */
+    public function uploads(): UploadsContract;
+
+    /**
      * List and describe the various models available in the API.
      *
      * @see https://platform.openai.com/docs/api-reference/models
@@ -158,6 +175,13 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/moderations
      */
     public function moderations(): ModerationsContract;
+
+    /**
+     * Check whether a file contains known OpenAI provenance signals.
+     *
+     * @see https://developers.openai.com/api/reference/resources/content_provenance_checks
+     */
+    public function contentProvenanceChecks(): ContentProvenanceChecksContract;
 
     /**
      * Given a prompt and/or an input image, the model will generate a new image.

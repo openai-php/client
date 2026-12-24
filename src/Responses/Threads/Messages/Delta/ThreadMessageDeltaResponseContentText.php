@@ -23,7 +23,7 @@ final class ThreadMessageDeltaResponseContentText implements ResponseContract
     use Fakeable;
 
     /**
-     * @param  ThreadMessageResponseContentTextAnnotationFilePathObject[]|ThreadMessageResponseContentTextAnnotationFileCitationObject[]  $annotations
+     * @param  array<int, ThreadMessageResponseContentTextAnnotationFilePathObject|ThreadMessageResponseContentTextAnnotationFileCitationObject>  $annotations
      */
     private function __construct(
         public ?string $value,

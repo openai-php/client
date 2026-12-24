@@ -12,7 +12,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type FileSearchCallType array{type: string, item_id: string, output_index: int}
+ * @phpstan-type FileSearchCallType array{type: string, item_id: string, output_index: int, sequence_number?: int}
  *
  * @implements ResponseContract<FileSearchCallType>
  */
@@ -30,6 +30,7 @@ final class FileSearchCall implements ResponseContract, ResponseHasMetaInformati
         public readonly string $type,
         public readonly string $itemId,
         public readonly int $outputIndex,
+        public readonly ?int $sequenceNumber,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -42,6 +43,7 @@ final class FileSearchCall implements ResponseContract, ResponseHasMetaInformati
             type: $attributes['type'],
             itemId: $attributes['item_id'],
             outputIndex: $attributes['output_index'],
+            sequenceNumber: $attributes['sequence_number'] ?? null,
             meta: $meta,
         );
     }
@@ -51,10 +53,16 @@ final class FileSearchCall implements ResponseContract, ResponseHasMetaInformati
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'type' => $this->type,
             'item_id' => $this->itemId,
             'output_index' => $this->outputIndex,
         ];
+
+        if ($this->sequenceNumber !== null) {
+            $attributes['sequence_number'] = $this->sequenceNumber;
+        }
+
+        return $attributes;
     }
 }

@@ -41,7 +41,7 @@ final class FileSearchCompoundFilter implements ResponseContract
     {
         $filters = array_map(
             static fn (array $filter): FileSearchComparisonFilter|FileSearchCompoundFilter => match ($filter['type']) {
-                'eq', 'ne', 'gt', 'gte', 'lt', 'lte' => FileSearchComparisonFilter::from($filter),
+                'eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin' => FileSearchComparisonFilter::from($filter),
                 'and', 'or' => FileSearchCompoundFilter::from($filter),
             },
             $attributes['filters'],
@@ -58,7 +58,7 @@ final class FileSearchCompoundFilter implements ResponseContract
      */
     public function toArray(): array
     {
-        // @phpstan-ignore-next-line
+        // @phpstan-ignore return.type
         return [
             'filters' => array_map(
                 static fn (FileSearchComparisonFilter|FileSearchCompoundFilter $filter): array => $filter->toArray(),

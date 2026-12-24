@@ -47,7 +47,7 @@ final class FileSearchTool implements ResponseContract
 
         if (isset($attributes['filters']['type'])) {
             $filters = match ($attributes['filters']['type']) {
-                'eq', 'ne', 'gt', 'gte', 'lt', 'lte' => FileSearchComparisonFilter::from($attributes['filters']),
+                'eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin' => FileSearchComparisonFilter::from($attributes['filters']),
                 'and', 'or' => FileSearchCompoundFilter::from($attributes['filters']),
             };
         }

@@ -67,6 +67,12 @@ function agentResource(): array
                 'mode' => 'live',
             ],
         ],
+        'compaction' => [
+            'async' => false,
+        ],
+        'experimental' => [
+            'time_awareness' => false,
+        ],
     ];
 }
 

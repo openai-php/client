@@ -16,7 +16,7 @@ it('records an agent environment files create request', function () {
         'data' => 'aGVsbG8K',
     ]);
 
-    $fake->assertSent(AgentEnvironmentFiles::class, function ($method, $environmentId, $parameters) {
+    $fake->assertSent(AgentEnvironmentFiles::class, function ($method, $environmentId, $parameters): bool {
         return $method === 'create' &&
             $environmentId === 'env_abc123' &&
             $parameters['path'] === '/workspace/hello.txt';
@@ -30,7 +30,7 @@ it('records an agent environment files list request', function () {
 
     $fake->agents()->environments()->files()->list('env_abc123');
 
-    $fake->assertSent(AgentEnvironmentFiles::class, function ($method, $environmentId) {
+    $fake->assertSent(AgentEnvironmentFiles::class, function ($method, $environmentId): bool {
         return $method === 'list' &&
             $environmentId === 'env_abc123';
     });

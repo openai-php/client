@@ -145,7 +145,7 @@ test('sends the assistants=v2 beta header with the request', function () {
     $transporter
         ->shouldReceive('requestObject')
         ->once()
-        ->withArgs(function (Payload $payload) {
+        ->withArgs(function (Payload $payload): bool {
             $request = $payload->toRequest(BaseUri::from('api.openai.com/v1'), Headers::withAuthorization(ApiKey::from('foo')), QueryParams::create());
 
             return $request->getHeaderLine('OpenAI-Beta') === 'assistants=v2';

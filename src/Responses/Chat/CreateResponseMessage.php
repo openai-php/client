@@ -8,7 +8,7 @@ namespace OpenAI\Responses\Chat;
  * @phpstan-import-type CreateResponseChoiceAudioType from CreateResponseChoiceAudio
  * @phpstan-import-type CreateResponseChoiceImageType from CreateResponseChoiceImage
  */
-final class CreateResponseMessage
+final readonly class CreateResponseMessage
 {
     /**
      * @param  array<int, CreateResponseToolCall>  $toolCalls
@@ -16,18 +16,19 @@ final class CreateResponseMessage
      * @param  array<int, CreateResponseChoiceImage>|null  $images
      */
     private function __construct(
-        public readonly string $role,
-        public readonly ?string $content,
-        public readonly ?string $reasoningContent,
-        public readonly array $annotations,
-        public readonly array $toolCalls,
-        public readonly ?CreateResponseFunctionCall $functionCall,
-        public readonly ?CreateResponseChoiceAudio $audio = null,
-        public readonly ?array $images = null,
+        public string $role,
+        public ?string $content,
+        public ?string $reasoningContent,
+        public array $annotations,
+        public array $toolCalls,
+        public ?CreateResponseFunctionCall $functionCall,
+        public ?CreateResponseChoiceAudio $audio = null,
+        public ?array $images = null,
+        public ?string $refusal = null,
     ) {}
 
     /**
-     * @param  array{role: string, content: ?string, reasoning_content?: ?string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>, audio?: CreateResponseChoiceAudioType, images?: array<int, CreateResponseChoiceImageType>}  $attributes
+     * @param  array{role: string, content: ?string, reasoning_content?: ?string, reasoning?: ?string, refusal?: ?string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function?: array{name: string, arguments: string}, custom?: array{name: string, input: string}}>, audio?: CreateResponseChoiceAudioType, images?: array<int, CreateResponseChoiceImageType>}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -46,17 +47,18 @@ final class CreateResponseMessage
         return new self(
             role: $attributes['role'],
             content: $attributes['content'] ?? null,
-            reasoningContent: $attributes['reasoning_content'] ?? null,
+            reasoningContent: $attributes['reasoning_content'] ?? $attributes['reasoning'] ?? null,
             annotations: $annotations,
             toolCalls: $toolCalls,
             functionCall: isset($attributes['function_call']) ? CreateResponseFunctionCall::from($attributes['function_call']) : null,
             audio: isset($attributes['audio']) ? CreateResponseChoiceAudio::from($attributes['audio']) : null,
             images: $images,
+            refusal: $attributes['refusal'] ?? null,
         );
     }
 
     /**
-     * @return array{role: string, content: string|null, reasoning_content?: string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>, audio?: CreateResponseChoiceAudioType, images?: array<int, CreateResponseChoiceImageType>}
+     * @return array{role: string, content: string|null, reasoning_content?: string, refusal?: string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function?: array{name: string, arguments: string}, custom?: array{name: string, input: string}}>, audio?: CreateResponseChoiceAudioType, images?: array<int, CreateResponseChoiceImageType>}
      */
     public function toArray(): array
     {
@@ -67,6 +69,10 @@ final class CreateResponseMessage
 
         if ($this->reasoningContent !== null) {
             $data['reasoning_content'] = $this->reasoningContent;
+        }
+
+        if ($this->refusal !== null) {
+            $data['refusal'] = $this->refusal;
         }
 
         if ($this->annotations !== []) {

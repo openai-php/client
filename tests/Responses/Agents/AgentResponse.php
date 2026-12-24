@@ -63,3 +63,23 @@ test('fake', function () {
         ->toBeInstanceOf(AgentResponse::class)
         ->object->toBe('agent');
 });
+
+test('from reads the compaction and experimental settings', function () {
+    $result = AgentResponse::from(agentResource(), meta());
+
+    expect($result)
+        ->compaction->toBe(['async' => false])
+        ->experimental->toBe(['time_awareness' => false]);
+});
+
+test('from and to array without the compaction and experimental settings', function () {
+    $attributes = agentResource();
+    unset($attributes['compaction'], $attributes['experimental']);
+
+    $result = AgentResponse::from($attributes, meta());
+
+    expect($result)
+        ->compaction->toBeNull()
+        ->experimental->toBeNull()
+        ->and($result->toArray())->toBe($attributes);
+});

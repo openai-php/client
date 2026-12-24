@@ -41,6 +41,123 @@ function chatCompletion(): array
 /**
  * @return array<string, mixed>
  */
+function chatCompletionList(): array
+{
+    return [
+        'object' => 'list',
+        'data' => [
+            chatCompletion(),
+        ],
+        'first_id' => 'chatcmpl-123',
+        'last_id' => 'chatcmpl-123',
+        'has_more' => false,
+    ];
+}
+
+/**
+ * A stored chat completion, as the list, retrieve and update endpoints return it.
+ *
+ * @return array<string, mixed>
+ */
+function chatCompletionStored(): array
+{
+    return [
+        'object' => 'chat.completion',
+        'id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2',
+        'model' => 'gpt-4o-2024-08-06',
+        'created' => 1738960610,
+        'request_id' => 'req_ded8ab984ec4bf840f37566c1011c417',
+        'tool_choice' => null,
+        'usage' => [
+            'total_tokens' => 31,
+            'completion_tokens' => 18,
+            'prompt_tokens' => 13,
+        ],
+        'seed' => 4944116822809979520,
+        'top_p' => 1.0,
+        'temperature' => 1.0,
+        'presence_penalty' => 0.0,
+        'frequency_penalty' => 0.0,
+        'system_fingerprint' => 'fp_50cad350e4',
+        'input_user' => null,
+        'service_tier' => 'default',
+        'tools' => null,
+        'metadata' => [
+            'topic' => 'greeting',
+        ],
+        'choices' => [
+            [
+                'index' => 0,
+                'message' => [
+                    'content' => 'Hello! How can I help you today?',
+                    'role' => 'assistant',
+                    'tool_calls' => null,
+                    'function_call' => null,
+                ],
+                'finish_reason' => 'stop',
+                'logprobs' => null,
+            ],
+        ],
+        'response_format' => null,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function chatCompletionMessages(): array
+{
+    return [
+        'object' => 'list',
+        'data' => [
+            [
+                'id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-0',
+                'role' => 'user',
+                'content' => 'What is in this image?',
+                'name' => null,
+                'content_parts' => [
+                    [
+                        'type' => 'text',
+                        'text' => 'What is in this image?',
+                    ],
+                    [
+                        'type' => 'image_url',
+                        'image_url' => [
+                            'url' => 'https://example.com/cat.png',
+                            'detail' => 'auto',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-1',
+                'role' => 'developer',
+                'content' => 'Answer in one sentence.',
+                'name' => null,
+                'content_parts' => null,
+            ],
+        ],
+        'first_id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-0',
+        'last_id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-1',
+        'has_more' => false,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function chatCompletionDeleted(): array
+{
+    return [
+        'id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2',
+        'object' => 'chat.completion.deleted',
+        'deleted' => true,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function chatCompletionOpenRouter(): array
 {
     return [
@@ -372,13 +489,27 @@ function chatCompletionWithLogprobs(): array
                             'token' => 'Hello',
                             'logprob' => 0.0,
                             'bytes' => [72, 101, 108, 108, 111],
+                            'top_logprobs' => [
+                                [
+                                    'token' => 'Hello',
+                                    'logprob' => 0.0,
+                                    'bytes' => [72, 101, 108, 108, 111],
+                                ],
+                                [
+                                    'token' => 'Hi',
+                                    'logprob' => -3.5,
+                                    'bytes' => [72, 105],
+                                ],
+                            ],
                         ],
                         [
                             'token' => '!',
                             'logprob' => -0.0005715019651688635,
                             'bytes' => [33],
+                            'top_logprobs' => [],
                         ],
                     ],
+                    'refusal' => null,
                 ],
                 'finish_reason' => 'stop',
             ],
@@ -402,6 +533,36 @@ function chatCompletionWithSystemFingerprint(): array
         'created' => 1677652288,
         'model' => 'gpt-3.5-turbo',
         'system_fingerprint' => 'fp_44709d6fcb',
+        'choices' => [
+            [
+                'index' => 0,
+                'message' => [
+                    'role' => 'assistant',
+                    'content' => "\n\nHello there, how may I assist you today?",
+                ],
+                'logprobs' => null,
+                'finish_reason' => 'stop',
+            ],
+        ],
+        'usage' => [
+            'prompt_tokens' => 9,
+            'completion_tokens' => 12,
+            'total_tokens' => 21,
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function chatCompletionWithServiceTier(): array
+{
+    return [
+        'id' => 'chatcmpl-123',
+        'object' => 'chat.completion',
+        'created' => 1677652288,
+        'model' => 'gpt-3.5-turbo',
+        'service_tier' => 'default',
         'choices' => [
             [
                 'index' => 0,
@@ -477,6 +638,45 @@ function chatCompletionWithToolCalls(): array
                             'function' => [
                                 'name' => 'get_current_weather',
                                 'arguments' => "{\n  \"location\": \"Boston, MA\"\n}",
+                            ],
+                        ],
+                    ],
+                ],
+                'logprobs' => null,
+                'finish_reason' => 'tool_calls',
+            ],
+        ],
+        'usage' => [
+            'prompt_tokens' => 71,
+            'completion_tokens' => 17,
+            'total_tokens' => 88,
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function chatCompletionWithCustomToolCall(): array
+{
+    return [
+        'id' => 'chatcmpl-123',
+        'object' => 'chat.completion',
+        'created' => 1699333252,
+        'model' => 'gpt-5',
+        'choices' => [
+            [
+                'index' => 0,
+                'message' => [
+                    'role' => 'assistant',
+                    'content' => null,
+                    'tool_calls' => [
+                        [
+                            'id' => 'call_Hrb6BWd1ZW8VnnyJFdtR6dsv',
+                            'type' => 'custom',
+                            'custom' => [
+                                'name' => 'code_exec',
+                                'input' => 'print("hello world")',
                             ],
                         ],
                     ],
@@ -625,6 +825,9 @@ function chatCompleteAudioModality(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamFirstChunk(): array
 {
     return [
@@ -644,6 +847,55 @@ function chatCompletionStreamFirstChunk(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
+function chatCompletionStreamFirstChunkWithSystemFingerprint(): array
+{
+    return [
+        'id' => 'chatcmpl-6wdIE4DsUtqf1srdMTsfkJp0VWZgz',
+        'object' => 'chat.completion.chunk',
+        'created' => 1679432086,
+        'model' => 'gpt-4-0314',
+        'system_fingerprint' => 'fp_44709d6fcb',
+        'choices' => [
+            [
+                'index' => 0,
+                'delta' => [
+                    'role' => 'assistant',
+                ],
+                'finish_reason' => null,
+            ],
+        ],
+    ];
+}
+
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
+function chatCompletionStreamFirstChunkWithServiceTier(): array
+{
+    return [
+        'id' => 'chatcmpl-6wdIE4DsUtqf1srdMTsfkJp0VWZgz',
+        'object' => 'chat.completion.chunk',
+        'created' => 1679432086,
+        'model' => 'gpt-4-0314',
+        'service_tier' => 'default',
+        'choices' => [
+            [
+                'index' => 0,
+                'delta' => [
+                    'role' => 'assistant',
+                ],
+                'finish_reason' => null,
+            ],
+        ],
+    ];
+}
+
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamFirstChunkWithoutId(): array
 {
     return [
@@ -662,6 +914,9 @@ function chatCompletionStreamFirstChunkWithoutId(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamContentChunk(): array
 {
     return [
@@ -681,6 +936,9 @@ function chatCompletionStreamContentChunk(): array
     ];
 }
 
+/**
+ * @return array<string, int[]|int|string>
+ */
 function chatCompletionStreamUsageChunk(): array
 {
     return [
@@ -697,6 +955,9 @@ function chatCompletionStreamUsageChunk(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function chatCompletionStreamFunctionCallChunk(): array
 {
     return [
@@ -720,6 +981,9 @@ function chatCompletionStreamFunctionCallChunk(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function chatCompletionStreamToolCallsChunk(): array
 {
     return [
@@ -749,6 +1013,9 @@ function chatCompletionStreamToolCallsChunk(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int>>|int|string>
+ */
 function chatCompletionStreamVisionContentChunk(): array
 {
     return [
@@ -767,6 +1034,9 @@ function chatCompletionStreamVisionContentChunk(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
 function chatCompletionStreamReasoningChunk(): array
 {
     return [

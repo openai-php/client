@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OpenAI\Contracts\Resources;
 
+use OpenAI\Responses\Responses\CompactedResponse;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\DeleteResponse;
@@ -67,6 +68,15 @@ interface ResponsesContract
     public function delete(string $id): DeleteResponse;
 
     /**
+     * Compacts a conversation into the user messages and one encrypted compaction item.
+     *
+     * @see https://developers.openai.com/api/reference/resources/responses/methods/compact
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public function compact(array $parameters): CompactedResponse;
+
+    /**
      * Returns a list of input items for a given response.
      *
      * @see https://platform.openai.com/docs/api-reference/responses/input-items
@@ -74,6 +84,11 @@ interface ResponsesContract
      * @param  array<string, mixed>  $parameters
      */
     public function list(string $id, array $parameters = []): ListInputItems;
+
+    /**
+     * Count the input tokens of a request before sending it.
+     */
+    public function inputTokens(): ResponsesInputTokensContract;
 
     /**
      * Manage conversations as a sub-resource of Responses namespace for convenience in tests.

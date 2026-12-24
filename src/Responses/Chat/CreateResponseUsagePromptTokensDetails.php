@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseUsagePromptTokensDetails
+final readonly class CreateResponseUsagePromptTokensDetails
 {
     private function __construct(
-        public readonly ?int $audioTokens,
-        public readonly int $cachedTokens,
-        public readonly ?int $cacheWriteTokens = null,
+        public ?int $audioTokens,
+        public int $cachedTokens,
+        public ?int $cacheWriteTokens = null,
     ) {}
 
     /**

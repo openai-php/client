@@ -247,6 +247,60 @@ function listInputItemsResource(): array
 /**
  * @return array<string, mixed>
  */
+function compactedResponseResource(): array
+{
+    return [
+        'id' => 'resp_001',
+        'object' => 'response.compaction',
+        'created_at' => 1764967971,
+        'output' => [
+            [
+                'content' => [
+                    [
+                        'text' => 'Create a simple landing page for a dog petting cafe.',
+                        'type' => 'input_text',
+                    ],
+                ],
+                'id' => 'msg_000',
+                'role' => 'user',
+                'status' => 'completed',
+                'type' => 'message',
+            ],
+            [
+                'id' => 'cmp_001',
+                'encrypted_content' => 'gAAAAABpM0Yj-...=',
+                'type' => 'compaction',
+                'created_by' => null,
+            ],
+        ],
+        'usage' => [
+            'input_tokens' => 139,
+            'input_tokens_details' => [
+                'cached_tokens' => 0,
+            ],
+            'output_tokens' => 438,
+            'output_tokens_details' => [
+                'reasoning_tokens' => 64,
+            ],
+            'total_tokens' => 577,
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function inputTokenCountResource(): array
+{
+    return [
+        'object' => 'response.input_tokens',
+        'input_tokens' => 11,
+    ];
+}
+
+/**
+ * @return array<string, bool|string>
+ */
 function deleteResponseResource(): array
 {
     return [
@@ -1157,6 +1211,16 @@ function toolApplyPatch(): array
 /**
  * @return array<string, mixed>
  */
+function toolLocalShell(): array
+{
+    return [
+        'type' => 'local_shell',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function toolNamespace(): array
 {
     return [
@@ -1263,6 +1327,16 @@ function responseCompletionSteamCreatedEvent()
     return fopen(__DIR__.'/Streams/ResponseCreatedResponse.txt', 'r');
 }
 
+function responseOutputTextDeltaLogprobsEvent()
+{
+    return fopen(__DIR__.'/Streams/ResponseOutputTextDeltaLogprobs.txt', 'r');
+}
+
+function responseOutputTextDoneLogprobsEvent()
+{
+    return fopen(__DIR__.'/Streams/ResponseOutputTextDoneLogprobs.txt', 'r');
+}
+
 function responseReasoningTextDeltaEvent()
 {
     return fopen(__DIR__.'/Streams/ResponseReasoningTextDelta.txt', 'r');
@@ -1311,4 +1385,24 @@ function responseOutputItemApplyPatchCallDoneEvent()
 function responseShellEvents()
 {
     return fopen(__DIR__.'/Streams/ResponseShell.txt', 'r');
+}
+
+function responseCustomToolCallEvents()
+{
+    return fopen(__DIR__.'/Streams/ResponseCustomToolCall.txt', 'r');
+}
+
+function responseCompactionCompactingEvents()
+{
+    return fopen(__DIR__.'/Streams/ResponseCompactionCompacting.txt', 'r');
+}
+
+function responseRefusalDeltaEvent()
+{
+    return fopen(__DIR__.'/Streams/ResponseRefusalDelta.txt', 'r');
+}
+
+function responseRefusalDoneEvent()
+{
+    return fopen(__DIR__.'/Streams/ResponseRefusalDone.txt', 'r');
 }

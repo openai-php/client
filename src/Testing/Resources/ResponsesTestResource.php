@@ -4,6 +4,7 @@ namespace OpenAI\Testing\Resources;
 
 use OpenAI\Contracts\Resources\ResponsesContract;
 use OpenAI\Resources\Responses;
+use OpenAI\Responses\Responses\CompactedResponse;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\DeleteResponse;
 use OpenAI\Responses\Responses\ListInputItems;
@@ -18,6 +19,11 @@ final class ResponsesTestResource implements ResponsesContract
     public function resource(): string
     {
         return Responses::class;
+    }
+
+    public function inputTokens(): ResponsesInputTokensTestResource
+    {
+        return new ResponsesInputTokensTestResource($this->fake);
     }
 
     public function conversations(): ConversationsTestResource
@@ -56,6 +62,11 @@ final class ResponsesTestResource implements ResponsesContract
     }
 
     public function delete(string $id): DeleteResponse
+    {
+        return $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function compact(array $parameters): CompactedResponse
     {
         return $this->record(__FUNCTION__, func_get_args());
     }

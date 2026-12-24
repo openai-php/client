@@ -3,6 +3,7 @@
 namespace OpenAI\Testing\Resources;
 
 use OpenAI\Contracts\Resources\AgentEnvironmentsContract;
+use OpenAI\Contracts\Resources\AgentMemoryStoresContract;
 use OpenAI\Contracts\Resources\AgentsContract;
 use OpenAI\Contracts\Resources\AgentSessionsContract;
 use OpenAI\Resources\Agents;
@@ -53,5 +54,10 @@ final class AgentsTestResource implements AgentsContract
     public function sessions(): AgentSessionsContract
     {
         return new AgentSessionsTestResource($this->fake);
+    }
+
+    public function memoryStores(): AgentMemoryStoresContract
+    {
+        return new AgentMemoryStoresTestResource($this->fake);
     }
 }

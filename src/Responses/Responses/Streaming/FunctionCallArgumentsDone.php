@@ -12,7 +12,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type FunctionCallArgumentsDoneType array{type: string, arguments: string, item_id: string, output_index: int}
+ * @phpstan-type FunctionCallArgumentsDoneType array{type: string, arguments: string, item_id: string, output_index: int, sequence_number?: int}
  *
  * @implements ResponseContract<FunctionCallArgumentsDoneType>
  */
@@ -31,6 +31,7 @@ final class FunctionCallArgumentsDone implements ResponseContract, ResponseHasMe
         public readonly string $arguments,
         public readonly string $itemId,
         public readonly int $outputIndex,
+        public readonly ?int $sequenceNumber,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -44,6 +45,7 @@ final class FunctionCallArgumentsDone implements ResponseContract, ResponseHasMe
             arguments: $attributes['arguments'],
             itemId: $attributes['item_id'],
             outputIndex: $attributes['output_index'],
+            sequenceNumber: $attributes['sequence_number'] ?? null,
             meta: $meta,
         );
     }
@@ -53,11 +55,17 @@ final class FunctionCallArgumentsDone implements ResponseContract, ResponseHasMe
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'type' => $this->type,
             'arguments' => $this->arguments,
             'item_id' => $this->itemId,
             'output_index' => $this->outputIndex,
         ];
+
+        if ($this->sequenceNumber !== null) {
+            $attributes['sequence_number'] = $this->sequenceNumber;
+        }
+
+        return $attributes;
     }
 }

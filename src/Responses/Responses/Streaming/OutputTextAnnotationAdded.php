@@ -21,7 +21,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type FilePathType from OutputMessageContentOutputTextAnnotationsFilePath
  * @phpstan-import-type UrlCitationType from OutputMessageContentOutputTextAnnotationsUrlCitation
  *
- * @phpstan-type OutputTextAnnotationAddedType array{type: string, annotation: ContainerFileType|FileCitationType|FilePathType|UrlCitationType, annotation_index: int, content_index: int, item_id: string, output_index: int}
+ * @phpstan-type OutputTextAnnotationAddedType array{type: string, annotation: ContainerFileType|FileCitationType|FilePathType|UrlCitationType, annotation_index: int, content_index: int, item_id: string, output_index: int, sequence_number?: int}
  *
  * @implements ResponseContract<OutputTextAnnotationAddedType>
  */
@@ -42,6 +42,7 @@ final class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMe
         public readonly int $contentIndex,
         public readonly string $itemId,
         public readonly int $outputIndex,
+        public readonly ?int $sequenceNumber,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -64,6 +65,7 @@ final class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMe
             contentIndex: $attributes['content_index'],
             itemId: $attributes['item_id'],
             outputIndex: $attributes['output_index'],
+            sequenceNumber: $attributes['sequence_number'] ?? null,
             meta: $meta,
         );
     }
@@ -73,7 +75,7 @@ final class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMe
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'type' => $this->type,
             'annotation' => $this->annotation->toArray(),
             'annotation_index' => $this->annotationIndex,
@@ -81,5 +83,11 @@ final class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMe
             'item_id' => $this->itemId,
             'output_index' => $this->outputIndex,
         ];
+
+        if ($this->sequenceNumber !== null) {
+            $attributes['sequence_number'] = $this->sequenceNumber;
+        }
+
+        return $attributes;
     }
 }

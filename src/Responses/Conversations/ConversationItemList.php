@@ -52,6 +52,9 @@ final class ConversationItemList implements ResponseContract, ResponseHasMetaInf
             $attributes['data'],
         );
 
+        // The parsed items are no longer needed, and their large shape degrades PHPStan type narrowing.
+        unset($attributes['data']);
+
         return new self(
             object: $attributes['object'],
             data: $items,

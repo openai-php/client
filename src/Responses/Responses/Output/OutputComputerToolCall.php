@@ -65,20 +65,11 @@ final class OutputComputerToolCall implements ResponseContract
     public static function from(array $attributes): self
     {
         // The computer tool returns a batch in `actions`; computer_use_preview returns one `action`.
-        $actions = array_map(
-            fn (array $action): Click|DoubleClick|Drag|KeyPress|Move|Screenshot|Scroll|Type|Wait => match ($action['type']) {
-                'click' => Click::from($action),
-                'double_click' => DoubleClick::from($action),
-                'drag' => Drag::from($action),
-                'keypress' => KeyPress::from($action),
-                'move' => Move::from($action),
-                'screenshot' => Screenshot::from($action),
-                'scroll' => Scroll::from($action),
-                'type' => Type::from($action),
-                'wait' => Wait::from($action),
-            },
-            $attributes['actions'] ?? (isset($attributes['action']) ? [$attributes['action']] : []),
-        );
+        $actions = match (true) {
+            isset($attributes['actions']) => array_map(self::parseAction(...), $attributes['actions']),
+            isset($attributes['action']) => [self::parseAction($attributes['action'])],
+            default => [],
+        };
 
         $pendingSafetyChecks = array_map(
             fn (array $safetyCheck): OutputComputerPendingSafetyCheck => OutputComputerPendingSafetyCheck::from($safetyCheck),
@@ -93,6 +84,24 @@ final class OutputComputerToolCall implements ResponseContract
             status: $attributes['status'],
             type: $attributes['type'],
         );
+    }
+
+    /**
+     * @param  ComputerActionType  $action
+     */
+    private static function parseAction(array $action): Click|DoubleClick|Drag|KeyPress|Move|Screenshot|Scroll|Type|Wait
+    {
+        return match ($action['type']) {
+            'click' => Click::from($action),
+            'double_click' => DoubleClick::from($action),
+            'drag' => Drag::from($action),
+            'keypress' => KeyPress::from($action),
+            'move' => Move::from($action),
+            'screenshot' => Screenshot::from($action),
+            'scroll' => Scroll::from($action),
+            'type' => Type::from($action),
+            'wait' => Wait::from($action),
+        };
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace OpenAI\Responses;
 
 use Generator;
+use JsonException;
 use OpenAI\Contracts\ResponseHasMetaInformationContract;
 use OpenAI\Contracts\ResponseStreamContract;
 use OpenAI\Exceptions\ErrorException;
@@ -53,7 +54,9 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
             }
 
             if (! str_starts_with($line, 'data:')) {
-                $event = null;
+                if ($line === "\n" || $line === "\r\n") {
+                    $event = null;
+                }
 
                 unset($line);
 
@@ -70,11 +73,17 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
                 break;
             }
 
-            /** @var array{error?: array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}, type?: string} $attributes */
-            $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+            try {
+                // Yield complete single-line payloads even if the server omits blank separators.
+                $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+            } catch (JsonException) {
+                [$data, $event] = $this->readMultilineData($body, $data, $event);
+                $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+            }
 
             unset($data);
 
+            /** @var array{error?: array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}, type?: string} $attributes */
             if (isset($attributes['error'])) {
                 throw new ErrorException($attributes['error'], $this->response);
             }
@@ -108,6 +117,24 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
     }
 
     /**
+     * Collect the remaining data fields up to the next blank line.
+     *
+     * @return array{string, ?string}
+     */
+    private function readMultilineData(StreamInterface $stream, string $data, ?string $event): array
+    {
+        while (($line = $this->readLine($stream)) !== null && $line !== "\n" && $line !== "\r\n") {
+            if (str_starts_with($line, 'data:')) {
+                $data .= "\n".$this->dataFromLine($line);
+            } elseif (str_starts_with($line, 'event:')) {
+                $event = trim(substr($line, strlen('event:')));
+            }
+        }
+
+        return [$data, $event];
+    }
+
+    /**
      * Extract and trim the data field without creating an intermediate copy.
      */
     private function dataFromLine(string $line): string
@@ -124,6 +151,39 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
         }
 
         return substr($line, $start, $end - $start);
+    }
+
+    /**
+     * Read the next chunk of the stream without waiting for more data than the server has sent.
+     *
+     * A PHP stream with a filter, such as the chunked HTTP body Guzzle streams, blocks a read until it can return the
+     * whole length or the connection closes. A stream that is still open between events would then hold back events
+     * it already received, so a non-seekable stream reads one byte and then only the bytes PHP has already buffered.
+     */
+    private function readChunk(StreamInterface $stream): string
+    {
+        if ($stream->isSeekable()) {
+            return $stream->read(self::STREAM_READ_SIZE);
+        }
+
+        $buffered = $stream->getMetadata('unread_bytes');
+
+        if (! is_int($buffered)) {
+            return $stream->read(self::STREAM_READ_SIZE);
+        }
+
+        if ($buffered > 0) {
+            return $stream->read(min($buffered, self::STREAM_READ_SIZE));
+        }
+
+        $chunk = $stream->read(1);
+        $buffered = $stream->getMetadata('unread_bytes');
+
+        if (is_int($buffered) && $buffered > 0) {
+            $chunk .= $stream->read(min($buffered, self::STREAM_READ_SIZE - 1));
+        }
+
+        return $chunk;
     }
 
     /**
@@ -150,7 +210,7 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
         }
 
         while (! $stream->eof()) {
-            $chunk = $stream->read(self::STREAM_READ_SIZE);
+            $chunk = $this->readChunk($stream);
 
             if ($chunk === '') {
                 continue;

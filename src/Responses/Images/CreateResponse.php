@@ -66,7 +66,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             ),
         ];
 
-        if ($this->usage !== null) {
+        if ($this->usage instanceof ImageResponseUsage) {
             $result['usage'] = $this->usage->toArray();
         }
 

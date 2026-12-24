@@ -7,6 +7,7 @@ use OpenAI\Exceptions\ErrorException;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
 use OpenAI\Responses\StreamResponse;
+use OpenAI\Responses\Threads\Runs\ThreadRunStreamResponse;
 use Psr\Http\Message\StreamInterface;
 
 final class StreamResponseReadTrackingStream implements StreamInterface
@@ -147,6 +148,105 @@ test('trims control characters surrounding streamed JSON data', function () {
         ->toBeInstanceOf(OutputCompaction::class)
         ->encryptedContent->toBe('complete content');
 });
+
+test('keeps the name of an SSE event with comments between data fields', function () {
+    $body = <<<'SSE'
+        event: thread.created
+        : keep going
+        id: 1
+        data: {"id":"thread_named",
+        : still here
+        data: "object":"thread","created_at":123,"metadata":{}}
+
+        data: [DONE]
+        SSE;
+
+    $stream = new StreamResponseReadTrackingStream(Utils::streamFor($body));
+    $stream->maximumBytesPerRead = 9;
+    $response = new StreamResponse(ThreadRunStreamResponse::class, new Response(body: $stream));
+    $events = iterator_to_array($response);
+
+    expect($events)->toHaveCount(1)
+        ->and($events[0]->event)->toBe('thread.created')
+        ->and($events[0]->response->id)->toBe('thread_named');
+});
+
+test('rejects malformed multiline JSON at the end of its event', function () {
+    $frame = "data: {\ndata: invalid\n\n";
+    $stream = new StreamResponseReadTrackingStream(Utils::streamFor($frame."data: [DONE]\n"));
+    $stream->maximumBytesPerRead = 1;
+    $response = new StreamResponse(CreateStreamedResponse::class, new Response(body: $stream));
+
+    expect(fn (): array => iterator_to_array($response))->toThrow(JsonException::class)
+        ->and($stream->tell())->toBe(strlen($frame));
+});
+
+final class StreamResponseOpenConnectionStream implements StreamInterface
+{
+    use StreamDecoratorTrait;
+
+    private StreamInterface $stream;
+
+    private bool $buffered;
+
+    public function __construct(private string $received, bool $buffered)
+    {
+        $this->buffered = $buffered;
+        $this->stream = Utils::streamFor('');
+    }
+
+    public function isSeekable(): bool
+    {
+        return false;
+    }
+
+    public function eof(): bool
+    {
+        return false;
+    }
+
+    public function getMetadata($key = null): mixed
+    {
+        return $key === 'unread_bytes' ? ($this->buffered ? strlen($this->received) : 0) : null;
+    }
+
+    public function read($length): string
+    {
+        if ($length > strlen($this->received)) {
+            throw new RuntimeException("A read of $length bytes would wait for the connection to close.");
+        }
+
+        $this->buffered = true;
+        $chunk = substr($this->received, 0, $length);
+        $this->received = substr($this->received, $length);
+
+        return $chunk;
+    }
+}
+
+test('yields an event while the connection stays open for the next one', function (bool $buffered) {
+    $attributes = [
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 1,
+        'item' => [
+            'id' => 'cmp_open_connection',
+            'encrypted_content' => 'complete content',
+            'type' => 'compaction',
+            'created_by' => 'user',
+        ],
+    ];
+    $stream = new StreamResponseOpenConnectionStream('data: '.json_encode($attributes, flags: JSON_THROW_ON_ERROR)."\n\n", $buffered);
+
+    $streamResponse = new StreamResponse(CreateStreamedResponse::class, new Response(body: $stream));
+
+    expect($streamResponse->getIterator()->current()->response->item)
+        ->toBeInstanceOf(OutputCompaction::class)
+        ->id->toBe('cmp_open_connection');
+})->with([
+    'already buffered' => true,
+    'not yet buffered' => false,
+]);
 
 test('error type may be a gemini status in a streamed error', function () {
     $body = 'data: '.json_encode([

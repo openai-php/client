@@ -1,6 +1,7 @@
 <?php
 
 use OpenAI\Resources\AgentSessionEvents;
+use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
 use OpenAI\Testing\ClientFake;
 
 it('records an agent session events create request', function () {
@@ -12,9 +13,22 @@ it('records an agent session events create request', function () {
         'events' => [['type' => 'agent.session.input.cancel']],
     ]);
 
-    $fake->assertSent(AgentSessionEvents::class, function ($method, $sessionId, $parameters) {
+    $fake->assertSent(AgentSessionEvents::class, function ($method, $sessionId, $parameters): bool {
         return $method === 'create' &&
             $sessionId === 'sess_abc123' &&
             $parameters['events'][0]['type'] === 'agent.session.input.cancel';
+    });
+});
+
+it('records an agent session events stream request', function () {
+    $fake = new ClientFake([
+        AgentSessionStreamedResponse::fake(),
+    ]);
+
+    $fake->agents()->sessions()->events()->stream('sess_abc123');
+
+    $fake->assertSent(AgentSessionEvents::class, function ($method, $sessionId) {
+        return $method === 'stream' &&
+            $sessionId === 'sess_abc123';
     });
 });

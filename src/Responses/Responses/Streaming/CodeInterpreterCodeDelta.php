@@ -12,7 +12,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type CodeInterpreterCodeDeltaType array{type: string, delta: string, item_id: string, output_index: int}
+ * @phpstan-type CodeInterpreterCodeDeltaType array{type: string, delta: string, item_id: string, output_index: int, sequence_number?: int}
  *
  * @implements ResponseContract<CodeInterpreterCodeDeltaType>
  */
@@ -31,6 +31,7 @@ final class CodeInterpreterCodeDelta implements ResponseContract, ResponseHasMet
         public readonly string $delta,
         public readonly string $itemId,
         public readonly int $outputIndex,
+        public readonly ?int $sequenceNumber,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -44,6 +45,7 @@ final class CodeInterpreterCodeDelta implements ResponseContract, ResponseHasMet
             delta: $attributes['delta'],
             itemId: $attributes['item_id'],
             outputIndex: $attributes['output_index'],
+            sequenceNumber: $attributes['sequence_number'] ?? null,
             meta: $meta,
         );
     }
@@ -53,11 +55,17 @@ final class CodeInterpreterCodeDelta implements ResponseContract, ResponseHasMet
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'type' => $this->type,
             'delta' => $this->delta,
             'item_id' => $this->itemId,
             'output_index' => $this->outputIndex,
         ];
+
+        if ($this->sequenceNumber !== null) {
+            $attributes['sequence_number'] = $this->sequenceNumber;
+        }
+
+        return $attributes;
     }
 }

@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type McpToolNamesFilterType from McpToolNamesFilter
  *
- * @phpstan-type RemoteMcpToolType array{type: 'mcp', server_label: string, authorization: string|null, connector_id?: string|null, server_url: string|null, require_approval: 'never'|'always'|array<'never'|'always', McpToolNamesFilterType>|null, allowed_tools: array<int, string>|McpToolNamesFilterType|null, headers: array<string, string>|null, server_description?: string|null, allowed_callers?: array<int, 'direct'|'programmatic'>|null}
+ * @phpstan-type RemoteMcpToolType array{type: 'mcp', server_label: string, authorization: string|null, connector_id?: string|null, server_url: string|null, require_approval: 'never'|'always'|array<'never'|'always', McpToolNamesFilterType>|null, allowed_tools: array<int, string>|McpToolNamesFilterType|null, headers: array<string, string>|null, server_description?: string|null, allowed_callers?: array<int, 'direct'|'programmatic'>|null, defer_loading?: bool}
  *
  * @implements ResponseContract<RemoteMcpToolType>
  */
@@ -42,6 +42,7 @@ final class RemoteMcpTool implements ResponseContract
         public readonly ?string $authorization = null,
         public readonly ?string $serverDescription = null,
         public readonly ?array $allowedCallers = null,
+        public readonly ?bool $deferLoading = null,
     ) {}
 
     /**
@@ -55,13 +56,13 @@ final class RemoteMcpTool implements ResponseContract
                 function (array $approvalAttributes): McpToolNamesFilter {
                     return McpToolNamesFilter::from($approvalAttributes);
                 },
-                array_filter($requireApproval, fn (?array $item) => $item !== null)
+                array_filter($requireApproval, fn (?array $item): bool => $item !== null)
             );
         }
 
         $allowedTools = $attributes['allowed_tools'] ?? null;
-        if ($allowedTools !== null && isset($allowedTools['tool_names']) && is_array($allowedTools['tool_names'])) {
-            $allowedTools = McpToolNamesFilter::from($allowedTools);
+        if (isset($allowedTools['tool_names']) || isset($allowedTools['read_only'])) {
+            $allowedTools = McpToolNamesFilter::from($allowedTools); // @phpstan-ignore argument.type
         }
 
         return new self(
@@ -69,12 +70,13 @@ final class RemoteMcpTool implements ResponseContract
             serverLabel: $attributes['server_label'],
             serverUrl: $attributes['server_url'] ?? null,
             requireApproval: $requireApproval,
-            allowedTools: $allowedTools, // @phpstan-ignore-line
+            allowedTools: $allowedTools, // @phpstan-ignore argument.type
             headers: $attributes['headers'] ?? null,
             connectorId: $attributes['connector_id'] ?? null,
             authorization: $attributes['authorization'] ?? null,
             serverDescription: $attributes['server_description'] ?? null,
             allowedCallers: $attributes['allowed_callers'] ?? null,
+            deferLoading: $attributes['defer_loading'] ?? null,
         );
     }
 
@@ -109,6 +111,10 @@ final class RemoteMcpTool implements ResponseContract
 
         if ($this->allowedCallers !== null) {
             $result['allowed_callers'] = $this->allowedCallers;
+        }
+
+        if ($this->deferLoading !== null) {
+            $result['defer_loading'] = $this->deferLoading;
         }
 
         return $result;

@@ -21,7 +21,7 @@ final class ThreadRunStepResponseCodeInterpreter implements ResponseContract
     use Fakeable;
 
     /**
-     * @param  ThreadRunStepResponseCodeInterpreterOutputLogs[]|ThreadRunStepResponseCodeInterpreterOutputImage[]|null  $outputs
+     * @param  array<int, ThreadRunStepResponseCodeInterpreterOutputLogs|ThreadRunStepResponseCodeInterpreterOutputImage>|null  $outputs
      */
     private function __construct(
         public ?string $input,

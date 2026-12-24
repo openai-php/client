@@ -14,4 +14,12 @@ final class UnserializableResponse extends Exception
     {
         parent::__construct($exception->getMessage(), 0, $exception);
     }
+
+    /**
+     * Returns the HTTP status code, e.g. 413 when a proxy answers with an HTML page.
+     */
+    public function getStatusCode(): int
+    {
+        return $this->response->getStatusCode();
+    }
 }

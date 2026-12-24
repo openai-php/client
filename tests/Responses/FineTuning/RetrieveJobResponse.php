@@ -1,6 +1,7 @@
 <?php
 
 use OpenAI\Responses\FineTuning\RetrieveJobResponse;
+use OpenAI\Responses\FineTuning\RetrieveJobResponseError;
 use OpenAI\Responses\FineTuning\RetrieveJobResponseHyperparameters;
 use OpenAI\Responses\Meta\MetaInformation;
 
@@ -66,6 +67,35 @@ test('from retrieve response with null hyperparameters', function () {
         ->toBeInstanceOf(RetrieveJobResponse::class)
         ->hyperparameters->toBeNull();
 });
+
+test('from a job that failed for a reason not tied to a parameter', function () {
+    $payload = fineTuningFailedJobRetrieveResource();
+    $payload['error'] = ['code' => 'server_error', 'param' => null, 'message' => 'The job failed due to an internal error.'];
+    $result = RetrieveJobResponse::from($payload, meta());
+
+    expect($result)
+        ->status->toBe('failed')
+        ->error->toBeInstanceOf(RetrieveJobResponseError::class)
+        ->error->code->toBe('server_error')
+        ->error->param->toBeNull()
+        ->error->message->toBe('The job failed due to an internal error.');
+
+    unset($payload['error']['param']);
+
+    expect(RetrieveJobResponse::from($payload, meta())->error)
+        ->code->toBe('server_error')
+        ->param->toBeNull();
+});
+
+test('from a job with an empty error', function (array $error) {
+    $payload = fineTuningJobRetrieveResource();
+    $payload['error'] = $error;
+
+    expect(RetrieveJobResponse::from($payload, meta())->error)->toBeNull();
+})->with([
+    'no fields' => [[]],
+    'null fields' => [['code' => null, 'param' => null, 'message' => null]],
+]);
 
 test('as array accessible', function () {
     $result = RetrieveJobResponse::from(fineTuningJobCreateResource(), meta());

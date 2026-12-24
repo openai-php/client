@@ -12,7 +12,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type CodeInterpreterCodeDoneType array{type: string, code: string, item_id: string, output_index: int}
+ * @phpstan-type CodeInterpreterCodeDoneType array{type: string, code: string, item_id: string, output_index: int, sequence_number?: int}
  *
  * @implements ResponseContract<CodeInterpreterCodeDoneType>
  */
@@ -31,6 +31,7 @@ final class CodeInterpreterCodeDone implements ResponseContract, ResponseHasMeta
         public readonly string $code,
         public readonly string $itemId,
         public readonly int $outputIndex,
+        public readonly ?int $sequenceNumber,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -44,6 +45,7 @@ final class CodeInterpreterCodeDone implements ResponseContract, ResponseHasMeta
             code: $attributes['code'],
             itemId: $attributes['item_id'],
             outputIndex: $attributes['output_index'],
+            sequenceNumber: $attributes['sequence_number'] ?? null,
             meta: $meta,
         );
     }
@@ -53,11 +55,17 @@ final class CodeInterpreterCodeDone implements ResponseContract, ResponseHasMeta
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
             'type' => $this->type,
             'code' => $this->code,
             'item_id' => $this->itemId,
             'output_index' => $this->outputIndex,
         ];
+
+        if ($this->sequenceNumber !== null) {
+            $attributes['sequence_number'] = $this->sequenceNumber;
+        }
+
+        return $attributes;
     }
 }

@@ -42,6 +42,7 @@ use OpenAI\Responses\Responses\Tool\CustomTool;
 use OpenAI\Responses\Responses\Tool\FileSearchTool;
 use OpenAI\Responses\Responses\Tool\FunctionTool;
 use OpenAI\Responses\Responses\Tool\ImageGenerationTool;
+use OpenAI\Responses\Responses\Tool\LocalShellTool;
 use OpenAI\Responses\Responses\Tool\NamespaceTool;
 use OpenAI\Responses\Responses\Tool\ProgrammaticToolCallingTool;
 use OpenAI\Responses\Responses\Tool\RemoteMcpTool;
@@ -138,6 +139,9 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         $toolChoice = ToolChoiceObjects::parse($attributes['tool_choice']);
         $tools = ToolObjects::parse($attributes['tools']);
 
+        // The parsed output is no longer needed, and its large shape degrades PHPStan type narrowing.
+        unset($attributes['output']);
+
         return new self(
             id: $attributes['id'],
             background: $attributes['background'] ?? null,
@@ -193,7 +197,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
     public function toArray(): array
     {
         // https://github.com/phpstan/phpstan/issues/8438
-        // @phpstan-ignore-next-line
+        // @phpstan-ignore return.type
         return [
             'id' => $this->id,
             'background' => $this->background,
@@ -205,7 +209,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             'instructions' => $this->instructions,
             'max_tool_calls' => $this->maxToolCalls,
             'max_output_tokens' => $this->maxOutputTokens,
-            'metadata' => $this->metadata ?? [],
+            'metadata' => $this->metadata,
             'model' => $this->model,
             'output' => array_map(
                 fn (OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputComputerToolCall|OutputFileSearchToolCall|OutputWebSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCodeInterpreterToolCall|OutputLocalShellCall|OutputCustomToolCall|OutputToolSearchCall|OutputToolSearchOutput|OutputCompaction $output): array => $output->toArray(),
@@ -225,7 +229,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
                 ? $this->toolChoice
                 : $this->toolChoice->toArray(),
             'tools' => array_map(
-                fn (ApplyPatchTool|ShellTool|ComputerTool|ComputerUseTool|FileSearchTool|FunctionTool|WebSearchTool|ImageGenerationTool|RemoteMcpTool|CodeInterpreterTool|ToolSearchTool|NamespaceTool|CustomTool|ProgrammaticToolCallingTool $tool): array => $tool->toArray(),
+                fn (ApplyPatchTool|ShellTool|ComputerTool|ComputerUseTool|FileSearchTool|FunctionTool|WebSearchTool|ImageGenerationTool|LocalShellTool|RemoteMcpTool|CodeInterpreterTool|ToolSearchTool|NamespaceTool|CustomTool|ProgrammaticToolCallingTool $tool): array => $tool->toArray(),
                 $this->tools
             ),
             'top_logprobs' => $this->topLogProbs,

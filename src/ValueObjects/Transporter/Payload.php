@@ -16,20 +16,20 @@ use Psr\Http\Message\StreamInterface;
 /**
  * @internal
  */
-final class Payload
+final readonly class Payload
 {
     /**
      * Creates a new Request value object.
      *
-     * @param  array<string, mixed>  $parameters
+     * @param  array<string, mixed>|null  $parameters
      * @param  array<string, string>  $headers
      */
     private function __construct(
-        private readonly ContentType $contentType,
-        private readonly Method $method,
-        private readonly ResourceUri $uri,
-        private readonly array $parameters = [],
-        private readonly array $headers = [],
+        private ContentType $contentType,
+        private Method $method,
+        private ResourceUri $uri,
+        private ?array $parameters = [],
+        private array $headers = [],
     ) {
         // ..
     }
@@ -91,9 +91,9 @@ final class Payload
     /**
      * Creates a new Payload value object from the given parameters.
      *
-     * @param  array<string, mixed>  $parameters
+     * @param  array<string, mixed>|null  $parameters
      */
-    public static function create(string $resource, array $parameters): self
+    public static function create(string $resource, ?array $parameters): self
     {
         $contentType = ContentType::JSON;
         $method = Method::POST;
@@ -130,14 +130,16 @@ final class Payload
 
     /**
      * Creates a new Payload value object from the given parameters.
+     *
+     * @param  array<string, mixed>  $parameters
      */
-    public static function delete(string $resource, string $id): self
+    public static function delete(string $resource, string $id, array $parameters = []): self
     {
         $contentType = ContentType::JSON;
         $method = Method::DELETE;
         $uri = ResourceUri::delete($resource, $id);
 
-        return new self($contentType, $method, $uri);
+        return new self($contentType, $method, $uri, $parameters);
     }
 
     /**
@@ -160,12 +162,12 @@ final class Payload
         $uri = $baseUri->toString().$this->uri->toString();
 
         $queryParams = $queryParams->toArray();
-        if ($this->method === Method::GET) {
-            $queryParams = [...$queryParams, ...$this->parameters];
+        if ($this->method === Method::GET || $this->method === Method::DELETE) {
+            $queryParams = [...$queryParams, ...($this->parameters ?? [])];
         }
 
         if ($queryParams !== []) {
-            $uri .= '?'.http_build_query($queryParams);
+            $uri .= '?'.$this->buildQuery($queryParams);
         }
 
         foreach ($this->headers as $name => $value) {
@@ -174,7 +176,7 @@ final class Payload
 
         $headers = $headers->withContentType($this->contentType);
 
-        if ($this->method === Method::POST) {
+        if ($this->method === Method::POST && $this->parameters !== null) {
             if ($this->contentType === ContentType::MULTIPART) {
                 $streamBuilder = new MultipartStreamBuilder($psr17Factory);
 
@@ -183,13 +185,13 @@ final class Payload
 
                 foreach ($parameters as $key => $value) {
                     if (is_int($value) || is_float($value) || is_bool($value)) {
-                        $value = (string) $value;
+                        $value = $this->stringify($value);
                     }
 
                     if (is_array($value)) {
                         foreach ($value as $nestedKey => $nestedValue) {
                             if (is_int($nestedValue) || is_float($nestedValue) || is_bool($nestedValue)) {
-                                $nestedValue = (string) $nestedValue;
+                                $nestedValue = $this->stringify($nestedValue);
                             }
 
                             $streamBuilder->addResource(is_string($nestedKey) && is_string($nestedValue) ? $key.'['.$nestedKey.']' : $key.'[]', $nestedValue);
@@ -220,5 +222,40 @@ final class Payload
         }
 
         return $request;
+    }
+
+    /**
+     * Builds the query like the official SDKs: lists as "key[]", and booleans as "true" and "false".
+     *
+     * @param  array<int|string, mixed>  $parameters
+     */
+    private function buildQuery(array $parameters, ?string $prefix = null): string
+    {
+        $query = [];
+
+        foreach ($parameters as $key => $value) {
+            $name = match (true) {
+                $prefix === null => (string) $key,
+                array_is_list($parameters) => $prefix.'[]',
+                default => $prefix.'['.$key.']',
+            };
+
+            if (is_array($value)) {
+                $query[] = $this->buildQuery($value, $name);
+            } elseif (is_scalar($value)) {
+                $query[] = urlencode($name).'='.urlencode($this->stringify($value));
+            }
+        }
+
+        return implode('&', array_filter($query, static fn (string $part): bool => $part !== ''));
+    }
+
+    private function stringify(string|int|float|bool $value): string
+    {
+        return match ($value) {
+            true => 'true',
+            false => 'false',
+            default => (string) $value,
+        };
     }
 }

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Images;
 
-final class ImageResponseUsage
+final readonly class ImageResponseUsage
 {
     private function __construct(
-        public readonly int $totalTokens,
-        public readonly ?int $inputTokens,
-        public readonly ?int $outputTokens,
-        public readonly ?ImageResponseUsageInputTokensDetails $inputTokensDetails,
+        public int $totalTokens,
+        public ?int $inputTokens,
+        public ?int $outputTokens,
+        public ?ImageResponseUsageInputTokensDetails $inputTokensDetails,
     ) {}
 
     /**

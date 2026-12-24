@@ -15,6 +15,7 @@ use OpenAI\Testing\Resources\BatchesTestResource;
 use OpenAI\Testing\Resources\ChatTestResource;
 use OpenAI\Testing\Resources\CompletionsTestResource;
 use OpenAI\Testing\Resources\ContainersTestResource;
+use OpenAI\Testing\Resources\ContentProvenanceChecksTestResource;
 use OpenAI\Testing\Resources\ConversationsTestResource;
 use OpenAI\Testing\Resources\DecisionsTestResource;
 use OpenAI\Testing\Resources\EditsTestResource;
@@ -23,12 +24,14 @@ use OpenAI\Testing\Resources\FilesTestResource;
 use OpenAI\Testing\Resources\FineTunesTestResource;
 use OpenAI\Testing\Resources\FineTuningTestResource;
 use OpenAI\Testing\Resources\ImagesTestResource;
+use OpenAI\Testing\Resources\LiveTestResource;
 use OpenAI\Testing\Resources\ModelsTestResource;
 use OpenAI\Testing\Resources\ModerationsTestResource;
 use OpenAI\Testing\Resources\RealtimeTestResource;
 use OpenAI\Testing\Resources\ResponsesTestResource;
 use OpenAI\Testing\Resources\SkillsTestResource;
 use OpenAI\Testing\Resources\ThreadsTestResource;
+use OpenAI\Testing\Resources\UploadsTestResource;
 use OpenAI\Testing\Resources\VaultsTestResource;
 use OpenAI\Testing\Resources\VectorStoresTestResource;
 use PHPUnit\Framework\Assert as PHPUnit;
@@ -45,6 +48,16 @@ class ClientFake implements ClientContract
      * @param  array<array-key, ResponseContract|StreamResponse|Throwable|string>  $responses
      */
     public function __construct(protected array $responses = []) {}
+
+    /**
+     * Keeps the same response queue and request history when client code configures HTTP headers.
+     *
+     * @param  array<string, string>  $headers
+     */
+    public function withHttpHeaders(array $headers): self
+    {
+        return $this;
+    }
 
     /**
      * @param  array<array-key, ResponseContract|StreamResponse|Throwable|string>  $responses
@@ -150,6 +163,11 @@ class ClientFake implements ClientContract
         return new ConversationsTestResource($this);
     }
 
+    public function live(): LiveTestResource
+    {
+        return new LiveTestResource($this);
+    }
+
     public function realtime(): RealtimeTestResource
     {
         return new RealtimeTestResource($this);
@@ -205,6 +223,11 @@ class ClientFake implements ClientContract
         return new FilesTestResource($this);
     }
 
+    public function uploads(): UploadsTestResource
+    {
+        return new UploadsTestResource($this);
+    }
+
     public function models(): ModelsTestResource
     {
         return new ModelsTestResource($this);
@@ -228,6 +251,11 @@ class ClientFake implements ClientContract
     public function moderations(): ModerationsTestResource
     {
         return new ModerationsTestResource($this);
+    }
+
+    public function contentProvenanceChecks(): ContentProvenanceChecksTestResource
+    {
+        return new ContentProvenanceChecksTestResource($this);
     }
 
     public function images(): ImagesTestResource

@@ -6,16 +6,16 @@ namespace OpenAI\Responses\Moderations;
 
 use OpenAI\Enums\Moderations\Category;
 
-final class CreateResponseResult
+final readonly class CreateResponseResult
 {
     /**
      * @param  array<string, CreateResponseCategory>  $categories
-     * @param  array<string, array<string>>  $categoryAppliedInputTypes
+     * @param  array<string, array<int, string>>  $categoryAppliedInputTypes
      */
     private function __construct(
-        public readonly array $categories,
-        public readonly bool $flagged,
-        public readonly ?array $categoryAppliedInputTypes,
+        public array $categories,
+        public bool $flagged,
+        public ?array $categoryAppliedInputTypes,
     ) {
         // ..
     }

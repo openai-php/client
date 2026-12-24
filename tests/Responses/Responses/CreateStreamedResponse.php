@@ -1,23 +1,37 @@
 <?php
 
+use OpenAI\Exceptions\UnknownEventException;
+use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperationCreateFile;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
+use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
+use OpenAI\Responses\Responses\Output\OutputLocalShellCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
+use OpenAI\Responses\Responses\Output\OutputReasoning;
+use OpenAI\Responses\Responses\Output\OutputReasoningText;
 use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
 use OpenAI\Responses\Responses\Streaming\ApplyPatchCallOperationDiffDelta;
 use OpenAI\Responses\Responses\Streaming\ApplyPatchCallOperationDiffDone;
+use OpenAI\Responses\Responses\Streaming\CompactionCompacting;
+use OpenAI\Responses\Responses\Streaming\ContentPart;
+use OpenAI\Responses\Responses\Streaming\CustomToolCallInputDelta;
+use OpenAI\Responses\Responses\Streaming\CustomToolCallInputDone;
 use OpenAI\Responses\Responses\Streaming\OutputItem;
+use OpenAI\Responses\Responses\Streaming\OutputTextDelta;
+use OpenAI\Responses\Responses\Streaming\OutputTextDone;
 use OpenAI\Responses\Responses\Streaming\RateLimits;
 use OpenAI\Responses\Responses\Streaming\ReasoningTextDelta;
 use OpenAI\Responses\Responses\Streaming\ReasoningTextDone;
+use OpenAI\Responses\Responses\Streaming\RefusalDelta;
+use OpenAI\Responses\Responses\Streaming\RefusalDone;
 use OpenAI\Responses\Responses\Streaming\Response;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
@@ -43,6 +57,67 @@ test('from', function () {
         ->response->type->toBe('response.created')
         ->response->response->toBeInstanceOf(CreateResponse::class)
         ->response->response->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
+});
+
+test('output text delta event keeps logprobs', function () {
+    $response = CreateStreamedResponse::fake(responseOutputTextDeltaLogprobsEvent());
+
+    $event = $response->getIterator()->current();
+
+    expect($event)
+        ->event->toBe('response.output_text.delta')
+        ->response->toBeInstanceOf(OutputTextDelta::class)
+        ->response->delta->toBe('Hi')
+        ->response->logprobs->toBe([
+            ['token' => 'Hi', 'logprob' => -0.1, 'top_logprobs' => [
+                ['token' => 'Hi', 'logprob' => -0.1],
+                ['token' => 'Hello', 'logprob' => -2.5],
+            ]],
+        ])
+        ->and($event->response->toArray())->toHaveKey('logprobs');
+});
+
+test('output text done event keeps logprobs', function () {
+    $response = CreateStreamedResponse::fake(responseOutputTextDoneLogprobsEvent());
+
+    $event = $response->getIterator()->current();
+
+    expect($event)
+        ->event->toBe('response.output_text.done')
+        ->response->toBeInstanceOf(OutputTextDone::class)
+        ->response->text->toBe('Hi')
+        ->response->logprobs->toHaveCount(1)
+        ->and($event->response->toArray())->toHaveKey('logprobs');
+});
+
+test('output text events without logprobs', function () {
+    $response = CreateStreamedResponse::fake(responseCompletionSteamCreatedEvent());
+
+    expect(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta()))
+        ->logprobs->toBeNull()
+        ->and(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta())->toArray())->not->toHaveKey('logprobs');
+});
+
+test('refusal delta event keeps the sequence number', function () {
+    $response = CreateStreamedResponse::fake(responseRefusalDeltaEvent());
+    $event = $response->getIterator()->current();
+
+    expect($event)
+        ->event->toBe('response.refusal.delta')
+        ->response->toBeInstanceOf(RefusalDelta::class)
+        ->response->sequenceNumber->toBe(4)
+        ->and($event->response->toArray())->toHaveKey('sequence_number', 4);
+});
+
+test('refusal done event keeps the sequence number', function () {
+    $response = CreateStreamedResponse::fake(responseRefusalDoneEvent());
+    $event = $response->getIterator()->current();
+
+    expect($event)
+        ->event->toBe('response.refusal.done')
+        ->response->toBeInstanceOf(RefusalDone::class)
+        ->response->sequenceNumber->toBe(5)
+        ->and($event->response->toArray())->toHaveKey('sequence_number', 5);
 });
 
 test('reasoning text delta event', function () {
@@ -127,6 +202,36 @@ test('output item done event with compaction item', function () {
         ->response->item->createdBy->toBe('user_123');
 });
 
+test('output item done event keeps reasoning item content', function () {
+    $item = outputReasoning();
+    $item = [
+        'id' => $item['id'],
+        'summary' => $item['summary'],
+        'type' => $item['type'],
+        'content' => [
+            [
+                'text' => 'The user asks for the capital of France.',
+                'type' => 'reasoning_text',
+            ],
+        ],
+        'encrypted_content' => $item['encrypted_content'],
+        'status' => $item['status'],
+    ];
+
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 4,
+        'item' => $item,
+        '__meta' => meta(),
+    ]);
+
+    expect($response->response->item)
+        ->toBeInstanceOf(OutputReasoning::class)
+        ->content->{0}->text->toBe('The user asks for the capital of France.')
+        ->and($response->response->item->toArray())->toBe($item);
+});
+
 test('output item added event with program item', function () {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.added',
@@ -171,6 +276,22 @@ test('output item done event with program output item', function () {
         ->event->toBe('response.output_item.done')
         ->response->toBeInstanceOf(OutputItem::class)
         ->response->item->toBeInstanceOf(OutputProgramOutput::class);
+});
+
+test('output item done event with local shell call item', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 1,
+        'item' => outputLocalShellCall(),
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf(OutputLocalShellCall::class)
+        ->response->item->callId->toBe('call_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
 });
 
 test('output item added event with tool search call item', function () {
@@ -249,3 +370,167 @@ test('streams shell commands and output through the completed response', functio
         expect($event->toArray()['data']['sequence_number'])->toBe($sequence);
     }
 });
+
+test('streams a custom tool call and its input', function () {
+    $stream = CreateStreamedResponse::fake(responseCustomToolCallEvents());
+    $events = iterator_to_array($stream->getIterator());
+
+    expect(array_column($events, 'event'))->toBe([
+        'response.output_item.added',
+        'response.custom_tool_call_input.delta',
+        'response.custom_tool_call_input.delta',
+        'response.custom_tool_call_input.done',
+        'response.output_item.done',
+    ]);
+
+    expect($events[0]->response->item)
+        ->toBeInstanceOf(OutputCustomToolCall::class)
+        ->input->toBe('');
+
+    expect($events[1]->response)
+        ->toBeInstanceOf(CustomToolCallInputDelta::class)
+        ->delta->toBe('print("hello')
+        ->itemId->toBe('ctc_6890e975e86c819c9338825b3e1994810694874912ae0ea6')
+        ->outputIndex->toBe(1)
+        ->sequenceNumber->toBe(5);
+
+    expect($events[3]->response)
+        ->toBeInstanceOf(CustomToolCallInputDone::class)
+        ->input->toBe('print("hello world")')
+        ->sequenceNumber->toBe(7);
+
+    expect($events[4]->response->item)
+        ->toBeInstanceOf(OutputCustomToolCall::class)
+        ->callId->toBe('call_aGiFQkRWSWAIsMQ19fKqxUgb')
+        ->name->toBe('code_exec')
+        ->input->toBe('print("hello world")');
+
+    expect($events[3]->toArray()['data'])->toBe([
+        'type' => 'response.custom_tool_call_input.done',
+        'input' => 'print("hello world")',
+        'item_id' => 'ctc_6890e975e86c819c9338825b3e1994810694874912ae0ea6',
+        'output_index' => 1,
+        'sequence_number' => 7,
+    ]);
+
+    expect($events[1]->toArray())->toBe([
+        'event' => 'response.custom_tool_call_input.delta',
+        'data' => [
+            'type' => 'response.custom_tool_call_input.delta',
+            'delta' => 'print("hello',
+            'item_id' => 'ctc_6890e975e86c819c9338825b3e1994810694874912ae0ea6',
+            'output_index' => 1,
+            'sequence_number' => 5,
+        ],
+    ]);
+});
+
+test('fake custom tool call input events', function () {
+    expect(CustomToolCallInputDelta::fake())
+        ->delta->toBe('print("hello')
+        ->itemId->toBe('ctc_123');
+
+    expect(CustomToolCallInputDone::fake())
+        ->input->toBe('print("hello world")')
+        ->itemId->toBe('ctc_123');
+});
+
+test('streams compaction progress before the compaction item', function () {
+    $stream = CreateStreamedResponse::fake(responseCompactionCompactingEvents());
+    $events = iterator_to_array($stream->getIterator());
+
+    expect(array_column($events, 'event'))->toBe([
+        'response.compaction.compacting',
+        'response.output_item.done',
+    ]);
+
+    expect($events[0]->response)
+        ->toBeInstanceOf(CompactionCompacting::class)
+        ->itemId->toBe('cmp_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c')
+        ->outputIndex->toBe(0)
+        ->sequenceNumber->toBe(10);
+
+    expect($events[0]->toArray())->toBe([
+        'event' => 'response.compaction.compacting',
+        'data' => [
+            'type' => 'response.compaction.compacting',
+            'item_id' => 'cmp_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c',
+            'output_index' => 0,
+            'sequence_number' => 10,
+        ],
+    ]);
+
+    expect($events[1]->response->item)
+        ->toBeInstanceOf(OutputCompaction::class)
+        ->encryptedContent->toBe('encrypted_string_value');
+});
+
+test('fake compaction compacting event', function () {
+    expect(CompactionCompacting::fake())
+        ->type->toBe('response.compaction.compacting')
+        ->itemId->toBe('cmp_123');
+});
+
+test('content part events keep reasoning text', function (string $type) {
+    $attributes = [
+        'type' => $type,
+        'content_index' => 0,
+        'item_id' => 'rs_test',
+        'output_index' => 0,
+        'sequence_number' => 1,
+        'part' => ['text' => 'Let me think.', 'type' => 'reasoning_text'],
+    ];
+
+    $response = CreateStreamedResponse::from($attributes + ['__meta' => meta()]);
+
+    expect($response)
+        ->event->toBe($type)
+        ->response->toBeInstanceOf(ContentPart::class)
+        ->response->part->toBeInstanceOf(OutputReasoningText::class)
+        ->response->part->text->toBe('Let me think.')
+        ->and($response->toArray())->toBe(['event' => $type, 'data' => $attributes]);
+})->with(['response.content_part.added', 'response.content_part.done']);
+
+dataset('events with an optional sequence number', [
+    'response.function_call_arguments.delta' => [['type' => 'response.function_call_arguments.delta', 'delta' => '{"city":', 'item_id' => 'fc_1', 'output_index' => 1]],
+    'response.function_call_arguments.done' => [['type' => 'response.function_call_arguments.done', 'arguments' => '{"city":"Paris"}', 'item_id' => 'fc_1', 'output_index' => 1]],
+    'response.reasoning_summary_part.added' => [['type' => 'response.reasoning_summary_part.added', 'item_id' => 'rs_1', 'output_index' => 0, 'part' => ['text' => '', 'type' => 'summary_text'], 'summary_index' => 0]],
+    'response.reasoning_summary_part.done' => [['type' => 'response.reasoning_summary_part.done', 'item_id' => 'rs_1', 'output_index' => 0, 'part' => ['text' => 'Plan.', 'type' => 'summary_text'], 'summary_index' => 0]],
+    'response.reasoning_summary_text.delta' => [['type' => 'response.reasoning_summary_text.delta', 'delta' => 'Plan', 'item_id' => 'rs_1', 'output_index' => 0, 'summary_index' => 0]],
+    'response.reasoning_summary_text.done' => [['type' => 'response.reasoning_summary_text.done', 'item_id' => 'rs_1', 'output_index' => 0, 'summary_index' => 0, 'text' => 'Plan.']],
+    'response.web_search_call.searching' => [['type' => 'response.web_search_call.searching', 'item_id' => 'ws_1', 'output_index' => 0]],
+    'response.file_search_call.searching' => [['type' => 'response.file_search_call.searching', 'item_id' => 'fs_1', 'output_index' => 0]],
+    'response.code_interpreter_call.interpreting' => [['type' => 'response.code_interpreter_call.interpreting', 'item_id' => 'ci_1', 'output_index' => 0]],
+    'response.code_interpreter_call_code.delta' => [['type' => 'response.code_interpreter_call_code.delta', 'delta' => 'print(', 'item_id' => 'ci_1', 'output_index' => 0]],
+    'response.code_interpreter_call_code.done' => [['type' => 'response.code_interpreter_call_code.done', 'code' => 'print(1)', 'item_id' => 'ci_1', 'output_index' => 0]],
+    'response.output_text.annotation.added' => [['type' => 'response.output_text.annotation.added', 'annotation' => ['end_index' => 5, 'start_index' => 0, 'title' => 'Example', 'type' => 'url_citation', 'url' => 'https://example.com'], 'annotation_index' => 0, 'content_index' => 0, 'item_id' => 'msg_1', 'output_index' => 1]],
+    'error' => [['type' => 'error', 'code' => 'server_error', 'message' => 'The server had an error.', 'param' => null]],
+]);
+
+test('events keep the sequence number needed to resume the stream', function (array $attributes) {
+    $attributes['sequence_number'] = 7;
+
+    $response = CreateStreamedResponse::from([...$attributes, '__meta' => meta()]);
+
+    expect($response->response->sequenceNumber)->toBe(7)
+        ->and($response->toArray())->toEqual(['event' => $attributes['type'], 'data' => $attributes]);
+})->with('events with an optional sequence number');
+
+test('events without a sequence number still parse', function (array $attributes) {
+    $response = CreateStreamedResponse::from([...$attributes, '__meta' => meta()]);
+
+    expect($response->response->sequenceNumber)->toBeNull()
+        ->and($response->toArray())->toEqual(['event' => $attributes['type'], 'data' => $attributes]);
+})->with('events with an optional sequence number');
+
+test('throws on a missing event type', function () {
+    CreateStreamedResponse::from(['__meta' => MetaInformation::from([])]);
+})->throws(UnknownEventException::class, 'Missing event type in streamed response');
+
+test('throws on a non-string event type', function () {
+    CreateStreamedResponse::from(['type' => ['response.created'], '__meta' => MetaInformation::from([])]);
+})->throws(UnknownEventException::class, 'Invalid event type in streamed response');
+
+test('throws on an unknown event type', function () {
+    CreateStreamedResponse::from(['type' => 'response.unknown', '__meta' => MetaInformation::from([])]);
+})->throws(UnknownEventException::class, 'Unknown Responses streaming event: response.unknown');

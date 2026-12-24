@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OpenAI;
 
 use OpenAI\Contracts\ClientContract;
+use OpenAI\Contracts\Resources\LiveContract;
 use OpenAI\Contracts\Resources\RealtimeContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
@@ -16,6 +17,7 @@ use OpenAI\Resources\Batches;
 use OpenAI\Resources\Chat;
 use OpenAI\Resources\Completions;
 use OpenAI\Resources\Containers;
+use OpenAI\Resources\ContentProvenanceChecks;
 use OpenAI\Resources\Conversations;
 use OpenAI\Resources\Decisions;
 use OpenAI\Resources\Edits;
@@ -24,23 +26,41 @@ use OpenAI\Resources\Files;
 use OpenAI\Resources\FineTunes;
 use OpenAI\Resources\FineTuning;
 use OpenAI\Resources\Images;
+use OpenAI\Resources\Live;
 use OpenAI\Resources\Models;
 use OpenAI\Resources\Moderations;
 use OpenAI\Resources\Realtime;
 use OpenAI\Resources\Responses;
 use OpenAI\Resources\Skills;
 use OpenAI\Resources\Threads;
+use OpenAI\Resources\Uploads;
 use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
 
-final class Client implements ClientContract
+final readonly class Client implements ClientContract
 {
     /**
      * Creates a Client instance with the given API token.
      */
-    public function __construct(private readonly TransporterContract $transporter)
+    public function __construct(private TransporterContract $transporter)
     {
         // ..
+    }
+
+    /**
+     * Creates a client with additional headers, using the same HTTP client and configuration.
+     *
+     * @param  array<string, string>  $headers
+     */
+    public function withHttpHeaders(array $headers): self
+    {
+        $transporter = clone $this->transporter;
+
+        foreach ($headers as $name => $value) {
+            $transporter = $transporter->addHeader($name, $value);
+        }
+
+        return new self($transporter);
     }
 
     /**
@@ -165,6 +185,16 @@ final class Client implements ClientContract
     }
 
     /**
+     * Upload large files in several parts.
+     *
+     * @see https://developers.openai.com/api/reference/resources/uploads
+     */
+    public function uploads(): Uploads
+    {
+        return new Uploads($this->transporter);
+    }
+
+    /**
      * List and describe the various models available in the API.
      *
      * @see https://platform.openai.com/docs/api-reference/models
@@ -217,6 +247,16 @@ final class Client implements ClientContract
     }
 
     /**
+     * Check whether a file contains known OpenAI provenance signals.
+     *
+     * @see https://developers.openai.com/api/reference/resources/content_provenance_checks
+     */
+    public function contentProvenanceChecks(): ContentProvenanceChecks
+    {
+        return new ContentProvenanceChecks($this->transporter);
+    }
+
+    /**
      * Given a prompt and/or an input image, the model will generate a new image.
      *
      * @see https://platform.openai.com/docs/api-reference/images
@@ -234,6 +274,16 @@ final class Client implements ClientContract
     public function assistants(): Assistants
     {
         return new Assistants($this->transporter);
+    }
+
+    /**
+     * Manage Live sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/live
+     */
+    public function live(): LiveContract
+    {
+        return new Live($this->transporter);
     }
 
     /**
