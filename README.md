@@ -818,16 +818,18 @@ Skills give an agent reusable instructions and supporting files. Upload a skill 
 Creates a skill from a zip bundle, or from several files that share a single top-level folder.
 
 ```php
+use OpenAI\ValueObjects\File;
+
 // Zip upload
 $response = $client->skills()->create([
     'files' => fopen('basic_math.zip', 'r'),
 ]);
 
-// Directory upload
+// Directory upload: the folder has to be part of each file name, which only `File` keeps
 $response = $client->skills()->create([
     'files' => [
-        fopen('basic_math/SKILL.md', 'r'),
-        fopen('basic_math/calculate.py', 'r'),
+        File::from(fopen('basic_math/SKILL.md', 'r'), 'basic_math/SKILL.md'),
+        File::from(fopen('basic_math/calculate.py', 'r'), 'basic_math/calculate.py'),
     ],
 ]);
 
@@ -2310,7 +2312,16 @@ $response = $client->files()->upload([
     ]);
 ```
 
-`File` works for any uploaded file parameter (`file`, `image`, `mask`, `files`, `data`, ...), including lists of files. It can also rename a file that already has a name.
+`File` works for any uploaded file parameter (`file`, `image`, `mask`, `files`, `data`, ...), including lists of files. It can also rename a file that already has a name. The name is sent exactly as given, so a folder in it is kept (`basic_math/SKILL.md`), while a resource or stream on its own is sent under its base name only.
+
+An uploaded file from a request can be passed as it is, or wrapped in `File` to rename it. It is sent under the name the user gave it, not the name of the temporary file it is stored in. This works for PSR-7 uploaded files and for Symfony and Laravel ones, and any other `SplFileInfo` is sent under its own name:
+
+```php
+$response = $client->files()->upload([
+        'purpose' => 'user_data',
+        'file' => $request->file('document'), // or File::from($request->file('document'), 'report.pdf')
+    ]);
+```
 
 If you already work with PSR-7 streams, you can instead set the name on the stream itself:
 

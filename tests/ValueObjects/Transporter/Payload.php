@@ -1,5 +1,6 @@
 <?php
 
+use GuzzleHttp\Psr7\UploadedFile;
 use Http\Discovery\Psr17Factory;
 use OpenAI\Enums\Transporter\ContentType;
 use OpenAI\ValueObjects\ApiKey;
@@ -228,6 +229,71 @@ test('builds upload request with a named file', function (mixed $contents) {
     'a stream' => [fn () => (new Psr17Factory)->createStream('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}')],
 ]);
 
+test('builds upload request with an uploaded file under the name the user gave it', function (Closure $upload) {
+    $payload = Payload::upload('files', [
+        'purpose' => 'user_data',
+        'file' => $upload(),
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="file"; filename="report.jsonl"')
+        ->toContain('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}');
+})->with([
+    'a PSR-7 uploaded file' => [fn () => new UploadedFile(fileResourceResource(), null, UPLOAD_ERR_OK, 'report.jsonl')],
+    'a Symfony or Laravel uploaded file' => [fn () => frameworkUploadedFile('report.jsonl')],
+    'a wrapped uploaded file' => [fn () => File::from(frameworkUploadedFile('report.jsonl'))],
+    'a renamed uploaded file' => [fn () => File::from(frameworkUploadedFile('other.jsonl'), 'report.jsonl')],
+]);
+
+test('builds upload request with a list of uploaded files', function () {
+    $payload = Payload::upload('skills', [
+        'files' => [frameworkUploadedFile('SKILL.md'), frameworkUploadedFile('calculate.py')],
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="files[]"; filename="SKILL.md"')
+        ->toContain('Content-Disposition: form-data; name="files[]"; filename="calculate.py"');
+});
+
+test('builds upload request with a file object under its own name', function () {
+    $payload = Payload::upload('files', [
+        'purpose' => 'user_data',
+        'file' => new SplFileInfo(__DIR__.'/../../Fixtures/MyFile.jsonl'),
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="file"; filename="MyFile.jsonl"');
+});
+
+test('refuses a file that has no name', function (Closure $file) {
+    $file();
+})->with([
+    'a string' => [fn () => File::from('contents')],
+    'a PSR-7 uploaded file without a client name' => [fn () => File::from(new UploadedFile(fileResourceResource(), null, UPLOAD_ERR_OK))],
+])->throws(InvalidArgumentException::class, 'A file name is required');
+
+test('refuses a file object that can not be opened', function () {
+    File::from(new SplFileInfo(__DIR__.'/missing.jsonl'));
+})->throws(InvalidArgumentException::class, 'could not be opened');
+
 test('builds upload request with a list of named files', function () {
     $payload = Payload::upload('skills', [
         'files' => [
@@ -243,8 +309,44 @@ test('builds upload request with a list of named files', function () {
     $request = $payload->toRequest($baseUri, $headers, $queryParams);
 
     expect($request->getBody()->getContents())
-        ->toContain('Content-Disposition: form-data; name="files[]"; filename="SKILL.md"')
-        ->toContain('Content-Disposition: form-data; name="files[]"; filename="calculate.py"');
+        ->toContain('Content-Disposition: form-data; name="files[]"; filename="basic_math/SKILL.md"')
+        ->toContain('Content-Disposition: form-data; name="files[]"; filename="basic_math/calculate.py"');
+});
+
+test('builds upload request with a named file whose name needs escaping', function (string $filename, string $expected) {
+    $payload = Payload::upload('files', [
+        'purpose' => 'user_data',
+        'file' => File::from('contents', $filename),
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="file"; filename="'.$expected."\"\r\n");
+})->with([
+    'quotes' => ['my "final" notes.txt', 'my \\"final\\" notes.txt'],
+    'a backslash' => ['a\\b.txt', 'a\\\\b.txt'],
+    'line breaks' => ["notes.txt\r\nX-Injected: 1", 'notes.txtX-Injected: 1'],
+]);
+
+test('builds upload request with a content type guessed from the name of a named file', function () {
+    $payload = Payload::upload('audio/transcriptions', [
+        'file' => File::from('contents', 'speech.mp3'),
+    ]);
+
+    $baseUri = BaseUri::from('api.openai.com/v1');
+    $headers = Headers::withAuthorization(ApiKey::from('foo'));
+    $queryParams = QueryParams::create();
+
+    $request = $payload->toRequest($baseUri, $headers, $queryParams);
+
+    expect($request->getBody()->getContents())
+        ->toContain('Content-Disposition: form-data; name="file"; filename="speech.mp3"')
+        ->toContain('Content-Type: audio/mpeg');
 });
 
 test('with header sends the header with the request', function () {

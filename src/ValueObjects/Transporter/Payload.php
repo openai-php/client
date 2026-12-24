@@ -13,6 +13,8 @@ use OpenAI\ValueObjects\File;
 use OpenAI\ValueObjects\ResourceUri;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\StreamInterface;
+use Psr\Http\Message\UploadedFileInterface;
+use SplFileInfo;
 
 /**
  * @internal
@@ -181,7 +183,7 @@ final readonly class Payload
             if ($this->contentType === ContentType::MULTIPART) {
                 $streamBuilder = new MultipartStreamBuilder($psr17Factory);
 
-                /** @var array<string, File|StreamInterface|string|int|float|bool|array<int|string, File|StreamInterface|string|int|float|bool>> $parameters */
+                /** @var array<string, File|UploadedFileInterface|SplFileInfo|StreamInterface|string|int|float|bool|array<int|string, File|UploadedFileInterface|SplFileInfo|StreamInterface|string|int|float|bool>> $parameters */
                 $parameters = $this->parameters;
 
                 foreach ($parameters as $key => $value) {
@@ -197,8 +199,12 @@ final readonly class Payload
 
                             $nestedName = is_string($nestedKey) && is_string($nestedValue) ? $key.'['.$nestedKey.']' : $key.'[]';
 
+                            if ($nestedValue instanceof UploadedFileInterface || $nestedValue instanceof SplFileInfo) {
+                                $nestedValue = File::from($nestedValue);
+                            }
+
                             if ($nestedValue instanceof File) {
-                                $streamBuilder->addResource($nestedName, $nestedValue->contents, ['filename' => $nestedValue->filename]);
+                                $this->addFile($streamBuilder, $nestedName, $nestedValue);
 
                                 continue;
                             }
@@ -209,8 +215,12 @@ final readonly class Payload
                         continue;
                     }
 
+                    if ($value instanceof UploadedFileInterface || $value instanceof SplFileInfo) {
+                        $value = File::from($value);
+                    }
+
                     if ($value instanceof File) {
-                        $streamBuilder->addResource($key, $value->contents, ['filename' => $value->filename]);
+                        $this->addFile($streamBuilder, $key, $value);
 
                         continue;
                     }
@@ -263,6 +273,18 @@ final readonly class Payload
         }
 
         return implode('&', array_filter($query, static fn (string $part): bool => $part !== ''));
+    }
+
+    private function addFile(MultipartStreamBuilder $streamBuilder, string $name, File $file): void
+    {
+        $filename = str_replace(["\r", "\n"], '', $file->filename);
+
+        $streamBuilder->addResource($name, $file->contents, [
+            'filename' => $filename,
+            'headers' => [
+                'Content-Disposition' => sprintf('form-data; name="%s"; filename="%s"', $name, addcslashes($filename, '"\\')),
+            ],
+        ]);
     }
 
     private function stringify(string|int|float|bool $value): string
