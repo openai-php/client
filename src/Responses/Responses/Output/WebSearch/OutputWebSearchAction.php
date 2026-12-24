@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type WebSearchActionSourcesType from OutputWebSearchActionSources
  *
- * @phpstan-type WebSearchActionType array{type: 'search', query?: string, sources?: array<int, WebSearchActionSourcesType>}
+ * @phpstan-type WebSearchActionType array{type: 'search'|'open_page'|'find_in_page', query?: string, sources?: array<int, WebSearchActionSourcesType>, queries?: array<int, string>, url?: string|null, pattern?: string}
  *
  * @implements ResponseContract<WebSearchActionType>
  */
@@ -25,13 +25,17 @@ final class OutputWebSearchAction implements ResponseContract
     use Fakeable;
 
     /**
-     * @param  'search'  $type
+     * @param  'search'|'open_page'|'find_in_page'  $type
      * @param  array<int, OutputWebSearchActionSources>  $sources
+     * @param  array<int, string>|null  $queries
      */
     private function __construct(
         public readonly string $type,
         public readonly ?string $query,
         public readonly ?array $sources,
+        public readonly ?array $queries = null,
+        public readonly ?string $url = null,
+        public readonly ?string $pattern = null,
     ) {}
 
     /**
@@ -48,6 +52,9 @@ final class OutputWebSearchAction implements ResponseContract
                     $attributes['sources'],
                 )
                 : null,
+            queries: $attributes['queries'] ?? null,
+            url: $attributes['url'] ?? null,
+            pattern: $attributes['pattern'] ?? null,
         );
     }
 
@@ -69,6 +76,18 @@ final class OutputWebSearchAction implements ResponseContract
 
         if ($this->query !== null) {
             $data['query'] = $this->query;
+        }
+
+        if ($this->queries !== null) {
+            $data['queries'] = $this->queries;
+        }
+
+        if ($this->url !== null) {
+            $data['url'] = $this->url;
+        }
+
+        if ($this->pattern !== null) {
+            $data['pattern'] = $this->pattern;
         }
 
         return $data;
