@@ -7,16 +7,16 @@ namespace OpenAI\Responses\Embeddings;
 final readonly class CreateResponseEmbedding
 {
     /**
-     * @param  array<int, float>  $embedding
+     * @param  array<int, float>|string  $embedding
      */
     private function __construct(
         public string $object,
         public ?int $index,
-        public array $embedding,
+        public array|string $embedding,
     ) {}
 
     /**
-     * @param  array{object: string, index?: int, embedding: array<int, float>}  $attributes
+     * @param  array{object: string, index?: int, embedding: array<int, float>|string}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -28,7 +28,7 @@ final readonly class CreateResponseEmbedding
     }
 
     /**
-     * @return array{object: string, index?: int, embedding: array<int, float>}
+     * @return array{object: string, index?: int, embedding: array<int, float>|string}
      */
     public function toArray(): array
     {

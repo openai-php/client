@@ -98,3 +98,16 @@ test('fake with override', function () {
         ->index->toBe(1)
         ->embedding->toBe([-0.1234, -0.5678, -0.9876]);
 });
+
+test('fake with base64 override', function () {
+    $response = CreateResponse::fake([
+        'data' => [
+            ['embedding' => 'AACAPwAAAMA='],
+            ['object' => 'embedding', 'index' => 1, 'embedding' => 'AAAAPwAAQEA='],
+        ],
+    ]);
+
+    expect($response->embeddings[0]->embedding)->toBe('AACAPwAAAMA=')
+        ->and($response->embeddings[1]->embedding)->toBe('AAAAPwAAQEA=')
+        ->and($response->toArray()['data'][0]['embedding'])->toBe('AACAPwAAAMA=');
+});
