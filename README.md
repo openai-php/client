@@ -2226,6 +2226,9 @@ $response->usage->totalTokens; // 8
 $response->toArray(); // ['data' => [...], ...]
 ```
 
+By default, embeddings are arrays of floats. If you request `'encoding_format' => 'base64'`, each
+`$embedding->embedding` instead contains the original base64-encoded string returned by the API.
+
 ### `Files` Resource
 
 #### `list`
