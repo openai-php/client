@@ -39,6 +39,7 @@ test('from', function () {
         ->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c')
         ->object->toBe('response')
         ->createdAt->toBe(1741484430)
+        ->completedAt->toBe(1741484431)
         ->status->toBe('completed')
         ->error->toBeNull()
         ->incompleteDetails->toBeNull()
@@ -48,6 +49,7 @@ test('from', function () {
         ->output->toBeArray()
         ->parallelToolCalls->toBeTrue()
         ->previousResponseId->toBeNull()
+        ->conversation->toBeNull()
         ->reasoning->toBeInstanceOf(CreateResponseReasoning::class)
         ->store->toBeTrue()
         ->temperature->toBe(1.0)
@@ -62,6 +64,18 @@ test('from', function () {
 
     expect($response->meta())
         ->toBeInstanceOf(MetaInformation::class);
+});
+
+test('from with conversation', function () {
+    $payload = createResponseResource();
+    $payload['conversation'] = ['id' => 'conv_123'];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->conversation?->id)->toBe('conv_123');
+        expect($response->toArray()['conversation'])->toBe(['id' => 'conv_123']);
+    }
 });
 
 test('as array accessible', function () {

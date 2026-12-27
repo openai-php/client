@@ -101,6 +101,19 @@ test('output text events without logprobs', function () {
         ->and(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta())->toArray())->not->toHaveKey('logprobs');
 });
 
+test('response events keep the completion time', function () {
+    $response = CreateStreamedResponse::fake(responseImageGenerationStream());
+
+    $events = iterator_to_array($response->getIterator());
+
+    expect($events[0])
+        ->event->toBe('response.created')
+        ->response->response->completedAt->toBeNull()
+        ->and(end($events))
+        ->event->toBe('response.completed')
+        ->response->response->completedAt->toBe(1741484430);
+});
+
 test('refusal delta event keeps the sequence number', function () {
     $response = CreateStreamedResponse::fake(responseRefusalDeltaEvent());
     $event = $response->getIterator()->current();

@@ -62,6 +62,7 @@ use OpenAI\Responses\Responses\ToolChoice\McpToolChoice;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
+ * @phpstan-import-type ResponseConversationType from CreateResponseConversation
  * @phpstan-import-type ResponseFormatType from CreateResponseFormat
  * @phpstan-import-type ErrorType from GenericResponseError
  * @phpstan-import-type IncompleteDetailsType from CreateResponseIncompleteDetails
@@ -76,7 +77,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ResponseToolObjectReturnType from ToolObjects
  *
  * @phpstan-type InstructionsType array<int, mixed>|string|null
- * @phpstan-type RetrieveResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
+ * @phpstan-type RetrieveResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
  *
  * @implements ResponseContract<RetrieveResponseType>
  */
@@ -104,6 +105,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
         public readonly ?bool $background,
         public readonly string $object,
         public readonly int $createdAt,
+        public readonly ?int $completedAt,
         public readonly string $status,
         public readonly ?GenericResponseError $error,
         public readonly ?CreateResponseIncompleteDetails $incompleteDetails,
@@ -115,6 +117,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
         public readonly ?string $outputText,
         public readonly bool $parallelToolCalls,
         public readonly ?string $previousResponseId,
+        public readonly ?CreateResponseConversation $conversation,
         public readonly ?ReferencePromptObject $prompt,
         public readonly ?string $promptCacheKey,
         public readonly ?string $safetyIdentifier,
@@ -152,6 +155,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             background: $attributes['background'] ?? null,
             object: $attributes['object'],
             createdAt: $attributes['created_at'],
+            completedAt: $attributes['completed_at'] ?? null,
             status: $attributes['status'],
             error: isset($attributes['error'])
                 ? GenericResponseError::from($attributes['error'])
@@ -167,6 +171,9 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             outputText: OutputText::parse($output),
             parallelToolCalls: $attributes['parallel_tool_calls'],
             previousResponseId: $attributes['previous_response_id'] ?? null,
+            conversation: isset($attributes['conversation'])
+                ? CreateResponseConversation::from($attributes['conversation'])
+                : null,
             prompt: isset($attributes['prompt'])
                 ? ReferencePromptObject::from($attributes['prompt'])
                 : null,
@@ -208,6 +215,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             'background' => $this->background,
             'object' => $this->object,
             'created_at' => $this->createdAt,
+            'completed_at' => $this->completedAt,
             'status' => $this->status,
             'error' => $this->error?->toArray(),
             'incomplete_details' => $this->incompleteDetails?->toArray(),
@@ -223,6 +231,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             'output_text' => $this->outputText,
             'parallel_tool_calls' => $this->parallelToolCalls,
             'previous_response_id' => $this->previousResponseId,
+            'conversation' => $this->conversation?->toArray(),
             'prompt' => $this->prompt?->toArray(),
             'prompt_cache_key' => $this->promptCacheKey,
             'safety_identifier' => $this->safetyIdentifier,
