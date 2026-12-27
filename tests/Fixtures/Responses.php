@@ -61,6 +61,7 @@ function createResponseResource(): array
             'input_tokens' => 328,
             'input_tokens_details' => [
                 'cached_tokens' => 0,
+                'cache_write_tokens' => 128,
             ],
             'output_tokens' => 356,
             'output_tokens_details' => [
