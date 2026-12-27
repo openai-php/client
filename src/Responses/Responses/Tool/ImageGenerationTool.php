@@ -11,7 +11,8 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type InputImageMaskType from ImageGenerationInputImageMask
  *
- * @phpstan-type ImageGenerationToolType array{type: 'image_generation', background: 'transparent'|'opaque'|'auto', input_image_mask: InputImageMaskType|null, model?: ?string, moderation: string, output_compression: integer, output_format: 'png'|'webp'|'jpeg', partial_images: ?int, quality: 'low'|'medium'|'high'|'auto', size: '1024x1024'|'1024x1536'|'1536x1024'|'auto'}
+ * @phpstan-type SvgSettingsType array{model?: string|null, reasoning?: array{effort?: string|null}|null}
+ * @phpstan-type ImageGenerationToolType array{type: 'image_generation', background: 'transparent'|'opaque'|'auto', input_image_mask: InputImageMaskType|null, model?: ?string, moderation: string, output_compression: int, output_format: 'png'|'webp'|'jpeg'|'gif'|'svg', partial_images: ?int, quality: 'low'|'medium'|'high'|'xhigh'|'max'|'auto', size: string, n?: int|null, action?: 'generate'|'edit'|'auto'|null, input_fidelity?: 'high'|'low'|null, complexity?: 'low'|'medium'|'high'|null, frame_count?: int|null, frame_duration_ms?: int|null, svg?: SvgSettingsType|null}
  *
  * @implements ResponseContract<ImageGenerationToolType>
  */
@@ -27,9 +28,12 @@ final class ImageGenerationTool implements ResponseContract
     /**
      * @param  'image_generation'  $type
      * @param  'transparent'|'opaque'|'auto'  $background
-     * @param  'jpeg'|'png'|'webp'  $outputFormat
-     * @param  'low'|'medium'|'high'|'auto'  $quality
-     * @param  "1024x1024"|"1024x1536"|"1536x1024"|'auto'  $size
+     * @param  'png'|'webp'|'jpeg'|'gif'|'svg'  $outputFormat
+     * @param  'low'|'medium'|'high'|'xhigh'|'max'|'auto'  $quality
+     * @param  'generate'|'edit'|'auto'|null  $action
+     * @param  'high'|'low'|null  $inputFidelity
+     * @param  'low'|'medium'|'high'|null  $complexity
+     * @param  SvgSettingsType|null  $svg
      */
     private function __construct(
         public readonly string $type,
@@ -42,6 +46,13 @@ final class ImageGenerationTool implements ResponseContract
         public readonly int $partialImages,
         public readonly string $quality,
         public readonly string $size,
+        public readonly ?int $n,
+        public readonly ?string $action,
+        public readonly ?string $inputFidelity,
+        public readonly ?string $complexity,
+        public readonly ?int $frameCount,
+        public readonly ?int $frameDurationMs,
+        public readonly ?array $svg,
     ) {}
 
     /**
@@ -62,6 +73,13 @@ final class ImageGenerationTool implements ResponseContract
             partialImages: $attributes['partial_images'] ?? 0,
             quality: $attributes['quality'],
             size: $attributes['size'],
+            n: $attributes['n'] ?? null,
+            action: $attributes['action'] ?? null,
+            inputFidelity: $attributes['input_fidelity'] ?? null,
+            complexity: $attributes['complexity'] ?? null,
+            frameCount: $attributes['frame_count'] ?? null,
+            frameDurationMs: $attributes['frame_duration_ms'] ?? null,
+            svg: $attributes['svg'] ?? null,
         );
     }
 
@@ -70,7 +88,7 @@ final class ImageGenerationTool implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'type' => $this->type,
             'background' => $this->background,
             'input_image_mask' => $this->inputImageMask?->toArray(),
@@ -82,5 +100,35 @@ final class ImageGenerationTool implements ResponseContract
             'quality' => $this->quality,
             'size' => $this->size,
         ];
+
+        if ($this->n !== null) {
+            $data['n'] = $this->n;
+        }
+
+        if ($this->action !== null) {
+            $data['action'] = $this->action;
+        }
+
+        if ($this->inputFidelity !== null) {
+            $data['input_fidelity'] = $this->inputFidelity;
+        }
+
+        if ($this->complexity !== null) {
+            $data['complexity'] = $this->complexity;
+        }
+
+        if ($this->frameCount !== null) {
+            $data['frame_count'] = $this->frameCount;
+        }
+
+        if ($this->frameDurationMs !== null) {
+            $data['frame_duration_ms'] = $this->frameDurationMs;
+        }
+
+        if ($this->svg !== null) {
+            $data['svg'] = $this->svg;
+        }
+
+        return $data;
     }
 }
