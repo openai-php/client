@@ -121,6 +121,7 @@ $client = OpenAI::factory()
     ->withApiKey($yourApiKey)
     ->withOrganization('your-organization') // default: null
     ->withProject('Your Project') // default: null
+    ->withAdminApiKey(getenv('YOUR_ADMIN_API_KEY')) // default: null, only used for the usage and the costs of the organization
     ->withBaseUri('openai.example.com/v1') // default: api.openai.com/v1
     ->withHttpClient($httpClient = new \GuzzleHttp\Client([])) // default: HTTP client found using PSR-18 HTTP Client Discovery
     ->withHttpHeader('X-My-Header', 'foo')
@@ -3340,10 +3341,13 @@ $response->clientSecret->expiresAt // 1717703267
 
 ### Organization Usage and Costs
 
-Get the [usage and the costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage) of your organization. These endpoints need an [admin API key](https://platform.openai.com/settings/organization/admin-keys) instead of a standard one. Create a separate client for them:
+Get the [usage and the costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage) of your organization. These endpoints need an [admin API key](https://platform.openai.com/settings/organization/admin-keys) instead of a standard one. Set it next to your API key, and it will only be used for them:
 
 ```php
-$client = OpenAI::client($yourAdminApiKey);
+$client = OpenAI::factory()
+    ->withApiKey($yourApiKey)
+    ->withAdminApiKey($yourAdminApiKey)
+    ->make();
 ```
 
 #### `costs`
