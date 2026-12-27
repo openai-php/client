@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type LogprobsType from Logprobs
  *
- * @phpstan-type TranscriptTextDeltaType array{logprobs?: array<int, LogprobsType>|null, delta: string}
+ * @phpstan-type TranscriptTextDeltaType array{logprobs?: array<int, LogprobsType>|null, delta: string, segment_id?: string}
  *
  * @implements ResponseContract<TranscriptTextDeltaType>
  */
@@ -34,6 +34,7 @@ final class TranscriptTextDelta implements ResponseContract, ResponseHasMetaInfo
     private function __construct(
         public readonly ?array $logprobs,
         public readonly string $delta,
+        public readonly ?string $segmentId,
         public readonly MetaInformation $meta,
     ) {}
 
@@ -52,6 +53,7 @@ final class TranscriptTextDelta implements ResponseContract, ResponseHasMetaInfo
         return new self(
             logprobs: $logprobs ?? null,
             delta: $attributes['delta'],
+            segmentId: $attributes['segment_id'] ?? null,
             meta: $meta,
         );
     }
@@ -61,12 +63,18 @@ final class TranscriptTextDelta implements ResponseContract, ResponseHasMetaInfo
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'logprobs' => $this->logprobs ? array_map(
                 fn (Logprobs $logprob): array => $logprob->toArray(),
                 $this->logprobs
             ) : null,
             'delta' => $this->delta,
         ];
+
+        if ($this->segmentId !== null) {
+            $data['segment_id'] = $this->segmentId;
+        }
+
+        return $data;
     }
 }
