@@ -162,7 +162,7 @@ function agentSessionStreamEvents(): array
         'status' => $status,
         'created_at' => 1792606459,
         'started_at' => $status === 'queued' ? null : 1792606460,
-        'completed_at' => in_array($status, ['completed', 'failed', 'cancelled'], true) ? 1792606461 : null,
+        'completed_at' => in_array($status, ['completed', 'failed', 'cancelled'], strict: true) ? 1792606461 : null,
         'error' => $status === 'failed' ? ['code' => 'server_error', 'message' => 'The turn failed.'] : null,
         'usage' => $usage,
         'prompt_cache_options' => null,

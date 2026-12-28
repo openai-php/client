@@ -75,10 +75,10 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
 
             try {
                 // Yield complete single-line payloads even if the server omits blank separators.
-                $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+                $attributes = json_decode($data, associative: true, flags: JSON_THROW_ON_ERROR);
             } catch (JsonException) {
                 [$data, $event] = $this->readMultilineData($body, $data, $event);
-                $attributes = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
+                $attributes = json_decode($data, associative: true, flags: JSON_THROW_ON_ERROR);
             }
 
             unset($data);
@@ -90,7 +90,7 @@ final class StreamResponse implements ResponseHasMetaInformationContract, Respon
 
             $skippableTypes = ['ping', 'keepalive', 'response.keep_alive'];
 
-            if (isset($attributes['type']) && in_array($attributes['type'], $skippableTypes, true)) {
+            if (isset($attributes['type']) && in_array($attributes['type'], $skippableTypes, strict: true)) {
                 $event = null;
 
                 unset($attributes);

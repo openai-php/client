@@ -77,7 +77,7 @@ final class MetaInformation implements MetaInformationContract
 
         $customHeaders = [];
         foreach ($headers as $name => $values) {
-            if (in_array($name, $knownHeaders, true)) {
+            if (in_array($name, $knownHeaders, strict: true)) {
                 continue;
             }
 
