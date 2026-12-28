@@ -34,6 +34,13 @@ test('from without image search settings', function () {
         ->not->toHaveKeys(['search_content_types', 'image_settings']);
 });
 
+test('from without a context size', function () {
+    $response = WebSearchTool::from(['type' => 'web_search']);
+
+    expect($response->searchContextSize)->toBeNull()
+        ->and($response->toArray())->toBe(['type' => 'web_search', 'search_context_size' => null, 'user_location' => null]);
+});
+
 test('from with filters and external web access', function () {
     $payload = [
         'type' => 'web_search',
