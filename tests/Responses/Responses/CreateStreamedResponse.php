@@ -62,6 +62,17 @@ test('from', function () {
         ->response->response->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 });
 
+test('response events keep the text verbosity', function () {
+    $response = CreateStreamedResponse::fake(responseImageGenerationStream());
+
+    $event = $response->getIterator()->current();
+
+    expect($event)
+        ->event->toBe('response.created')
+        ->response->response->verbosity->toBe('medium')
+        ->and($event->response->response->toArray()['text'])->toBe(['format' => ['type' => 'text'], 'verbosity' => 'medium']);
+});
+
 test('output text delta event keeps logprobs', function () {
     $response = CreateStreamedResponse::fake(responseOutputTextDeltaLogprobsEvent());
 

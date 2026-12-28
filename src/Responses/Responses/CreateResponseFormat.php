@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type JsonSchemaFormatType from JsonSchemaFormat
  * @phpstan-import-type TextFormatType from TextFormat
  *
- * @phpstan-type ResponseFormatType array{format: TextFormatType|JsonObjectFormatType|JsonSchemaFormatType}
+ * @phpstan-type ResponseFormatType array{format: TextFormatType|JsonObjectFormatType|JsonSchemaFormatType, verbosity?: string|null}
  *
  * @implements ResponseContract<ResponseFormatType>
  */
@@ -30,7 +30,8 @@ final class CreateResponseFormat implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly TextFormat|JsonSchemaFormat|JsonObjectFormat $format
+        public readonly TextFormat|JsonSchemaFormat|JsonObjectFormat $format,
+        public readonly ?string $verbosity,
     ) {}
 
     /**
@@ -45,7 +46,8 @@ final class CreateResponseFormat implements ResponseContract
         };
 
         return new self(
-            format: $format
+            format: $format,
+            verbosity: $attributes['verbosity'] ?? null,
         );
     }
 
@@ -54,8 +56,14 @@ final class CreateResponseFormat implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'format' => $this->format->toArray(),
         ];
+
+        if ($this->verbosity !== null) {
+            $data['verbosity'] = $this->verbosity;
+        }
+
+        return $data;
     }
 }

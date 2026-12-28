@@ -109,6 +109,36 @@ test('output text joins the text parts without adding characters', function () {
         ->toBe("{\"city\":\"Tampa\"}\nDone.");
 });
 
+test('from with text verbosity', function () {
+    $payload = createResponseResource();
+    $payload['text']['verbosity'] = 'low';
+    unset($payload['verbosity']);
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response)
+            ->verbosity->toBe('low')
+            ->text->verbosity->toBe('low');
+
+        expect($response->toArray())
+            ->text->toBe($payload['text'])
+            ->verbosity->toBe('low');
+    }
+});
+
+test('from with top level verbosity', function () {
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::fake(['verbosity' => 'high']);
+
+        expect($response)
+            ->verbosity->toBe('high')
+            ->text->verbosity->toBeNull();
+
+        expect($response->toArray()['text'])->toBe(['format' => ['type' => 'text']]);
+    }
+});
+
 test('fake', function () {
     $response = CreateResponse::fake();
 

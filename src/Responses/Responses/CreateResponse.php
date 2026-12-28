@@ -190,7 +190,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
                 ? CreateResponseUsage::from($attributes['usage'])
                 : null,
             user: $attributes['user'] ?? null,
-            verbosity: $attributes['verbosity'] ?? null,
+            verbosity: $attributes['text']['verbosity'] ?? $attributes['verbosity'] ?? null,
             metadata: $attributes['metadata'] ?? [],
             meta: $meta,
         );
