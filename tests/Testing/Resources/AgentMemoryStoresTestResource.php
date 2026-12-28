@@ -14,7 +14,7 @@ it('records an agent memory stores create request', function () {
         'name' => 'Support memory',
     ]);
 
-    $fake->assertSent(AgentMemoryStores::class, function ($method, $parameters) {
+    $fake->assertSent(AgentMemoryStores::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['name'] === 'Support memory';
     });
@@ -29,7 +29,7 @@ it('records an agent memory stores list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(AgentMemoryStores::class, function ($method, $parameters) {
+    $fake->assertSent(AgentMemoryStores::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 10;
     });
@@ -42,7 +42,7 @@ it('records an agent memory stores retrieve request', function () {
 
     $fake->agents()->memoryStores()->retrieve('memstore_abc123');
 
-    $fake->assertSent(AgentMemoryStores::class, function ($method, $id) {
+    $fake->assertSent(AgentMemoryStores::class, function ($method, $id): bool {
         return $method === 'retrieve' &&
             $id === 'memstore_abc123';
     });
@@ -57,7 +57,7 @@ it('records an agent memory stores update request', function () {
         'name' => 'Support memory',
     ]);
 
-    $fake->assertSent(AgentMemoryStores::class, function ($method, $id, $parameters) {
+    $fake->assertSent(AgentMemoryStores::class, function ($method, $id, $parameters): bool {
         return $method === 'update' &&
             $id === 'memstore_abc123' &&
             $parameters['name'] === 'Support memory';

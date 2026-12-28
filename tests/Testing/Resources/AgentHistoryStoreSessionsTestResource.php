@@ -13,7 +13,7 @@ it('records an agent history store sessions list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(AgentHistoryStoreSessions::class, function ($method, $storeId, $parameters) {
+    $fake->assertSent(AgentHistoryStoreSessions::class, function ($method, $storeId, $parameters): bool {
         return $method === 'list' &&
             $storeId === 'histstore_abc123' &&
             $parameters['limit'] === 10;
