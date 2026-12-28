@@ -47,9 +47,7 @@ final class ListMessagesResponse implements ResponseContract, ResponseHasMetaInf
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $data = array_map(fn (array $message): ListMessagesResponseMessage => ListMessagesResponseMessage::from(
-            $message,
-        ), $attributes['data']);
+        $data = array_map(ListMessagesResponseMessage::from(...), $attributes['data']);
 
         return new self(
             $attributes['object'],

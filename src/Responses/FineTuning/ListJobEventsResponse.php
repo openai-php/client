@@ -41,9 +41,7 @@ final class ListJobEventsResponse implements ResponseContract, ResponseHasMetaIn
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $data = array_map(fn (array $result): ListJobEventsResponseEvent => ListJobEventsResponseEvent::from(
-            $result
-        ), $attributes['data']);
+        $data = array_map(ListJobEventsResponseEvent::from(...), $attributes['data']);
 
         return new self(
             $attributes['object'],

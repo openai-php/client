@@ -45,7 +45,7 @@ final class OutputFileSearchToolCall implements ResponseContract
     {
         $results = isset($attributes['results'])
             ? array_map(
-                fn (array $result): OutputFileSearchToolCallResult => OutputFileSearchToolCallResult::from($result),
+                OutputFileSearchToolCallResult::from(...),
                 $attributes['results']
             )
             : null;

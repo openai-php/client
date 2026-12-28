@@ -47,9 +47,7 @@ final class TranslationResponse implements ResponseContract, ResponseHasMetaInfo
             $attributes = ['text' => $attributes];
         }
 
-        $segments = isset($attributes['segments']) ? array_map(fn (array $result): TranslationResponseSegment => TranslationResponseSegment::from(
-            $result
-        ), $attributes['segments']) : [];
+        $segments = isset($attributes['segments']) ? array_map(TranslationResponseSegment::from(...), $attributes['segments']) : [];
 
         return new self(
             $attributes['task'] ?? null,

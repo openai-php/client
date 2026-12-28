@@ -40,9 +40,7 @@ final class CreateStreamedResponse implements ResponseContract
      */
     public static function from(array $attributes): self
     {
-        $choices = array_map(fn (array $result): CreateResponseChoice => CreateResponseChoice::from(
-            $result
-        ), $attributes['choices']);
+        $choices = array_map(CreateResponseChoice::from(...), $attributes['choices']);
 
         return new self(
             $attributes['id'],

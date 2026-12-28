@@ -35,7 +35,7 @@ final class BatchResponseErrors implements ResponseContract
         return new self(
             $attributes['object'],
             array_map(
-                fn (array $data): BatchResponseErrorsData => BatchResponseErrorsData::from($data),
+                BatchResponseErrorsData::from(...),
                 $attributes['data']
             )
         );

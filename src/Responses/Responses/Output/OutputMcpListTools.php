@@ -41,7 +41,7 @@ final class OutputMcpListTools implements ResponseContract
     public static function from(array $attributes): self
     {
         $tools = array_map(
-            fn (array $result): OutputMcpListToolsTool => OutputMcpListToolsTool::from($result),
+            OutputMcpListToolsTool::from(...),
             $attributes['tools']
         );
 

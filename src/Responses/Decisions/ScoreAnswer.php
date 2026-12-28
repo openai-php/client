@@ -32,7 +32,7 @@ final readonly class ScoreAnswer
             $attributes['name'],
             (float) $attributes['score'],
             array_map(
-                static fn (array $probability): ScoreProbability => ScoreProbability::from($probability),
+                ScoreProbability::from(...),
                 $attributes['probabilities'],
             ),
             (float) $attributes['confidence'],

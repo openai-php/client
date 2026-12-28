@@ -64,7 +64,7 @@ final class OutputMessageContentOutputText implements ResponseContract
             text: $attributes['text'],
             type: $attributes['type'],
             logprobs: isset($attributes['logprobs']) ? array_map(
-                fn (array $logprob): OutputMessageContentOutputTextLogprob => OutputMessageContentOutputTextLogprob::from($logprob),
+                OutputMessageContentOutputTextLogprob::from(...),
                 $attributes['logprobs'],
             ) : null,
         );

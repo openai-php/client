@@ -53,7 +53,7 @@ final class ShellCallOutputContentDone implements ResponseContract, ResponseHasM
             outputIndex: $attributes['output_index'],
             sequenceNumber: $attributes['sequence_number'],
             itemId: $attributes['item_id'],
-            output: array_map(fn (array $output): OutputShellCallOutputContent => OutputShellCallOutputContent::from($output), $attributes['output']),
+            output: array_map(OutputShellCallOutputContent::from(...), $attributes['output']),
             meta: $meta,
         );
     }

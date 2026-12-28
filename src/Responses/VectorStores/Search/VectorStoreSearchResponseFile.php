@@ -40,7 +40,7 @@ final class VectorStoreSearchResponseFile implements ResponseContract
     public static function from(array $attributes): self
     {
         $content = array_map(
-            static fn (array $content): VectorStoreSearchResponseContent => VectorStoreSearchResponseContent::from($content),
+            VectorStoreSearchResponseContent::from(...),
             $attributes['content'],
         );
 

@@ -41,9 +41,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $results = array_map(fn (array $result): CreateResponseResult => CreateResponseResult::from(
-            $result
-        ), $attributes['results']);
+        $results = array_map(CreateResponseResult::from(...), $attributes['results']);
 
         return new self(
             $attributes['id'],

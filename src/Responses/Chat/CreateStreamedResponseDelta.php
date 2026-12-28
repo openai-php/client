@@ -27,9 +27,7 @@ final readonly class CreateStreamedResponseDelta
      */
     public static function from(array $attributes): self
     {
-        $toolCalls = array_map(fn (array $result): CreateStreamedResponseToolCall => CreateStreamedResponseToolCall::from(
-            $result
-        ), $attributes['tool_calls'] ?? []);
+        $toolCalls = array_map(CreateStreamedResponseToolCall::from(...), $attributes['tool_calls'] ?? []);
 
         return new self(
             $attributes['role'] ?? null,
