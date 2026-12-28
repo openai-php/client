@@ -245,10 +245,10 @@ test('builds upload request with an uploaded file under the name the user gave i
         ->toContain('Content-Disposition: form-data; name="file"; filename="report.jsonl"')
         ->toContain('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}');
 })->with([
-    'a PSR-7 uploaded file' => [fn () => new UploadedFile(fileResourceResource(), null, UPLOAD_ERR_OK, 'report.jsonl')],
-    'a Symfony or Laravel uploaded file' => [fn () => frameworkUploadedFile('report.jsonl')],
-    'a wrapped uploaded file' => [fn () => File::from(frameworkUploadedFile('report.jsonl'))],
-    'a renamed uploaded file' => [fn () => File::from(frameworkUploadedFile('other.jsonl'), 'report.jsonl')],
+    'a PSR-7 uploaded file' => [fn (): UploadedFile => new UploadedFile(fileResourceResource(), null, UPLOAD_ERR_OK, 'report.jsonl')],
+    'a Symfony or Laravel uploaded file' => [fn (): SplFileInfo => frameworkUploadedFile('report.jsonl')],
+    'a wrapped uploaded file' => [fn (): File => File::from(frameworkUploadedFile('report.jsonl'))],
+    'a renamed uploaded file' => [fn (): File => File::from(frameworkUploadedFile('other.jsonl'), 'report.jsonl')],
 ]);
 
 test('builds upload request with a list of uploaded files', function () {
@@ -286,8 +286,8 @@ test('builds upload request with a file object under its own name', function () 
 test('refuses a file that has no name', function (Closure $file) {
     $file();
 })->with([
-    'a string' => [fn () => File::from('contents')],
-    'a PSR-7 uploaded file without a client name' => [fn () => File::from(new UploadedFile(fileResourceResource(), null, UPLOAD_ERR_OK))],
+    'a string' => [fn (): File => File::from('contents')],
+    'a PSR-7 uploaded file without a client name' => [fn (): File => File::from(new UploadedFile(fileResourceResource(), null, UPLOAD_ERR_OK))],
 ])->throws(InvalidArgumentException::class, 'A file name is required');
 
 test('refuses a file object that can not be opened', function () {

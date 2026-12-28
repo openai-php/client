@@ -42,8 +42,8 @@ test('as array accessible', function () {
 test('to array', function (array $attributes) {
     expect(UploadResponse::from($attributes, meta())->toArray())->toBe($attributes);
 })->with([
-    'pending' => fn () => uploadResource(),
-    'completed' => fn () => completedUploadResource(),
+    'pending' => fn (): array => uploadResource(),
+    'completed' => fn (): array => completedUploadResource(),
 ]);
 
 test('fake', function () {

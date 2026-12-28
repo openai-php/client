@@ -259,7 +259,7 @@ test('error type may be a gemini status in a streamed error', function () {
 
     $streamResponse = new StreamResponse(CreateStreamedResponse::class, new Response(body: Utils::streamFor($body)));
 
-    expect(fn () => iterator_to_array($streamResponse))
+    expect(fn (): array => iterator_to_array($streamResponse))
         ->toThrow(function (ErrorException $e) {
             expect($e->getErrorMessage())->toBe('Invalid JSON payload received.')
                 ->and($e->getErrorType())->toBe('INVALID_ARGUMENT');

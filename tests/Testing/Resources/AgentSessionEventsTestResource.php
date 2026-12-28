@@ -27,7 +27,7 @@ it('records an agent session events stream request', function () {
 
     $fake->agents()->sessions()->events()->stream('sess_abc123');
 
-    $fake->assertSent(AgentSessionEvents::class, function ($method, $sessionId) {
+    $fake->assertSent(AgentSessionEvents::class, function ($method, $sessionId): bool {
         return $method === 'stream' &&
             $sessionId === 'sess_abc123';
     });
