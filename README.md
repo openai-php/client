@@ -76,6 +76,7 @@ If you or your business relies on this package, it's important to support the de
   - [FineTunes Resource (deprecated)](#finetunes-resource-deprecated)
   - [Edits Resource (deprecated)](#edits-resource-deprecated)
 - [Meta Information](#meta-information)
+- [Events](#events)
 - [Troubleshooting](#troubleshooting)
 - [Testing](#testing)
 - [Webhooks][#webhooks]
@@ -127,6 +128,7 @@ $client = OpenAI::factory()
     ->withStreamHandler(fn (RequestInterface $request): ResponseInterface => $httpClient->send($request, [
         'stream' => true // Allows to provide a custom stream handler for the http client.
     ]))
+    ->withEventDispatcher($eventDispatcher) // default: null, see the "Events" section
     ->make();
 ```
 
@@ -4453,6 +4455,66 @@ $stream->meta();
 ```
 
 For further details about the rates limits and what to do if you hit them visit the [OpenAI documentation](https://platform.openai.com/docs/guides/rate-limits/rate-limits).
+
+## Events
+
+The client can tell you about every request it handles, which is handy for logging, tracking token usage and costs, or instrumenting your application. Pass any [PSR-14](https://www.php-fig.org/psr/psr-14/) event dispatcher to the factory, for example the one of Symfony, Laravel or `league/event`:
+
+```php
+$client = OpenAI::factory()
+    ->withApiKey($yourApiKey)
+    ->withEventDispatcher($eventDispatcher) // any Psr\EventDispatcher\EventDispatcherInterface
+    ->make();
+```
+
+Without an event dispatcher no events are dispatched, and nothing else changes.
+
+### `RequestHandled`
+
+An `OpenAI\Events\RequestHandled` event is dispatched after each request that has been handled successfully. It has two properties:
+
+| Property | Description |
+|----------|-------------|
+| `payload` | What has been sent to the API: `method`, `uri`, `contentType`, `parameters` and the request specific `headers`. |
+| `response` | What the method you called returns: a response object, a stream, or a `string` for endpoints that return raw content, such as `files()->download()`. |
+
+```php
+use OpenAI\Contracts\ResponseHasMetaInformationContract;
+use OpenAI\Events\RequestHandled;
+use OpenAI\Responses\Chat\CreateResponse;
+
+// Register the listener the way your event dispatcher expects it. This is an example for Symfony.
+$eventDispatcher->addListener(RequestHandled::class, function (RequestHandled $event): void {
+    $event->payload->method->value; // 'POST'
+    $event->payload->uri->toString(); // 'chat/completions'
+    $event->payload->parameters; // ['model' => 'gpt-4o', 'messages' => [...]]
+
+    if ($event->response instanceof CreateResponse) {
+        $event->response->model; // 'gpt-4o-2024-08-06'
+        $event->response->usage?->totalTokens; // 21
+    }
+
+    if ($event->response instanceof ResponseHasMetaInformationContract) {
+        $event->response->meta()->requestId; // '574a03e2faaf4e9fd703958e4ddc66f5'
+    }
+});
+
+$client->chat()->create([
+    'model' => 'gpt-4o',
+    'messages' => [
+        ['role' => 'user', 'content' => 'Hello!'],
+    ],
+]);
+```
+
+A few things to keep in mind:
+
+- The event is dispatched once per request sent to the API.
+- No event is dispatched when a request fails. The exception is thrown as usual, see [Troubleshooting](#troubleshooting).
+- For streamed requests, such as `chat()->createStreamed()`, the event is dispatched as soon as the stream is opened, before any chunk has been read. `$event->response` is the same stream object your code receives, and iterating over it in a listener consumes it.
+- An exception thrown by a listener is not caught, so it reaches the code that called the client.
+- The parameters of the payload are the ones you passed in, including prompts and uploaded files. Take care before writing them to a log.
+- The fake client used for [testing](#testing) does not dispatch events.
 
 ## Troubleshooting
 
