@@ -36,7 +36,7 @@ test('fake', function () {
 test('maps every event type to its class', function () {
     $classes = array_map(
         fn (AgentSessionStreamedResponse $event): array => [$event->event, $event->response::class],
-        iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), false),
+        iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), preserve_keys: false),
     );
 
     expect($classes)->toBe([
@@ -80,7 +80,7 @@ test('maps every event type to its class', function () {
 });
 
 test('to array gives back each event as it was streamed', function () {
-    $events = iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), false);
+    $events = iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), preserve_keys: false);
 
     foreach (agentSessionStreamEvents() as $index => $attributes) {
         expect($events[$index]->toArray())->toBe([

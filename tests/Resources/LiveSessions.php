@@ -28,7 +28,7 @@ test('creates a Live session', function (array $transport, array $answer) {
     expect($request->getMethod())->toBe('POST')
         ->and((string) $request->getUri())->toBe('https://api.openai.com/v1/live/sessions')
         ->and($request->getHeaderLine('Content-Type'))->toBe('application/json')
-        ->and(json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR))->toBe($parameters);
+        ->and(json_decode((string) $request->getBody(), associative: true, flags: JSON_THROW_ON_ERROR))->toBe($parameters);
 
     expect($result)->toBeInstanceOf(CreateResponse::class)
         ->and($result->session['id'])->toBe('live_123')

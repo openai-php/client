@@ -31,7 +31,7 @@ final class LiveSessions implements LiveSessionsContract
 
     public function hangup(string $sessionId): void
     {
-        $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/hangup', null);
+        $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/hangup', parameters: null);
 
         $this->transporter->requestContent($payload, requireSuccess: true);
     }

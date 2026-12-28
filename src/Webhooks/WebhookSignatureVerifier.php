@@ -24,7 +24,7 @@ readonly class WebhookSignatureVerifier
             $secret = substr($secret, strlen($secretPrefix));
         }
 
-        $this->secret = base64_decode($secret, true)
+        $this->secret = base64_decode($secret, strict: true)
             ?: throw new UnexpectedValueException('Invalid secret format');
     }
 
