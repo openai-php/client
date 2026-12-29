@@ -34,6 +34,7 @@ use OpenAI\Resources\Responses;
 use OpenAI\Resources\Skills;
 use OpenAI\Resources\Threads;
 use OpenAI\Resources\Uploads;
+use OpenAI\Resources\Usage;
 use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
 
@@ -41,9 +42,12 @@ final readonly class Client implements ClientContract
 {
     /**
      * Creates a Client instance with the given API token.
+     * The admin transporter is used for the requests that need an admin API key, if there is one.
      */
-    public function __construct(private TransporterContract $transporter)
-    {
+    public function __construct(
+        private TransporterContract $transporter,
+        private ?TransporterContract $adminTransporter = null,
+    ) {
         // ..
     }
 
@@ -55,12 +59,14 @@ final readonly class Client implements ClientContract
     public function withHttpHeaders(array $headers): self
     {
         $transporter = clone $this->transporter;
+        $adminTransporter = $this->adminTransporter !== null ? clone $this->adminTransporter : null;
 
         foreach ($headers as $name => $value) {
             $transporter = $transporter->addHeader($name, $value);
+            $adminTransporter = $adminTransporter?->addHeader($name, $value);
         }
 
-        return new self($transporter);
+        return new self($transporter, $adminTransporter);
     }
 
     /**
@@ -182,6 +188,17 @@ final readonly class Client implements ClientContract
     public function files(): Files
     {
         return new Files($this->transporter);
+    }
+
+    /**
+     * Get the usage and the costs of an organization. This requires an admin API key,
+     * which can be set next to the other one with `OpenAI::factory()->withAdminApiKey()`.
+     *
+     * @see https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage
+     */
+    public function usage(): Usage
+    {
+        return new Usage($this->adminTransporter ?? $this->transporter);
     }
 
     /**

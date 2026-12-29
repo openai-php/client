@@ -54,6 +54,52 @@ it('keeps http headers scoped to the configured client', function () {
         ->and($requests[0]->getHeaderLine('Authorization'))->toBe('Bearer test-key');
 });
 
+it('sends the admin api key only for the requests that need it', function () {
+    $history = [];
+    $models = new Response(200, ['Content-Type' => 'application/json'], json_encode(modelList(), JSON_THROW_ON_ERROR));
+    $costs = new Response(200, ['Content-Type' => 'application/json'], json_encode(usageResource('costs'), JSON_THROW_ON_ERROR));
+    $handler = HandlerStack::create(new MockHandler([$models, $costs, $costs, $models]));
+    $handler->push(Middleware::history($history));
+
+    $client = OpenAI::factory()
+        ->withApiKey('test-key')
+        ->withAdminApiKey('admin-key')
+        ->withOrganization('org')
+        ->withHttpClient(new GuzzleClient(['handler' => $handler]))
+        ->make();
+    $scoped = $client->withHttpHeaders(['X-Request-Id' => 'first']);
+
+    $client->models()->list();
+    $client->usage()->costs(['start_time' => 1]);
+    $scoped->usage()->costs(['start_time' => 1]);
+    $scoped->models()->list();
+
+    $headers = fn (string $name): array => array_map(
+        fn (RequestInterface $request): string => $request->getHeaderLine($name),
+        array_column($history, 'request'),
+    );
+    expect($headers('Authorization'))->toBe(['Bearer test-key', 'Bearer admin-key', 'Bearer admin-key', 'Bearer test-key'])
+        ->and($headers('OpenAI-Organization'))->toBe(['org', 'org', 'org', 'org'])
+        ->and($headers('X-Request-Id'))->toBe(['', '', 'first', 'first']);
+});
+
+it('uses the api key for the usage without an admin api key', function () {
+    $history = [];
+    $handler = HandlerStack::create(new MockHandler([
+        new Response(200, ['Content-Type' => 'application/json'], json_encode(usageResource('costs'), JSON_THROW_ON_ERROR)),
+    ]));
+    $handler->push(Middleware::history($history));
+
+    OpenAI::factory()
+        ->withApiKey('test-key')
+        ->withHttpClient(new GuzzleClient(['handler' => $handler]))
+        ->make()
+        ->usage()
+        ->costs(['start_time' => 1]);
+
+    expect($history[0]['request']->getHeaderLine('Authorization'))->toBe('Bearer test-key');
+});
+
 it('passes scoped http headers to the existing stream handler', function () {
     $requests = [];
     $client = OpenAI::factory()
