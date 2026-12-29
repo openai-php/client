@@ -35,4 +35,34 @@ final class LiveSessions implements LiveSessionsContract
 
         $this->transporter->requestContent($payload, requireSuccess: true);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function accept(string $sessionId, array $parameters): void
+    {
+        $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/accept', $parameters);
+
+        $this->transporter->requestContent($payload, requireSuccess: true);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function refer(string $sessionId, array $parameters): void
+    {
+        $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/refer', $parameters);
+
+        $this->transporter->requestContent($payload, requireSuccess: true);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function reject(string $sessionId, array $parameters): void
+    {
+        $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/reject', $parameters);
+
+        $this->transporter->requestContent($payload, requireSuccess: true);
+    }
 }

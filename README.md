@@ -3262,7 +3262,7 @@ $response->toArray(); // ['object' => 'list', ...]]
 
 ### Live Sessions
 
-Use the [Live Sessions API](https://developers.openai.com/api/reference/resources/live/methods/create) to start a WebRTC session or place an outbound SIP call. The SIP example uses fictitious numbers and trunk credentials. Keep real credentials on your server.
+Use the [Live Sessions API](https://developers.openai.com/api/reference/resources/live/methods/create) to start a WebRTC session, place an outbound SIP call or answer an incoming one. The SIP example uses fictitious numbers and trunk credentials. Keep real credentials on your server.
 
 ```php
 $response = $client->live()->sessions()->create([
@@ -3289,6 +3289,34 @@ $client->live()->sessions()->hangup($sessionId);
 ```
 
 A successful SIP create response means the session was initialized, not that the callee answered. Avoid blindly retrying a failed request: it may place a second call. For WebRTC, send the SDP offer in `transport.sdp` and read the answer from the response's `$response->transport['sdp']`.
+
+For an incoming SIP call, OpenAI sends the `live.transport.incoming` webhook. [Verify its signature](#webhooks) and answer the call with the session ID from the event:
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$event = json_decode((string) $incomingRequest->getBody(), true);
+
+if ($event['type'] === WebhookEvent::LiveTransportIncoming->value) {
+    $client->live()->sessions()->accept($event['data']['session_id'], [
+        'session' => [
+            'type' => 'live',
+            'model' => 'gpt-live-1.1',
+            'instructions' => 'You answer the phone of a bike shop.',
+        ],
+    ]);
+}
+```
+
+Instead of accepting it, you can turn the call down. You can transfer a running call:
+
+```php
+// Send a SIP status code, here "486 Busy Here":
+$client->live()->sessions()->reject($sessionId, ['status_code' => 486]);
+
+// Send the caller of a running call to another number:
+$client->live()->sessions()->refer($sessionId, ['target_uri' => 'tel:+12025550123']);
+```
 
 ### Realtime Ephemeral Keys
 

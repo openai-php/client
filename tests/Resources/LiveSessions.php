@@ -85,6 +85,38 @@ test('rejects unsuccessful Live hangup responses', function (Response $response,
     'structured error' => [new Response(404, ['Content-Type' => 'application/json'], '{"error":{"message":"Session not found"}}'), 'Session not found'],
 ]);
 
+dataset('Live call requests', [
+    'accept' => ['accept', ['session' => ['type' => 'live', 'model' => 'gpt-live-1.1']]],
+    'refer' => ['refer', ['target_uri' => 'tel:+12025550123']],
+    'reject' => ['reject', ['status_code' => 486]],
+]);
+
+test('answers, transfers and rejects an incoming Live call', function (string $method, array $parameters) {
+    $history = [];
+    $handler = HandlerStack::create(new MockHandler([new Response(200)]));
+    $handler->push(Middleware::history($history));
+
+    $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
+
+    $result = $client->live()->sessions()->{$method}('live_123', $parameters);
+
+    expect($result)->toBeNull()
+        ->and($history)->toHaveCount(1);
+    $request = $history[0]['request'];
+    expect($request->getMethod())->toBe('POST')
+        ->and((string) $request->getUri())->toBe("https://api.openai.com/v1/live/sessions/live_123/{$method}")
+        ->and($request->getHeaderLine('Content-Type'))->toBe('application/json')
+        ->and(json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR))->toBe($parameters);
+})->with('Live call requests');
+
+test('throws when an incoming Live call is not available', function (string $method, array $parameters) {
+    $handler = HandlerStack::create(new MockHandler([new Response(404)]));
+    $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
+
+    expect(fn () => $client->live()->sessions()->{$method}('live_123', $parameters))
+        ->toThrow(ErrorException::class, 'Unexpected HTTP status 404.');
+})->with('Live call requests');
+
 test('fakes and records Live session requests', function () {
     $response = CreateResponse::fake();
     $client = new ClientFake([$response, '']);
@@ -99,3 +131,11 @@ test('fakes and records Live session requests', function () {
     $client->assertSent(LiveSessions::class, fn ($method, $arguments): bool => $method === 'create' && $arguments === $parameters);
     $client->assertSent(LiveSessions::class, fn ($method, $id): bool => $method === 'hangup' && $id === 'live_123');
 });
+
+test('fakes and records incoming Live call requests', function (string $method, array $parameters) {
+    $client = new ClientFake(['']);
+
+    $client->live()->sessions()->{$method}('live_123', $parameters);
+
+    $client->assertSent(LiveSessions::class, fn (string $sent, string $id, array $arguments): bool => $sent === $method && $id === 'live_123' && $arguments === $parameters);
+})->with('Live call requests');
