@@ -64,6 +64,8 @@ If you or your business relies on this package, it's important to support the de
   - [Vector Stores Files Resource](#vector-store-files-resource)
   - [Vector Stores File Batches Resource](#vector-store-file-batches-resource)
   - [Batches Resource](#batches-resource)
+  - [Webhooks Resource](#webhooks-resource)
+  - [Webhooks Event Types Resource](#webhooks-event-types-resource)
   - [Live Sessions](#live-sessions)
   - [Realtime Ephemeral Keys](#realtime-ephemeral-keys)
   - [Completions Resource (legacy)](#completions-resource-legacy)
@@ -3260,6 +3262,140 @@ foreach ($response->data as $result) {
 $response->toArray(); // ['object' => 'list', ...]]
 ```
 
+### `Webhooks` Resource
+
+OpenAI calls a webhook endpoint when something happens in your project, for example when a background response or a batch is finished. With this resource you manage the endpoints of the project that your API key belongs to. To check the calls that you receive, see [Webhooks](#webhooks).
+
+#### `create`
+
+Creates a webhook endpoint. Only this response and the one of `rotateSecret` contain the signing secret, so store it right away and keep it out of your logs.
+
+An event type can be a case of the `WebhookEvent` enum or a string. The enum also has `live.*` and some `safety.*` events that the endpoint of a project does not accept.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->create([
+    'name' => 'Production',
+    'url' => 'https://example.com/webhooks/openai',
+    'event_types' => [
+        WebhookEvent::ResponseCompleted,
+        WebhookEvent::ResponseFailed,
+    ],
+]);
+
+$response->id; // 'whe_abc123'
+$response->object; // 'webhook_endpoint'
+$response->createdAt; // 1760000000
+$response->name; // 'Production'
+$response->url; // 'https://example.com/webhooks/openai'
+$response->eventTypes; // ['response.completed', 'response.failed']
+$response->signingSecret; // 'whsec_...', pass it to the WebhookSignatureVerifier
+
+$response->toArray(); // ['id' => 'whe_abc123', ...]
+```
+
+#### `list`
+
+Lists the webhook endpoints of the project, newest first. Pass `lastId` as `after` to get the next page.
+
+```php
+$response = $client->webhooks()->list([
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->lastId; // 'whe_abc123'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'whe_abc123'
+    $result->name; // 'Production'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a webhook endpoint. It contains a masked hint instead of the signing secret.
+
+```php
+$response = $client->webhooks()->retrieve('whe_abc123');
+
+$response->id; // 'whe_abc123'
+$response->url; // 'https://example.com/webhooks/openai'
+$response->signingSecretHint; // a masked version of the signing secret
+$response->updatedAt; // 1760000000
+```
+
+#### `update`
+
+Updates the name, the URL or the event types of a webhook endpoint. The given event types replace the current ones.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->update('whe_abc123', [
+    'event_types' => [WebhookEvent::BatchCompleted],
+]);
+
+$response->eventTypes; // ['batch.completed']
+```
+
+#### `delete`
+
+Deletes a webhook endpoint.
+
+```php
+$response = $client->webhooks()->delete('whe_abc123');
+
+$response->id; // 'whe_abc123'
+$response->object; // 'webhook_endpoint.deleted'
+$response->deleted; // true
+```
+
+#### `rotateSecret`
+
+Replaces the signing secret. The old secret is invalid immediately, unless you keep it active for 24 hours.
+
+```php
+$response = $client->webhooks()->rotateSecret('whe_abc123', [
+    'keep_old_secret_active_for_24_hours' => true,
+]);
+
+$response->signingSecret; // 'whsec_...'
+```
+
+#### `test`
+
+Sends a sample event to a webhook endpoint. `success` is always `true` for a returned result, so look at `statusCode` to see how your endpoint answered. If OpenAI could not send the event, a `ServerException` is thrown.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->test('whe_abc123', [
+    'event_type' => WebhookEvent::ResponseCompleted,
+]);
+
+$response->webhookEndpointId; // 'whe_abc123'
+$response->eventType; // 'response.completed'
+$response->statusCode; // 200
+$response->success; // true
+```
+
+### `Webhooks Event Types` Resource
+
+#### `list`
+
+Lists the event types that are available to the project.
+
+```php
+$response = $client->webhooks()->eventTypes()->list();
+
+$response->data; // ['response.completed', 'response.failed', ...]
+```
+
 ### Live Sessions
 
 Use the [Live Sessions API](https://developers.openai.com/api/reference/resources/live/methods/create) to start a WebRTC session, place an outbound SIP call or answer an incoming one. The SIP example uses fictitious numbers and trunk credentials. Keep real credentials on your server.
@@ -4602,7 +4738,7 @@ $completion = $client->completions()->create([
 
 ## Webhooks
 
-The package includes a signature verifier for OpenAI webhooks. To verify the signature of incoming webhook requests, you can use the `OpenAI\Webhooks\WebhookSignatureVerifier` class.
+The package includes a signature verifier for OpenAI webhooks. To verify the signature of incoming webhook requests, you can use the `OpenAI\Webhooks\WebhookSignatureVerifier` class. You get the signing secret when you [create a webhook endpoint](#webhooks-resource).
 
 ```php
 use OpenAI\Webhooks\WebhookSignatureVerifier;

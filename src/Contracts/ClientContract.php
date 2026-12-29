@@ -28,6 +28,7 @@ use OpenAI\Contracts\Resources\ThreadsContract;
 use OpenAI\Contracts\Resources\UploadsContract;
 use OpenAI\Contracts\Resources\VaultsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
+use OpenAI\Contracts\Resources\WebhooksContract;
 
 interface ClientContract
 {
@@ -221,4 +222,11 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/vector-stores
      */
     public function vectorStores(): VectorStoresContract;
+
+    /**
+     * Manage the endpoints that receive webhook events of the current project.
+     *
+     * @see https://developers.openai.com/api/reference/resources/webhooks/methods/create
+     */
+    public function webhooks(): WebhooksContract;
 }

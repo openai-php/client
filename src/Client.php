@@ -36,6 +36,7 @@ use OpenAI\Resources\Threads;
 use OpenAI\Resources\Uploads;
 use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
+use OpenAI\Resources\Webhooks;
 
 final readonly class Client implements ClientContract
 {
@@ -324,5 +325,15 @@ final readonly class Client implements ClientContract
     public function vectorStores(): VectorStoresContract
     {
         return new VectorStores($this->transporter);
+    }
+
+    /**
+     * Manage the endpoints that receive webhook events of the current project.
+     *
+     * @see https://developers.openai.com/api/reference/resources/webhooks/methods/create
+     */
+    public function webhooks(): Webhooks
+    {
+        return new Webhooks($this->transporter);
     }
 }
