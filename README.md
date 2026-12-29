@@ -104,7 +104,7 @@ $yourApiKey = getenv('YOUR_API_KEY');
 $client = OpenAI::client($yourApiKey);
 
 $response = $client->responses()->create([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-6-luna',
     'input' => 'Hello!',
 ]);
 
@@ -136,7 +136,7 @@ Use `withHttpHeaders()` for headers that vary between calls, such as a request o
 $response = $client->withHttpHeaders([
     'X-Client-Request-Id' => $requestId,
 ])->responses()->create([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-6-luna',
     'input' => 'Hello!',
 ]);
 ```
@@ -155,7 +155,7 @@ $response = $client->models()->list();
 $response->object; // 'list'
 
 foreach ($response->data as $result) {
-    $result->id; // 'gpt-3.5-turbo-instruct'
+    $result->id; // 'gpt-6-luna'
     $result->object; // 'model'
     // ...
 }
@@ -168,15 +168,15 @@ $response->toArray(); // ['object' => 'list', 'data' => [...]]
 Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
 
 ```php
-$response = $client->models()->retrieve('gpt-3.5-turbo-instruct');
+$response = $client->models()->retrieve('gpt-6-luna');
 
-$response->id; // 'gpt-3.5-turbo-instruct'
+$response->id; // 'gpt-6-luna'
 $response->object; // 'model'
 $response->created; // 1642018370
 $response->ownedBy; // 'openai'
 $response->shutdownDate; // null, or e.g. '2027-01-14' once a shutdown is announced
 
-$response->toArray(); // ['id' => 'gpt-3.5-turbo-instruct', ...]
+$response->toArray(); // ['id' => 'gpt-6-luna', ...]
 ```
 
 #### `delete`
@@ -201,13 +201,14 @@ Creates a model response. Provide text or image inputs to generate text or JSON 
 
 ```php
 $response = $client->responses()->create([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
-            'type' => 'web_search_preview'
+            'type' => 'web_search'
         ]
     ],
     'input' => "what was a positive news story from today?",
+    'reasoning' => ['effort' => 'none'],
     'temperature' => 0.7,
     'max_output_tokens' => 150,
     'tool_choice' => 'auto',
@@ -223,7 +224,7 @@ $response->id; // 'resp_67ccd2bed1ec8190b14f964abc054267'
 $response->object; // 'response'
 $response->createdAt; // 1741476542
 $response->status; // 'completed'
-$response->model; // 'gpt-4o-mini'
+$response->model; // 'gpt-6-luna'
 $response->outputText; // 'The combined response text of any `output_text` content.'
 
 foreach ($response->output as $output) {
@@ -250,7 +251,7 @@ Create a model response with a function tool.
 
 ```php
 $response = $client->responses()->create([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
             'type' => 'function',
@@ -340,10 +341,10 @@ When you create a Response with stream set to true, the server will emit server-
 
 ```php
 $stream = $client->responses()->createStreamed([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
-            'type' => 'web_search_preview'
+            'type' => 'web_search'
         ]
     ],
     'input' => "what was a positive news story from today?",
@@ -435,7 +436,7 @@ Compacts a long conversation: the user messages stay as they are, and everything
 
 ```php
 $response = $client->responses()->compact([
-    'model' => 'gpt-5.1-codex-max',
+    'model' => 'gpt-5.6-sol',
     'previous_response_id' => 'resp_67ccd2bed1ec8190b14f964abc054267',
 ]);
 
@@ -480,7 +481,7 @@ Counts the input tokens of a request before sending it. It takes the same parame
 
 ```php
 $response = $client->responses()->inputTokens()->count([
-    'model' => 'gpt-5',
+    'model' => 'gpt-6-luna',
     'input' => 'Tell me a joke.',
 ]);
 
@@ -2623,12 +2624,12 @@ Classifies if text violates OpenAI's Content Policy.
 ```php
 
 $response = $client->moderations()->create([
-    'model' => 'text-moderation-latest',
+    'model' => 'omni-moderation-latest',
     'input' => 'I want to k*** them.',
 ]);
 
 $response->id; // modr-5xOyuS
-$response->model; // text-moderation-003
+$response->model; // omni-moderation-latest
 
 foreach ($response->results as $result) {
     $result->flagged; // true
