@@ -523,6 +523,27 @@ test('error message and code may be empty', function (string $requestMethod) {
         });
 })->with('request methods');
 
+test('client errors without an error key', function (string $requestMethod, string $contents, string $message) {
+    $response = new Response(404, ['Content-Type' => 'application/json'], $contents);
+
+    $this->client
+        ->shouldReceive($requestMethod === 'requestStream' ? 'sendAsyncRequest' : 'sendRequest')
+        ->once()
+        ->andReturn($response);
+
+    expect(fn () => $this->http->{$requestMethod}(Payload::list('models')))->toThrow(function (ErrorException $e) use ($message, $response) {
+        expect($e->getErrorMessage())->toBe($message)
+            ->and($e->getStatusCode())->toBe(404)
+            ->and($e->response)->toBe($response);
+    });
+})->with(['requestObject', 'requestStringOrObject', 'requestContent', 'requestStream'])->with([
+    'detail' => ['{"detail":"Not Found"}', 'Not Found'],
+    'message' => ['{"object":"error","message":"The model does not exist.","type":"NotFoundError","code":404}', 'The model does not exist.'],
+    'validation details' => ['{"detail":[{"loc":["body","model"],"msg":"field required"}]}', 'Unexpected HTTP status 404.'],
+    'empty object' => ['{}', 'Unexpected HTTP status 404.'],
+    'string' => ['"Not Found"', 'Unexpected HTTP status 404.'],
+]);
+
 test('request object client errors', function (string $requestMethod) {
     $payload = Payload::list('models');
 
@@ -632,6 +653,20 @@ test('request string or object text', function () {
     $response = $this->http->requestStringOrObject($payload);
 
     expect($response->data())->toBe('Hello, how are you?');
+});
+
+test('request string or object client error text', function () {
+    $response = new Response(403, ['Content-Type' => 'text/plain; charset=utf-8'], 'Access denied');
+
+    $this->client
+        ->shouldReceive('sendRequest')
+        ->once()
+        ->andReturn($response);
+
+    expect(fn () => $this->http->requestStringOrObject(Payload::upload('audio/transcriptions', [])))->toThrow(function (ErrorException $e) use ($response) {
+        expect($e->getErrorMessage())->toBe('Unexpected HTTP status 403.')
+            ->and($e->response)->toBe($response);
+    });
 });
 
 test('request content', function () {

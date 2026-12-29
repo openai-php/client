@@ -95,6 +95,8 @@ final class HttpTransporter implements TransporterContract
         $this->throwIfJsonError($response, $contents);
 
         if (str_contains($response->getHeaderLine('Content-Type'), ContentType::TEXT_PLAIN->value)) {
+            $this->throwIfUnsuccessful($response);
+
             return AdaptableResponse::from($contents, $response->getHeaders());
         }
 
@@ -122,10 +124,8 @@ final class HttpTransporter implements TransporterContract
         $contents = $this->readResponseBody($response);
         $this->throwIfJsonError($response, $contents);
 
-        $statusCode = $response->getStatusCode();
-
-        if ($requireSuccess && ($statusCode < 200 || $statusCode >= 300)) {
-            throw new ErrorException("Unexpected HTTP status {$statusCode}.", $response);
+        if ($requireSuccess) {
+            $this->throwIfUnsuccessful($response);
         }
 
         return $contents;
@@ -202,6 +202,20 @@ final class HttpTransporter implements TransporterContract
         throw new ServerException($response);
     }
 
+    private function throwIfUnsuccessful(ResponseInterface $response, mixed $data = null): void
+    {
+        $statusCode = $response->getStatusCode();
+
+        if ($statusCode >= 200 && $statusCode < 300) {
+            return;
+        }
+
+        // OpenAI-compatible servers and gateways also send errors like {"detail": "Not Found"} or {"message": "Forbidden"}.
+        $message = is_array($data) ? $data['message'] ?? $data['detail'] ?? null : null;
+
+        throw new ErrorException(is_string($message) ? $message : "Unexpected HTTP status {$statusCode}.", $response);
+    }
+
     private function throwIfJsonError(ResponseInterface $response, string|ResponseInterface $contents): void
     {
         if ($response->getStatusCode() < 400) {
@@ -223,6 +237,8 @@ final class HttpTransporter implements TransporterContract
             if (isset($data[0]['error'])) {
                 throw new ErrorException($data[0]['error'], $response);
             }
+
+            $this->throwIfUnsuccessful($response, $data);
         } catch (JsonException $jsonException) {
             // Due to some JSON coming back from OpenAI as text/plain, we need to avoid an early return from purely content-type checks.
             if (! str_contains($response->getHeaderLine('Content-Type'), ContentType::JSON->value)) {
