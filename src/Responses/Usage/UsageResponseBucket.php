@@ -21,7 +21,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  * @phpstan-import-type UsageVectorStoresResultType from UsageVectorStoresResult
  * @phpstan-import-type UsageWebSearchCallsResultType from UsageWebSearchCallsResult
  *
- * @phpstan-type UsageResponseBucketType array{object: string, start_time: int, end_time: int, results: list<UsageAudioSpeechesResultType|UsageAudioTranscriptionsResultType|UsageCodeInterpreterSessionsResultType|UsageCompletionsResultType|UsageCostsResultType|UsageDecisionsResultType|UsageEmbeddingsResultType|UsageFileSearchCallsResultType|UsageImagesResultType|UsageModerationsResultType|UsageVectorStoresResultType|UsageWebSearchCallsResultType>}
+ * @phpstan-type UsageResponseBucketType array{object: string, start_time: int, end_time: int, start_time_iso?: string|null, end_time_iso?: string|null, results: list<UsageAudioSpeechesResultType|UsageAudioTranscriptionsResultType|UsageCodeInterpreterSessionsResultType|UsageCompletionsResultType|UsageCostsResultType|UsageDecisionsResultType|UsageEmbeddingsResultType|UsageFileSearchCallsResultType|UsageImagesResultType|UsageModerationsResultType|UsageVectorStoresResultType|UsageWebSearchCallsResultType>}
  *
  * @template-covariant TResult of UsageAudioSpeechesResult|UsageAudioTranscriptionsResult|UsageCodeInterpreterSessionsResult|UsageCompletionsResult|UsageCostsResult|UsageDecisionsResult|UsageEmbeddingsResult|UsageFileSearchCallsResult|UsageImagesResult|UsageModerationsResult|UsageVectorStoresResult|UsageWebSearchCallsResult
  *
@@ -39,6 +39,8 @@ final class UsageResponseBucket implements ResponseContract
         public readonly string $object,
         public readonly int $startTime,
         public readonly int $endTime,
+        public readonly ?string $startTimeIso,
+        public readonly ?string $endTimeIso,
         public readonly array $results,
     ) {}
 
@@ -52,6 +54,8 @@ final class UsageResponseBucket implements ResponseContract
             object: $attributes['object'],
             startTime: $attributes['start_time'],
             endTime: $attributes['end_time'],
+            startTimeIso: $attributes['start_time_iso'] ?? null,
+            endTimeIso: $attributes['end_time_iso'] ?? null,
             results: array_map(static fn (array $result): ResponseContract => match ($result['object']) {
                 'organization.usage.audio_speeches.result' => UsageAudioSpeechesResult::from($result),
                 'organization.usage.audio_transcriptions.result' => UsageAudioTranscriptionsResult::from($result),
@@ -78,6 +82,8 @@ final class UsageResponseBucket implements ResponseContract
             'object' => $this->object,
             'start_time' => $this->startTime,
             'end_time' => $this->endTime,
+            'start_time_iso' => $this->startTimeIso,
+            'end_time_iso' => $this->endTimeIso,
             'results' => array_map(static fn (ResponseContract $result): array => $result->toArray(), $this->results),
         ];
     }

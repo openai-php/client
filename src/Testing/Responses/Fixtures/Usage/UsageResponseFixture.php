@@ -11,6 +11,8 @@ final class UsageResponseFixture
                 'object' => 'bucket',
                 'start_time' => 1_796_256_000,
                 'end_time' => 1_796_342_400,
+                'start_time_iso' => '2026-12-03T00:00:00+00:00',
+                'end_time_iso' => '2026-12-04T00:00:00+00:00',
                 'results' => [
                     [
                         'object' => 'organization.usage.completions.result',

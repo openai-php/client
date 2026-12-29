@@ -3364,10 +3364,13 @@ $response = $client->usage()->costs([
 foreach ($response->data as $bucket) {
     $bucket->startTime; // 1796256000
     $bucket->endTime; // 1796342400
+    $bucket->startTimeIso; // '2026-12-03T00:00:00+00:00'
+    $bucket->endTimeIso; // '2026-12-04T00:00:00+00:00'
 
     foreach ($bucket->results as $result) {
         $result->amount->value; // 0.06
         $result->amount->currency; // 'usd'
+        $result->listAmount?->value; // 0.08
         $result->lineItem; // 'gpt-6.3-astra, input_tokens'
     }
 }
