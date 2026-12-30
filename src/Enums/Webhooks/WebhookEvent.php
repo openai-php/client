@@ -8,6 +8,7 @@ enum WebhookEvent: string
     case AgentEnvironmentFailed = 'agent.environment.failed';
     case AgentEnvironmentReady = 'agent.environment.ready';
     case AgentEnvironmentSuspended = 'agent.environment.suspended';
+    case AgentFleetFinished = 'agent.fleet.finished';
     case AgentSessionActionRequired = 'agent.session.action_required';
     case AgentSessionAsyncActionRequested = 'agent.session.async_action_requested';
     case AgentSessionCreated = 'agent.session.created';

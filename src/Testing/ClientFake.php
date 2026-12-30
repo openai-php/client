@@ -35,6 +35,7 @@ use OpenAI\Testing\Resources\UploadsTestResource;
 use OpenAI\Testing\Resources\UsageTestResource;
 use OpenAI\Testing\Resources\VaultsTestResource;
 use OpenAI\Testing\Resources\VectorStoresTestResource;
+use OpenAI\Testing\Resources\WebhooksTestResource;
 use PHPUnit\Framework\Assert as PHPUnit;
 use Throwable;
 
@@ -287,5 +288,10 @@ class ClientFake implements ClientContract
     public function vectorStores(): VectorStoresContract
     {
         return new VectorStoresTestResource($this);
+    }
+
+    public function webhooks(): WebhooksTestResource
+    {
+        return new WebhooksTestResource($this);
     }
 }
