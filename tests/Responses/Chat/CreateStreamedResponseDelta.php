@@ -1,5 +1,6 @@
 <?php
 
+use OpenAI\Responses\Chat\CreateStreamedResponseAudio;
 use OpenAI\Responses\Chat\CreateStreamedResponseDelta;
 use OpenAI\Responses\Chat\CreateStreamedResponseFunctionCall;
 use OpenAI\Responses\Chat\CreateStreamedResponseToolCall;
@@ -134,3 +135,21 @@ test('refusal is null when absent or null', function () {
     expect(CreateStreamedResponseDelta::from(['content' => 'Hi'])->refusal)->toBeNull()
         ->and(CreateStreamedResponseDelta::from(['content' => 'Hi', 'refusal' => null])->toArray())->toBe(['content' => 'Hi']);
 });
+
+test('from audio chunk', function (array $audio) {
+    $delta = ['audio' => $audio];
+    $result = CreateStreamedResponseDelta::from($delta);
+
+    expect($result->toArray())->toBe($delta)
+        ->and($result->audio)
+        ->toBeInstanceOf(CreateStreamedResponseAudio::class)
+        ->id->toBe($audio['id'] ?? null)
+        ->data->toBe($audio['data'] ?? null)
+        ->transcript->toBe($audio['transcript'] ?? null)
+        ->expiresAt->toBe($audio['expires_at'] ?? null);
+})->with([
+    'transcript' => [['transcript' => 'hel']],
+    'id and data' => [['id' => 'audio-test', 'data' => 'abc']],
+    'data and transcript' => [['data' => 'def', 'transcript' => 'lo']],
+    'expires at' => [['expires_at' => 2]],
+]);
