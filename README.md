@@ -364,7 +364,9 @@ foreach ($stream as $response) {
 Retrieves a model response with the given ID.
 
 ```php
-$response = $client->responses()->retrieve('resp_67ccd2bed1ec8190b14f964abc054267');
+$response = $client->responses()->retrieve('resp_67ccd2bed1ec8190b14f964abc054267', [
+    'include' => ['web_search_call.action.sources'],
+]);
 
 $response->id; // 'resp_67ccd2bed1ec8190b14f964abc054267'
 $response->object; // 'response'

@@ -50,6 +50,23 @@ it('records a response retrieve request', function () {
     });
 });
 
+it('records a response retrieve request with parameters', function () {
+    $fake = new ClientFake([
+        RetrieveResponse::fake(),
+    ]);
+
+    $id = 'resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c';
+    $parameters = ['include' => ['web_search_call.action.sources']];
+
+    $fake->responses()->retrieve($id, parameters: $parameters);
+
+    $fake->assertSent(Responses::class, function ($method, $responseId, $options) use ($id, $parameters): bool {
+        return $method === 'retrieve' &&
+            $responseId === $id &&
+            $options === $parameters;
+    });
+});
+
 it('records a response cancel request', function () {
     $fake = new ClientFake([
         RetrieveResponse::fake(),

@@ -71,10 +71,15 @@ final class Responses implements ResponsesContract
      * Retrieves a model response with the given ID.
      *
      * @see https://platform.openai.com/docs/api-reference/responses/get
+     *
+     * @param  array<string, mixed>  $parameters
      */
-    public function retrieve(string $id): RetrieveResponse
+    public function retrieve(string $id, array $parameters = []): RetrieveResponse
     {
-        $payload = Payload::retrieve('responses', $id);
+        $this->ensureNotStreamed($parameters, 'retrieveStreamed');
+        $this->ensureNotStreamed($parameters, 'retrieveStreamed', 'true'); // The value that a retrieval sends
+
+        $payload = Payload::retrieve('responses', $id, parameters: $parameters);
 
         /** @var Response<RetrieveResponseType> $response */
         $response = $this->transporter->requestObject($payload);

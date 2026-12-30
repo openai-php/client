@@ -1,5 +1,7 @@
 <?php
 
+use GuzzleHttp\Client as HttpClient;
+use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Stream;
 use OpenAI\Exceptions\InvalidArgumentException;
@@ -364,11 +366,18 @@ test('list', function () {
         ->toBeInstanceOf(MetaInformation::class);
 });
 
-test('retrieve', function () {
-    $client = mockClient('GET', 'responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c', [
-    ], OpenAI\ValueObjects\Transporter\Response::from(retrieveResponseResource(), metaHeaders()));
+test('retrieve', function (array $arguments, string $expectedTarget) {
+    $handler = new MockHandler([
+        new Response(200, ['Content-Type' => 'application/json', ...metaHeaders()], json_encode(retrieveResponseResource(), JSON_THROW_ON_ERROR)),
+    ]);
+    $client = OpenAI::factory()->withApiKey('test-key')->withHttpClient(new HttpClient(['handler' => $handler]))->make();
 
-    $result = $client->responses()->retrieve('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
+    $result = $client->responses()->retrieve('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c', ...$arguments);
+
+    $request = $handler->getLastRequest();
+    expect($request->getMethod())->toBe('GET')
+        ->and($request->getRequestTarget())->toBe($expectedTarget)
+        ->and((string) $request->getBody())->toBe('');
 
     expect($result)
         ->toBeInstanceOf(RetrieveResponse::class)
@@ -379,7 +388,19 @@ test('retrieve', function () {
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
-});
+})->with([
+    'without parameters' => [[], '/v1/responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c'],
+    'with include' => [
+        [['include' => ['web_search_call.action.sources']]],
+        '/v1/responses/resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c?include%5B%5D=web_search_call.action.sources',
+    ],
+]);
+
+test('retrieve throws an exception if stream option is true', function (bool|string $stream) {
+    OpenAI::client('foo')->responses()->retrieve('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c', [
+        'stream' => $stream,
+    ]);
+})->with([true, 'true'])->throws(InvalidArgumentException::class, 'Stream option is not supported. Please use the retrieveStreamed() method instead.');
 
 test('retrieve streamed', function () {
     $response = new Response(
