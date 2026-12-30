@@ -34,7 +34,7 @@ readonly class WebhookSignatureVerifier
     public function verify(RequestInterface $request): void
     {
         $body = $request->getBody();
-        $payload = $body->getContents();
+        $payload = (string) $body;
         $body->rewind();
 
         $this->verifySignature($payload, [
