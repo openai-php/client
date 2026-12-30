@@ -27,6 +27,7 @@ use OpenAI\Responses\Responses\Streaming\CompactionCompacting;
 use OpenAI\Responses\Responses\Streaming\ContentPart;
 use OpenAI\Responses\Responses\Streaming\CustomToolCallInputDelta;
 use OpenAI\Responses\Responses\Streaming\CustomToolCallInputDone;
+use OpenAI\Responses\Responses\Streaming\ImageGenerationPartialImage;
 use OpenAI\Responses\Responses\Streaming\OutputItem;
 use OpenAI\Responses\Responses\Streaming\OutputTextDelta;
 use OpenAI\Responses\Responses\Streaming\OutputTextDone;
@@ -72,6 +73,56 @@ test('response events keep the text verbosity', function () {
         ->response->response->verbosity->toBe('medium')
         ->and($event->response->response->toArray()['text'])->toBe(['format' => ['type' => 'text'], 'verbosity' => 'medium']);
 });
+
+test('partial image event keeps image metadata', function () {
+    $response = CreateStreamedResponse::fake(responseImageGenerationStream());
+
+    $events = array_column(iterator_to_array($response->getIterator()), null, 'event');
+    $event = $events['response.image_generation_call.partial_image'];
+
+    expect($event)
+        ->event->toBe('response.image_generation_call.partial_image')
+        ->response->toBeInstanceOf(ImageGenerationPartialImage::class);
+
+    $metadata = [
+        'background' => 'opaque',
+        'output_format' => 'png',
+        'quality' => 'high',
+        'size' => '1536x1024',
+    ];
+
+    expect(array_intersect_key($event->toArray()['data'], $metadata))->toBe($metadata);
+
+    expect($event->response)
+        ->background->toBe('opaque')
+        ->outputFormat->toBe('png')
+        ->quality->toBe('high')
+        ->size->toBe('1536x1024');
+});
+
+test('partial image event without image metadata', function (array $metadata) {
+    $attributes = [
+        'type' => 'response.image_generation_call.partial_image',
+        'output_index' => 1,
+        'item_id' => 'ig_123',
+        'sequence_number' => 7,
+        'partial_image_index' => 0,
+        'partial_image_b64' => 'aW1hZ2U=',
+    ];
+
+    $response = ImageGenerationPartialImage::from([...$attributes, ...$metadata], meta());
+
+    expect($response->toArray())->toBe($attributes);
+
+    expect($response)
+        ->background->toBeNull()
+        ->outputFormat->toBeNull()
+        ->quality->toBeNull()
+        ->size->toBeNull();
+})->with([
+    'omitted fields' => [[]],
+    'null fields' => [['background' => null, 'output_format' => null, 'quality' => null, 'size' => null]],
+]);
 
 test('output text delta event keeps logprobs', function () {
     $response = CreateStreamedResponse::fake(responseOutputTextDeltaLogprobsEvent());
