@@ -65,10 +65,8 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
+        $this->throwIfError($response);
         $contents = $this->readResponseBody($response);
-        $this->throwIfJsonError($response, $contents);
 
         try {
             /** @var array{error?: array{message: string, type: string, code: string}} $data */
@@ -89,10 +87,8 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
+        $this->throwIfError($response);
         $contents = $this->readResponseBody($response);
-        $this->throwIfJsonError($response, $contents);
 
         if (str_contains($response->getHeaderLine('Content-Type'), ContentType::TEXT_PLAIN->value)) {
             $this->throwIfUnsuccessful($response);
@@ -119,10 +115,8 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
+        $this->throwIfError($response);
         $contents = $this->readResponseBody($response);
-        $this->throwIfJsonError($response, $contents);
 
         if ($requireSuccess) {
             $this->throwIfUnsuccessful($response);
@@ -140,9 +134,7 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => ($this->streamHandler)($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
-        $this->throwIfJsonError($response, $response);
+        $this->throwIfError($response);
 
         return $response;
     }
@@ -156,9 +148,7 @@ final class HttpTransporter implements TransporterContract
             return $callable();
         } catch (ClientExceptionInterface $clientException) {
             if ($clientException instanceof BadResponseException) {
-                $this->throwIfRateLimit($clientException->getResponse());
-                $this->throwIfServerError($clientException->getResponse());
-                $this->throwIfJsonError($clientException->getResponse(), $clientException->getResponse());
+                $this->throwIfError($clientException->getResponse());
             }
 
             throw new TransporterException($clientException);
@@ -184,24 +174,6 @@ final class HttpTransporter implements TransporterContract
         }
     }
 
-    private function throwIfRateLimit(ResponseInterface $response): void
-    {
-        if ($response->getStatusCode() !== 429) {
-            return;
-        }
-
-        throw new RateLimitException($response);
-    }
-
-    private function throwIfServerError(ResponseInterface $response): void
-    {
-        if ($response->getStatusCode() < 500) {
-            return;
-        }
-
-        throw new ServerException($response);
-    }
-
     private function throwIfUnsuccessful(ResponseInterface $response, mixed $data = null): void
     {
         $statusCode = $response->getStatusCode();
@@ -216,15 +188,26 @@ final class HttpTransporter implements TransporterContract
         throw new ErrorException(is_string($message) ? $message : "Unexpected HTTP status {$statusCode}.", $response);
     }
 
-    private function throwIfJsonError(ResponseInterface $response, string|ResponseInterface $contents): void
+    /**
+     * Throws for every error status, except when the body of a client error is not JSON: the caller decides about that.
+     */
+    private function throwIfError(ResponseInterface $response): void
     {
-        if ($response->getStatusCode() < 400) {
+        $statusCode = $response->getStatusCode();
+
+        if ($statusCode < 400) {
             return;
         }
 
-        if ($contents instanceof ResponseInterface) {
-            $contents = $this->readResponseBody($contents);
+        if ($statusCode === 429) {
+            throw new RateLimitException($response);
         }
+
+        if ($statusCode >= 500) {
+            throw new ServerException($response);
+        }
+
+        $contents = $this->readResponseBody($response);
 
         try {
             /** @var array{error?: string|array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}}|array<int, array{error?: string|array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}}> $data */
