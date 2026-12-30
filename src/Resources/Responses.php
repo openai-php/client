@@ -76,8 +76,7 @@ final class Responses implements ResponsesContract
      */
     public function retrieve(string $id, array $parameters = []): RetrieveResponse
     {
-        $this->ensureNotStreamed($parameters, 'retrieveStreamed');
-        $this->ensureNotStreamed($parameters, 'retrieveStreamed', 'true'); // The value that a retrieval sends
+        $this->ensureNotStreamed($parameters, fallbackFunction: 'retrieveStreamed', streamValues: [true, 'true']);
 
         $payload = Payload::retrieve('responses', $id, parameters: $parameters);
 
