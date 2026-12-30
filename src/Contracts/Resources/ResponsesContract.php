@@ -40,8 +40,10 @@ interface ResponsesContract
      * Retrieves a model response with the given ID.
      *
      * @see https://platform.openai.com/docs/api-reference/responses/retrieve
+     *
+     * @param  array<string, mixed>  $parameters
      */
-    public function retrieve(string $id): RetrieveResponse;
+    public function retrieve(string $id, array $parameters = []): RetrieveResponse;
 
     /**
      * Retrieves a streamed response.
