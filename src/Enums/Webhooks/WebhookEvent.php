@@ -12,6 +12,7 @@ enum WebhookEvent: string
     case AgentSessionActionRequired = 'agent.session.action_required';
     case AgentSessionAsyncActionRequested = 'agent.session.async_action_requested';
     case AgentSessionCreated = 'agent.session.created';
+    case AgentSessionExpired = 'agent.session.expired';
     case AgentSessionFailed = 'agent.session.failed';
     case AgentSessionIdle = 'agent.session.idle';
     case AgentSessionInProgress = 'agent.session.in_progress';
