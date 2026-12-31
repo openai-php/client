@@ -30,6 +30,20 @@ test('from without id', function () {
         ->choices->each->toBeInstanceOf(CreateStreamedResponseChoice::class);
 });
 
+test('from without object and model', function () {
+    $completion = CreateStreamedResponse::from(chatCompletionStreamChunkWithoutObjectAndModel());
+
+    expect($completion)
+        ->toBeInstanceOf(CreateStreamedResponse::class)
+        ->id->toBe('cha000b2c02@dx198a6451bd69a4b532')
+        ->object->toBeNull()
+        ->created->toBe(1755136204)
+        ->model->toBeNull()
+        ->choices->toBeArray()->toHaveCount(1)
+        ->choices->each->toBeInstanceOf(CreateStreamedResponseChoice::class)
+        ->and($completion->toArray())->toBe(chatCompletionStreamChunkWithoutObjectAndModel());
+});
+
 test('from with system fingerprint', function () {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithSystemFingerprint());
 
