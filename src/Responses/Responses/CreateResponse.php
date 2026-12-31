@@ -69,6 +69,9 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type UsageType from CreateResponseUsage
  * @phpstan-import-type ReasoningType from CreateResponseReasoning
  * @phpstan-import-type ReferencePromptObjectType from ReferencePromptObject
+ * @phpstan-import-type ToolUsageType from CreateResponseToolUsage
+ * @phpstan-import-type PromptCacheOptionsType from CreateResponsePromptCacheOptions
+ * @phpstan-import-type PromptCacheDiagnosticsType from CreateResponsePromptCacheDiagnostics
  * @phpstan-import-type ResponseOutputObjectTypes from OutputObjects
  * @phpstan-import-type ResponseToolChoiceTypes from ToolChoiceObjects
  * @phpstan-import-type ResponseToolObjectTypes from ToolObjects
@@ -77,7 +80,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ResponseToolObjectReturnType from ToolObjects
  *
  * @phpstan-type InstructionsType array<int, mixed>|string|null
- * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
+ * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
  *
  * @implements ResponseContract<CreateResponseType>
  */
@@ -135,6 +138,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?string $user,
         public readonly ?string $verbosity,
         public readonly array $metadata,
+        public readonly ?CreateResponseToolUsage $toolUsage,
+        public readonly ?CreateResponsePromptCacheOptions $promptCacheOptions,
+        public readonly ?string $promptCacheRetention,
+        public readonly ?CreateResponsePromptCacheDiagnostics $promptCacheDiagnostics,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -147,8 +154,8 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         $toolChoice = ToolChoiceObjects::parse($attributes['tool_choice']);
         $tools = ToolObjects::parse($attributes['tools']);
 
-        // The parsed output is no longer needed, and its large shape degrades PHPStan type narrowing.
-        unset($attributes['output']);
+        // The parsed values are no longer needed, and their large shapes degrade PHPStan type narrowing.
+        unset($attributes['output'], $attributes['tool_choice'], $attributes['tools']);
 
         return new self(
             id: $attributes['id'],
@@ -199,6 +206,16 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             user: $attributes['user'] ?? null,
             verbosity: $attributes['text']['verbosity'] ?? $attributes['verbosity'] ?? null,
             metadata: $attributes['metadata'] ?? [],
+            toolUsage: isset($attributes['tool_usage'])
+                ? CreateResponseToolUsage::from($attributes['tool_usage'])
+                : null,
+            promptCacheOptions: isset($attributes['prompt_cache_options'])
+                ? CreateResponsePromptCacheOptions::from($attributes['prompt_cache_options'])
+                : null,
+            promptCacheRetention: $attributes['prompt_cache_retention'] ?? null,
+            promptCacheDiagnostics: isset($attributes['prompt_cache_diagnostics'])
+                ? CreateResponsePromptCacheDiagnostics::from($attributes['prompt_cache_diagnostics'])
+                : null,
             meta: $meta,
         );
     }
@@ -208,9 +225,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      */
     public function toArray(): array
     {
-        // https://github.com/phpstan/phpstan/issues/8438
-        // @phpstan-ignore return.type
-        return [
+        $data = [
             'id' => $this->id,
             'background' => $this->background,
             'object' => $this->object,
@@ -254,5 +269,23 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             'verbosity' => $this->verbosity,
             'output_text' => $this->outputText,
         ];
+
+        if ($this->toolUsage instanceof CreateResponseToolUsage) {
+            $data['tool_usage'] = $this->toolUsage->toArray();
+        }
+
+        if ($this->promptCacheOptions instanceof CreateResponsePromptCacheOptions) {
+            $data['prompt_cache_options'] = $this->promptCacheOptions->toArray();
+        }
+
+        if ($this->promptCacheRetention !== null) {
+            $data['prompt_cache_retention'] = $this->promptCacheRetention;
+        }
+
+        if ($this->promptCacheDiagnostics instanceof CreateResponsePromptCacheDiagnostics) {
+            $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics->toArray();
+        }
+
+        return $data;
     }
 }
