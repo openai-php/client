@@ -12,12 +12,14 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string}>
+ * @phpstan-import-type ImageResponseSvgUsageType from ImageResponseSvgUsage
+ *
+ * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
  */
 final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
-     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string}>
+     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
      */
     use ArrayAccessible;
 
@@ -38,12 +40,13 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?string $size = null,
         public readonly ?string $model = null,
         public readonly ?string $safetyIdentifier = null,
+        public readonly ?ImageResponseSvgUsage $svgUsage = null,
     ) {}
 
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null, model?: string|null, safety_identifier?: string|null}  $attributes
+     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null, model?: string|null, safety_identifier?: string|null, svg_usage?: ImageResponseSvgUsageType|null}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
@@ -60,6 +63,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             $attributes['size'] ?? null,
             $attributes['model'] ?? null,
             $attributes['safety_identifier'] ?? null,
+            isset($attributes['svg_usage']) ? ImageResponseSvgUsage::from($attributes['svg_usage']) : null,
         );
     }
 
@@ -102,6 +106,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
 
         if ($this->safetyIdentifier !== null) {
             $result['safety_identifier'] = $this->safetyIdentifier;
+        }
+
+        if ($this->svgUsage instanceof ImageResponseSvgUsage) {
+            $result['svg_usage'] = $this->svgUsage->toArray();
         }
 
         return $result;

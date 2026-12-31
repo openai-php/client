@@ -1,5 +1,6 @@
 <?php
 
+use OpenAI\Responses\Images\ImageResponseSvgUsage;
 use OpenAI\Responses\Responses\Output\OutputImageGenerationToolCall;
 
 test('from', function () {
@@ -17,7 +18,8 @@ test('from', function () {
         ->quality->toBe('high')
         ->revisedPrompt->toBe('This is a revised prompt.')
         ->size->toBe('1536x1024')
-        ->error->toBeNull();
+        ->error->toBeNull()
+        ->svgUsage->toBeNull();
 });
 
 test('as array accessible', function () {
@@ -41,6 +43,28 @@ test('to array', function () {
     expect($response->toArray())
         ->toBeArray()
         ->toBe(outputImageGenerationToolCall());
+});
+
+test('from with SVG usage', function () {
+    $svgUsage = [
+        'model' => 'svg-author',
+        'input_tokens' => 20,
+        'output_tokens' => 30,
+        'total_tokens' => 50,
+        'reasoning_tokens' => 10,
+    ];
+    $attributes = [...outputImageGenerationToolCall(), 'svg_usage' => $svgUsage];
+    $response = OutputImageGenerationToolCall::from($attributes);
+
+    expect($response->svgUsage)
+        ->toBeInstanceOf(ImageResponseSvgUsage::class)
+        ->model->toBe('svg-author')
+        ->inputTokens->toBe(20)
+        ->outputTokens->toBe(30)
+        ->totalTokens->toBe(50)
+        ->reasoningTokens->toBe(10);
+
+    expect($response->toArray())->toBe($attributes);
 });
 
 test('from a call that was blocked by moderation', function () {
