@@ -9,12 +9,12 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
 
 /**
- * @implements ResponseContract<array{id?: string, object?: string, created: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}>
+ * @implements ResponseContract<array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}>
  */
 final class CreateStreamedResponse implements ResponseContract
 {
     /**
-     * @use ArrayAccessible<array{id?: string, object?: string, created: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}>
+     * @use ArrayAccessible<array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}>
      */
     use ArrayAccessible;
 
@@ -26,7 +26,7 @@ final class CreateStreamedResponse implements ResponseContract
     private function __construct(
         public readonly ?string $id,
         public readonly ?string $object,
-        public readonly int $created,
+        public readonly ?int $created,
         public readonly ?string $model,
         public readonly ?string $systemFingerprint,
         public readonly ?string $serviceTier,
@@ -37,16 +37,16 @@ final class CreateStreamedResponse implements ResponseContract
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{id?: string, object?: string, created: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}  $attributes
+     * @param  array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices?: array<int, array{index: int, delta: array{role?: string, content?: string}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}  $attributes
      */
     public static function from(array $attributes): self
     {
-        $choices = array_map(CreateStreamedResponseChoice::from(...), $attributes['choices']);
+        $choices = array_map(CreateStreamedResponseChoice::from(...), $attributes['choices'] ?? []);
 
         return new self(
             $attributes['id'] ?? null,
             $attributes['object'] ?? null,
-            $attributes['created'],
+            $attributes['created'] ?? null,
             $attributes['model'] ?? null,
             $attributes['system_fingerprint'] ?? null,
             $attributes['service_tier'] ?? null,

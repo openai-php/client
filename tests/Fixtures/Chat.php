@@ -960,6 +960,31 @@ function chatCompletionStreamContentChunk(): array
 }
 
 /**
+ * @return array{sources: array<int, array<string, mixed>>}
+ */
+function chatCompletionStreamSourcesChunk(): array
+{
+    return [
+        'sources' => [
+            [
+                'source' => [
+                    'id' => '48f6bceb-8f24-42b2-b144-df627b8bae17',
+                    'name' => 'Documents',
+                    'type' => 'collection',
+                ],
+                'document' => ['document details...'],
+                'metadata' => [
+                    [
+                        'name' => 'usage-rag.en.md',
+                        'source' => 'usage-rag.en.md',
+                    ],
+                ],
+            ],
+        ],
+    ];
+}
+
+/**
  * @return array<string, int[]|int|string>
  */
 function chatCompletionStreamUsageChunk(): array

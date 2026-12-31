@@ -44,6 +44,18 @@ test('from without object and model', function () {
         ->and($completion->toArray())->toBe(chatCompletionStreamChunkWithoutObjectAndModel());
 });
 
+test('from without choices and created', function () {
+    $completion = CreateStreamedResponse::from(chatCompletionStreamSourcesChunk());
+
+    expect($completion)
+        ->toBeInstanceOf(CreateStreamedResponse::class)
+        ->id->toBeNull()
+        ->created->toBeNull()
+        ->choices->toBe([])
+        ->usage->toBeNull()
+        ->and($completion->toArray())->toBe(['choices' => []]);
+});
+
 test('from with system fingerprint', function () {
     $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithSystemFingerprint());
 
