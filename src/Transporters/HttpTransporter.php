@@ -182,10 +182,20 @@ final class HttpTransporter implements TransporterContract
             return;
         }
 
-        // OpenAI-compatible servers and gateways also send errors like {"detail": "Not Found"} or {"message": "Forbidden"}.
-        $message = is_array($data) ? $data['message'] ?? $data['detail'] ?? null : null;
+        // OpenAI-compatible servers and gateways also send errors like {"detail": "Not Found"} or {"message": "Forbidden", "code": 403}.
+        $data = is_array($data) ? $data : [];
+        $message = $data['message'] ?? $data['detail'] ?? null;
+        $error = ['message' => is_string($message) ? $message : "Unexpected HTTP status {$statusCode}."];
 
-        throw new ErrorException(is_string($message) ? $message : "Unexpected HTTP status {$statusCode}.", $response);
+        if (is_string($data['type'] ?? null)) {
+            $error['type'] = $data['type'];
+        }
+
+        if (is_string($data['code'] ?? null) || is_int($data['code'] ?? null)) {
+            $error['code'] = $data['code'];
+        }
+
+        throw new ErrorException($error, $response);
     }
 
     /**
@@ -213,12 +223,10 @@ final class HttpTransporter implements TransporterContract
             /** @var array{error?: string|array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}}|array<int, array{error?: string|array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}}> $data */
             $data = json_decode($contents, associative: true, flags: JSON_THROW_ON_ERROR);
 
-            if (isset($data['error'])) {
-                throw new ErrorException($data['error'], $response);
-            }
+            $error = $data['error'] ?? $data[0]['error'] ?? null;
 
-            if (isset($data[0]['error'])) {
-                throw new ErrorException($data[0]['error'], $response);
+            if (is_string($error) || is_array($error)) {
+                throw new ErrorException($error, $response);
             }
 
             $this->throwIfUnsuccessful($response, $data);
