@@ -54,21 +54,13 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $events = array_map(fn (array $result): RetrieveResponseEvent => RetrieveResponseEvent::from(
-            $result
-        ), $attributes['events'] ?? []);
+        $events = array_map(RetrieveResponseEvent::from(...), $attributes['events'] ?? []);
 
-        $resultFiles = array_map(fn (array $result): RetrieveResponseFile => RetrieveResponseFile::from(
-            $result
-        ), $attributes['result_files']);
+        $resultFiles = array_map(RetrieveResponseFile::from(...), $attributes['result_files']);
 
-        $validationFiles = array_map(fn (array $result): RetrieveResponseFile => RetrieveResponseFile::from(
-            $result
-        ), $attributes['validation_files']);
+        $validationFiles = array_map(RetrieveResponseFile::from(...), $attributes['validation_files']);
 
-        $trainingFiles = array_map(fn (array $result): RetrieveResponseFile => RetrieveResponseFile::from(
-            $result
-        ), $attributes['training_files']);
+        $trainingFiles = array_map(RetrieveResponseFile::from(...), $attributes['training_files']);
 
         return new self(
             $attributes['id'],

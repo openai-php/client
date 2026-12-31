@@ -16,7 +16,7 @@ it('records an agent memory note create request', function () {
         'content' => 'The customer prefers email over phone calls.',
     ]);
 
-    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $parameters) {
+    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $parameters): bool {
         return $method === 'create' &&
             $storeId === 'memstore_abc123' &&
             $parameters['path'] === 'customers/acme/preferences.md';
@@ -32,7 +32,7 @@ it('records an agent memory note list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $parameters) {
+    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $parameters): bool {
         return $method === 'list' &&
             $storeId === 'memstore_abc123' &&
             $parameters['limit'] === 10;
@@ -46,7 +46,7 @@ it('records an agent memory note retrieve request', function () {
 
     $fake->agents()->memoryStores()->notes()->retrieve('memstore_abc123', 'note_abc123');
 
-    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $noteId) {
+    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $noteId): bool {
         return $method === 'retrieve' &&
             $storeId === 'memstore_abc123' &&
             $noteId === 'note_abc123';
@@ -63,7 +63,7 @@ it('records an agent memory note update request', function () {
         'expected_revision' => 1,
     ]);
 
-    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $noteId, $parameters) {
+    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $noteId, $parameters): bool {
         return $method === 'update' &&
             $noteId === 'note_abc123' &&
             $parameters['expected_revision'] === 1;
@@ -79,7 +79,7 @@ it('records an agent memory note delete request', function () {
         'expected_revision' => 1,
     ]);
 
-    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $noteId, $parameters) {
+    $fake->assertSent(AgentMemoryStoreNotes::class, function ($method, $storeId, $noteId, $parameters): bool {
         return $method === 'delete' &&
             $noteId === 'note_abc123' &&
             $parameters['expected_revision'] === 1;

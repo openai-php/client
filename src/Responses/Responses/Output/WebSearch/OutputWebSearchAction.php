@@ -48,7 +48,7 @@ final class OutputWebSearchAction implements ResponseContract
             query: $attributes['query'] ?? null,
             sources: isset($attributes['sources'])
                 ? array_map(
-                    static fn (array $source): OutputWebSearchActionSources => OutputWebSearchActionSources::from($source),
+                    OutputWebSearchActionSources::from(...),
                     $attributes['sources'],
                 )
                 : null,

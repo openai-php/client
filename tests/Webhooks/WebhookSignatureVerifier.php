@@ -26,6 +26,29 @@ it('should handle valid signatures', function () {
         );
 });
 
+it('should handle a request body that was already read', function () {
+    $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
+    $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';
+    $timestamp = time();
+    $payload = '{"foo":"bar"}';
+
+    $verifier = new WebhookSignatureVerifier($secret);
+    $signature = $verifier->sign($messageId, $timestamp, $payload);
+    $request = createWebhookRequest([
+        'webhook-id' => $messageId,
+        'webhook-timestamp' => $timestamp,
+        'webhook-signature' => $signature,
+    ], $payload);
+
+    $request->getBody()->getContents();
+
+    expect(static fn () => $verifier->verify($request))
+        ->not->toThrow(
+            WebhookVerificationException::class,
+            message: 'A body that was already read should not cause an exception',
+        );
+});
+
 it('should bail on invalid signatures', function () {
     $secret = 'whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw';
     $messageId = 'msg_2KWPBgLlAfxdpx2AI54pPJ85f4W';

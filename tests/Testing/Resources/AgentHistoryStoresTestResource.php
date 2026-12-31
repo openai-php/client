@@ -15,7 +15,7 @@ it('records an agent history stores create request', function () {
         'name' => 'Support history',
     ]);
 
-    $fake->assertSent(AgentHistoryStores::class, function ($method, $parameters) {
+    $fake->assertSent(AgentHistoryStores::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['name'] === 'Support history';
     });
@@ -30,7 +30,7 @@ it('records an agent history stores list request', function () {
         'limit' => 10,
     ]);
 
-    $fake->assertSent(AgentHistoryStores::class, function ($method, $parameters) {
+    $fake->assertSent(AgentHistoryStores::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 10;
     });
@@ -43,7 +43,7 @@ it('records an agent history stores retrieve request', function () {
 
     $fake->agents()->historyStores()->retrieve('histstore_abc123');
 
-    $fake->assertSent(AgentHistoryStores::class, function ($method, $id) {
+    $fake->assertSent(AgentHistoryStores::class, function ($method, $id): bool {
         return $method === 'retrieve' &&
             $id === 'histstore_abc123';
     });
@@ -58,7 +58,7 @@ it('records an agent history stores update request', function () {
         'name' => 'Support history',
     ]);
 
-    $fake->assertSent(AgentHistoryStores::class, function ($method, $id, $parameters) {
+    $fake->assertSent(AgentHistoryStores::class, function ($method, $id, $parameters): bool {
         return $method === 'update' &&
             $id === 'histstore_abc123' &&
             $parameters['name'] === 'Support history';
@@ -72,7 +72,7 @@ it('records an agent history stores delete request', function () {
 
     $fake->agents()->historyStores()->delete('histstore_abc123');
 
-    $fake->assertSent(AgentHistoryStores::class, function ($method, $id) {
+    $fake->assertSent(AgentHistoryStores::class, function ($method, $id): bool {
         return $method === 'delete' &&
             $id === 'histstore_abc123';
     });

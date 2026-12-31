@@ -64,8 +64,11 @@ If you or your business relies on this package, it's important to support the de
   - [Vector Stores Files Resource](#vector-store-files-resource)
   - [Vector Stores File Batches Resource](#vector-store-file-batches-resource)
   - [Batches Resource](#batches-resource)
+  - [Webhooks Resource](#webhooks-resource)
+  - [Webhooks Event Types Resource](#webhooks-event-types-resource)
   - [Live Sessions](#live-sessions)
   - [Realtime Ephemeral Keys](#realtime-ephemeral-keys)
+  - [Organization Usage and Costs](#organization-usage-and-costs)
   - [Completions Resource (legacy)](#completions-resource-legacy)
   - [Image variations (deprecated)](#image-variations-deprecated)
   - [Assistants Resource (deprecated)](#assistants-resource-deprecated)
@@ -105,7 +108,7 @@ $yourApiKey = getenv('YOUR_API_KEY');
 $client = OpenAI::client($yourApiKey);
 
 $response = $client->responses()->create([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-6-luna',
     'input' => 'Hello!',
 ]);
 
@@ -121,6 +124,7 @@ $client = OpenAI::factory()
     ->withApiKey($yourApiKey)
     ->withOrganization('your-organization') // default: null
     ->withProject('Your Project') // default: null
+    ->withAdminApiKey(getenv('YOUR_ADMIN_API_KEY')) // default: null, only used for the usage and the costs of the organization
     ->withBaseUri('openai.example.com/v1') // default: api.openai.com/v1
     ->withHttpClient($httpClient = new \GuzzleHttp\Client([])) // default: HTTP client found using PSR-18 HTTP Client Discovery
     ->withHttpHeader('X-My-Header', 'foo')
@@ -138,7 +142,7 @@ Use `withHttpHeaders()` for headers that vary between calls, such as a request o
 $response = $client->withHttpHeaders([
     'X-Client-Request-Id' => $requestId,
 ])->responses()->create([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-6-luna',
     'input' => 'Hello!',
 ]);
 ```
@@ -157,7 +161,7 @@ $response = $client->models()->list();
 $response->object; // 'list'
 
 foreach ($response->data as $result) {
-    $result->id; // 'gpt-3.5-turbo-instruct'
+    $result->id; // 'gpt-6-luna'
     $result->object; // 'model'
     // ...
 }
@@ -170,15 +174,15 @@ $response->toArray(); // ['object' => 'list', 'data' => [...]]
 Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
 
 ```php
-$response = $client->models()->retrieve('gpt-3.5-turbo-instruct');
+$response = $client->models()->retrieve('gpt-6-luna');
 
-$response->id; // 'gpt-3.5-turbo-instruct'
+$response->id; // 'gpt-6-luna'
 $response->object; // 'model'
 $response->created; // 1642018370
 $response->ownedBy; // 'openai'
 $response->shutdownDate; // null, or e.g. '2027-01-14' once a shutdown is announced
 
-$response->toArray(); // ['id' => 'gpt-3.5-turbo-instruct', ...]
+$response->toArray(); // ['id' => 'gpt-6-luna', ...]
 ```
 
 #### `delete`
@@ -203,13 +207,14 @@ Creates a model response. Provide text or image inputs to generate text or JSON 
 
 ```php
 $response = $client->responses()->create([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
-            'type' => 'web_search_preview'
+            'type' => 'web_search'
         ]
     ],
     'input' => "what was a positive news story from today?",
+    'reasoning' => ['effort' => 'none'],
     'temperature' => 0.7,
     'max_output_tokens' => 150,
     'tool_choice' => 'auto',
@@ -225,7 +230,7 @@ $response->id; // 'resp_67ccd2bed1ec8190b14f964abc054267'
 $response->object; // 'response'
 $response->createdAt; // 1741476542
 $response->status; // 'completed'
-$response->model; // 'gpt-4o-mini'
+$response->model; // 'gpt-6-luna'
 $response->outputText; // 'The combined response text of any `output_text` content.'
 
 foreach ($response->output as $output) {
@@ -252,7 +257,7 @@ Create a model response with a function tool.
 
 ```php
 $response = $client->responses()->create([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
             'type' => 'function',
@@ -342,10 +347,10 @@ When you create a Response with stream set to true, the server will emit server-
 
 ```php
 $stream = $client->responses()->createStreamed([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
-            'type' => 'web_search_preview'
+            'type' => 'web_search'
         ]
     ],
     'input' => "what was a positive news story from today?",
@@ -361,7 +366,9 @@ foreach ($stream as $response) {
 Retrieves a model response with the given ID.
 
 ```php
-$response = $client->responses()->retrieve('resp_67ccd2bed1ec8190b14f964abc054267');
+$response = $client->responses()->retrieve('resp_67ccd2bed1ec8190b14f964abc054267', [
+    'include' => ['web_search_call.action.sources'],
+]);
 
 $response->id; // 'resp_67ccd2bed1ec8190b14f964abc054267'
 $response->object; // 'response'
@@ -437,7 +444,7 @@ Compacts a long conversation: the user messages stay as they are, and everything
 
 ```php
 $response = $client->responses()->compact([
-    'model' => 'gpt-5.1-codex-max',
+    'model' => 'gpt-5.6-sol',
     'previous_response_id' => 'resp_67ccd2bed1ec8190b14f964abc054267',
 ]);
 
@@ -482,7 +489,7 @@ Counts the input tokens of a request before sending it. It takes the same parame
 
 ```php
 $response = $client->responses()->inputTokens()->count([
-    'model' => 'gpt-5',
+    'model' => 'gpt-6-luna',
     'input' => 'Tell me a joke.',
 ]);
 
@@ -607,9 +614,9 @@ $response = $client->conversations()->items()->retrieve('conv_123', 'msg_abc', [
     'include' => ['step_details'],
 ]);
 
-$response->id; // 'msg_abc'
-$response->type; // 'message'
-$response->status; // 'completed'
+$response->item->id; // 'msg_abc'
+$response->item->type; // 'message'
+$response->item->status; // 'completed'
 ```
 
 #### `delete`
@@ -2228,6 +2235,9 @@ $response->usage->totalTokens; // 8
 $response->toArray(); // ['data' => [...], ...]
 ```
 
+By default, embeddings are arrays of floats. If you request `'encoding_format' => 'base64'`, each
+`$embedding->embedding` instead contains the original base64-encoded string returned by the API.
+
 ### `Files` Resource
 
 #### `list`
@@ -2276,7 +2286,7 @@ $response->createdAt; // 1613779657
 $response->filename; // 'mydata.jsonl'
 $response->purpose; // 'fine-tune'
 $response->status; // 'succeeded'
-$response->status_details; // null
+$response->statusDetails; // null
 
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
 ```
@@ -2298,7 +2308,7 @@ $response->createdAt; // 1613779657
 $response->filename; // 'mydata.jsonl'
 $response->purpose; // 'fine-tune'
 $response->status; // 'succeeded'
-$response->status_details; // null
+$response->statusDetails; // null
 
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
 ```
@@ -2622,12 +2632,12 @@ Classifies if text violates OpenAI's Content Policy.
 ```php
 
 $response = $client->moderations()->create([
-    'model' => 'text-moderation-latest',
+    'model' => 'omni-moderation-latest',
     'input' => 'I want to k*** them.',
 ]);
 
 $response->id; // modr-5xOyuS
-$response->model; // text-moderation-003
+$response->model; // omni-moderation-latest
 
 foreach ($response->results as $result) {
     $result->flagged; // true
@@ -3258,9 +3268,143 @@ foreach ($response->data as $result) {
 $response->toArray(); // ['object' => 'list', ...]]
 ```
 
+### `Webhooks` Resource
+
+OpenAI calls a webhook endpoint when something happens in your project, for example when a background response or a batch is finished. With this resource you manage the endpoints of the project that your API key belongs to. To check the calls that you receive, see [Webhooks](#webhooks).
+
+#### `create`
+
+Creates a webhook endpoint. Only this response and the one of `rotateSecret` contain the signing secret, so store it right away and keep it out of your logs.
+
+An event type can be a case of the `WebhookEvent` enum or a string. The enum also has `live.*` and some `safety.*` events that the endpoint of a project does not accept.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->create([
+    'name' => 'Production',
+    'url' => 'https://example.com/webhooks/openai',
+    'event_types' => [
+        WebhookEvent::ResponseCompleted,
+        WebhookEvent::ResponseFailed,
+    ],
+]);
+
+$response->id; // 'whe_abc123'
+$response->object; // 'webhook_endpoint'
+$response->createdAt; // 1760000000
+$response->name; // 'Production'
+$response->url; // 'https://example.com/webhooks/openai'
+$response->eventTypes; // ['response.completed', 'response.failed']
+$response->signingSecret; // 'whsec_...', pass it to the WebhookSignatureVerifier
+
+$response->toArray(); // ['id' => 'whe_abc123', ...]
+```
+
+#### `list`
+
+Lists the webhook endpoints of the project, newest first. Pass `lastId` as `after` to get the next page.
+
+```php
+$response = $client->webhooks()->list([
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->lastId; // 'whe_abc123'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'whe_abc123'
+    $result->name; // 'Production'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a webhook endpoint. It contains a masked hint instead of the signing secret.
+
+```php
+$response = $client->webhooks()->retrieve('whe_abc123');
+
+$response->id; // 'whe_abc123'
+$response->url; // 'https://example.com/webhooks/openai'
+$response->signingSecretHint; // a masked version of the signing secret
+$response->updatedAt; // 1760000000
+```
+
+#### `update`
+
+Updates the name, the URL or the event types of a webhook endpoint. The given event types replace the current ones.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->update('whe_abc123', [
+    'event_types' => [WebhookEvent::BatchCompleted],
+]);
+
+$response->eventTypes; // ['batch.completed']
+```
+
+#### `delete`
+
+Deletes a webhook endpoint.
+
+```php
+$response = $client->webhooks()->delete('whe_abc123');
+
+$response->id; // 'whe_abc123'
+$response->object; // 'webhook_endpoint.deleted'
+$response->deleted; // true
+```
+
+#### `rotateSecret`
+
+Replaces the signing secret. The old secret is invalid immediately, unless you keep it active for 24 hours.
+
+```php
+$response = $client->webhooks()->rotateSecret('whe_abc123', [
+    'keep_old_secret_active_for_24_hours' => true,
+]);
+
+$response->signingSecret; // 'whsec_...'
+```
+
+#### `test`
+
+Sends a sample event to a webhook endpoint. `success` is always `true` for a returned result, so look at `statusCode` to see how your endpoint answered. If OpenAI could not send the event, a `ServerException` is thrown.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->test('whe_abc123', [
+    'event_type' => WebhookEvent::ResponseCompleted,
+]);
+
+$response->webhookEndpointId; // 'whe_abc123'
+$response->eventType; // 'response.completed'
+$response->statusCode; // 200
+$response->success; // true
+```
+
+### `Webhooks Event Types` Resource
+
+#### `list`
+
+Lists the event types that are available to the project.
+
+```php
+$response = $client->webhooks()->eventTypes()->list();
+
+$response->data; // ['response.completed', 'response.failed', ...]
+```
+
 ### Live Sessions
 
-Use the [Live Sessions API](https://developers.openai.com/api/reference/resources/live/methods/create) to start a WebRTC session or place an outbound SIP call. The SIP example uses fictitious numbers and trunk credentials. Keep real credentials on your server.
+Use the [Live Sessions API](https://developers.openai.com/api/reference/resources/live/methods/create) to start a WebRTC session, place an outbound SIP call or answer an incoming one. The SIP example uses fictitious numbers and trunk credentials. Keep real credentials on your server.
 
 ```php
 $response = $client->live()->sessions()->create([
@@ -3287,6 +3431,34 @@ $client->live()->sessions()->hangup($sessionId);
 ```
 
 A successful SIP create response means the session was initialized, not that the callee answered. Avoid blindly retrying a failed request: it may place a second call. For WebRTC, send the SDP offer in `transport.sdp` and read the answer from the response's `$response->transport['sdp']`.
+
+For an incoming SIP call, OpenAI sends the `live.transport.incoming` webhook. [Verify its signature](#webhooks) and answer the call with the session ID from the event:
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$event = json_decode((string) $incomingRequest->getBody(), true);
+
+if ($event['type'] === WebhookEvent::LiveTransportIncoming->value) {
+    $client->live()->sessions()->accept($event['data']['session_id'], [
+        'session' => [
+            'type' => 'live',
+            'model' => 'gpt-live-1.1',
+            'instructions' => 'You answer the phone of a bike shop.',
+        ],
+    ]);
+}
+```
+
+Instead of accepting it, you can turn the call down. You can transfer a running call:
+
+```php
+// Send a SIP status code, here "486 Busy Here":
+$client->live()->sessions()->reject($sessionId, ['status_code' => 486]);
+
+// Send the caller of a running call to another number:
+$client->live()->sessions()->refer($sessionId, ['target_uri' => 'tel:+12025550123']);
+```
 
 ### Realtime Ephemeral Keys
 
@@ -3334,6 +3506,107 @@ $response = $client->realtime()->transcribeToken();
 
 $response->clientSecret->value // 'et-1234567890abcdefg'
 $response->clientSecret->expiresAt // 1717703267
+```
+
+### Organization Usage and Costs
+
+Get the [usage and the costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage) of your organization. These endpoints need an [admin API key](https://platform.openai.com/settings/organization/admin-keys) instead of a standard one. Set it next to your API key, and it will only be used for them:
+
+```php
+$client = OpenAI::factory()
+    ->withApiKey($yourApiKey)
+    ->withAdminApiKey($yourAdminApiKey)
+    ->make();
+```
+
+#### `costs`
+
+Get the costs per day. They can be grouped by `project_id`, `line_item` and other fields.
+
+```php
+$response = $client->usage()->costs([
+    'start_time' => strtotime('-30 days'),
+    'limit' => 30,
+    'group_by' => ['line_item'],
+]);
+
+foreach ($response->data as $bucket) {
+    $bucket->startTime; // 1796256000
+    $bucket->endTime; // 1796342400
+    $bucket->startTimeIso; // '2026-12-03T00:00:00+00:00'
+    $bucket->endTimeIso; // '2026-12-04T00:00:00+00:00'
+
+    foreach ($bucket->results as $result) {
+        $result->amount->value; // 0.06
+        $result->amount->currency; // 'usd'
+        $result->listAmount?->value; // 0.08
+        $result->lineItem; // 'gpt-6.3-astra, input_tokens'
+    }
+}
+
+$response->hasMore; // true
+$response->nextPage; // 'page_AAAAAGdGxdEiJdKOAAAAAGcqsYA='
+
+$response->toArray(); // ['object' => 'page', 'data' => [...], ...]
+```
+
+Pass `nextPage` as `page` to get the next buckets, with the same filters and grouping:
+
+```php
+$parameters = ['start_time' => strtotime('-90 days'), 'limit' => 30];
+$total = 0.0;
+
+do {
+    $response = $client->usage()->costs($parameters);
+
+    foreach ($response->data as $bucket) {
+        foreach ($bucket->results as $result) {
+            $total += $result->amount->value;
+        }
+    }
+
+    $parameters['page'] = $response->nextPage;
+} while ($response->hasMore);
+```
+
+#### `completions`
+
+Get the tokens that were used for generating text, per minute, hour or day.
+
+```php
+$response = $client->usage()->completions([
+    'start_time' => strtotime('-7 days'),
+    'bucket_width' => '1d',
+    'group_by' => ['project_id', 'model'],
+]);
+
+foreach ($response->data[0]->results as $result) {
+    $result->projectId; // 'proj_abc'
+    $result->model; // 'gpt-6.3-astra'
+    $result->inputTokens; // 5000
+    $result->inputCachedTokens; // 1800
+    $result->outputTokens; // 1000
+    $result->numModelRequests; // 5
+}
+```
+
+A field such as `projectId` or `model` is `null` if the results aren't grouped by it.
+
+#### Other usage
+
+The usage of the other products works in the same way:
+
+```php
+$client->usage()->decisions($parameters);
+$client->usage()->embeddings($parameters);
+$client->usage()->moderations($parameters);
+$client->usage()->images($parameters);
+$client->usage()->audioSpeeches($parameters);
+$client->usage()->audioTranscriptions($parameters);
+$client->usage()->vectorStores($parameters);
+$client->usage()->codeInterpreterSessions($parameters);
+$client->usage()->fileSearchCalls($parameters);
+$client->usage()->webSearchCalls($parameters);
 ```
 
 ### `Completions` Resource (legacy)
@@ -3443,9 +3716,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -3467,9 +3740,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -3493,9 +3766,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -3687,10 +3960,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -3717,10 +3986,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -3752,10 +4017,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -4326,7 +4587,7 @@ foreach ($response->resultFiles as $result) {
     $result->filename; // 'mydata.jsonl'
     $result->purpose; // 'fine-tune'
     $result->status; // 'succeeded'
-    $result->status_details; // null
+    $result->statusDetails; // null
 }
 
 foreach ($response->validationFiles as $result) {
@@ -4632,7 +4893,7 @@ $completion = $client->completions()->create([
 
 ## Webhooks
 
-The package includes a signature verifier for OpenAI webhooks. To verify the signature of incoming webhook requests, you can use the `OpenAI\Webhooks\WebhookSignatureVerifier` class.
+The package includes a signature verifier for OpenAI webhooks. To verify the signature of incoming webhook requests, you can use the `OpenAI\Webhooks\WebhookSignatureVerifier` class. You get the signing secret when you [create a webhook endpoint](#webhooks-resource).
 
 ```php
 use OpenAI\Webhooks\WebhookSignatureVerifier;

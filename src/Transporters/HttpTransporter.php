@@ -65,14 +65,12 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
+        $this->throwIfError($response);
         $contents = $this->readResponseBody($response);
-        $this->throwIfJsonError($response, $contents);
 
         try {
             /** @var array{error?: array{message: string, type: string, code: string}} $data */
-            $data = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
+            $data = json_decode($contents, associative: true, flags: JSON_THROW_ON_ERROR);
         } catch (JsonException $jsonException) {
             throw new UnserializableResponse($jsonException, $response);
         }
@@ -89,18 +87,18 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
+        $this->throwIfError($response);
         $contents = $this->readResponseBody($response);
-        $this->throwIfJsonError($response, $contents);
 
         if (str_contains($response->getHeaderLine('Content-Type'), ContentType::TEXT_PLAIN->value)) {
+            $this->throwIfUnsuccessful($response);
+
             return AdaptableResponse::from($contents, $response->getHeaders());
         }
 
         try {
             /** @var array{error?: array{message: string, type: string, code: string}} $data */
-            $data = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
+            $data = json_decode($contents, associative: true, flags: JSON_THROW_ON_ERROR);
         } catch (JsonException $jsonException) {
             throw new UnserializableResponse($jsonException, $response);
         }
@@ -117,15 +115,11 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => $this->client->sendRequest($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
+        $this->throwIfError($response);
         $contents = $this->readResponseBody($response);
-        $this->throwIfJsonError($response, $contents);
 
-        $statusCode = $response->getStatusCode();
-
-        if ($requireSuccess && ($statusCode < 200 || $statusCode >= 300)) {
-            throw new ErrorException("Unexpected HTTP status {$statusCode}.", $response);
+        if ($requireSuccess) {
+            $this->throwIfUnsuccessful($response);
         }
 
         return $contents;
@@ -140,9 +134,7 @@ final class HttpTransporter implements TransporterContract
 
         $response = $this->sendRequest(fn (): ResponseInterface => ($this->streamHandler)($request));
 
-        $this->throwIfRateLimit($response);
-        $this->throwIfServerError($response);
-        $this->throwIfJsonError($response, $response);
+        $this->throwIfError($response);
 
         return $response;
     }
@@ -156,9 +148,7 @@ final class HttpTransporter implements TransporterContract
             return $callable();
         } catch (ClientExceptionInterface $clientException) {
             if ($clientException instanceof BadResponseException) {
-                $this->throwIfRateLimit($clientException->getResponse());
-                $this->throwIfServerError($clientException->getResponse());
-                $this->throwIfJsonError($clientException->getResponse(), $clientException->getResponse());
+                $this->throwIfError($clientException->getResponse());
             }
 
             throw new TransporterException($clientException);
@@ -184,45 +174,62 @@ final class HttpTransporter implements TransporterContract
         }
     }
 
-    private function throwIfRateLimit(ResponseInterface $response): void
+    private function throwIfUnsuccessful(ResponseInterface $response, mixed $data = null): void
     {
-        if ($response->getStatusCode() !== 429) {
+        $statusCode = $response->getStatusCode();
+
+        if ($statusCode >= 200 && $statusCode < 300) {
             return;
         }
 
-        throw new RateLimitException($response);
+        // OpenAI-compatible servers and gateways also send errors like {"detail": "Not Found"} or {"message": "Forbidden", "code": 403}.
+        $data = is_array($data) ? $data : [];
+        $message = $data['message'] ?? $data['detail'] ?? null;
+        $error = ['message' => is_string($message) ? $message : "Unexpected HTTP status {$statusCode}."];
+
+        if (is_string($data['type'] ?? null)) {
+            $error['type'] = $data['type'];
+        }
+
+        if (is_string($data['code'] ?? null) || is_int($data['code'] ?? null)) {
+            $error['code'] = $data['code'];
+        }
+
+        throw new ErrorException($error, $response);
     }
 
-    private function throwIfServerError(ResponseInterface $response): void
+    /**
+     * Throws for every error status, except when the body of a client error is not JSON: the caller decides about that.
+     */
+    private function throwIfError(ResponseInterface $response): void
     {
-        if ($response->getStatusCode() < 500) {
+        $statusCode = $response->getStatusCode();
+
+        if ($statusCode < 400) {
             return;
         }
 
-        throw new ServerException($response);
-    }
-
-    private function throwIfJsonError(ResponseInterface $response, string|ResponseInterface $contents): void
-    {
-        if ($response->getStatusCode() < 400) {
-            return;
+        if ($statusCode === 429) {
+            throw new RateLimitException($response);
         }
 
-        if ($contents instanceof ResponseInterface) {
-            $contents = $this->readResponseBody($contents);
+        if ($statusCode >= 500) {
+            throw new ServerException($response);
         }
+
+        $contents = $this->readResponseBody($response);
 
         try {
             /** @var array{error?: string|array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}}|array<int, array{error?: string|array{message?: string|array<int, string>, type?: ?string, status?: string|int|null, code?: string|int|null}}> $data */
-            $data = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
+            $data = json_decode($contents, associative: true, flags: JSON_THROW_ON_ERROR);
 
-            if (isset($data['error'])) {
-                throw new ErrorException($data['error'], $response);
+            $error = $data['error'] ?? $data[0]['error'] ?? null;
+
+            if (is_string($error) || is_array($error)) {
+                throw new ErrorException($error, $response);
             }
 
-            if (isset($data[0]['error'])) {
-                throw new ErrorException($data[0]['error'], $response);
-            }
+            $this->throwIfUnsuccessful($response, $data);
         } catch (JsonException $jsonException) {
             // Due to some JSON coming back from OpenAI as text/plain, we need to avoid an early return from purely content-type checks.
             if (! str_contains($response->getHeaderLine('Content-Type'), ContentType::JSON->value)) {

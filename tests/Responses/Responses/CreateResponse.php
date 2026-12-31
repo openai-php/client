@@ -3,7 +3,10 @@
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateResponseFormat;
+use OpenAI\Responses\Responses\CreateResponsePromptCacheDiagnostics;
+use OpenAI\Responses\Responses\CreateResponsePromptCacheOptions;
 use OpenAI\Responses\Responses\CreateResponseReasoning;
+use OpenAI\Responses\Responses\CreateResponseToolUsage;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 use OpenAI\Responses\Responses\Output\ComputerAction\OutputComputerActionScreenshot;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
@@ -16,12 +19,17 @@ use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Responses\Responses\Output\OutputReasoningDeadline;
 use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Responses\Responses\RetrieveResponse;
 use OpenAI\Responses\Responses\Tool\ClockTool;
 use OpenAI\Responses\Responses\Tool\ComputerTool;
 use OpenAI\Responses\Responses\Tool\LocalShellTool;
 use OpenAI\Responses\Responses\Tool\ProgrammaticToolCallingTool;
 use OpenAI\Responses\Responses\Tool\ShellTool;
+use OpenAI\Responses\Responses\Tool\VideoReadTool;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
 use OpenAI\Responses\Responses\ToolChoice\AllowedToolsToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\CustomToolChoice;
@@ -39,6 +47,7 @@ test('from', function () {
         ->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c')
         ->object->toBe('response')
         ->createdAt->toBe(1741484430)
+        ->completedAt->toBe(1741484431)
         ->status->toBe('completed')
         ->error->toBeNull()
         ->incompleteDetails->toBeNull()
@@ -48,6 +57,7 @@ test('from', function () {
         ->output->toBeArray()
         ->parallelToolCalls->toBeTrue()
         ->previousResponseId->toBeNull()
+        ->conversation->toBeNull()
         ->reasoning->toBeInstanceOf(CreateResponseReasoning::class)
         ->store->toBeTrue()
         ->temperature->toBe(1.0)
@@ -62,6 +72,18 @@ test('from', function () {
 
     expect($response->meta())
         ->toBeInstanceOf(MetaInformation::class);
+});
+
+test('from with conversation', function () {
+    $payload = createResponseResource();
+    $payload['conversation'] = ['id' => 'conv_123'];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->conversation?->id)->toBe('conv_123');
+        expect($response->toArray()['conversation'])->toBe(['id' => 'conv_123']);
+    }
 });
 
 test('as array accessible', function () {
@@ -107,6 +129,36 @@ test('output text joins the text parts without adding characters', function () {
 
     expect($response->outputText)
         ->toBe("{\"city\":\"Tampa\"}\nDone.");
+});
+
+test('from with text verbosity', function () {
+    $payload = createResponseResource();
+    $payload['text']['verbosity'] = 'low';
+    unset($payload['verbosity']);
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response)
+            ->verbosity->toBe('low')
+            ->text->verbosity->toBe('low');
+
+        expect($response->toArray())
+            ->text->toBe($payload['text'])
+            ->verbosity->toBe('low');
+    }
+});
+
+test('from with top level verbosity', function () {
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::fake(['verbosity' => 'high']);
+
+        expect($response)
+            ->verbosity->toBe('high')
+            ->text->verbosity->toBeNull();
+
+        expect($response->toArray()['text'])->toBe(['format' => ['type' => 'text']]);
+    }
 });
 
 test('fake', function () {
@@ -275,6 +327,24 @@ test('clock tool output', function () {
     }
 });
 
+test('video read tool output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [outputVideoMetadataCall(), outputVideoMetadataCallOutput(), outputVideoReadCall(), outputVideoReadCallOutput()];
+    $payload['tools'] = [toolVideoRead()];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputVideoMetadataCall::class)
+            ->and($response->output[1])->toBeInstanceOf(OutputVideoMetadataCallOutput::class)
+            ->and($response->output[2])->toBeInstanceOf(OutputVideoReadCall::class)
+            ->and($response->output[3])->toBeInstanceOf(OutputVideoReadCallOutput::class)
+            ->and($response->tools[0])->toBeInstanceOf(VideoReadTool::class)
+            ->and($response->toArray()['output'])->toBe($payload['output'])
+            ->and($response->toArray()['tools'])->toBe($payload['tools']);
+    }
+});
+
 test('from with apply patch tool choice', function () {
     $payload = createResponseResource();
     $payload['tool_choice'] = ['type' => 'apply_patch'];
@@ -426,4 +496,62 @@ test('parses the computer tool and its batched actions', function () {
         expect($response->output[0]->actions[0])->toBeInstanceOf(OutputComputerActionScreenshot::class);
         expect($response->toArray()['tools'])->toBe($attributes['tools']);
     }
+});
+
+test('from and to array with tool usage and prompt cache fields', function () {
+    $fields = [
+        'tool_usage' => [
+            'image_gen' => [
+                'input_tokens' => 120,
+                'input_tokens_details' => ['image_tokens' => 80, 'text_tokens' => 40],
+                'output_tokens' => 256,
+                'total_tokens' => 376,
+                'output_tokens_details' => ['image_tokens' => 256, 'text_tokens' => 0],
+            ],
+            'web_search' => ['num_requests' => 2],
+        ],
+        'prompt_cache_options' => ['mode' => 'implicit', 'ttl' => '12h', 'comparison_response_id' => 'resp_123'],
+        'prompt_cache_retention' => '24h',
+        'prompt_cache_diagnostics' => [
+            'type' => 'cache_miss',
+            'reason' => 'tools_changed',
+            'cache_missed_tokens' => 128,
+        ],
+    ];
+
+    $response = CreateResponse::from([...createResponseResource(), ...$fields], meta());
+
+    expect($response)
+        ->toolUsage->toBeInstanceOf(CreateResponseToolUsage::class)
+        ->promptCacheOptions->toBeInstanceOf(CreateResponsePromptCacheOptions::class)
+        ->promptCacheRetention->toBe('24h')
+        ->promptCacheDiagnostics->toBeInstanceOf(CreateResponsePromptCacheDiagnostics::class);
+
+    expect($response->toolUsage)
+        ->imageGen->totalTokens->toBe(376)
+        ->webSearch->numRequests->toBe(2);
+
+    expect($response->promptCacheOptions)
+        ->mode->toBe('implicit')
+        ->ttl->toBe('12h')
+        ->comparisonResponseId->toBe('resp_123');
+
+    expect($response->promptCacheDiagnostics)
+        ->type->toBe('cache_miss')
+        ->reason->toBe('tools_changed')
+        ->cacheMissedTokens->toBe(128);
+
+    expect(array_intersect_key($response->toArray(), $fields))->toBe($fields);
+});
+
+test('to array leaves out missing tool usage and prompt cache fields', function () {
+    $fields = [
+        'tool_usage' => null,
+        'prompt_cache_options' => null,
+        'prompt_cache_retention' => null,
+        'prompt_cache_diagnostics' => null,
+    ];
+
+    expect(CreateResponse::from(createResponseResource(), meta())->toArray())->not->toHaveKeys(array_keys($fields))
+        ->and(CreateResponse::from([...createResponseResource(), ...$fields], meta())->toArray())->not->toHaveKeys(array_keys($fields));
 });

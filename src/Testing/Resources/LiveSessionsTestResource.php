@@ -25,4 +25,19 @@ final class LiveSessionsTestResource implements LiveSessionsContract
     {
         $this->record(__FUNCTION__, func_get_args());
     }
+
+    public function accept(string $sessionId, array $parameters): void
+    {
+        $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function refer(string $sessionId, array $parameters): void
+    {
+        $this->record(__FUNCTION__, func_get_args());
+    }
+
+    public function reject(string $sessionId, array $parameters): void
+    {
+        $this->record(__FUNCTION__, func_get_args());
+    }
 }

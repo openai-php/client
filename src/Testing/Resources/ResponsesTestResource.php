@@ -41,7 +41,7 @@ final class ResponsesTestResource implements ResponsesContract
         return $this->record(__FUNCTION__, func_get_args());
     }
 
-    public function retrieve(string $id): RetrieveResponse
+    public function retrieve(string $id, array $parameters = []): RetrieveResponse
     {
         return $this->record(__FUNCTION__, func_get_args());
     }

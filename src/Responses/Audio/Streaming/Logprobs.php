@@ -37,12 +37,12 @@ final class Logprobs implements ResponseContract, ResponseHasMetaInformationCont
     ) {}
 
     /**
-     * @param  LogprobsType  $attributes
+     * @param  array{bytes?: array<int, int>, logprob: float, token: string}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
         return new self(
-            bytes: $attributes['bytes'],
+            bytes: $attributes['bytes'] ?? [],
             logprob: $attributes['logprob'],
             token: $attributes['token'],
             meta: $meta,

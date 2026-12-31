@@ -34,7 +34,7 @@ final class ThreadRunResponseRequiredActionSubmitToolOutputs implements Response
      */
     public static function from(array $attributes): self
     {
-        $toolCalls = array_map(fn (array $toolCall): ThreadRunResponseRequiredActionFunctionToolCall => ThreadRunResponseRequiredActionFunctionToolCall::from($toolCall), $attributes['tool_calls']);
+        $toolCalls = array_map(ThreadRunResponseRequiredActionFunctionToolCall::from(...), $attributes['tool_calls']);
 
         return new self(
             $toolCalls,

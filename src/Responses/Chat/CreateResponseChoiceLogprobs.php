@@ -25,16 +25,12 @@ final readonly class CreateResponseChoiceLogprobs
     {
         $content = null;
         if (isset($attributes['content'])) {
-            $content = array_map(fn (array $result): CreateResponseChoiceLogprobsContent => CreateResponseChoiceLogprobsContent::from(
-                $result
-            ), $attributes['content']);
+            $content = array_map(CreateResponseChoiceLogprobsContent::from(...), $attributes['content']);
         }
 
         $refusal = null;
         if (isset($attributes['refusal'])) {
-            $refusal = array_map(fn (array $result): CreateResponseChoiceLogprobsContent => CreateResponseChoiceLogprobsContent::from(
-                $result
-            ), $attributes['refusal']);
+            $refusal = array_map(CreateResponseChoiceLogprobsContent::from(...), $attributes['refusal']);
         }
 
         return new self(

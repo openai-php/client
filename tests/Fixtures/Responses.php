@@ -10,6 +10,7 @@ function createResponseResource(): array
         'background' => null,
         'object' => 'response',
         'created_at' => 1741484430,
+        'completed_at' => 1741484431,
         'status' => 'completed',
         'error' => null,
         'incomplete_details' => null,
@@ -29,6 +30,7 @@ function createResponseResource(): array
         ],
         'parallel_tool_calls' => true,
         'previous_response_id' => null,
+        'conversation' => null,
         'prompt' => null,
         'prompt_cache_key' => null,
         'safety_identifier' => null,
@@ -61,6 +63,7 @@ function createResponseResource(): array
             'input_tokens' => 328,
             'input_tokens_details' => [
                 'cached_tokens' => 0,
+                'cache_write_tokens' => 128,
             ],
             'output_tokens' => 356,
             'output_tokens_details' => [
@@ -152,6 +155,7 @@ function retrieveResponseResource(): array
         'background' => null,
         'object' => 'response',
         'created_at' => 1741484430,
+        'completed_at' => 1741484431,
         'status' => 'completed',
         'error' => null,
         'incomplete_details' => null,
@@ -167,6 +171,7 @@ function retrieveResponseResource(): array
         'output_text' => 'As of today, March 9, 2025, one notable positive news story...',
         'parallel_tool_calls' => true,
         'previous_response_id' => null,
+        'conversation' => null,
         'prompt' => null,
         'prompt_cache_key' => null,
         'safety_identifier' => null,
@@ -374,6 +379,36 @@ function functionToolCallOutputItem(): array
             'type' => 'program',
             'caller_id' => 'call_prog_123',
         ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function functionToolCallOutputItemWithStructuredOutput(): array
+{
+    return [
+        'call_id' => 'call_inventory_123',
+        'id' => 'fco_123',
+        'output' => [
+            [
+                'text' => 'Inventory report attached.',
+                'type' => 'input_text',
+            ],
+            [
+                'type' => 'input_image',
+                'detail' => 'auto',
+                'image_url' => 'https://example.com/inventory.png',
+            ],
+            [
+                'type' => 'input_file',
+                'file_id' => 'file_123',
+                'filename' => 'inventory.pdf',
+                'detail' => 'high',
+            ],
+        ],
+        'type' => 'function_call_output',
+        'status' => 'completed',
     ];
 }
 
@@ -963,6 +998,114 @@ function outputCurrentTimeReminder(): array
         'type' => 'current_time_reminder',
         'id' => 'ctr_123',
         'current_time' => '2026-12-24T05:30:00Z',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoMetadataCall(): array
+{
+    return [
+        'type' => 'video_metadata_call',
+        'id' => 'vmc_123',
+        'call_id' => 'call_meta',
+        'execution' => 'client',
+        'video_id' => 'checkout',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoMetadataCallOutput(): array
+{
+    return [
+        'type' => 'video_metadata_call_output',
+        'id' => 'vmco_123',
+        'call_id' => 'call_meta',
+        'execution' => 'client',
+        'output' => [
+            'duration_seconds' => 12.5,
+            'width' => 1920,
+            'height' => 1080,
+            'has_audio' => true,
+            'source_fps' => 29.97,
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoReadCall(): array
+{
+    return [
+        'type' => 'video_read_call',
+        'id' => 'vrc_123',
+        'call_id' => 'call_123',
+        'status' => 'completed',
+        'execution' => 'server',
+        'file_id' => 'file-abc123',
+        'start_seconds' => 1.5,
+        'end_seconds' => 3.25,
+        'modalities' => ['frames', 'audio'],
+        'frames' => [
+            'fps' => 2.5,
+            'size' => ['width' => 768, 'height' => 432],
+            'crop' => ['width' => 960, 'height' => 540, 'x' => 100, 'y' => 0],
+        ],
+        'compression' => 0.05,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoReadCallOutput(): array
+{
+    return [
+        'type' => 'video_read_call_output',
+        'id' => 'vrco_123',
+        'call_id' => 'call_123',
+        'execution' => 'server',
+        'status' => 'completed',
+        'output' => [
+            'frames' => [
+                ['timestamp_seconds' => 1.5],
+                ['timestamp_seconds' => 1.9, 'image_url' => 'data:image/jpeg;base64,/9j/4AAQ'],
+            ],
+            'audio' => ['start_seconds' => 1.5, 'audio_url' => 'data:audio/wav;base64,UklGRg=='],
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function toolVideoRead(): array
+{
+    return [
+        'type' => 'video_read',
+        'execution' => 'server',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function inputMessageWithMedia(): array
+{
+    return [
+        'content' => [
+            ['type' => 'input_video_reference', 'execution' => 'server', 'file_id' => 'file-abc123'],
+            ['type' => 'input_audio', 'file_id' => 'file-def456', 'format' => ['type' => 'audio/pcm', 'sample_rate' => 24000]],
+            ['type' => 'input_text', 'text' => 'Where did each shot land?'],
+        ],
+        'id' => 'msg_123',
+        'role' => 'user',
+        'status' => 'completed',
+        'type' => 'message',
     ];
 }
 

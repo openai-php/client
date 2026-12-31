@@ -45,7 +45,7 @@ final class VectorStoreSearchResponse implements ResponseContract, ResponseHasMe
     public static function from(array $attributes, MetaInformation $meta): self
     {
         $data = array_map(
-            static fn (array $result): VectorStoreSearchResponseFile => VectorStoreSearchResponseFile::from($result),
+            VectorStoreSearchResponseFile::from(...),
             $attributes['data']
         );
 

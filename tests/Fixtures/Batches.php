@@ -33,6 +33,18 @@ function batchResource(): array
             'customer_id' => 'user_123456789',
             'batch_description' => 'Nightly eval job',
         ],
+        'model' => 'gpt-5-2025-08-07',
+        'usage' => [
+            'input_tokens' => 1500,
+            'input_tokens_details' => [
+                'cached_tokens' => 1024,
+            ],
+            'output_tokens' => 500,
+            'output_tokens_details' => [
+                'reasoning_tokens' => 300,
+            ],
+            'total_tokens' => 2000,
+        ],
     ];
 }
 

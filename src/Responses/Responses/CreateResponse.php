@@ -37,6 +37,10 @@ use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Responses\Responses\Output\OutputWebSearchToolCall;
 use OpenAI\Responses\Responses\Tool\ApplyPatchTool;
 use OpenAI\Responses\Responses\Tool\ClockTool;
@@ -53,6 +57,7 @@ use OpenAI\Responses\Responses\Tool\ProgrammaticToolCallingTool;
 use OpenAI\Responses\Responses\Tool\RemoteMcpTool;
 use OpenAI\Responses\Responses\Tool\ShellTool;
 use OpenAI\Responses\Responses\Tool\ToolSearchTool;
+use OpenAI\Responses\Responses\Tool\VideoReadTool;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
 use OpenAI\Responses\Responses\ToolChoice\AllowedToolsToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\CustomToolChoice;
@@ -62,12 +67,16 @@ use OpenAI\Responses\Responses\ToolChoice\McpToolChoice;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
+ * @phpstan-import-type ResponseConversationType from CreateResponseConversation
  * @phpstan-import-type ResponseFormatType from CreateResponseFormat
  * @phpstan-import-type ErrorType from GenericResponseError
  * @phpstan-import-type IncompleteDetailsType from CreateResponseIncompleteDetails
  * @phpstan-import-type UsageType from CreateResponseUsage
  * @phpstan-import-type ReasoningType from CreateResponseReasoning
  * @phpstan-import-type ReferencePromptObjectType from ReferencePromptObject
+ * @phpstan-import-type ToolUsageType from CreateResponseToolUsage
+ * @phpstan-import-type PromptCacheOptionsType from CreateResponsePromptCacheOptions
+ * @phpstan-import-type PromptCacheDiagnosticsType from CreateResponsePromptCacheDiagnostics
  * @phpstan-import-type ResponseOutputObjectTypes from OutputObjects
  * @phpstan-import-type ResponseToolChoiceTypes from ToolChoiceObjects
  * @phpstan-import-type ResponseToolObjectTypes from ToolObjects
@@ -76,7 +85,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ResponseToolObjectReturnType from ToolObjects
  *
  * @phpstan-type InstructionsType array<int, mixed>|string|null
- * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
+ * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
  *
  * @implements ResponseContract<CreateResponseType>
  */
@@ -104,6 +113,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?bool $background,
         public readonly string $object,
         public readonly int $createdAt,
+        public readonly ?int $completedAt,
         public readonly string $status,
         public readonly ?GenericResponseError $error,
         public readonly ?CreateResponseIncompleteDetails $incompleteDetails,
@@ -115,6 +125,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?string $outputText,
         public readonly bool $parallelToolCalls,
         public readonly ?string $previousResponseId,
+        public readonly ?CreateResponseConversation $conversation,
         public readonly ?ReferencePromptObject $prompt,
         public readonly ?string $promptCacheKey,
         public readonly ?string $safetyIdentifier,
@@ -132,6 +143,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?string $user,
         public readonly ?string $verbosity,
         public readonly array $metadata,
+        public readonly ?CreateResponseToolUsage $toolUsage,
+        public readonly ?CreateResponsePromptCacheOptions $promptCacheOptions,
+        public readonly ?string $promptCacheRetention,
+        public readonly ?CreateResponsePromptCacheDiagnostics $promptCacheDiagnostics,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -144,14 +159,15 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         $toolChoice = ToolChoiceObjects::parse($attributes['tool_choice']);
         $tools = ToolObjects::parse($attributes['tools']);
 
-        // The parsed output is no longer needed, and its large shape degrades PHPStan type narrowing.
-        unset($attributes['output']);
+        // The parsed values are no longer needed, and their large shapes degrade PHPStan type narrowing.
+        unset($attributes['output'], $attributes['tool_choice'], $attributes['tools']);
 
         return new self(
             id: $attributes['id'],
             background: $attributes['background'] ?? null,
             object: $attributes['object'],
             createdAt: $attributes['created_at'],
+            completedAt: $attributes['completed_at'] ?? null,
             status: $attributes['status'],
             error: isset($attributes['error'])
                 ? GenericResponseError::from($attributes['error'])
@@ -167,6 +183,9 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             outputText: OutputText::parse($output),
             parallelToolCalls: $attributes['parallel_tool_calls'],
             previousResponseId: $attributes['previous_response_id'] ?? null,
+            conversation: isset($attributes['conversation'])
+                ? CreateResponseConversation::from($attributes['conversation'])
+                : null,
             prompt: isset($attributes['prompt'])
                 ? ReferencePromptObject::from($attributes['prompt'])
                 : null,
@@ -190,8 +209,18 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
                 ? CreateResponseUsage::from($attributes['usage'])
                 : null,
             user: $attributes['user'] ?? null,
-            verbosity: $attributes['verbosity'] ?? null,
+            verbosity: $attributes['text']['verbosity'] ?? $attributes['verbosity'] ?? null,
             metadata: $attributes['metadata'] ?? [],
+            toolUsage: isset($attributes['tool_usage'])
+                ? CreateResponseToolUsage::from($attributes['tool_usage'])
+                : null,
+            promptCacheOptions: isset($attributes['prompt_cache_options'])
+                ? CreateResponsePromptCacheOptions::from($attributes['prompt_cache_options'])
+                : null,
+            promptCacheRetention: $attributes['prompt_cache_retention'] ?? null,
+            promptCacheDiagnostics: isset($attributes['prompt_cache_diagnostics'])
+                ? CreateResponsePromptCacheDiagnostics::from($attributes['prompt_cache_diagnostics'])
+                : null,
             meta: $meta,
         );
     }
@@ -201,13 +230,12 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      */
     public function toArray(): array
     {
-        // https://github.com/phpstan/phpstan/issues/8438
-        // @phpstan-ignore return.type
-        return [
+        $data = [
             'id' => $this->id,
             'background' => $this->background,
             'object' => $this->object,
             'created_at' => $this->createdAt,
+            'completed_at' => $this->completedAt,
             'status' => $this->status,
             'error' => $this->error?->toArray(),
             'incomplete_details' => $this->incompleteDetails?->toArray(),
@@ -217,11 +245,12 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             'metadata' => $this->metadata,
             'model' => $this->model,
             'output' => array_map(
-                fn (OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputComputerToolCall|OutputFileSearchToolCall|OutputWebSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputCurrentTimeReminder|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCodeInterpreterToolCall|OutputLocalShellCall|OutputCustomToolCall|OutputToolSearchCall|OutputToolSearchOutput|OutputCompaction $output): array => $output->toArray(),
+                fn (OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputComputerToolCall|OutputFileSearchToolCall|OutputWebSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCodeInterpreterToolCall|OutputLocalShellCall|OutputCustomToolCall|OutputToolSearchCall|OutputToolSearchOutput|OutputCompaction $output): array => $output->toArray(),
                 $this->output
             ),
             'parallel_tool_calls' => $this->parallelToolCalls,
             'previous_response_id' => $this->previousResponseId,
+            'conversation' => $this->conversation?->toArray(),
             'prompt' => $this->prompt?->toArray(),
             'prompt_cache_key' => $this->promptCacheKey,
             'safety_identifier' => $this->safetyIdentifier,
@@ -234,7 +263,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
                 ? $this->toolChoice
                 : $this->toolChoice->toArray(),
             'tools' => array_map(
-                fn (ApplyPatchTool|ShellTool|ComputerTool|ComputerUseTool|FileSearchTool|FunctionTool|WebSearchTool|ImageGenerationTool|LocalShellTool|ClockTool|RemoteMcpTool|CodeInterpreterTool|ToolSearchTool|NamespaceTool|CustomTool|ProgrammaticToolCallingTool $tool): array => $tool->toArray(),
+                fn (ApplyPatchTool|ShellTool|ComputerTool|ComputerUseTool|FileSearchTool|FunctionTool|WebSearchTool|ImageGenerationTool|LocalShellTool|ClockTool|VideoReadTool|RemoteMcpTool|CodeInterpreterTool|ToolSearchTool|NamespaceTool|CustomTool|ProgrammaticToolCallingTool $tool): array => $tool->toArray(),
                 $this->tools
             ),
             'top_logprobs' => $this->topLogProbs,
@@ -245,5 +274,23 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             'verbosity' => $this->verbosity,
             'output_text' => $this->outputText,
         ];
+
+        if ($this->toolUsage instanceof CreateResponseToolUsage) {
+            $data['tool_usage'] = $this->toolUsage->toArray();
+        }
+
+        if ($this->promptCacheOptions instanceof CreateResponsePromptCacheOptions) {
+            $data['prompt_cache_options'] = $this->promptCacheOptions->toArray();
+        }
+
+        if ($this->promptCacheRetention !== null) {
+            $data['prompt_cache_retention'] = $this->promptCacheRetention;
+        }
+
+        if ($this->promptCacheDiagnostics instanceof CreateResponsePromptCacheDiagnostics) {
+            $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics->toArray();
+        }
+
+        return $data;
     }
 }

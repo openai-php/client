@@ -76,3 +76,28 @@ test('to array', function () {
     expect($result->toArray())
         ->toBe(chatCompletion()['usage']);
 });
+
+test('from with text and image tokens', function () {
+    $usage = [
+        'prompt_tokens' => 100,
+        'completion_tokens' => 20,
+        'total_tokens' => 120,
+        'prompt_tokens_details' => [
+            'cached_tokens' => 80,
+            'text_tokens' => 93,
+            'image_tokens' => 7,
+        ],
+        'completion_tokens_details' => [
+            'reasoning_tokens' => 5,
+            'text_tokens' => 15,
+        ],
+    ];
+
+    $result = CreateResponseUsage::from($usage);
+
+    expect($result)
+        ->promptTokensDetails->textTokens->toBe(93)
+        ->promptTokensDetails->imageTokens->toBe(7)
+        ->completionTokensDetails->textTokens->toBe(15)
+        ->and($result->toArray())->toBe($usage);
+});

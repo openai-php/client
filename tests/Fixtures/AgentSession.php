@@ -162,7 +162,7 @@ function agentSessionStreamEvents(): array
         'status' => $status,
         'created_at' => 1792606459,
         'started_at' => $status === 'queued' ? null : 1792606460,
-        'completed_at' => in_array($status, ['completed', 'failed', 'cancelled'], true) ? 1792606461 : null,
+        'completed_at' => in_array($status, ['completed', 'failed', 'cancelled'], strict: true) ? 1792606461 : null,
         'error' => $status === 'failed' ? ['code' => 'server_error', 'message' => 'The turn failed.'] : null,
         'usage' => $usage,
         'prompt_cache_options' => null,
@@ -183,6 +183,18 @@ function agentSessionStreamEvents(): array
         'instructions' => [['type' => 'output_text', 'text' => 'Find the invoice total.']],
         'opened_at' => 1792606460,
         'closed_at' => $status === 'closed' ? 1792606461 : null,
+    ];
+    $evaluation = fn (string $status, int $iteration = 1, ?string $verdict = null): array => [
+        'id' => 'eval_abc123',
+        'session_id' => 'sess_abc123',
+        'outcome_id' => 'outcome_abc123',
+        'turn_id' => 'turn_abc123',
+        'iteration' => $iteration,
+        'status' => $status,
+        'usage' => $status === 'completed' ? $usage : null,
+        'verdict' => $verdict,
+        'feedback' => $verdict === 'needs_revision' ? 'The total misses the shipping costs.' : null,
+        'error' => $status === 'failed' ? ['code' => 'server_error', 'message' => 'The evaluation failed.'] : null,
     ];
     $message = fn (string $status, string $text): array => ['id' => 'msg_abc123', 'type' => 'message', 'role' => 'assistant', 'status' => $status, 'content' => [['type' => 'output_text', 'text' => $text]]];
     $inTurn = ['session_id' => 'sess_abc123', 'turn_id' => 'turn_abc123'];
@@ -227,6 +239,14 @@ function agentSessionStreamEvents(): array
         ['type' => 'agent.session.failed', 'session' => [...$session, 'status' => 'failed']],
         ['type' => 'agent.session.idle', 'session' => $session],
         ['type' => 'agent.session.expired', 'session' => [...$session, 'status' => 'expired']],
+        ['type' => 'agent.session.budget_consumed_percentage', 'session_id' => 'sess_abc123', 'threshold_percentage' => 80, 'spend_control' => ['currency' => 'usd', 'limit' => 500]],
+        ['type' => 'agent.session.outcome.set', 'session_id' => 'sess_abc123', 'outcome_id' => 'outcome_abc123'],
+        ['type' => 'agent.session.outcome.evaluation.started', ...$inTurn, 'evaluation' => $evaluation('in_progress')],
+        ['type' => 'agent.session.outcome.evaluation.heartbeat', ...$inTurn, 'evaluation' => $evaluation('in_progress')],
+        ['type' => 'agent.session.outcome.evaluation.interrupted', ...$inTurn, 'evaluation' => $evaluation('interrupted')],
+        ['type' => 'agent.session.outcome.evaluation.completed', ...$inTurn, 'evaluation' => $evaluation('completed', verdict: 'needs_revision')],
+        ['type' => 'agent.session.outcome.evaluation.failed', ...$inTurn, 'evaluation' => $evaluation('failed', iteration: 2)],
+        ['type' => 'agent.session.outcome.cleared', 'session_id' => 'sess_abc123', 'outcome_id' => 'outcome_abc123'],
     ];
 
     return array_map(

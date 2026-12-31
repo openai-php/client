@@ -12,7 +12,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type ImageGenerationPartialImageType array{type: string, output_index: int, item_id: string, sequence_number: int, partial_image_index: int, partial_image_b64: string}
+ * @phpstan-type ImageGenerationPartialImageType array{type: string, output_index: int, item_id: string, sequence_number: int, partial_image_index: int, partial_image_b64: string, background?: string, output_format?: string, quality?: string, size?: string}
  *
  * @implements ResponseContract<ImageGenerationPartialImageType>
  */
@@ -34,10 +34,14 @@ final class ImageGenerationPartialImage implements ResponseContract, ResponseHas
         public readonly int $partialImageIndex,
         public readonly string $partialImageB64,
         private readonly MetaInformation $meta,
+        public readonly ?string $background = null,
+        public readonly ?string $outputFormat = null,
+        public readonly ?string $quality = null,
+        public readonly ?string $size = null,
     ) {}
 
     /**
-     * @param  ImageGenerationPartialImageType  $attributes
+     * @param  array{type: string, output_index: int, item_id: string, sequence_number: int, partial_image_index: int, partial_image_b64: string, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
@@ -49,6 +53,10 @@ final class ImageGenerationPartialImage implements ResponseContract, ResponseHas
             partialImageIndex: $attributes['partial_image_index'],
             partialImageB64: $attributes['partial_image_b64'],
             meta: $meta,
+            background: $attributes['background'] ?? null,
+            outputFormat: $attributes['output_format'] ?? null,
+            quality: $attributes['quality'] ?? null,
+            size: $attributes['size'] ?? null,
         );
     }
 
@@ -57,7 +65,7 @@ final class ImageGenerationPartialImage implements ResponseContract, ResponseHas
      */
     public function toArray(): array
     {
-        return [
+        $result = [
             'type' => $this->type,
             'output_index' => $this->outputIndex,
             'item_id' => $this->itemId,
@@ -65,5 +73,23 @@ final class ImageGenerationPartialImage implements ResponseContract, ResponseHas
             'partial_image_index' => $this->partialImageIndex,
             'partial_image_b64' => $this->partialImageB64,
         ];
+
+        if ($this->background !== null) {
+            $result['background'] = $this->background;
+        }
+
+        if ($this->outputFormat !== null) {
+            $result['output_format'] = $this->outputFormat;
+        }
+
+        if ($this->quality !== null) {
+            $result['quality'] = $this->quality;
+        }
+
+        if ($this->size !== null) {
+            $result['size'] = $this->size;
+        }
+
+        return $result;
     }
 }

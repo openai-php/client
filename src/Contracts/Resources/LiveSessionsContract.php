@@ -23,4 +23,31 @@ interface LiveSessionsContract
      * @see https://developers.openai.com/api/reference/resources/live/subresources/sessions/methods/hangup
      */
     public function hangup(string $sessionId): void;
+
+    /**
+     * Accept an incoming SIP call. The session needs the type `live` and a model.
+     *
+     * @see https://developers.openai.com/api/reference/resources/live/subresources/sessions/methods/accept
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public function accept(string $sessionId, array $parameters): void;
+
+    /**
+     * Transfer a SIP call to another destination.
+     *
+     * @see https://developers.openai.com/api/reference/resources/live/subresources/sessions/methods/refer
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public function refer(string $sessionId, array $parameters): void;
+
+    /**
+     * Reject an incoming SIP call with a SIP status code from 300 to 699.
+     *
+     * @see https://developers.openai.com/api/reference/resources/live/subresources/sessions/methods/reject
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public function reject(string $sessionId, array $parameters): void;
 }

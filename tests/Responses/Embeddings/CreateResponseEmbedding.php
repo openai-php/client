@@ -34,3 +34,13 @@ test('to array', function () {
     expect($result->toArray())
         ->toBe(embedding());
 });
+
+test('preserves an explicitly base64-encoded embedding', function () {
+    $data = ['object' => 'embedding', 'index' => 0, 'embedding' => 'AACAPwAAAMA='];
+
+    $result = CreateResponseEmbedding::from($data);
+
+    expect($result->embedding)->toBe($data['embedding'])
+        ->and($result->index)->toBe(0)
+        ->and($result->toArray())->toBe($data);
+});

@@ -11,6 +11,7 @@ use OpenAI\Responses\Responses\Output\OutputCompaction;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
+use OpenAI\Responses\Responses\Output\OutputImageGenerationToolCall;
 use OpenAI\Responses\Responses\Output\OutputLocalShellCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
@@ -21,12 +22,17 @@ use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Responses\Responses\Streaming\ApplyPatchCallOperationDiffDelta;
 use OpenAI\Responses\Responses\Streaming\ApplyPatchCallOperationDiffDone;
 use OpenAI\Responses\Responses\Streaming\CompactionCompacting;
 use OpenAI\Responses\Responses\Streaming\ContentPart;
 use OpenAI\Responses\Responses\Streaming\CustomToolCallInputDelta;
 use OpenAI\Responses\Responses\Streaming\CustomToolCallInputDone;
+use OpenAI\Responses\Responses\Streaming\ImageGenerationPartialImage;
 use OpenAI\Responses\Responses\Streaming\OutputItem;
 use OpenAI\Responses\Responses\Streaming\OutputTextDelta;
 use OpenAI\Responses\Responses\Streaming\OutputTextDone;
@@ -61,6 +67,67 @@ test('from', function () {
         ->response->response->toBeInstanceOf(CreateResponse::class)
         ->response->response->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 });
+
+test('response events keep the text verbosity', function () {
+    $response = CreateStreamedResponse::fake(responseImageGenerationStream());
+
+    $event = $response->getIterator()->current();
+
+    expect($event)
+        ->event->toBe('response.created')
+        ->response->response->verbosity->toBe('medium')
+        ->and($event->response->response->toArray()['text'])->toBe(['format' => ['type' => 'text'], 'verbosity' => 'medium']);
+});
+
+test('partial image event keeps image metadata', function () {
+    $response = CreateStreamedResponse::fake(responseImageGenerationStream());
+
+    $events = array_column(iterator_to_array($response->getIterator()), null, 'event');
+    $event = $events['response.image_generation_call.partial_image'];
+
+    expect($event)
+        ->event->toBe('response.image_generation_call.partial_image')
+        ->response->toBeInstanceOf(ImageGenerationPartialImage::class);
+
+    $metadata = [
+        'background' => 'opaque',
+        'output_format' => 'png',
+        'quality' => 'high',
+        'size' => '1536x1024',
+    ];
+
+    expect(array_intersect_key($event->toArray()['data'], $metadata))->toBe($metadata);
+
+    expect($event->response)
+        ->background->toBe('opaque')
+        ->outputFormat->toBe('png')
+        ->quality->toBe('high')
+        ->size->toBe('1536x1024');
+});
+
+test('partial image event without image metadata', function (array $metadata) {
+    $attributes = [
+        'type' => 'response.image_generation_call.partial_image',
+        'output_index' => 1,
+        'item_id' => 'ig_123',
+        'sequence_number' => 7,
+        'partial_image_index' => 0,
+        'partial_image_b64' => 'aW1hZ2U=',
+    ];
+
+    $response = ImageGenerationPartialImage::from([...$attributes, ...$metadata], meta());
+
+    expect($response->toArray())->toBe($attributes);
+
+    expect($response)
+        ->background->toBeNull()
+        ->outputFormat->toBeNull()
+        ->quality->toBeNull()
+        ->size->toBeNull();
+})->with([
+    'omitted fields' => [[]],
+    'null fields' => [['background' => null, 'output_format' => null, 'quality' => null, 'size' => null]],
+]);
 
 test('output text delta event keeps logprobs', function () {
     $response = CreateStreamedResponse::fake(responseOutputTextDeltaLogprobsEvent());
@@ -99,6 +166,19 @@ test('output text events without logprobs', function () {
     expect(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta()))
         ->logprobs->toBeNull()
         ->and(OutputTextDelta::from(['type' => 'x', 'content_index' => 0, 'delta' => 'a', 'item_id' => 'i', 'output_index' => 0, 'sequence_number' => 1], $response->meta())->toArray())->not->toHaveKey('logprobs');
+});
+
+test('response events keep the completion time', function () {
+    $response = CreateStreamedResponse::fake(responseImageGenerationStream());
+
+    $events = iterator_to_array($response->getIterator());
+
+    expect($events[0])
+        ->event->toBe('response.created')
+        ->response->response->completedAt->toBeNull()
+        ->and(end($events))
+        ->event->toBe('response.completed')
+        ->response->response->completedAt->toBe(1741484430);
 });
 
 test('refusal delta event keeps the sequence number', function () {
@@ -300,6 +380,26 @@ test('output item done event with clock item', function (array $item, string $cl
     'current time reminder' => [fn (): array => outputCurrentTimeReminder(), OutputCurrentTimeReminder::class],
 ]);
 
+test('output item done event with video item', function (array $item, string $class) {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 3,
+        'item' => $item,
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf($class);
+})->with([
+    'video metadata call' => [fn (): array => outputVideoMetadataCall(), OutputVideoMetadataCall::class],
+    'video metadata call output' => [fn (): array => outputVideoMetadataCallOutput(), OutputVideoMetadataCallOutput::class],
+    'video read call' => [fn (): array => outputVideoReadCall(), OutputVideoReadCall::class],
+    'video read call output' => [fn (): array => outputVideoReadCallOutput(), OutputVideoReadCallOutput::class],
+]);
+
 test('output item done event with local shell call item', function () {
     $response = CreateStreamedResponse::from([
         'type' => 'response.output_item.done',
@@ -314,6 +414,25 @@ test('output item done event with local shell call item', function () {
         ->response->toBeInstanceOf(OutputItem::class)
         ->response->item->toBeInstanceOf(OutputLocalShellCall::class)
         ->response->item->callId->toBe('call_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
+});
+
+test('output item done event with failed image generation call', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 1,
+        'item' => [
+            ...outputImageGenerationToolCall(),
+            'result' => null,
+            'status' => 'failed',
+            'error' => ['code' => 'moderation_blocked', 'message' => 'Your request was rejected.', 'param' => null, 'type' => 'image_generation_user_error'],
+        ],
+        '__meta' => meta(),
+    ]);
+
+    expect($response->response->item)
+        ->toBeInstanceOf(OutputImageGenerationToolCall::class)
+        ->error->code->toBe('moderation_blocked');
 });
 
 test('output item added event with tool search call item', function () {

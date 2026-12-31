@@ -4,12 +4,16 @@ use OpenAI\Exceptions\ErrorException;
 use OpenAI\Exceptions\UnknownEventException;
 use OpenAI\Responses\Agents\Sessions\AgentSessionResponse;
 use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
+use OpenAI\Responses\Agents\Sessions\Objects\OutcomeEvaluation as OutcomeEvaluationObject;
 use OpenAI\Responses\Agents\Sessions\Objects\Subagent as SubagentObject;
 use OpenAI\Responses\Agents\Sessions\Objects\Turn as TurnObject;
+use OpenAI\Responses\Agents\Sessions\Streaming\BudgetConsumedPercentage;
 use OpenAI\Responses\Agents\Sessions\Streaming\CommandExecutionOutputDelta;
 use OpenAI\Responses\Agents\Sessions\Streaming\ContentPart;
 use OpenAI\Responses\Agents\Sessions\Streaming\Environment;
 use OpenAI\Responses\Agents\Sessions\Streaming\EnvironmentReset;
+use OpenAI\Responses\Agents\Sessions\Streaming\Outcome;
+use OpenAI\Responses\Agents\Sessions\Streaming\OutcomeEvaluation;
 use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDelta;
 use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDone;
 use OpenAI\Responses\Agents\Sessions\Streaming\ReasoningSummaryPart;
@@ -36,7 +40,7 @@ test('fake', function () {
 test('maps every event type to its class', function () {
     $classes = array_map(
         fn (AgentSessionStreamedResponse $event): array => [$event->event, $event->response::class],
-        iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), false),
+        iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), preserve_keys: false),
     );
 
     expect($classes)->toBe([
@@ -76,11 +80,19 @@ test('maps every event type to its class', function () {
         ['agent.session.failed', Session::class],
         ['agent.session.idle', Session::class],
         ['agent.session.expired', Session::class],
+        ['agent.session.budget_consumed_percentage', BudgetConsumedPercentage::class],
+        ['agent.session.outcome.set', Outcome::class],
+        ['agent.session.outcome.evaluation.started', OutcomeEvaluation::class],
+        ['agent.session.outcome.evaluation.heartbeat', OutcomeEvaluation::class],
+        ['agent.session.outcome.evaluation.interrupted', OutcomeEvaluation::class],
+        ['agent.session.outcome.evaluation.completed', OutcomeEvaluation::class],
+        ['agent.session.outcome.evaluation.failed', OutcomeEvaluation::class],
+        ['agent.session.outcome.cleared', Outcome::class],
     ]);
 });
 
 test('to array gives back each event as it was streamed', function () {
-    $events = iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), false);
+    $events = iterator_to_array(AgentSessionStreamedResponse::fake(agentSessionStream()), preserve_keys: false);
 
     foreach (agentSessionStreamEvents() as $index => $attributes) {
         expect($events[$index]->toArray())->toBe([
@@ -153,6 +165,27 @@ test('reads a closed subagent', function () {
         ->subagent->usage->toBeInstanceOf(CreateResponseUsage::class);
 });
 
+test('reads the verdict of an outcome evaluation', function () {
+    $completed = null;
+
+    foreach (AgentSessionStreamedResponse::fake(agentSessionStream()) as $event) {
+        if ($event->event === 'agent.session.outcome.evaluation.completed') {
+            $completed = $event->response;
+        }
+    }
+
+    expect($completed)
+        ->toBeInstanceOf(OutcomeEvaluation::class)
+        ->turnId->toBe('turn_abc123')
+        ->evaluation->toBeInstanceOf(OutcomeEvaluationObject::class)
+        ->evaluation->outcomeId->toBe('outcome_abc123')
+        ->evaluation->iteration->toBe(1)
+        ->evaluation->verdict->toBe('needs_revision')
+        ->evaluation->feedback->toBe('The total misses the shipping costs.')
+        ->evaluation->usage->totalTokens->toBe(7377)
+        ->evaluation->error->toBeNull();
+});
+
 test('throws on an error event', function () {
     $events = AgentSessionStreamedResponse::fake(agentSessionErrorStream())->getIterator();
 
@@ -217,6 +250,10 @@ test('fakes every streamed event and object', function (string $class) {
     ReasoningSummaryTextDelta::class,
     ReasoningSummaryTextDone::class,
     Subagent::class,
+    BudgetConsumedPercentage::class,
+    Outcome::class,
+    OutcomeEvaluation::class,
+    OutcomeEvaluationObject::class,
     TurnObject::class,
     SubagentObject::class,
 ]);

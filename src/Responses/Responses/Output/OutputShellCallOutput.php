@@ -51,7 +51,7 @@ final class OutputShellCallOutput implements ResponseContract
             type: $attributes['type'],
             status: $attributes['status'] ?? null,
             callId: $attributes['call_id'],
-            output: array_map(fn (array $output): OutputShellCallOutputContent => OutputShellCallOutputContent::from($output), $attributes['output']),
+            output: array_map(OutputShellCallOutputContent::from(...), $attributes['output']),
             maxOutputLength: $attributes['max_output_length'] ?? null,
             caller: isset($attributes['caller']) ? OutputFunctionToolCallCaller::from($attributes['caller']) : null,
             createdBy: $attributes['created_by'] ?? null,

@@ -27,6 +27,11 @@ final class Factory
     private ?string $apiKey = null;
 
     /**
+     * The admin API key for the requests that need one.
+     */
+    private ?string $adminApiKey = null;
+
+    /**
      * The organization for the requests.
      */
     private ?string $organization = null;
@@ -70,6 +75,16 @@ final class Factory
     public function withApiKey(string $apiKey): self
     {
         $this->apiKey = trim($apiKey);
+
+        return $this;
+    }
+
+    /**
+     * Sets the admin API key, which is only used for the requests that need one, such as the usage and the costs of an organization.
+     */
+    public function withAdminApiKey(string $adminApiKey): self
+    {
+        $this->adminApiKey = trim($adminApiKey);
 
         return $this;
     }
@@ -161,10 +176,37 @@ final class Factory
      */
     public function make(): Client
     {
+        $baseUri = BaseUri::from($this->baseUri ?: 'api.openai.com/v1');
+
+        $queryParams = QueryParams::create();
+        foreach ($this->queryParams as $name => $value) {
+            $queryParams = $queryParams->withParam($name, $value);
+        }
+
+        $client = $this->httpClient ??= Psr18ClientDiscovery::find();
+
+        $sendAsync = $this->makeStreamHandler($client);
+
+        $transporter = new HttpTransporter($client, $baseUri, $this->makeHeaders($this->apiKey), $queryParams, $sendAsync);
+
+        $adminTransporter = $this->adminApiKey !== null
+            ? new HttpTransporter($client, $baseUri, $this->makeHeaders($this->adminApiKey), $queryParams, $sendAsync)
+            : null;
+
+        $dispatcher = new Dispatcher($this->events ?? new NullEventDispatcher);
+
+        return new Client($transporter, $dispatcher, $adminTransporter);
+    }
+
+    /**
+     * Creates the headers of the requests sent with the given API key.
+     */
+    private function makeHeaders(?string $apiKey): Headers
+    {
         $headers = Headers::create();
 
-        if ($this->apiKey !== null) {
-            $headers = Headers::withAuthorization(ApiKey::from($this->apiKey));
+        if ($apiKey !== null) {
+            $headers = Headers::withAuthorization(ApiKey::from($apiKey));
         }
 
         if ($this->organization !== null) {
@@ -179,22 +221,7 @@ final class Factory
             $headers = $headers->withCustomHeader($name, $value);
         }
 
-        $baseUri = BaseUri::from($this->baseUri ?: 'api.openai.com/v1');
-
-        $queryParams = QueryParams::create();
-        foreach ($this->queryParams as $name => $value) {
-            $queryParams = $queryParams->withParam($name, $value);
-        }
-
-        $client = $this->httpClient ??= Psr18ClientDiscovery::find();
-
-        $sendAsync = $this->makeStreamHandler($client);
-
-        $transporter = new HttpTransporter($client, $baseUri, $headers, $queryParams, $sendAsync);
-
-        $dispatcher = new Dispatcher($this->events ?? new NullEventDispatcher);
-
-        return new Client($transporter, $dispatcher);
+        return $headers;
     }
 
     /**
