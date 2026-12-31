@@ -63,3 +63,19 @@ test('function tool with programmatic configuration', function () {
 
     expect($response->toArray())->toBe($data);
 });
+
+test('from with a function tool without parameters and strict', function () {
+    $data = toolNamespace();
+    $data['tools'] = [[
+        'name' => 'get_time',
+        'type' => 'function',
+        'description' => null,
+    ]];
+
+    $response = NamespaceTool::from($data);
+
+    expect($response->tools[0])
+        ->toBeInstanceOf(FunctionTool::class)
+        ->parameters->toBeNull()
+        ->strict->toBeNull();
+});
