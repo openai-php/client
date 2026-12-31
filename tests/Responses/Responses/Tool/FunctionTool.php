@@ -17,3 +17,20 @@ test('to array with programmatic tool calling fields', function () {
     expect($response->toArray())
         ->toBe(toolFunctionProgrammatic());
 });
+
+test('from without parameters and strict', function () {
+    $attributes = [
+        'name' => 'get_time',
+        'parameters' => null,
+        'strict' => null,
+        'type' => 'function',
+        'description' => null,
+    ];
+
+    $response = FunctionTool::from($attributes);
+
+    expect($response)
+        ->parameters->toBeNull()
+        ->strict->toBeNull();
+    expect($response->toArray())->toBe($attributes);
+});
