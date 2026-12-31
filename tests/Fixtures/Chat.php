@@ -915,6 +915,29 @@ function chatCompletionStreamFirstChunkWithoutId(): array
 }
 
 /**
+ * A chunk as some third-party providers send it, without object and model.
+ *
+ * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
+ */
+function chatCompletionStreamChunkWithoutObjectAndModel(): array
+{
+    return [
+        'id' => 'cha000b2c02@dx198a6451bd69a4b532',
+        'created' => 1755136204,
+        'choices' => [
+            [
+                'index' => 0,
+                'delta' => [
+                    'role' => 'assistant',
+                    'content' => 'hello',
+                ],
+                'finish_reason' => null,
+            ],
+        ],
+    ];
+}
+
+/**
  * @return array<string, array<int, array<string, array<string, string>|int|null>>|int|string>
  */
 function chatCompletionStreamContentChunk(): array
