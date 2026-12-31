@@ -14,10 +14,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentEnvironmentFileType from AgentEnvironmentFileResponse
  * @phpstan-import-type AgentEnvironmentFileListType from AgentEnvironmentFileListResponse
  */
-final class AgentEnvironmentFiles implements AgentEnvironmentFilesContract
+final class AgentEnvironmentFiles extends Resource implements AgentEnvironmentFilesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Write a file into a connected agent environment.
      *
@@ -32,7 +30,7 @@ final class AgentEnvironmentFiles implements AgentEnvironmentFilesContract
         /** @var Response<AgentEnvironmentFileType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentFileResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentFileResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -49,6 +47,6 @@ final class AgentEnvironmentFiles implements AgentEnvironmentFilesContract
         /** @var Response<AgentEnvironmentFileListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentFileListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentFileListResponse::from($response->data(), $response->meta()));
     }
 }

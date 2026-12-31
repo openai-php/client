@@ -3,6 +3,7 @@
 use OpenAI\Client;
 use OpenAI\Exceptions\ErrorException;
 use OpenAI\Exceptions\UnknownEventException;
+use OpenAI\Resources\Resource;
 use OpenAI\Responses\Meta\MetaInformation;
 
 test('contracts')
@@ -27,12 +28,26 @@ test('exceptions')
         'Psr\Http\Message\ResponseInterface',
     ])->toImplement(Throwable::class);
 
+test('events')->expect('OpenAI\Events')->toOnlyUse([
+    'OpenAI\Contracts',
+    'OpenAI\ValueObjects',
+    MetaInformation::class,
+    'Psr\EventDispatcher\EventDispatcherInterface',
+])->toBeFinal();
+
 test('resources')->expect('OpenAI\Resources')->toOnlyUse([
     'OpenAI\Contracts',
+    'OpenAI\Events',
     'OpenAI\ValueObjects',
     'OpenAI\Exceptions',
     'OpenAI\Responses',
 ]);
+
+test('resources dispatch events')
+    ->expect('OpenAI\Resources')
+    ->classes()
+    ->toExtend(Resource::class)
+    ->ignoring(Resource::class);
 
 test('responses')->expect('OpenAI\Responses')->toOnlyUse([
     'Http\Discovery\Psr17Factory',
@@ -71,6 +86,7 @@ test('openai')->expect('OpenAI')->toOnlyUse([
     'Http\Message\MultipartStream\MultipartStreamBuilder',
     'OpenAI\Contracts',
     'OpenAI\Resources',
+    'Psr\EventDispatcher\EventDispatcherInterface',
     'Psr\Http\Client',
     'Psr\Http\Message\RequestInterface',
     'Psr\Http\Message\ResponseInterface',

@@ -19,10 +19,9 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentSessionListType from AgentSessionListResponse
  * @phpstan-import-type AgentSessionDeleteType from AgentSessionDeleteResponse
  */
-final class AgentSessions implements AgentSessionsContract
+final class AgentSessions extends Resource implements AgentSessionsContract
 {
     use Concerns\Streamable;
-    use Concerns\Transportable;
 
     /**
      * Create an agent session.
@@ -40,7 +39,7 @@ final class AgentSessions implements AgentSessionsContract
         /** @var Response<AgentSessionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentSessionResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentSessionResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -59,7 +58,7 @@ final class AgentSessions implements AgentSessionsContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(AgentSessionStreamedResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(AgentSessionStreamedResponse::class, $response));
     }
 
     /**
@@ -76,7 +75,7 @@ final class AgentSessions implements AgentSessionsContract
         /** @var Response<AgentSessionListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentSessionListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentSessionListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -91,7 +90,7 @@ final class AgentSessions implements AgentSessionsContract
         /** @var Response<AgentSessionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentSessionResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentSessionResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -108,7 +107,7 @@ final class AgentSessions implements AgentSessionsContract
         /** @var Response<AgentSessionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentSessionResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentSessionResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -123,7 +122,7 @@ final class AgentSessions implements AgentSessionsContract
         /** @var Response<AgentSessionDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentSessionDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentSessionDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -133,6 +132,6 @@ final class AgentSessions implements AgentSessionsContract
      */
     public function events(): AgentSessionEventsContract
     {
-        return new AgentSessionEvents($this->transporter);
+        return new AgentSessionEvents($this->transporter, $this->events);
     }
 }

@@ -17,10 +17,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type VaultListType from VaultListResponse
  * @phpstan-import-type VaultDeleteType from VaultDeleteResponse
  */
-final class Vaults implements VaultsContract
+final class Vaults extends Resource implements VaultsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a vault.
      *
@@ -35,7 +33,7 @@ final class Vaults implements VaultsContract
         /** @var Response<VaultType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -52,7 +50,7 @@ final class Vaults implements VaultsContract
         /** @var Response<VaultListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -67,7 +65,7 @@ final class Vaults implements VaultsContract
         /** @var Response<VaultType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -84,7 +82,7 @@ final class Vaults implements VaultsContract
         /** @var Response<VaultType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -99,7 +97,7 @@ final class Vaults implements VaultsContract
         /** @var Response<VaultDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -109,6 +107,6 @@ final class Vaults implements VaultsContract
      */
     public function credentials(): VaultCredentialsContract
     {
-        return new VaultCredentials($this->transporter);
+        return new VaultCredentials($this->transporter, $this->events);
     }
 }

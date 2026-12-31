@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type CreateResponseType from CreateResponse
  */
-final class Decisions implements DecisionsContract
+final class Decisions extends Resource implements DecisionsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Evaluates text, images, or both against a list of questions.
      *
@@ -30,6 +28,6 @@ final class Decisions implements DecisionsContract
         /** @var Response<CreateResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
     }
 }

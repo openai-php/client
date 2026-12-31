@@ -6,11 +6,15 @@ use Closure;
 use Exception;
 use GuzzleHttp\Client as GuzzleClient;
 use Http\Discovery\Psr18ClientDiscovery;
+use OpenAI\Events\CallableEventDispatcher;
+use OpenAI\Events\Dispatcher;
+use OpenAI\Events\NullEventDispatcher;
 use OpenAI\Transporters\HttpTransporter;
 use OpenAI\ValueObjects\ApiKey;
 use OpenAI\ValueObjects\Transporter\BaseUri;
 use OpenAI\ValueObjects\Transporter\Headers;
 use OpenAI\ValueObjects\Transporter\QueryParams;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -63,6 +67,8 @@ final class Factory
     private array $queryParams = [];
 
     private ?Closure $streamHandler = null;
+
+    private ?EventDispatcherInterface $events = null;
 
     /**
      * Sets the API key for the requests.
@@ -157,6 +163,20 @@ final class Factory
     }
 
     /**
+     * Sets the event dispatcher: a PSR-14 event dispatcher, or a callable that receives each event for dispatchers that are not PSR-14.
+     *
+     * @param  EventDispatcherInterface|callable(object): mixed  $events
+     */
+    public function withEventDispatcher(EventDispatcherInterface|callable $events): self
+    {
+        $this->events = $events instanceof EventDispatcherInterface
+            ? $events
+            : new CallableEventDispatcher($events(...));
+
+        return $this;
+    }
+
+    /**
      * Creates a new Open AI Client.
      */
     public function make(): Client
@@ -178,7 +198,9 @@ final class Factory
             ? new HttpTransporter($client, $baseUri, $this->makeHeaders($this->adminApiKey), $queryParams, $sendAsync)
             : null;
 
-        return new Client($transporter, $adminTransporter);
+        $dispatcher = new Dispatcher($this->events ?? new NullEventDispatcher);
+
+        return new Client($transporter, $dispatcher, $adminTransporter);
     }
 
     /**

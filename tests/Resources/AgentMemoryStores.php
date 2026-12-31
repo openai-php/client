@@ -98,5 +98,5 @@ test('sends the agents=v1 beta header with the request', function () {
         })
         ->andReturn(Response::from(agentMemoryStoreListResource(), metaHeaders()));
 
-    (new Client($transporter))->agents()->memoryStores()->list();
+    (new Client($transporter, nullDispatcher()))->agents()->memoryStores()->list();
 });

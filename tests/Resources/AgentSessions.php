@@ -101,7 +101,7 @@ test('create streamed sends the agents=v1 beta header and always streams', funct
         })
         ->andReturn(new Psr7Response(body: new Stream(agentSessionStream())));
 
-    (new Client($transporter))->agents()->sessions()->createStreamed([
+    (new Client($transporter, nullDispatcher()))->agents()->sessions()->createStreamed([
         'environment' => ['type' => 'none'],
         'input' => 'Hello',
         'stream' => false,

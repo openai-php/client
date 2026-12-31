@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OpenAI;
 
 use OpenAI\Contracts\ClientContract;
+use OpenAI\Contracts\DispatcherContract;
 use OpenAI\Contracts\Resources\LiveContract;
 use OpenAI\Contracts\Resources\RealtimeContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
@@ -42,11 +43,12 @@ use OpenAI\Resources\Webhooks;
 final readonly class Client implements ClientContract
 {
     /**
-     * Creates a Client instance with the given API token.
+     * Creates a Client instance with the given transporter and event dispatcher.
      * The admin transporter is used for the requests that need an admin API key, if there is one.
      */
     public function __construct(
         private TransporterContract $transporter,
+        private DispatcherContract $events,
         private ?TransporterContract $adminTransporter = null,
     ) {
         // ..
@@ -67,7 +69,7 @@ final readonly class Client implements ClientContract
             $adminTransporter = $adminTransporter?->addHeader($name, $value);
         }
 
-        return new self($transporter, $adminTransporter);
+        return new self($transporter, $this->events, $adminTransporter);
     }
 
     /**
@@ -77,7 +79,7 @@ final readonly class Client implements ClientContract
      */
     public function responses(): Responses
     {
-        return new Responses($this->transporter);
+        return new Responses($this->transporter, $this->events);
     }
 
     /**
@@ -87,7 +89,7 @@ final readonly class Client implements ClientContract
      */
     public function conversations(): Conversations
     {
-        return new Conversations($this->transporter);
+        return new Conversations($this->transporter, $this->events);
     }
 
     /**
@@ -98,7 +100,7 @@ final readonly class Client implements ClientContract
      */
     public function completions(): Completions
     {
-        return new Completions($this->transporter);
+        return new Completions($this->transporter, $this->events);
     }
 
     /**
@@ -108,7 +110,7 @@ final readonly class Client implements ClientContract
      */
     public function chat(): Chat
     {
-        return new Chat($this->transporter);
+        return new Chat($this->transporter, $this->events);
     }
 
     /**
@@ -118,7 +120,7 @@ final readonly class Client implements ClientContract
      */
     public function containers(): Containers
     {
-        return new Containers($this->transporter);
+        return new Containers($this->transporter, $this->events);
     }
 
     /**
@@ -128,7 +130,7 @@ final readonly class Client implements ClientContract
      */
     public function skills(): Skills
     {
-        return new Skills($this->transporter);
+        return new Skills($this->transporter, $this->events);
     }
 
     /**
@@ -138,7 +140,7 @@ final readonly class Client implements ClientContract
      */
     public function agents(): Agents
     {
-        return new Agents($this->transporter);
+        return new Agents($this->transporter, $this->events);
     }
 
     /**
@@ -148,7 +150,7 @@ final readonly class Client implements ClientContract
      */
     public function vaults(): Vaults
     {
-        return new Vaults($this->transporter);
+        return new Vaults($this->transporter, $this->events);
     }
 
     /**
@@ -158,7 +160,7 @@ final readonly class Client implements ClientContract
      */
     public function embeddings(): Embeddings
     {
-        return new Embeddings($this->transporter);
+        return new Embeddings($this->transporter, $this->events);
     }
 
     /**
@@ -168,7 +170,7 @@ final readonly class Client implements ClientContract
      */
     public function audio(): Audio
     {
-        return new Audio($this->transporter);
+        return new Audio($this->transporter, $this->events);
     }
 
     /**
@@ -178,7 +180,7 @@ final readonly class Client implements ClientContract
      */
     public function edits(): Edits
     {
-        return new Edits($this->transporter);
+        return new Edits($this->transporter, $this->events);
     }
 
     /**
@@ -188,7 +190,7 @@ final readonly class Client implements ClientContract
      */
     public function files(): Files
     {
-        return new Files($this->transporter);
+        return new Files($this->transporter, $this->events);
     }
 
     /**
@@ -199,7 +201,7 @@ final readonly class Client implements ClientContract
      */
     public function usage(): Usage
     {
-        return new Usage($this->adminTransporter ?? $this->transporter);
+        return new Usage($this->adminTransporter ?? $this->transporter, $this->events);
     }
 
     /**
@@ -209,7 +211,7 @@ final readonly class Client implements ClientContract
      */
     public function uploads(): Uploads
     {
-        return new Uploads($this->transporter);
+        return new Uploads($this->transporter, $this->events);
     }
 
     /**
@@ -219,7 +221,7 @@ final readonly class Client implements ClientContract
      */
     public function models(): Models
     {
-        return new Models($this->transporter);
+        return new Models($this->transporter, $this->events);
     }
 
     /**
@@ -229,7 +231,7 @@ final readonly class Client implements ClientContract
      */
     public function fineTuning(): FineTuning
     {
-        return new FineTuning($this->transporter);
+        return new FineTuning($this->transporter, $this->events);
     }
 
     /**
@@ -241,7 +243,7 @@ final readonly class Client implements ClientContract
      */
     public function fineTunes(): FineTunes
     {
-        return new FineTunes($this->transporter);
+        return new FineTunes($this->transporter, $this->events);
     }
 
     /**
@@ -251,7 +253,7 @@ final readonly class Client implements ClientContract
      */
     public function decisions(): Decisions
     {
-        return new Decisions($this->transporter);
+        return new Decisions($this->transporter, $this->events);
     }
 
     /**
@@ -261,7 +263,7 @@ final readonly class Client implements ClientContract
      */
     public function moderations(): Moderations
     {
-        return new Moderations($this->transporter);
+        return new Moderations($this->transporter, $this->events);
     }
 
     /**
@@ -271,7 +273,7 @@ final readonly class Client implements ClientContract
      */
     public function contentProvenanceChecks(): ContentProvenanceChecks
     {
-        return new ContentProvenanceChecks($this->transporter);
+        return new ContentProvenanceChecks($this->transporter, $this->events);
     }
 
     /**
@@ -281,7 +283,7 @@ final readonly class Client implements ClientContract
      */
     public function images(): Images
     {
-        return new Images($this->transporter);
+        return new Images($this->transporter, $this->events);
     }
 
     /**
@@ -291,7 +293,7 @@ final readonly class Client implements ClientContract
      */
     public function assistants(): Assistants
     {
-        return new Assistants($this->transporter);
+        return new Assistants($this->transporter, $this->events);
     }
 
     /**
@@ -301,7 +303,7 @@ final readonly class Client implements ClientContract
      */
     public function live(): LiveContract
     {
-        return new Live($this->transporter);
+        return new Live($this->transporter, $this->events);
     }
 
     /**
@@ -311,7 +313,7 @@ final readonly class Client implements ClientContract
      */
     public function realtime(): RealtimeContract
     {
-        return new Realtime($this->transporter);
+        return new Realtime($this->transporter, $this->events);
     }
 
     /**
@@ -321,7 +323,7 @@ final readonly class Client implements ClientContract
      */
     public function threads(): ThreadsContract
     {
-        return new Threads($this->transporter);
+        return new Threads($this->transporter, $this->events);
     }
 
     /**
@@ -331,7 +333,7 @@ final readonly class Client implements ClientContract
      */
     public function batches(): Batches
     {
-        return new Batches($this->transporter);
+        return new Batches($this->transporter, $this->events);
     }
 
     /**
@@ -341,7 +343,7 @@ final readonly class Client implements ClientContract
      */
     public function vectorStores(): VectorStoresContract
     {
-        return new VectorStores($this->transporter);
+        return new VectorStores($this->transporter, $this->events);
     }
 
     /**
@@ -351,6 +353,6 @@ final readonly class Client implements ClientContract
      */
     public function webhooks(): Webhooks
     {
-        return new Webhooks($this->transporter);
+        return new Webhooks($this->transporter, $this->events);
     }
 }

@@ -12,10 +12,8 @@ use OpenAI\Responses\VectorStores\Files\VectorStoreFileResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class VectorStoresFiles implements VectorStoresFilesContract
+final class VectorStoresFiles extends Resource implements VectorStoresFilesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a file on a vector store
      *
@@ -30,7 +28,7 @@ final class VectorStoresFiles implements VectorStoresFilesContract
         /** @var Response<array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy?: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -47,7 +45,7 @@ final class VectorStoresFiles implements VectorStoresFilesContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy?: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}>, first_id: ?string, last_id: ?string, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -62,7 +60,7 @@ final class VectorStoresFiles implements VectorStoresFilesContract
         /** @var Response<array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy?: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -79,7 +77,7 @@ final class VectorStoresFiles implements VectorStoresFilesContract
         /** @var Response<array{object: string, data: array<int, array{type?: ?string, text?: ?string}>, has_more: bool, next_page?: ?string}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileContentResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileContentResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -96,7 +94,7 @@ final class VectorStoresFiles implements VectorStoresFilesContract
         /** @var Response<array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy?: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -111,6 +109,6 @@ final class VectorStoresFiles implements VectorStoresFilesContract
         /** @var Response<array{id: string, object: string, deleted: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileDeleteResponse::from($response->data(), $response->meta()));
     }
 }

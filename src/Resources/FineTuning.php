@@ -11,10 +11,8 @@ use OpenAI\Responses\FineTuning\RetrieveJobResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class FineTuning implements FineTuningContract
+final class FineTuning extends Resource implements FineTuningContract
 {
-    use Concerns\Transportable;
-
     /**
      * Creates a job that fine-tunes a specified model from a given dataset.
      *
@@ -31,7 +29,7 @@ final class FineTuning implements FineTuningContract
         /** @var Response<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveJobResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveJobResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -48,7 +46,7 @@ final class FineTuning implements FineTuningContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}>, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListJobsResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ListJobsResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -63,7 +61,7 @@ final class FineTuning implements FineTuningContract
         /** @var Response<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveJobResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveJobResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -78,7 +76,7 @@ final class FineTuning implements FineTuningContract
         /** @var Response<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveJobResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveJobResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -95,6 +93,6 @@ final class FineTuning implements FineTuningContract
         /** @var Response<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data?: array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}|null, type: string}>, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListJobEventsResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ListJobEventsResponse::from($response->data(), $response->meta()));
     }
 }

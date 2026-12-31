@@ -15,10 +15,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type ConversationType from ConversationResponse
  * @phpstan-import-type ConversationDeletedType from ConversationDeletedResponse
  */
-final class Conversations implements ConversationsContract
+final class Conversations extends Resource implements ConversationsContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritdoc}
      */
@@ -29,7 +27,7 @@ final class Conversations implements ConversationsContract
         /** @var Response<ConversationType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -42,7 +40,7 @@ final class Conversations implements ConversationsContract
         /** @var Response<ConversationType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -55,7 +53,7 @@ final class Conversations implements ConversationsContract
         /** @var Response<ConversationType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -68,7 +66,7 @@ final class Conversations implements ConversationsContract
         /** @var Response<ConversationDeletedType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationDeletedResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationDeletedResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -76,6 +74,6 @@ final class Conversations implements ConversationsContract
      */
     public function items(): ConversationsItemsContract
     {
-        return new ConversationsItems($this->transporter);
+        return new ConversationsItems($this->transporter, $this->events);
     }
 }

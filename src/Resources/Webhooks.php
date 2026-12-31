@@ -21,10 +21,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type WebhookEndpointDeleteType from WebhookEndpointDeleteResponse
  * @phpstan-import-type WebhookEndpointTestType from WebhookEndpointTestResponse
  */
-final class Webhooks implements WebhooksContract
+final class Webhooks extends Resource implements WebhooksContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritDoc}
      */
@@ -35,7 +33,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointWithSecretType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointWithSecretResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointWithSecretResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -48,7 +46,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -61,7 +59,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -74,7 +72,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -87,7 +85,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -104,7 +102,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointWithSecretType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointWithSecretResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointWithSecretResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -117,7 +115,7 @@ final class Webhooks implements WebhooksContract
         /** @var Response<WebhookEndpointTestType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEndpointTestResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEndpointTestResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -125,6 +123,6 @@ final class Webhooks implements WebhooksContract
      */
     public function eventTypes(): WebhookEventTypesContract
     {
-        return new WebhookEventTypes($this->transporter);
+        return new WebhookEventTypes($this->transporter, $this->events);
     }
 }

@@ -152,5 +152,5 @@ test('sends the assistants=v2 beta header with the request', function () {
         })
         ->andReturn(Response::from(assistantListResource(), metaHeaders()));
 
-    (new Client($transporter))->assistants()->list();
+    (new Client($transporter, nullDispatcher()))->assistants()->list();
 });

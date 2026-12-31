@@ -89,7 +89,7 @@ test('stream sends the agents=v1 beta header', function () {
         })
         ->andReturn(new Response(body: new Stream(agentSessionStream())));
 
-    (new Client($transporter))->agents()->sessions()->events()->stream('sess_abc123');
+    (new Client($transporter, nullDispatcher()))->agents()->sessions()->events()->stream('sess_abc123');
 });
 
 test('stream sends a boolean query parameter as true or false', function (bool $value, string $sent) {

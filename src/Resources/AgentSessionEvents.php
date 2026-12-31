@@ -9,10 +9,8 @@ use OpenAI\Responses\Agents\Sessions\AgentSessionStreamedResponse;
 use OpenAI\Responses\StreamResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 
-final class AgentSessionEvents implements AgentSessionEventsContract
+final class AgentSessionEvents extends Resource implements AgentSessionEventsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Send input events to an agent session, such as a user message, a function call result or a cancellation.
      *
@@ -24,7 +22,7 @@ final class AgentSessionEvents implements AgentSessionEventsContract
     {
         $payload = Payload::create("agents/sessions/$sessionId/events", $parameters)->withHeader('OpenAI-Beta', 'agents=v1');
 
-        $this->transporter->requestContent($payload, requireSuccess: true);
+        $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -41,6 +39,6 @@ final class AgentSessionEvents implements AgentSessionEventsContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(AgentSessionStreamedResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(AgentSessionStreamedResponse::class, $response));
     }
 }

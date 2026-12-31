@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type SkillVersionListType from SkillVersionListResponse
  * @phpstan-import-type SkillVersionDeleteType from SkillVersionDeleteResponse
  */
-final class SkillVersions implements SkillVersionsContract
+final class SkillVersions extends Resource implements SkillVersionsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a new immutable skill version.
      *
@@ -34,7 +32,7 @@ final class SkillVersions implements SkillVersionsContract
         /** @var Response<SkillVersionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillVersionResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillVersionResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -51,7 +49,7 @@ final class SkillVersions implements SkillVersionsContract
         /** @var Response<SkillVersionListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillVersionListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillVersionListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -66,7 +64,7 @@ final class SkillVersions implements SkillVersionsContract
         /** @var Response<SkillVersionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillVersionResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillVersionResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -78,7 +76,7 @@ final class SkillVersions implements SkillVersionsContract
     {
         $payload = Payload::retrieveContent("skills/$skillId/versions", $version);
 
-        return $this->transporter->requestContent($payload, requireSuccess: true);
+        return $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -93,6 +91,6 @@ final class SkillVersions implements SkillVersionsContract
         /** @var Response<SkillVersionDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillVersionDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillVersionDeleteResponse::from($response->data(), $response->meta()));
     }
 }

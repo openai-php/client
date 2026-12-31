@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type WebhookEventTypeListType from WebhookEventTypeListResponse
  */
-final class WebhookEventTypes implements WebhookEventTypesContract
+final class WebhookEventTypes extends Resource implements WebhookEventTypesContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritDoc}
      */
@@ -26,6 +24,6 @@ final class WebhookEventTypes implements WebhookEventTypesContract
         /** @var Response<WebhookEventTypeListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return WebhookEventTypeListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, WebhookEventTypeListResponse::from($response->data(), $response->meta()));
     }
 }

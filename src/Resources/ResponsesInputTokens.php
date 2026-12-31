@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type InputTokenCountResponseType from InputTokenCountResponse
  */
-final class ResponsesInputTokens implements ResponsesInputTokensContract
+final class ResponsesInputTokens extends Resource implements ResponsesInputTokensContract
 {
-    use Concerns\Transportable;
-
     /**
      * Counts the input tokens of a request to the Responses API, without creating a response.
      *
@@ -30,6 +28,6 @@ final class ResponsesInputTokens implements ResponsesInputTokensContract
         /** @var Response<InputTokenCountResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return InputTokenCountResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, InputTokenCountResponse::from($response->data(), $response->meta()));
     }
 }

@@ -14,10 +14,9 @@ use OpenAI\Responses\StreamResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class Images implements ImagesContract
+final class Images extends Resource implements ImagesContract
 {
     use Concerns\Streamable;
-    use Concerns\Transportable;
 
     /**
      * Creates an image given a prompt.
@@ -35,7 +34,7 @@ final class Images implements ImagesContract
         /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int, output_tokens: int, input_tokens_details: array{text_tokens: int, image_tokens: int}}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -54,7 +53,7 @@ final class Images implements ImagesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(CreateStreamedResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**
@@ -71,7 +70,7 @@ final class Images implements ImagesContract
         /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int, output_tokens: int, input_tokens_details: array{text_tokens: int, image_tokens: int}}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return EditResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, EditResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -89,7 +88,7 @@ final class Images implements ImagesContract
         $payload = Payload::upload('images/edits', $parameters);
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(EditStreamedResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(EditStreamedResponse::class, $response));
     }
 
     /**
@@ -106,6 +105,6 @@ final class Images implements ImagesContract
         /** @var Response<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int, output_tokens: int, input_tokens_details: array{text_tokens: int, image_tokens: int}}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VariationResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VariationResponse::from($response->data(), $response->meta()));
     }
 }

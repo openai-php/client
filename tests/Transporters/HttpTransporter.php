@@ -1023,7 +1023,7 @@ test('response body reads rewind seekable streams', function (string $requestMet
 test('response body reads preserve empty and binary file downloads', function (string $contents) {
     $this->client->shouldReceive('sendRequest')->once()->andReturn(new Response(200, [], $contents));
 
-    expect((new Client($this->http))->files()->download('file_body_read'))->toBe($contents);
+    expect((new Client($this->http, nullDispatcher()))->files()->download('file_body_read'))->toBe($contents);
 })->with(['', "\x00\xff\x80\r\n"]);
 
 test('response body reads preserve empty text responses', function () {

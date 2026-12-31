@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentEnvironmentTemplateListType from AgentEnvironmentTemplateListResponse
  * @phpstan-import-type AgentEnvironmentTemplateDeleteType from AgentEnvironmentTemplateDeleteResponse
  */
-final class AgentEnvironmentTemplates implements AgentEnvironmentTemplatesContract
+final class AgentEnvironmentTemplates extends Resource implements AgentEnvironmentTemplatesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create an agent environment template.
      *
@@ -34,7 +32,7 @@ final class AgentEnvironmentTemplates implements AgentEnvironmentTemplatesContra
         /** @var Response<AgentEnvironmentTemplateType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentTemplateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentTemplateResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -51,7 +49,7 @@ final class AgentEnvironmentTemplates implements AgentEnvironmentTemplatesContra
         /** @var Response<AgentEnvironmentTemplateListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentTemplateListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentTemplateListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -66,7 +64,7 @@ final class AgentEnvironmentTemplates implements AgentEnvironmentTemplatesContra
         /** @var Response<AgentEnvironmentTemplateType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentTemplateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentTemplateResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -83,7 +81,7 @@ final class AgentEnvironmentTemplates implements AgentEnvironmentTemplatesContra
         /** @var Response<AgentEnvironmentTemplateType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentTemplateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentTemplateResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -98,6 +96,6 @@ final class AgentEnvironmentTemplates implements AgentEnvironmentTemplatesContra
         /** @var Response<AgentEnvironmentTemplateDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentTemplateDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentTemplateDeleteResponse::from($response->data(), $response->meta()));
     }
 }

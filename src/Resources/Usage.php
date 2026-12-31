@@ -24,10 +24,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type UsageResponseType from UsageResponse
  */
-final class Usage implements UsageContract
+final class Usage extends Resource implements UsageContract
 {
-    use Concerns\Transportable;
-
     /**
      * Get the tokens used by the chat completions, responses and other text generation requests, in time buckets.
      *
@@ -207,6 +205,6 @@ final class Usage implements UsageContract
         /** @var Response<UsageResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return UsageResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, UsageResponse::from($response->data(), $response->meta()));
     }
 }

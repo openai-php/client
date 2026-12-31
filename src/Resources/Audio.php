@@ -13,10 +13,9 @@ use OpenAI\Responses\StreamResponse;
 use OpenAI\ValueObjects\Transporter\AdaptableResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 
-final class Audio implements AudioContract
+final class Audio extends Resource implements AudioContract
 {
     use Concerns\Streamable;
-    use Concerns\Transportable;
 
     /**
      * Generates audio from the input text.
@@ -31,7 +30,7 @@ final class Audio implements AudioContract
 
         $payload = Payload::create('audio/speech', $parameters);
 
-        return $this->transporter->requestContent($payload, requireSuccess: true);
+        return $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -47,7 +46,7 @@ final class Audio implements AudioContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new SpeechStreamResponse($response);
+        return $this->opened($payload, new SpeechStreamResponse($response));
     }
 
     /**
@@ -66,7 +65,7 @@ final class Audio implements AudioContract
         /** @var AdaptableResponse<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, words: array<int, array{word: string, start: float, end: float}>, text: string}> $response */
         $response = $this->transporter->requestStringOrObject($payload);
 
-        return TranscriptionResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, TranscriptionResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -85,7 +84,7 @@ final class Audio implements AudioContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(TranscriptionStreamResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(TranscriptionStreamResponse::class, $response));
     }
 
     /**
@@ -102,6 +101,6 @@ final class Audio implements AudioContract
         /** @var AdaptableResponse<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, text: string}> $response */
         $response = $this->transporter->requestStringOrObject($payload);
 
-        return TranslationResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, TranslationResponse::from($response->data(), $response->meta()));
     }
 }

@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type VaultCredentialListType from VaultCredentialListResponse
  * @phpstan-import-type VaultCredentialDeleteType from VaultCredentialDeleteResponse
  */
-final class VaultCredentials implements VaultCredentialsContract
+final class VaultCredentials extends Resource implements VaultCredentialsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a credential in a vault.
      *
@@ -34,7 +32,7 @@ final class VaultCredentials implements VaultCredentialsContract
         /** @var Response<VaultCredentialType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultCredentialResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultCredentialResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -51,7 +49,7 @@ final class VaultCredentials implements VaultCredentialsContract
         /** @var Response<VaultCredentialListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultCredentialListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultCredentialListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -66,7 +64,7 @@ final class VaultCredentials implements VaultCredentialsContract
         /** @var Response<VaultCredentialType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultCredentialResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultCredentialResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -83,7 +81,7 @@ final class VaultCredentials implements VaultCredentialsContract
         /** @var Response<VaultCredentialType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultCredentialResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultCredentialResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -98,6 +96,6 @@ final class VaultCredentials implements VaultCredentialsContract
         /** @var Response<VaultCredentialDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VaultCredentialDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VaultCredentialDeleteResponse::from($response->data(), $response->meta()));
     }
 }

@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type ContentProvenanceCheckType from CreateResponse
  */
-final class ContentProvenanceChecks implements ContentProvenanceChecksContract
+final class ContentProvenanceChecks extends Resource implements ContentProvenanceChecksContract
 {
-    use Concerns\Transportable;
-
     /**
      * Check whether an image, audio or PDF file contains known OpenAI provenance signals.
      *
@@ -30,6 +28,6 @@ final class ContentProvenanceChecks implements ContentProvenanceChecksContract
         /** @var Response<ContentProvenanceCheckType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
     }
 }

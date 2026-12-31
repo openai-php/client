@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type UploadPartType from UploadPartResponse
  */
-final class UploadParts implements UploadPartsContract
+final class UploadParts extends Resource implements UploadPartsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Add a part of at most 64 MB to an upload.
      *
@@ -30,6 +28,6 @@ final class UploadParts implements UploadPartsContract
         /** @var Response<UploadPartType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return UploadPartResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, UploadPartResponse::from($response->data(), $response->meta()));
     }
 }

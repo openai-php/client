@@ -11,10 +11,8 @@ use OpenAI\Responses\Threads\Messages\ThreadMessageResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class ThreadsMessages implements ThreadsMessagesContract
+final class ThreadsMessages extends Resource implements ThreadsMessagesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a message.
      *
@@ -29,7 +27,7 @@ final class ThreadsMessages implements ThreadsMessagesContract
         /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, role: string, content: array<int, array{type: 'image_url', image_url: array{url: string, detail?: string}}|array{type: 'image_file', image_file: array{file_id: string, detail?: string}}|array{type: 'text', text: array{value: string, annotations: array<int, array{type: 'file_citation', text: string, file_citation: array{file_id: string, quote?: string}, start_index: int, end_index: int}|array{type: 'file_path', text: string, file_path: array{file_id: string}, start_index: int, end_index: int}>}}>, assistant_id: ?string, run_id: ?string, attachments?: array<int, array{file_id: string, tools: array<int, array{type: 'file_search'}|array{type: 'code_interpreter'}>}>, metadata: array<string, string>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ThreadMessageResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ThreadMessageResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -44,7 +42,7 @@ final class ThreadsMessages implements ThreadsMessagesContract
         /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, role: string, content: array<int, array{type: 'image_url', image_url: array{url: string, detail?: string}}|array{type: 'image_file', image_file: array{file_id: string, detail?: string}}|array{type: 'text', text: array{value: string, annotations: array<int, array{type: 'file_citation', text: string, file_citation: array{file_id: string, quote?: string}, start_index: int, end_index: int}|array{type: 'file_path', text: string, file_path: array{file_id: string}, start_index: int, end_index: int}>}}>, assistant_id: ?string, run_id: ?string, attachments?: array<int, array{file_id: string, tools: array<int, array{type: 'file_search'}|array{type: 'code_interpreter'}>}>, metadata: array<string, string>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ThreadMessageResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ThreadMessageResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -61,7 +59,7 @@ final class ThreadsMessages implements ThreadsMessagesContract
         /** @var Response<array{id: string, object: string, created_at: int, thread_id: string, role: string, content: array<int, array{type: 'image_url', image_url: array{url: string, detail?: string}}|array{type: 'image_file', image_file: array{file_id: string, detail?: string}}|array{type: 'text', text: array{value: string, annotations: array<int, array{type: 'file_citation', text: string, file_citation: array{file_id: string, quote?: string}, start_index: int, end_index: int}|array{type: 'file_path', text: string, file_path: array{file_id: string}, start_index: int, end_index: int}>}}>, assistant_id: ?string, run_id: ?string, attachments?: array<int, array{file_id: string, tools: array<int, array{type: 'file_search'}|array{type: 'code_interpreter'}>}>, metadata: array<string, string>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ThreadMessageResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ThreadMessageResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -76,7 +74,7 @@ final class ThreadsMessages implements ThreadsMessagesContract
         /** @var Response<array{id: string, object: string, deleted: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ThreadMessageDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ThreadMessageDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -93,6 +91,6 @@ final class ThreadsMessages implements ThreadsMessagesContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, thread_id: string, role: string, content: array<int, array{type: 'image_url', image_url: array{url: string, detail?: string}}|array{type: 'image_file', image_file: array{file_id: string, detail?: string}}|array{type: 'text', text: array{value: string, annotations: array<int, array{type: 'file_citation', text: string, file_citation: array{file_id: string, quote?: string}, start_index: int, end_index: int}|array{type: 'file_path', text: string, file_path: array{file_id: string}, start_index: int, end_index: int}>}}>, assistant_id: ?string, run_id: ?string, attachments?: array<int, array{file_id: string, tools: array<int, array{type: 'file_search'}|array{type: 'code_interpreter'}>}>, metadata: array<string, string>}>, first_id: ?string, last_id: ?string, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ThreadMessageListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ThreadMessageListResponse::from($response->data(), $response->meta()));
     }
 }

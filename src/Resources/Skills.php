@@ -17,10 +17,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type SkillListType from SkillListResponse
  * @phpstan-import-type SkillDeleteType from SkillDeleteResponse
  */
-final class Skills implements SkillsContract
+final class Skills extends Resource implements SkillsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a new skill by uploading its files (directory upload) or a single zip bundle.
      *
@@ -35,7 +33,7 @@ final class Skills implements SkillsContract
         /** @var Response<SkillType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -52,7 +50,7 @@ final class Skills implements SkillsContract
         /** @var Response<SkillListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -67,7 +65,7 @@ final class Skills implements SkillsContract
         /** @var Response<SkillType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -84,7 +82,7 @@ final class Skills implements SkillsContract
         /** @var Response<SkillType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -96,7 +94,7 @@ final class Skills implements SkillsContract
     {
         $payload = Payload::retrieveContent('skills', $id);
 
-        return $this->transporter->requestContent($payload, requireSuccess: true);
+        return $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -111,7 +109,7 @@ final class Skills implements SkillsContract
         /** @var Response<SkillDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SkillDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, SkillDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -121,6 +119,6 @@ final class Skills implements SkillsContract
      */
     public function versions(): SkillVersionsContract
     {
-        return new SkillVersions($this->transporter);
+        return new SkillVersions($this->transporter, $this->events);
     }
 }

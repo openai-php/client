@@ -16,6 +16,7 @@
         "php": "^8.2.0",
         "php-http/discovery": "^1.20.0",
         "php-http/multipart-stream-builder": "^1.4.2",
+        "psr/event-dispatcher": "^1.0.0",
         "psr/http-client": "^1.0.3",
         "psr/http-client-implementation": "^1.0.1",
         "psr/http-factory-implementation": "*",

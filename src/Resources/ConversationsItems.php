@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type ConversationItemListType from ConversationItemList
  * @phpstan-import-type ConversationType from ConversationResponse
  */
-final class ConversationsItems implements ConversationsItemsContract
+final class ConversationsItems extends Resource implements ConversationsItemsContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritdoc}
      */
@@ -30,7 +28,7 @@ final class ConversationsItems implements ConversationsItemsContract
         /** @var Response<ConversationItemListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationItemList::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationItemList::from($response->data(), $response->meta()));
     }
 
     /**
@@ -43,7 +41,7 @@ final class ConversationsItems implements ConversationsItemsContract
         /** @var Response<ConversationItemListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationItemList::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationItemList::from($response->data(), $response->meta()));
     }
 
     /**
@@ -58,7 +56,7 @@ final class ConversationsItems implements ConversationsItemsContract
         /** @var Response<ConversationItemType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationItem::from($response->data());
+        return $this->handled($payload, ConversationItem::from($response->data()));
     }
 
     /**
@@ -71,6 +69,6 @@ final class ConversationsItems implements ConversationsItemsContract
         /** @var Response<ConversationType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ConversationResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ConversationResponse::from($response->data(), $response->meta()));
     }
 }

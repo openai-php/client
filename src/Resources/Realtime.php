@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type SessionType from SessionResponse
  * @phpstan-import-type TranscriptionSessionType from TranscriptionSessionResponse
  */
-final class Realtime implements RealtimeContract
+final class Realtime extends Resource implements RealtimeContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritDoc}
      */
@@ -30,7 +28,7 @@ final class Realtime implements RealtimeContract
         /** @var Response<ClientSecretResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ClientSecretResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ClientSecretResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -47,7 +45,7 @@ final class Realtime implements RealtimeContract
         /** @var Response<SessionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return SessionResponse::from($response->data());
+        return $this->handled($payload, SessionResponse::from($response->data()));
     }
 
     /**
@@ -64,6 +62,6 @@ final class Realtime implements RealtimeContract
         /** @var Response<TranscriptionSessionType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return TranscriptionSessionResponse::from($response->data());
+        return $this->handled($payload, TranscriptionSessionResponse::from($response->data()));
     }
 }

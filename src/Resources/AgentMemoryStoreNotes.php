@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentMemoryNoteListType from AgentMemoryNoteListResponse
  * @phpstan-import-type AgentMemoryNoteDeleteType from AgentMemoryNoteDeleteResponse
  */
-final class AgentMemoryStoreNotes implements AgentMemoryStoreNotesContract
+final class AgentMemoryStoreNotes extends Resource implements AgentMemoryStoreNotesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a note in a memory store.
      *
@@ -34,7 +32,7 @@ final class AgentMemoryStoreNotes implements AgentMemoryStoreNotesContract
         /** @var Response<AgentMemoryNoteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentMemoryNoteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentMemoryNoteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -51,7 +49,7 @@ final class AgentMemoryStoreNotes implements AgentMemoryStoreNotesContract
         /** @var Response<AgentMemoryNoteListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentMemoryNoteListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentMemoryNoteListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -66,7 +64,7 @@ final class AgentMemoryStoreNotes implements AgentMemoryStoreNotesContract
         /** @var Response<AgentMemoryNoteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentMemoryNoteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentMemoryNoteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -83,7 +81,7 @@ final class AgentMemoryStoreNotes implements AgentMemoryStoreNotesContract
         /** @var Response<AgentMemoryNoteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentMemoryNoteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentMemoryNoteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -100,6 +98,6 @@ final class AgentMemoryStoreNotes implements AgentMemoryStoreNotesContract
         /** @var Response<AgentMemoryNoteDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentMemoryNoteDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentMemoryNoteDeleteResponse::from($response->data(), $response->meta()));
     }
 }

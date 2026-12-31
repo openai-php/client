@@ -17,10 +17,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentHistoryStoreListType from AgentHistoryStoreListResponse
  * @phpstan-import-type AgentHistoryStoreDeleteType from AgentHistoryStoreDeleteResponse
  */
-final class AgentHistoryStores implements AgentHistoryStoresContract
+final class AgentHistoryStores extends Resource implements AgentHistoryStoresContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a history store.
      *
@@ -35,7 +33,7 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
         /** @var Response<AgentHistoryStoreType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentHistoryStoreResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentHistoryStoreResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -52,7 +50,7 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
         /** @var Response<AgentHistoryStoreListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentHistoryStoreListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentHistoryStoreListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -67,7 +65,7 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
         /** @var Response<AgentHistoryStoreType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentHistoryStoreResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentHistoryStoreResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -84,7 +82,7 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
         /** @var Response<AgentHistoryStoreType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentHistoryStoreResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentHistoryStoreResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -99,7 +97,7 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
         /** @var Response<AgentHistoryStoreDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentHistoryStoreDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentHistoryStoreDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -109,6 +107,6 @@ final class AgentHistoryStores implements AgentHistoryStoresContract
      */
     public function sessions(): AgentHistoryStoreSessionsContract
     {
-        return new AgentHistoryStoreSessions($this->transporter);
+        return new AgentHistoryStoreSessions($this->transporter, $this->events);
     }
 }

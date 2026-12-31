@@ -131,5 +131,5 @@ test('sends the agents=v1 beta header with the request', function () {
         })
         ->andReturn(Response::from(agentListResource(), metaHeaders()));
 
-    (new Client($transporter))->agents()->list();
+    (new Client($transporter, nullDispatcher()))->agents()->list();
 });

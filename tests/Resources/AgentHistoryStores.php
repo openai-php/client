@@ -113,5 +113,5 @@ test('sends the agents=v1 beta header with the request', function () {
         })
         ->andReturn(Response::from(agentHistoryStoreListResource(), metaHeaders()));
 
-    (new Client($transporter))->agents()->historyStores()->list();
+    (new Client($transporter, nullDispatcher()))->agents()->historyStores()->list();
 });

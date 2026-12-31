@@ -21,10 +21,9 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type ListInputItemsType from ListInputItems
  * @phpstan-import-type CompactedResponseType from CompactedResponse
  */
-final class Responses implements ResponsesContract
+final class Responses extends Resource implements ResponsesContract
 {
     use Concerns\Streamable;
-    use Concerns\Transportable;
 
     /**
      * Creates a model response. Provide text or image inputs to generate text or JSON outputs.
@@ -44,7 +43,7 @@ final class Responses implements ResponsesContract
         /** @var Response<CreateResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -64,7 +63,7 @@ final class Responses implements ResponsesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(CreateStreamedResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**
@@ -83,7 +82,7 @@ final class Responses implements ResponsesContract
         /** @var Response<RetrieveResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -103,7 +102,7 @@ final class Responses implements ResponsesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return new StreamResponse(CreateStreamedResponse::class, $response);
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**
@@ -118,7 +117,7 @@ final class Responses implements ResponsesContract
         /** @var Response<RetrieveResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -133,7 +132,7 @@ final class Responses implements ResponsesContract
         /** @var Response<array{id: string, object: string, deleted: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return DeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, DeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -151,7 +150,7 @@ final class Responses implements ResponsesContract
         /** @var Response<CompactedResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CompactedResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CompactedResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -168,7 +167,7 @@ final class Responses implements ResponsesContract
         /** @var Response<ListInputItemsType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListInputItems::from($response->data(), $response->meta());
+        return $this->handled($payload, ListInputItems::from($response->data(), $response->meta()));
     }
 
     /**
@@ -176,7 +175,7 @@ final class Responses implements ResponsesContract
      */
     public function inputTokens(): ResponsesInputTokens
     {
-        return new ResponsesInputTokens($this->transporter);
+        return new ResponsesInputTokens($this->transporter, $this->events);
     }
 
     /**
@@ -184,6 +183,6 @@ final class Responses implements ResponsesContract
      */
     public function conversations(): Conversations
     {
-        return new Conversations($this->transporter);
+        return new Conversations($this->transporter, $this->events);
     }
 }

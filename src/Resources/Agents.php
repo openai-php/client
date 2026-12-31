@@ -20,10 +20,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentListType from AgentListResponse
  * @phpstan-import-type AgentDeleteType from AgentDeleteResponse
  */
-final class Agents implements AgentsContract
+final class Agents extends Resource implements AgentsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a reusable agent.
      *
@@ -38,7 +36,7 @@ final class Agents implements AgentsContract
         /** @var Response<AgentType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -55,7 +53,7 @@ final class Agents implements AgentsContract
         /** @var Response<AgentListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -70,7 +68,7 @@ final class Agents implements AgentsContract
         /** @var Response<AgentType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -87,7 +85,7 @@ final class Agents implements AgentsContract
         /** @var Response<AgentType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -102,7 +100,7 @@ final class Agents implements AgentsContract
         /** @var Response<AgentDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -112,7 +110,7 @@ final class Agents implements AgentsContract
      */
     public function environments(): AgentEnvironmentsContract
     {
-        return new AgentEnvironments($this->transporter);
+        return new AgentEnvironments($this->transporter, $this->events);
     }
 
     /**
@@ -122,7 +120,7 @@ final class Agents implements AgentsContract
      */
     public function sessions(): AgentSessionsContract
     {
-        return new AgentSessions($this->transporter);
+        return new AgentSessions($this->transporter, $this->events);
     }
 
     /**
@@ -132,7 +130,7 @@ final class Agents implements AgentsContract
      */
     public function historyStores(): AgentHistoryStoresContract
     {
-        return new AgentHistoryStores($this->transporter);
+        return new AgentHistoryStores($this->transporter, $this->events);
     }
 
     /**
@@ -142,6 +140,6 @@ final class Agents implements AgentsContract
      */
     public function memoryStores(): AgentMemoryStoresContract
     {
-        return new AgentMemoryStores($this->transporter);
+        return new AgentMemoryStores($this->transporter, $this->events);
     }
 }

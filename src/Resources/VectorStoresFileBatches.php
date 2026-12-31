@@ -10,10 +10,8 @@ use OpenAI\Responses\VectorStores\Files\VectorStoreFileListResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class VectorStoresFileBatches implements VectorStoresFileBatchesContract
+final class VectorStoresFileBatches extends Resource implements VectorStoresFileBatchesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a file batch on a vector store
      *
@@ -28,7 +26,7 @@ final class VectorStoresFileBatches implements VectorStoresFileBatchesContract
         /** @var Response<array{id: string, object: string, created_at: int, vector_store_id: string, status: string, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileBatchResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileBatchResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -43,7 +41,7 @@ final class VectorStoresFileBatches implements VectorStoresFileBatchesContract
         /** @var Response<array{id: string, object: string, created_at: int, vector_store_id: string, status: string, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileBatchResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileBatchResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -60,7 +58,7 @@ final class VectorStoresFileBatches implements VectorStoresFileBatchesContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy?: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}>, first_id: ?string, last_id: ?string, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -75,6 +73,6 @@ final class VectorStoresFileBatches implements VectorStoresFileBatchesContract
         /** @var Response<array{id: string, object: string, created_at: int, vector_store_id: string, status: string, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreFileBatchResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreFileBatchResponse::from($response->data(), $response->meta()));
     }
 }

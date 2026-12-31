@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type ContainerFileListType from ContainerFileListResponse
  * @phpstan-import-type ContainerFileDeleteType from ContainerFileDeleteResponse
  */
-final class ContainerFile implements ContainerFileContract
+final class ContainerFile extends Resource implements ContainerFileContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a container file
      *
@@ -41,7 +39,7 @@ final class ContainerFile implements ContainerFileContract
         /** @var Response<ContainerFileType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ContainerFileResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ContainerFileResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -58,7 +56,7 @@ final class ContainerFile implements ContainerFileContract
         /** @var Response<ContainerFileListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ContainerFileListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ContainerFileListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -73,7 +71,7 @@ final class ContainerFile implements ContainerFileContract
         /** @var Response<ContainerFileType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ContainerFileResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ContainerFileResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -85,7 +83,7 @@ final class ContainerFile implements ContainerFileContract
     {
         $payload = Payload::retrieveContent("containers/$containerId/files", $fileId);
 
-        return $this->transporter->requestContent($payload, requireSuccess: true);
+        return $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -100,6 +98,6 @@ final class ContainerFile implements ContainerFileContract
         /** @var Response<ContainerFileDeleteType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ContainerFileDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ContainerFileDeleteResponse::from($response->data(), $response->meta()));
     }
 }

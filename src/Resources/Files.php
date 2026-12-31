@@ -12,10 +12,8 @@ use OpenAI\Responses\Files\RetrieveResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class Files implements FilesContract
+final class Files extends Resource implements FilesContract
 {
-    use Concerns\Transportable;
-
     /**
      * Returns a list of files that belong to the user's organization.
      *
@@ -28,7 +26,7 @@ final class Files implements FilesContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: ?int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, first_id: ?string, last_id: ?string, has_more: ?bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -43,7 +41,7 @@ final class Files implements FilesContract
         /** @var Response<array{id: string, object: string, created_at: int, expires_at: int|null, bytes: ?int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -55,7 +53,7 @@ final class Files implements FilesContract
     {
         $payload = Payload::retrieveContent('files', $file);
 
-        return $this->transporter->requestContent($payload, requireSuccess: true);
+        return $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -72,7 +70,7 @@ final class Files implements FilesContract
         /** @var Response<array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -87,6 +85,6 @@ final class Files implements FilesContract
         /** @var Response<array{id: string, object: string, deleted: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return DeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, DeleteResponse::from($response->data(), $response->meta()));
     }
 }

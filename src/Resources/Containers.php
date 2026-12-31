@@ -19,10 +19,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type DeleteContainerType from DeleteContainer
  * @phpstan-import-type ListContainersType from ListContainers
  */
-final class Containers implements ContainersContract
+final class Containers extends Resource implements ContainersContract
 {
-    use Concerns\Transportable;
-
     /**
      * Creates a container for use with the Code Interpreter tool.
      *
@@ -37,7 +35,7 @@ final class Containers implements ContainersContract
         /** @var Response<CreateContainerType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateContainer::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateContainer::from($response->data(), $response->meta()));
     }
 
     /**
@@ -52,7 +50,7 @@ final class Containers implements ContainersContract
         /** @var Response<RetrieveContainerType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveContainer::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveContainer::from($response->data(), $response->meta()));
     }
 
     /**
@@ -67,7 +65,7 @@ final class Containers implements ContainersContract
         /** @var Response<DeleteContainerType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return DeleteContainer::from($response->data(), $response->meta());
+        return $this->handled($payload, DeleteContainer::from($response->data(), $response->meta()));
     }
 
     /**
@@ -84,7 +82,7 @@ final class Containers implements ContainersContract
         /** @var Response<ListContainersType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListContainers::from($response->data(), $response->meta());
+        return $this->handled($payload, ListContainers::from($response->data(), $response->meta()));
     }
 
     /**
@@ -94,6 +92,6 @@ final class Containers implements ContainersContract
      */
     public function files(): ContainerFileContract
     {
-        return new ContainerFile($this->transporter);
+        return new ContainerFile($this->transporter, $this->events);
     }
 }

@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type CreateResponseType from CreateResponse
  */
-final class LiveSessions implements LiveSessionsContract
+final class LiveSessions extends Resource implements LiveSessionsContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritDoc}
      */
@@ -26,14 +24,14 @@ final class LiveSessions implements LiveSessionsContract
         /** @var Response<CreateResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return CreateResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, CreateResponse::from($response->data(), $response->meta()));
     }
 
     public function hangup(string $sessionId): void
     {
         $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/hangup', parameters: null);
 
-        $this->transporter->requestContent($payload, requireSuccess: true);
+        $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -43,7 +41,7 @@ final class LiveSessions implements LiveSessionsContract
     {
         $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/accept', $parameters);
 
-        $this->transporter->requestContent($payload, requireSuccess: true);
+        $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -53,7 +51,7 @@ final class LiveSessions implements LiveSessionsContract
     {
         $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/refer', $parameters);
 
-        $this->transporter->requestContent($payload, requireSuccess: true);
+        $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 
     /**
@@ -63,6 +61,6 @@ final class LiveSessions implements LiveSessionsContract
     {
         $payload = Payload::create('live/sessions/'.rawurlencode($sessionId).'/reject', $parameters);
 
-        $this->transporter->requestContent($payload, requireSuccess: true);
+        $this->handled($payload, $this->transporter->requestContent($payload, requireSuccess: true));
     }
 }

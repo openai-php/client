@@ -13,10 +13,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type UploadType from UploadResponse
  */
-final class Uploads implements UploadsContract
+final class Uploads extends Resource implements UploadsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create an upload that accepts the parts of a large file.
      *
@@ -31,7 +29,7 @@ final class Uploads implements UploadsContract
         /** @var Response<UploadType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return UploadResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, UploadResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -48,7 +46,7 @@ final class Uploads implements UploadsContract
         /** @var Response<UploadType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return UploadResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, UploadResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -63,7 +61,7 @@ final class Uploads implements UploadsContract
         /** @var Response<UploadType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return UploadResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, UploadResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -73,6 +71,6 @@ final class Uploads implements UploadsContract
      */
     public function parts(): UploadPartsContract
     {
-        return new UploadParts($this->transporter);
+        return new UploadParts($this->transporter, $this->events);
     }
 }

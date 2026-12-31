@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type AgentHistoryStoreSessionListType from AgentHistoryStoreSessionListResponse
  */
-final class AgentHistoryStoreSessions implements AgentHistoryStoreSessionsContract
+final class AgentHistoryStoreSessions extends Resource implements AgentHistoryStoreSessionsContract
 {
-    use Concerns\Transportable;
-
     /**
      * List the sessions enrolled in a history store.
      *
@@ -30,6 +28,6 @@ final class AgentHistoryStoreSessions implements AgentHistoryStoreSessionsContra
         /** @var Response<AgentHistoryStoreSessionListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentHistoryStoreSessionListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentHistoryStoreSessionListResponse::from($response->data(), $response->meta()));
     }
 }

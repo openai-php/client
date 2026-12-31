@@ -28,11 +28,11 @@ final readonly class Payload
      * @param  array<string, string>  $headers
      */
     private function __construct(
-        private ContentType $contentType,
-        private Method $method,
-        private ResourceUri $uri,
-        private ?array $parameters = [],
-        private array $headers = [],
+        public ContentType $contentType,
+        public Method $method,
+        public ResourceUri $uri,
+        public ?array $parameters = [],
+        public array $headers = [],
     ) {
         // ..
     }

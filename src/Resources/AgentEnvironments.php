@@ -16,10 +16,8 @@ use OpenAI\ValueObjects\Transporter\Response;
  * @phpstan-import-type AgentEnvironmentType from AgentEnvironmentResponse
  * @phpstan-import-type AgentEnvironmentListType from AgentEnvironmentListResponse
  */
-final class AgentEnvironments implements AgentEnvironmentsContract
+final class AgentEnvironments extends Resource implements AgentEnvironmentsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create an agent environment.
      *
@@ -34,7 +32,7 @@ final class AgentEnvironments implements AgentEnvironmentsContract
         /** @var Response<AgentEnvironmentType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -51,7 +49,7 @@ final class AgentEnvironments implements AgentEnvironmentsContract
         /** @var Response<AgentEnvironmentListType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -66,7 +64,7 @@ final class AgentEnvironments implements AgentEnvironmentsContract
         /** @var Response<AgentEnvironmentType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return AgentEnvironmentResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, AgentEnvironmentResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -76,7 +74,7 @@ final class AgentEnvironments implements AgentEnvironmentsContract
      */
     public function files(): AgentEnvironmentFilesContract
     {
-        return new AgentEnvironmentFiles($this->transporter);
+        return new AgentEnvironmentFiles($this->transporter, $this->events);
     }
 
     /**
@@ -86,6 +84,6 @@ final class AgentEnvironments implements AgentEnvironmentsContract
      */
     public function templates(): AgentEnvironmentTemplatesContract
     {
-        return new AgentEnvironmentTemplates($this->transporter);
+        return new AgentEnvironmentTemplates($this->transporter, $this->events);
     }
 }

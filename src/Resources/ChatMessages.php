@@ -12,10 +12,8 @@ use OpenAI\ValueObjects\Transporter\Response;
 /**
  * @phpstan-import-type ListMessagesResponseType from ListMessagesResponse
  */
-final class ChatMessages implements ChatMessagesContract
+final class ChatMessages extends Resource implements ChatMessagesContract
 {
-    use Concerns\Transportable;
-
     /**
      * {@inheritdoc}
      */
@@ -26,6 +24,6 @@ final class ChatMessages implements ChatMessagesContract
         /** @var Response<ListMessagesResponseType> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListMessagesResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ListMessagesResponse::from($response->data(), $response->meta()));
     }
 }

@@ -11,10 +11,8 @@ use OpenAI\Responses\Models\RetrieveResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class Models implements ModelsContract
+final class Models extends Resource implements ModelsContract
 {
-    use Concerns\Transportable;
-
     /**
      * Lists the currently available models, and provides basic information about each one such as the owner and availability.
      *
@@ -27,7 +25,7 @@ final class Models implements ModelsContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created: int, owned_by: string, shutdown_date?: ?string}>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return ListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, ListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -42,7 +40,7 @@ final class Models implements ModelsContract
         /** @var Response<array{id: string, object: string, created: int, owned_by: string, shutdown_date?: ?string}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return RetrieveResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, RetrieveResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -57,6 +55,6 @@ final class Models implements ModelsContract
         /** @var Response<array{id: string, object: string, deleted: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return DeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, DeleteResponse::from($response->data(), $response->meta()));
     }
 }

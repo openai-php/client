@@ -14,10 +14,8 @@ use OpenAI\Responses\VectorStores\VectorStoreResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
-final class VectorStores implements VectorStoresContract
+final class VectorStores extends Resource implements VectorStoresContract
 {
-    use Concerns\Transportable;
-
     /**
      * Create a vector store
      *
@@ -32,7 +30,7 @@ final class VectorStores implements VectorStoresContract
         /** @var Response<array{id: string, object: string, created_at: int, name: ?string, description: ?string, usage_bytes: int, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}, status: string, expires_after: ?array{anchor: string, days: int}, expires_at: ?int, last_active_at: ?int, metadata: array<string, string>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -49,7 +47,7 @@ final class VectorStores implements VectorStoresContract
         /** @var Response<array{object: string, data: array<int, array{id: string, object: string, created_at: int, name: ?string, description: ?string, usage_bytes: int, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}, status: string, expires_after: ?array{anchor: string, days: int}, expires_at: ?int, last_active_at: ?int, metadata: array<string, string>}>, first_id: ?string, last_id: ?string, has_more: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreListResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreListResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -64,7 +62,7 @@ final class VectorStores implements VectorStoresContract
         /** @var Response<array{id: string, object: string, created_at: int, name: ?string, description: ?string, usage_bytes: int, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}, status: string, expires_after: ?array{anchor: string, days: int}, expires_at: ?int, last_active_at: ?int, metadata: array<string, string>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -81,7 +79,7 @@ final class VectorStores implements VectorStoresContract
         /** @var Response<array{id: string, object: string, created_at: int, name: ?string, description: ?string, usage_bytes: int, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}, status: string, expires_after: ?array{anchor: string, days: int}, expires_at: ?int, last_active_at: ?int, metadata: array<string, string>}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -96,7 +94,7 @@ final class VectorStores implements VectorStoresContract
         /** @var Response<array{id: string, object: string, deleted: bool}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreDeleteResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreDeleteResponse::from($response->data(), $response->meta()));
     }
 
     /**
@@ -106,7 +104,7 @@ final class VectorStores implements VectorStoresContract
      */
     public function files(): VectorStoresFilesContract
     {
-        return new VectorStoresFiles($this->transporter);
+        return new VectorStoresFiles($this->transporter, $this->events);
     }
 
     /**
@@ -116,7 +114,7 @@ final class VectorStores implements VectorStoresContract
      */
     public function batches(): VectorStoresFileBatchesContract
     {
-        return new VectorStoresFileBatches($this->transporter);
+        return new VectorStoresFileBatches($this->transporter, $this->events);
     }
 
     /**
@@ -133,6 +131,6 @@ final class VectorStores implements VectorStoresContract
         /** @var Response<array{object: string, search_query: string|array<mixed>, data: array<int, array{file_id: string, filename: string, score: float, attributes: array<string, mixed>, content: array<int, array{type: string, text: string}>}>, has_more: bool, next_page: ?string}> $response */
         $response = $this->transporter->requestObject($payload);
 
-        return VectorStoreSearchResponse::from($response->data(), $response->meta());
+        return $this->handled($payload, VectorStoreSearchResponse::from($response->data(), $response->meta()));
     }
 }
