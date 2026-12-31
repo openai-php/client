@@ -64,7 +64,7 @@ final class InputMessageContentInputAudio implements ResponseContract
             $data['audio_url'] = $this->audioUrl;
         }
 
-        if ($this->format !== null) {
+        if ($this->format instanceof InputMessageContentInputAudioFormat) {
             $data['format'] = $this->format->toArray();
         }
 

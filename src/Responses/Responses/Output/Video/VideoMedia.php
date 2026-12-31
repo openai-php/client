@@ -55,7 +55,7 @@ final class VideoMedia implements ResponseContract
             $data['frames'] = array_map(fn (VideoFrame $frame): array => $frame->toArray(), $this->frames);
         }
 
-        if ($this->audio !== null) {
+        if ($this->audio instanceof VideoAudio) {
             $data['audio'] = $this->audio->toArray();
         }
 
