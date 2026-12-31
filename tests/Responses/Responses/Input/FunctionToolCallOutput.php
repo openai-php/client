@@ -46,6 +46,7 @@ test('from with structured output', function () {
         ->type->toBe('input_file')
         ->fileId->toBe('file_123')
         ->filename->toBe('inventory.pdf')
+        ->detail->toBe('high')
         ->fileData->toBeNull()
         ->fileUrl->toBeNull();
 });

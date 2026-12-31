@@ -404,6 +404,7 @@ function functionToolCallOutputItemWithStructuredOutput(): array
                 'type' => 'input_file',
                 'file_id' => 'file_123',
                 'filename' => 'inventory.pdf',
+                'detail' => 'high',
             ],
         ],
         'type' => 'function_call_output',
