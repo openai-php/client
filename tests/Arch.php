@@ -1,10 +1,20 @@
 <?php
 
+use GuzzleHttp\Client as GuzzleClient;
+use GuzzleHttp\Exception\BadResponseException;
+use Http\Discovery\Psr17Factory;
+use Http\Discovery\Psr18ClientDiscovery;
+use Http\Message\MultipartStream\MultipartStreamBuilder;
 use OpenAI\Client;
 use OpenAI\Exceptions\ErrorException;
 use OpenAI\Exceptions\UnknownEventException;
 use OpenAI\Resources\Resource;
 use OpenAI\Responses\Meta\MetaInformation;
+use Psr\EventDispatcher\EventDispatcherInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamInterface;
+use Psr\Http\Message\UploadedFileInterface;
 
 test('contracts')
     ->expect('OpenAI\Contracts')
@@ -12,7 +22,7 @@ test('contracts')
         'OpenAI\ValueObjects',
         'OpenAI\Exceptions',
         'OpenAI\Resources',
-        'Psr\Http\Message\ResponseInterface',
+        ResponseInterface::class,
         'OpenAI\Responses',
     ])
     ->toBeInterfaces();
@@ -25,14 +35,14 @@ test('exceptions')
     ->expect('OpenAI\Exceptions')
     ->toOnlyUse([
         'Psr\Http\Client',
-        'Psr\Http\Message\ResponseInterface',
+        ResponseInterface::class,
     ])->toImplement(Throwable::class);
 
 test('events')->expect('OpenAI\Events')->toOnlyUse([
     'OpenAI\Contracts',
     'OpenAI\ValueObjects',
     MetaInformation::class,
-    'Psr\EventDispatcher\EventDispatcherInterface',
+    EventDispatcherInterface::class,
 ])->toBeFinal();
 
 test('resources')->expect('OpenAI\Resources')->toOnlyUse([
@@ -50,23 +60,23 @@ test('resources dispatch events')
     ->ignoring(Resource::class);
 
 test('responses')->expect('OpenAI\Responses')->toOnlyUse([
-    'Http\Discovery\Psr17Factory',
+    Psr17Factory::class,
     'OpenAI\Actions',
     'OpenAI\Enums',
     ErrorException::class,
     UnknownEventException::class,
     'OpenAI\Contracts',
     'OpenAI\Testing\Responses\Concerns',
-    'Psr\Http\Message\ResponseInterface',
-    'Psr\Http\Message\StreamInterface',
+    ResponseInterface::class,
+    StreamInterface::class,
 ]);
 
 test('value objects')->expect('OpenAI\ValueObjects')->toOnlyUse([
-    'Http\Discovery\Psr17Factory',
-    'Http\Message\MultipartStream\MultipartStreamBuilder',
-    'Psr\Http\Message\RequestInterface',
-    'Psr\Http\Message\StreamInterface',
-    'Psr\Http\Message\UploadedFileInterface',
+    Psr17Factory::class,
+    MultipartStreamBuilder::class,
+    RequestInterface::class,
+    StreamInterface::class,
+    UploadedFileInterface::class,
     'OpenAI\Enums',
     'OpenAI\Contracts',
     'OpenAI\Exceptions',
@@ -79,17 +89,17 @@ test('client')->expect(Client::class)->toOnlyUse([
 ]);
 
 test('openai')->expect('OpenAI')->toOnlyUse([
-    'GuzzleHttp\Client',
-    'GuzzleHttp\Exception\BadResponseException',
-    'Http\Discovery\Psr17Factory',
-    'Http\Discovery\Psr18ClientDiscovery',
-    'Http\Message\MultipartStream\MultipartStreamBuilder',
+    GuzzleClient::class,
+    BadResponseException::class,
+    Psr17Factory::class,
+    Psr18ClientDiscovery::class,
+    MultipartStreamBuilder::class,
     'OpenAI\Contracts',
     'OpenAI\Resources',
-    'Psr\EventDispatcher\EventDispatcherInterface',
+    EventDispatcherInterface::class,
     'Psr\Http\Client',
-    'Psr\Http\Message\RequestInterface',
-    'Psr\Http\Message\ResponseInterface',
-    'Psr\Http\Message\StreamInterface',
-    'Psr\Http\Message\UploadedFileInterface',
+    RequestInterface::class,
+    ResponseInterface::class,
+    StreamInterface::class,
+    UploadedFileInterface::class,
 ])->ignoring('OpenAI\Testing');
