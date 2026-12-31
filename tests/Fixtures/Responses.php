@@ -974,6 +974,114 @@ function outputCurrentTimeReminder(): array
 /**
  * @return array<string, mixed>
  */
+function outputVideoMetadataCall(): array
+{
+    return [
+        'type' => 'video_metadata_call',
+        'id' => 'vmc_123',
+        'call_id' => 'call_meta',
+        'execution' => 'client',
+        'video_id' => 'checkout',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoMetadataCallOutput(): array
+{
+    return [
+        'type' => 'video_metadata_call_output',
+        'id' => 'vmco_123',
+        'call_id' => 'call_meta',
+        'execution' => 'client',
+        'output' => [
+            'duration_seconds' => 12.5,
+            'width' => 1920,
+            'height' => 1080,
+            'has_audio' => true,
+            'source_fps' => 29.97,
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoReadCall(): array
+{
+    return [
+        'type' => 'video_read_call',
+        'id' => 'vrc_123',
+        'call_id' => 'call_123',
+        'status' => 'completed',
+        'execution' => 'server',
+        'file_id' => 'file-abc123',
+        'start_seconds' => 1.5,
+        'end_seconds' => 3.25,
+        'modalities' => ['frames', 'audio'],
+        'frames' => [
+            'fps' => 2.5,
+            'size' => ['width' => 768, 'height' => 432],
+            'crop' => ['width' => 960, 'height' => 540, 'x' => 100, 'y' => 0],
+        ],
+        'compression' => 0.05,
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function outputVideoReadCallOutput(): array
+{
+    return [
+        'type' => 'video_read_call_output',
+        'id' => 'vrco_123',
+        'call_id' => 'call_123',
+        'execution' => 'server',
+        'status' => 'completed',
+        'output' => [
+            'frames' => [
+                ['timestamp_seconds' => 1.5],
+                ['timestamp_seconds' => 1.9, 'image_url' => 'data:image/jpeg;base64,/9j/4AAQ'],
+            ],
+            'audio' => ['start_seconds' => 1.5, 'audio_url' => 'data:audio/wav;base64,UklGRg=='],
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function toolVideoRead(): array
+{
+    return [
+        'type' => 'video_read',
+        'execution' => 'server',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function inputMessageWithMedia(): array
+{
+    return [
+        'content' => [
+            ['type' => 'input_video_reference', 'execution' => 'server', 'file_id' => 'file-abc123'],
+            ['type' => 'input_audio', 'file_id' => 'file-def456', 'format' => ['type' => 'audio/pcm', 'sample_rate' => 24000]],
+            ['type' => 'input_text', 'text' => 'Where did each shot land?'],
+        ],
+        'id' => 'msg_123',
+        'role' => 'user',
+        'status' => 'completed',
+        'type' => 'message',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function toolClock(): array
 {
     return [

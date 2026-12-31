@@ -34,6 +34,10 @@ use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Responses\Responses\Output\OutputWebSearchToolCall;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
@@ -59,12 +63,16 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type OutputClockCallOutputType from OutputClockCallOutput
  * @phpstan-import-type OutputReasoningDeadlineType from OutputReasoningDeadline
  * @phpstan-import-type OutputCurrentTimeReminderType from OutputCurrentTimeReminder
+ * @phpstan-import-type OutputVideoMetadataCallType from OutputVideoMetadataCall
+ * @phpstan-import-type OutputVideoMetadataCallOutputType from OutputVideoMetadataCallOutput
+ * @phpstan-import-type OutputVideoReadCallType from OutputVideoReadCall
+ * @phpstan-import-type OutputVideoReadCallOutputType from OutputVideoReadCallOutput
  * @phpstan-import-type OutputToolSearchCallType from OutputToolSearchCall
  * @phpstan-import-type OutputToolSearchOutputType from OutputToolSearchOutput
  * @phpstan-import-type OutputLocalShellCallType from OutputLocalShellCall
  * @phpstan-import-type OutputCustomToolCallType from OutputCustomToolCall
  *
- * @phpstan-type OutputItemType array{type: string, output_index: int, sequence_number: int, item: OutputApplyPatchToolCallType|OutputShellCallType|OutputShellCallOutputType|OutputCodeInterpreterToolCallType|OutputComputerToolCallType|OutputFileSearchToolCallType|OutputFunctionToolCallType|OutputMessageType|OutputProgramType|OutputProgramOutputType|OutputClockCallType|OutputClockCallOutputType|OutputReasoningDeadlineType|OutputCurrentTimeReminderType|OutputReasoningType|OutputWebSearchToolCallType|OutputMcpListToolsType|OutputMcpApprovalRequestType|OutputMcpCallType|OutputImageGenerationToolCallType|OutputCompactionType|OutputToolSearchCallType|OutputToolSearchOutputType|OutputLocalShellCallType|OutputCustomToolCallType}
+ * @phpstan-type OutputItemType array{type: string, output_index: int, sequence_number: int, item: OutputApplyPatchToolCallType|OutputShellCallType|OutputShellCallOutputType|OutputCodeInterpreterToolCallType|OutputComputerToolCallType|OutputFileSearchToolCallType|OutputFunctionToolCallType|OutputMessageType|OutputProgramType|OutputProgramOutputType|OutputClockCallType|OutputClockCallOutputType|OutputReasoningDeadlineType|OutputCurrentTimeReminderType|OutputVideoMetadataCallType|OutputVideoMetadataCallOutputType|OutputVideoReadCallType|OutputVideoReadCallOutputType|OutputReasoningType|OutputWebSearchToolCallType|OutputMcpListToolsType|OutputMcpApprovalRequestType|OutputMcpCallType|OutputImageGenerationToolCallType|OutputCompactionType|OutputToolSearchCallType|OutputToolSearchOutputType|OutputLocalShellCallType|OutputCustomToolCallType}
  *
  * @implements ResponseContract<OutputItemType>
  */
@@ -82,7 +90,7 @@ final class OutputItem implements ResponseContract, ResponseHasMetaInformationCo
         public readonly string $type,
         public readonly int $outputIndex,
         public readonly int $sequenceNumber,
-        public readonly OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputCodeInterpreterToolCall|OutputFileSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputCurrentTimeReminder|OutputWebSearchToolCall|OutputComputerToolCall|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCompaction|OutputToolSearchCall|OutputToolSearchOutput|OutputLocalShellCall|OutputCustomToolCall $item,
+        public readonly OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputCodeInterpreterToolCall|OutputFileSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputWebSearchToolCall|OutputComputerToolCall|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCompaction|OutputToolSearchCall|OutputToolSearchOutput|OutputLocalShellCall|OutputCustomToolCall $item,
         private readonly MetaInformation $meta,
     ) {}
 

@@ -16,12 +16,17 @@ use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Responses\Responses\Output\OutputReasoningDeadline;
 use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Responses\Responses\RetrieveResponse;
 use OpenAI\Responses\Responses\Tool\ClockTool;
 use OpenAI\Responses\Responses\Tool\ComputerTool;
 use OpenAI\Responses\Responses\Tool\LocalShellTool;
 use OpenAI\Responses\Responses\Tool\ProgrammaticToolCallingTool;
 use OpenAI\Responses\Responses\Tool\ShellTool;
+use OpenAI\Responses\Responses\Tool\VideoReadTool;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
 use OpenAI\Responses\Responses\ToolChoice\AllowedToolsToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\CustomToolChoice;
@@ -314,6 +319,24 @@ test('clock tool output', function () {
             ->and($response->output[2])->toBeInstanceOf(OutputReasoningDeadline::class)
             ->and($response->output[3])->toBeInstanceOf(OutputCurrentTimeReminder::class)
             ->and($response->tools[0])->toBeInstanceOf(ClockTool::class)
+            ->and($response->toArray()['output'])->toBe($payload['output'])
+            ->and($response->toArray()['tools'])->toBe($payload['tools']);
+    }
+});
+
+test('video read tool output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [outputVideoMetadataCall(), outputVideoMetadataCallOutput(), outputVideoReadCall(), outputVideoReadCallOutput()];
+    $payload['tools'] = [toolVideoRead()];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputVideoMetadataCall::class)
+            ->and($response->output[1])->toBeInstanceOf(OutputVideoMetadataCallOutput::class)
+            ->and($response->output[2])->toBeInstanceOf(OutputVideoReadCall::class)
+            ->and($response->output[3])->toBeInstanceOf(OutputVideoReadCallOutput::class)
+            ->and($response->tools[0])->toBeInstanceOf(VideoReadTool::class)
             ->and($response->toArray()['output'])->toBe($payload['output'])
             ->and($response->toArray()['tools'])->toBe($payload['tools']);
     }

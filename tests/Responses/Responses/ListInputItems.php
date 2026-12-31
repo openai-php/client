@@ -4,6 +4,8 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\Input\ApplyPatchToolCallOutput;
 use OpenAI\Responses\Responses\Input\CustomToolCallOutput;
 use OpenAI\Responses\Responses\Input\FunctionToolCallOutput;
+use OpenAI\Responses\Responses\Input\InputMessageContentInputAudio;
+use OpenAI\Responses\Responses\Input\InputMessageContentInputVideoReference;
 use OpenAI\Responses\Responses\ListInputItems;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
@@ -17,6 +19,10 @@ use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -131,4 +137,30 @@ test('lists clock call items', function () {
     expect($response->data[2])->toBeInstanceOf(OutputReasoningDeadline::class);
     expect($response->data[3])->toBeInstanceOf(OutputCurrentTimeReminder::class);
     expect($response->toArray()['data'])->toEqual($attributes['data']);
+});
+
+test('lists video call items', function () {
+    $attributes = listInputItemsResource();
+    $attributes['data'] = [outputVideoMetadataCall(), outputVideoMetadataCallOutput(), outputVideoReadCall(), outputVideoReadCallOutput()];
+
+    $response = ListInputItems::from($attributes, meta());
+
+    expect($response->data[0])->toBeInstanceOf(OutputVideoMetadataCall::class);
+    expect($response->data[1])->toBeInstanceOf(OutputVideoMetadataCallOutput::class);
+    expect($response->data[2])->toBeInstanceOf(OutputVideoReadCall::class);
+    expect($response->data[3])->toBeInstanceOf(OutputVideoReadCallOutput::class);
+    expect($response->toArray()['data'])->toEqual($attributes['data']);
+});
+
+test('lists messages with video and audio input', function () {
+    $attributes = listInputItemsResource();
+    $attributes['data'] = [inputMessageWithMedia()];
+
+    $response = ListInputItems::from($attributes, meta());
+
+    expect($response->data[0]->content[0])->toBeInstanceOf(InputMessageContentInputVideoReference::class)
+        ->fileId->toBe('file-abc123')
+        ->and($response->data[0]->content[1])->toBeInstanceOf(InputMessageContentInputAudio::class)
+        ->format->sampleRate->toBe(24000)
+        ->and($response->toArray()['data'])->toEqual($attributes['data']);
 });

@@ -21,6 +21,10 @@ use OpenAI\Responses\Responses\Output\OutputShellCall;
 use OpenAI\Responses\Responses\Output\OutputShellCallOutput;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
+use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
+use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Responses\Responses\Streaming\ApplyPatchCallOperationDiffDelta;
 use OpenAI\Responses\Responses\Streaming\ApplyPatchCallOperationDiffDone;
 use OpenAI\Responses\Responses\Streaming\CompactionCompacting;
@@ -373,6 +377,26 @@ test('output item done event with clock item', function (array $item, string $cl
     'clock call output' => [fn (): array => outputClockCallOutput(), OutputClockCallOutput::class],
     'reasoning deadline' => [fn (): array => outputReasoningDeadline(), OutputReasoningDeadline::class],
     'current time reminder' => [fn (): array => outputCurrentTimeReminder(), OutputCurrentTimeReminder::class],
+]);
+
+test('output item done event with video item', function (array $item, string $class) {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 3,
+        'item' => $item,
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf($class);
+})->with([
+    'video metadata call' => [fn (): array => outputVideoMetadataCall(), OutputVideoMetadataCall::class],
+    'video metadata call output' => [fn (): array => outputVideoMetadataCallOutput(), OutputVideoMetadataCallOutput::class],
+    'video read call' => [fn (): array => outputVideoReadCall(), OutputVideoReadCall::class],
+    'video read call output' => [fn (): array => outputVideoReadCallOutput(), OutputVideoReadCallOutput::class],
 ]);
 
 test('output item done event with local shell call item', function () {
