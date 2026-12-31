@@ -1,6 +1,8 @@
 <?php
 
 use OpenAI\Responses\Responses\Input\CustomToolCallOutput;
+use OpenAI\Responses\Responses\Input\FunctionToolCallOutputImage;
+use OpenAI\Responses\Responses\Input\FunctionToolCallOutputText;
 
 test('from', function () {
     $response = CustomToolCallOutput::from(customToolCallOutputItem());
@@ -25,4 +27,27 @@ it('to array', function () {
 
     expect($response->toArray())
         ->toBe(customToolCallOutputItem());
+});
+
+test('from with structured output', function () {
+    $response = CustomToolCallOutput::from(customToolCallOutputItemWithStructuredOutput());
+
+    expect($response)
+        ->toBeInstanceOf(CustomToolCallOutput::class)
+        ->output->toBeArray()->toHaveCount(2)
+        ->caller->toBeNull();
+
+    expect($response->output[0])
+        ->toBeInstanceOf(FunctionToolCallOutputText::class)
+        ->text->toBe('Screenshot of the page.');
+
+    expect($response->output[1])
+        ->toBeInstanceOf(FunctionToolCallOutputImage::class)
+        ->fileId->toBe('file_123');
+});
+
+it('to array with structured output', function () {
+    $response = CustomToolCallOutput::from(customToolCallOutputItemWithStructuredOutput());
+
+    expect($response->toArray())->toBe(customToolCallOutputItemWithStructuredOutput());
 });
