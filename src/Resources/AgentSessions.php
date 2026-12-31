@@ -58,7 +58,7 @@ final class AgentSessions extends Resource implements AgentSessionsContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(AgentSessionStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(AgentSessionStreamedResponse::class, $response));
     }
 
     /**

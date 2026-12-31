@@ -63,7 +63,7 @@ final class Responses extends Resource implements ResponsesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(CreateStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**
@@ -102,7 +102,7 @@ final class Responses extends Resource implements ResponsesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(CreateStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**

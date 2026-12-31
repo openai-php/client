@@ -107,6 +107,6 @@ final class FineTunes extends Resource implements FineTunesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(RetrieveStreamedResponseEvent::class, $response));
+        return $this->opened($payload, new StreamResponse(RetrieveStreamedResponseEvent::class, $response));
     }
 }

@@ -53,7 +53,7 @@ final class Chat extends Resource implements ChatContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(CreateStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**

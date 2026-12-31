@@ -95,6 +95,45 @@ it('sets a custom event dispatcher via factory', function () {
         ->and($dispatcher->events[0])->foo->toBe('bar');
 });
 
+it('sets a callable as event dispatcher via factory', function () {
+    $events = [];
+
+    $openAI = OpenAI::factory()
+        ->withEventDispatcher(function (object $event) use (&$events): void {
+            $events[] = $event;
+        })
+        ->make();
+
+    $openAI->chat()->event((object) ['foo' => 'bar']);
+
+    expect($events)->toHaveCount(1)
+        ->and($events[0])->foo->toBe('bar');
+});
+
+it('sets a dispatcher that is not PSR-14 as event dispatcher via factory', function () {
+    // The shape of the Laravel event dispatcher, whose dispatch method returns the results of the listeners.
+    $dispatcher = new class
+    {
+        /** @var array<int, object> */
+        public array $events = [];
+
+        public function dispatch(object|string $event, mixed $payload = [], bool $halt = false): ?array
+        {
+            $this->events[] = $event;
+
+            return null;
+        }
+    };
+
+    $openAI = OpenAI::factory()
+        ->withEventDispatcher($dispatcher->dispatch(...))
+        ->make();
+
+    $openAI->chat()->event($event = new stdClass);
+
+    expect($dispatcher->events)->toBe([$event]);
+});
+
 it('does not require an event dispatcher', function () {
     $openAI = OpenAI::factory()->make();
 

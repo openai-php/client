@@ -50,7 +50,7 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(ThreadRunStreamResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(ThreadRunStreamResponse::class, $response));
     }
 
     /**
@@ -119,7 +119,7 @@ final class ThreadsRuns extends Resource implements ThreadsRunsContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(ThreadRunStreamResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(ThreadRunStreamResponse::class, $response));
     }
 
     /**

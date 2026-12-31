@@ -53,7 +53,7 @@ final class Images extends Resource implements ImagesContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(CreateStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(CreateStreamedResponse::class, $response));
     }
 
     /**
@@ -88,7 +88,7 @@ final class Images extends Resource implements ImagesContract
         $payload = Payload::upload('images/edits', $parameters);
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(EditStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(EditStreamedResponse::class, $response));
     }
 
     /**

@@ -6,6 +6,7 @@ use Closure;
 use Exception;
 use GuzzleHttp\Client as GuzzleClient;
 use Http\Discovery\Psr18ClientDiscovery;
+use OpenAI\Events\CallableEventDispatcher;
 use OpenAI\Events\Dispatcher;
 use OpenAI\Events\NullEventDispatcher;
 use OpenAI\Transporters\HttpTransporter;
@@ -162,11 +163,15 @@ final class Factory
     }
 
     /**
-     * Set the event dispatcher instance.
+     * Sets the event dispatcher: a PSR-14 event dispatcher, or a callable that receives each event for dispatchers that are not PSR-14.
+     *
+     * @param  EventDispatcherInterface|callable(object): mixed  $events
      */
-    public function withEventDispatcher(EventDispatcherInterface $events): self
+    public function withEventDispatcher(EventDispatcherInterface|callable $events): self
     {
-        $this->events = $events;
+        $this->events = $events instanceof EventDispatcherInterface
+            ? $events
+            : new CallableEventDispatcher($events(...));
 
         return $this;
     }

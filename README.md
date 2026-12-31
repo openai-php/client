@@ -4719,7 +4719,7 @@ For further details about the rates limits and what to do if you hit them visit 
 
 ## Events
 
-The client can tell you about every request it handles, which is handy for logging, tracking token usage and costs, or instrumenting your application. Pass any [PSR-14](https://www.php-fig.org/psr/psr-14/) event dispatcher to the factory, for example the one of Symfony, Laravel or `league/event`:
+The client can tell you about every request it handles, which is handy for logging, tracking token usage and costs, or instrumenting your application. Pass any [PSR-14](https://www.php-fig.org/psr/psr-14/) event dispatcher to the factory, for example the one of Symfony or `league/event`:
 
 ```php
 $client = OpenAI::factory()
@@ -4728,16 +4728,25 @@ $client = OpenAI::factory()
     ->make();
 ```
 
+For a dispatcher that is not PSR-14, such as the one of Laravel, pass a callable instead. It is called with each event:
+
+```php
+$client = OpenAI::factory()
+    ->withApiKey($yourApiKey)
+    ->withEventDispatcher(app('events')->dispatch(...))
+    ->make();
+```
+
 Without an event dispatcher no events are dispatched, and nothing else changes.
 
 ### `RequestHandled`
 
-An `OpenAI\Events\RequestHandled` event is dispatched after each request that has been handled successfully. It has two properties:
+An `OpenAI\Events\RequestHandled` event is dispatched after each request that has been handled successfully, except for streamed requests, which dispatch [`StreamOpened`](#streamopened) instead. It has two properties:
 
 | Property | Description |
 |----------|-------------|
 | `payload` | What has been sent to the API: `method`, `uri`, `contentType`, `parameters` and the request specific `headers`. |
-| `response` | What the method you called returns: a response object, a stream, or a `string` for endpoints that return raw content, such as `files()->download()`. |
+| `response` | What the method you called returns: a response object, or a `string` for endpoints that return raw content, such as `files()->download()`. |
 
 ```php
 use OpenAI\Contracts\ResponseHasMetaInformationContract;
@@ -4770,12 +4779,50 @@ $client->chat()->create([
 
 A few things to keep in mind:
 
-- The event is dispatched once per request sent to the API.
+- Each request sent to the API dispatches exactly one event: this one, or `StreamOpened` for a streamed request.
 - No event is dispatched when a request fails. The exception is thrown as usual, see [Troubleshooting](#troubleshooting).
-- For streamed requests, such as `chat()->createStreamed()`, the event is dispatched as soon as the stream is opened, before any chunk has been read. `$event->response` is the same stream object your code receives, and iterating over it in a listener consumes it.
 - An exception thrown by a listener is not caught, so it reaches the code that called the client.
 - The parameters of the payload are the ones you passed in, including prompts and uploaded files. Take care before writing them to a log.
 - The fake client used for [testing](#testing) does not dispatch events.
+
+### `StreamOpened`
+
+An `OpenAI\Events\StreamOpened` event is dispatched by every method that returns a stream, such as `chat()->createStreamed()`, `responses()->createStreamed()` or `audio()->speechStreamed()`. It is dispatched once the API has accepted the request and the stream is open, before any of it has been read. It has two properties:
+
+| Property | Description |
+|----------|-------------|
+| `payload` | What has been sent to the API, as for `RequestHandled`. |
+| `meta` | The [meta information](#meta-information) of the response headers, such as the request ID and the rate limits. |
+
+```php
+use OpenAI\Events\StreamOpened;
+
+$eventDispatcher->addListener(StreamOpened::class, function (StreamOpened $event): void {
+    $event->payload->uri->toString(); // 'responses'
+    $event->payload->parameters['model']; // 'gpt-4o'
+    $event->meta->requestId; // '574a03e2faaf4e9fd703958e4ddc66f5'
+});
+```
+
+The event tells you that a stream started, not what it returned:
+
+- It does not hold the stream or any of its contents, so a listener can not read the stream ahead of your code. A stream has no complete response when the method returns, and collecting the chunks for an event would keep the whole stream in memory.
+- Nothing is dispatched while the stream is read or when it ends, so the token usage and the duration of a streamed request are not available to listeners. Record those where you read the stream:
+
+```php
+$stream = $client->responses()->createStreamed([
+    'model' => 'gpt-4o',
+    'input' => 'Hello!',
+]);
+
+foreach ($stream as $response) {
+    if ($response->event === 'response.completed') {
+        $response->response->response->usage?->totalTokens; // 21
+    }
+}
+```
+
+- No event is dispatched when the stream can not be opened, or for an error that arrives while it is read. The exception is thrown as usual.
 
 ## Troubleshooting
 

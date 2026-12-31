@@ -46,7 +46,7 @@ final class Audio extends Resource implements AudioContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new SpeechStreamResponse($response));
+        return $this->opened($payload, new SpeechStreamResponse($response));
     }
 
     /**
@@ -84,7 +84,7 @@ final class Audio extends Resource implements AudioContract
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(TranscriptionStreamResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(TranscriptionStreamResponse::class, $response));
     }
 
     /**

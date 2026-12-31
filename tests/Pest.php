@@ -6,6 +6,7 @@ use OpenAI\Contracts\TransporterContract;
 use OpenAI\Events\Dispatcher;
 use OpenAI\Events\NullEventDispatcher;
 use OpenAI\Events\RequestHandled;
+use OpenAI\Events\StreamOpened;
 use OpenAI\ValueObjects\ApiKey;
 use OpenAI\ValueObjects\Transporter\AdaptableResponse;
 use OpenAI\ValueObjects\Transporter\BaseUri;
@@ -61,12 +62,13 @@ function mockClient(string $method, string $resource, array $params, Response|Ad
 
     $dispatcher = Mockery::mock(DispatcherContract::class);
 
+    // A streamed request dispatches a "stream opened" event, every other request a "request handled" event.
     $dispatcher
         ->shouldReceive('dispatch')
         ->once()
-        ->withArgs(fn (object $event): bool => $event instanceof RequestHandled
-            && $event->payload === $sent->payload
-            && $event->response !== null);
+        ->withArgs(fn (object $event): bool => $methodName === 'requestStream'
+            ? $event instanceof StreamOpened && $event->payload === $sent->payload
+            : $event instanceof RequestHandled && $event->payload === $sent->payload && $event->response !== null);
 
     return new Client($transporter, $dispatcher);
 }

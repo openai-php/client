@@ -39,6 +39,6 @@ final class AgentSessionEvents extends Resource implements AgentSessionEventsCon
 
         $response = $this->transporter->requestStream($payload);
 
-        return $this->handled($payload, new StreamResponse(AgentSessionStreamedResponse::class, $response));
+        return $this->opened($payload, new StreamResponse(AgentSessionStreamedResponse::class, $response));
     }
 }

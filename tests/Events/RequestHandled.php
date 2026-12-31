@@ -173,7 +173,7 @@ it('is dispatched for responses that are either text or json', function () {
         ->and($dispatcher->events[0]->payload->contentType)->toBe(ContentType::MULTIPART);
 });
 
-it('is dispatched with the stream before the stream is consumed', function () {
+it('is not dispatched for streamed requests', function () {
     $dispatcher = recordingDispatcher();
 
     $client = OpenAI::factory()
@@ -187,16 +187,10 @@ it('is dispatched with the stream before the stream is consumed', function () {
         'messages' => [['role' => 'user', 'content' => 'Hello!']],
     ]);
 
-    expect($dispatcher->events)->toHaveCount(1)
-        ->and($dispatcher->events[0]->response)
-        ->toBeInstanceOf(StreamResponse::class)
-        ->toBe($stream)
-        ->and($dispatcher->events[0]->payload->parameters['stream'])->toBeTrue();
-
-    expect(iterator_to_array($stream))
-        ->not->toBeEmpty()
-        ->each->toBeInstanceOf(CreateStreamedResponse::class)
-        ->and($dispatcher->events)->toHaveCount(1);
+    expect($stream)->toBeInstanceOf(StreamResponse::class)
+        ->and(iterator_to_array($stream))->not->toBeEmpty()->each->toBeInstanceOf(CreateStreamedResponse::class)
+        ->and($dispatcher->events)->toHaveCount(1)
+        ->and($dispatcher->events[0])->not->toBeInstanceOf(RequestHandled::class);
 });
 
 it('is dispatched by nested resources', function () {
@@ -272,11 +266,11 @@ it('lets exceptions of the listeners bubble up', function () {
 
 /*
  * The endpoints below are not exercised through `mockClient()` anywhere else, which is the helper that
- * asserts that exactly one "request handled" event is dispatched. They are covered here instead, so that
- * every endpoint of the client is known to dispatch the event.
+ * asserts that exactly one "request handled" event is dispatched, or one "stream opened" event for a streamed request. They are
+ * covered here instead, so that every endpoint of the client is known to behave that way.
  */
 
-it('is dispatched by the streamed endpoints of threads and runs', function (string $resource, Closure $call) {
+it('is replaced by a stream opened event on the streamed endpoints of threads and runs', function (string $resource, Closure $call) {
     $response = new Response(headers: metaHeaders(), body: runCreatedThreadRunStream());
 
     $client = mockStreamClient('POST', $resource, [], $response, validateParams: false);

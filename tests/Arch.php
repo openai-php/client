@@ -31,6 +31,7 @@ test('exceptions')
 test('events')->expect('OpenAI\Events')->toOnlyUse([
     'OpenAI\Contracts',
     'OpenAI\ValueObjects',
+    MetaInformation::class,
     'Psr\EventDispatcher\EventDispatcherInterface',
 ])->toBeFinal();
 
