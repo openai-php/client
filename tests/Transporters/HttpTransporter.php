@@ -21,6 +21,7 @@ use OpenAI\ValueObjects\Transporter\BaseUri;
 use OpenAI\ValueObjects\Transporter\Headers;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
+use PHPUnit\Framework\Assert;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -975,7 +976,7 @@ test('response body read failures are transport errors', function (string $reque
 
 test('response body read failures preserve rate limit and server errors', function (string $requestMethod, int $status, string $exceptionClass) {
     $body = new PumpStream(function (int $length): never {
-        $this->fail('The body must not be read to classify this HTTP status.');
+        Assert::fail('The body must not be read to classify this HTTP status.');
     });
     $response = new Response($status, ['Retry-After' => '30', 'X-Request-Id' => 'req_body_failure'], $body);
 
@@ -1057,7 +1058,7 @@ test('response body reads preserve empty text responses', function () {
 
 test('response body reads leave successful streams unread', function () {
     $body = new PumpStream(function (int $length): never {
-        $this->fail('A successful stream must remain unread until the caller consumes it.');
+        Assert::fail('A successful stream must remain unread until the caller consumes it.');
     });
     $response = new Response(200, ['Content-Type' => 'text/event-stream'], $body);
 
