@@ -26,7 +26,7 @@ trait Testable
         $this->fake->assertSent($this->resource(), $callback);
     }
 
-    public function assertNotSent(callable|int|null $callback = null): void
+    public function assertNotSent(?callable $callback = null): void
     {
         $this->fake->assertNotSent($this->resource(), $callback);
     }
