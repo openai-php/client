@@ -61,3 +61,16 @@ test('to array', function () {
             'has_more' => false,
         ]);
 });
+
+test('from with memory limit and network policy', function () {
+    $attributes = listContainersResource();
+    $attributes['data'][0]['memory_limit'] = '4g';
+    $attributes['data'][0]['network_policy'] = ['type' => 'disabled'];
+
+    $result = ListContainers::from($attributes, meta());
+
+    expect($result->toArray())->toBe($attributes)
+        ->and($result->data[0])
+        ->memoryLimit->toBe('4g')
+        ->networkPolicy->toBe(['type' => 'disabled']);
+});
