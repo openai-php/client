@@ -385,6 +385,36 @@ function functionToolCallOutputItem(): array
 /**
  * @return array<string, mixed>
  */
+function functionToolCallOutputItemWithStructuredOutput(): array
+{
+    return [
+        'call_id' => 'call_inventory_123',
+        'id' => 'fco_123',
+        'output' => [
+            [
+                'text' => 'Inventory report attached.',
+                'type' => 'input_text',
+            ],
+            [
+                'type' => 'input_image',
+                'detail' => 'auto',
+                'image_url' => 'https://example.com/inventory.png',
+            ],
+            [
+                'type' => 'input_file',
+                'file_id' => 'file_123',
+                'filename' => 'inventory.pdf',
+                'detail' => 'high',
+            ],
+        ],
+        'type' => 'function_call_output',
+        'status' => 'completed',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function applyPatchToolCallOutputItem(): array
 {
     return [
