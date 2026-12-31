@@ -9,7 +9,9 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type OutputImageGenerationToolCallType array{id: string, result?: string|null, status: string, type: 'image_generation_call', action?: string|null, background?: string|null, output_format?: string|null, quality?: string|null, revised_prompt?: string|null, size?: string|null}
+ * @phpstan-import-type ImageGenerationErrorType from OutputImageGenerationToolCallError
+ *
+ * @phpstan-type OutputImageGenerationToolCallType array{id: string, result?: string|null, status: string, type: 'image_generation_call', action?: string|null, background?: string|null, output_format?: string|null, quality?: string|null, revised_prompt?: string|null, size?: string|null, error?: ImageGenerationErrorType|null}
  *
  * @implements ResponseContract<OutputImageGenerationToolCallType>
  */
@@ -36,6 +38,7 @@ final class OutputImageGenerationToolCall implements ResponseContract
         public readonly ?string $quality,
         public readonly ?string $revisedPrompt,
         public readonly ?string $size,
+        public readonly ?OutputImageGenerationToolCallError $error,
     ) {}
 
     /**
@@ -54,6 +57,9 @@ final class OutputImageGenerationToolCall implements ResponseContract
             quality: $attributes['quality'] ?? null,
             revisedPrompt: $attributes['revised_prompt'] ?? null,
             size: $attributes['size'] ?? null,
+            error: isset($attributes['error'])
+                ? OutputImageGenerationToolCallError::from($attributes['error'])
+                : null,
         );
     }
 
@@ -62,7 +68,7 @@ final class OutputImageGenerationToolCall implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'id' => $this->id,
             'result' => $this->result,
             'status' => $this->status,
@@ -74,5 +80,11 @@ final class OutputImageGenerationToolCall implements ResponseContract
             'revised_prompt' => $this->revisedPrompt,
             'size' => $this->size,
         ];
+
+        if ($this->error instanceof OutputImageGenerationToolCallError) {
+            $data['error'] = $this->error->toArray();
+        }
+
+        return $data;
     }
 }

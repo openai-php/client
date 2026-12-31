@@ -11,6 +11,7 @@ use OpenAI\Responses\Responses\Output\OutputCompaction;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
+use OpenAI\Responses\Responses\Output\OutputImageGenerationToolCall;
 use OpenAI\Responses\Responses\Output\OutputLocalShellCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
@@ -413,6 +414,25 @@ test('output item done event with local shell call item', function () {
         ->response->toBeInstanceOf(OutputItem::class)
         ->response->item->toBeInstanceOf(OutputLocalShellCall::class)
         ->response->item->callId->toBe('call_67ccf18f64008190a39b619f4c8455ef087bb177ab789d5c');
+});
+
+test('output item done event with failed image generation call', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 0,
+        'sequence_number' => 1,
+        'item' => [
+            ...outputImageGenerationToolCall(),
+            'result' => null,
+            'status' => 'failed',
+            'error' => ['code' => 'moderation_blocked', 'message' => 'Your request was rejected.', 'param' => null, 'type' => 'image_generation_user_error'],
+        ],
+        '__meta' => meta(),
+    ]);
+
+    expect($response->response->item)
+        ->toBeInstanceOf(OutputImageGenerationToolCall::class)
+        ->error->code->toBe('moderation_blocked');
 });
 
 test('output item added event with tool search call item', function () {
