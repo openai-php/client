@@ -5,7 +5,7 @@ namespace OpenAI\Testing\Requests;
 final readonly class TestRequest
 {
     /**
-     * @param  array<string, mixed>  $args
+     * @param  array<array-key, mixed>  $args
      */
     public function __construct(private string $resource, private string $method, private array $args) {}
 
@@ -20,7 +20,7 @@ final readonly class TestRequest
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<array-key, mixed>
      */
     public function args(): array
     {

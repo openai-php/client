@@ -14,7 +14,7 @@ trait Testable
     abstract protected function resource(): string;
 
     /**
-     * @param  array<string, mixed>  $args
+     * @param  array<array-key, mixed>  $args
      */
     protected function record(string $method, array $args = []): ResponseContract|ResponseStreamContract|string
     {
