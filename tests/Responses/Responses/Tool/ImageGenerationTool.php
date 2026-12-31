@@ -33,6 +33,32 @@ test('from non-null input_image_mask', function () {
         ->inputImageMask->toBeInstanceOf(ImageGenerationInputImageMask::class);
 });
 
+test('from with all settings', function () {
+    $payload = [
+        ...toolImageGeneration(),
+        'n' => 1,
+        'action' => 'edit',
+        'input_fidelity' => 'high',
+        'complexity' => 'low',
+        'frame_count' => 9,
+        'frame_duration_ms' => 200,
+        'svg' => ['model' => 'gpt-6.2-sol', 'reasoning' => ['effort' => 'low']],
+    ];
+
+    $response = ImageGenerationTool::from($payload);
+
+    expect($response)
+        ->n->toBe(1)
+        ->action->toBe('edit')
+        ->inputFidelity->toBe('high')
+        ->complexity->toBe('low')
+        ->frameCount->toBe(9)
+        ->frameDurationMs->toBe(200)
+        ->svg->toBe(['model' => 'gpt-6.2-sol', 'reasoning' => ['effort' => 'low']]);
+
+    expect($response->toArray())->toBe($payload);
+});
+
 test('from results', function () {
     $response = ImageGenerationTool::from(toolImageGeneration());
 
