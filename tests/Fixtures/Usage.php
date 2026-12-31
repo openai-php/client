@@ -79,6 +79,7 @@ function usageResults(): array
         'audioTranscriptions' => [
             'object' => 'organization.usage.audio_transcriptions.result',
             'seconds' => 10,
+            'video_seconds' => 0,
             'num_model_requests' => 1,
             ...$grouping,
             'model' => 'whisper-1',

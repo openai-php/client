@@ -8,7 +8,7 @@ use OpenAI\Contracts\ResponseContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
 
 /**
- * @phpstan-type UsageAudioTranscriptionsResultType array{object: 'organization.usage.audio_transcriptions.result', seconds: int, num_model_requests: int, project_id?: string|null, user_id?: string|null, api_key_id?: string|null, model?: string|null}
+ * @phpstan-type UsageAudioTranscriptionsResultType array{object: 'organization.usage.audio_transcriptions.result', seconds: int, video_seconds?: int|null, num_model_requests: int, project_id?: string|null, user_id?: string|null, api_key_id?: string|null, model?: string|null}
  *
  * @implements ResponseContract<UsageAudioTranscriptionsResultType>
  */
@@ -23,6 +23,7 @@ final class UsageAudioTranscriptionsResult implements ResponseContract
     private function __construct(
         public readonly string $object,
         public readonly int $seconds,
+        public readonly ?int $videoSeconds,
         public readonly int $numModelRequests,
         public readonly ?string $projectId,
         public readonly ?string $userId,
@@ -38,6 +39,7 @@ final class UsageAudioTranscriptionsResult implements ResponseContract
         return new self(
             object: $attributes['object'],
             seconds: $attributes['seconds'],
+            videoSeconds: $attributes['video_seconds'] ?? null,
             numModelRequests: $attributes['num_model_requests'],
             projectId: $attributes['project_id'] ?? null,
             userId: $attributes['user_id'] ?? null,
@@ -54,6 +56,7 @@ final class UsageAudioTranscriptionsResult implements ResponseContract
         return [
             'object' => $this->object,
             'seconds' => $this->seconds,
+            'video_seconds' => $this->videoSeconds,
             'num_model_requests' => $this->numModelRequests,
             'project_id' => $this->projectId,
             'user_id' => $this->userId,
