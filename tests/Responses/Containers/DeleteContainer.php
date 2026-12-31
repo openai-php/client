@@ -8,7 +8,7 @@ test('from', function () {
     expect($result)
         ->id->toBe('container_abc123')
         ->object->toBe('container')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 });
 
 test('to array', function () {

@@ -103,7 +103,7 @@ test('list', function () {
         ->data->{0}->toBeInstanceOf(VectorStoreFileResponse::class)
         ->firstId->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
         ->lastId->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -166,7 +166,7 @@ test('delete', function () {
         ->toBeInstanceOf(VectorStoreFileDeleteResponse::class)
         ->id->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
         ->object->toBe('vector_store.file.deleted')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

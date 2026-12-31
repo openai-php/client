@@ -73,7 +73,7 @@ test('list', function () {
         ->data->{0}->toBeInstanceOf(VectorStoreFileResponse::class)
         ->firstId->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
         ->lastId->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

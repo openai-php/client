@@ -13,7 +13,7 @@ test('from', function () {
         ->data->{0}->toBeInstanceOf(VectorStoreFileResponse::class)
         ->firstId->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
         ->lastId->toBe('file-HuwUghQzWasTZeX3uRRawY5R')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 });
 
 test('from while a file is missing chunking strategy', function () {

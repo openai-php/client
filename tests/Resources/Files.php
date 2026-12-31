@@ -81,7 +81,7 @@ test('delete', function () {
         ->toBeInstanceOf(DeleteResponse::class)
         ->id->toBe('file-XjGxS3KTG0uNmNOK362iJua3')
         ->object->toBe('file')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

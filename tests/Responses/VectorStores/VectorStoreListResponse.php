@@ -12,7 +12,7 @@ test('from', function () {
         ->data->{0}->toBeInstanceOf(VectorStoreResponse::class)
         ->firstId->toBe('vs_8VE2cQq1jTFlH7FizhYCzUz0')
         ->lastId->toBe('vs_8VE2cQq1jTFlH7FizhYCzUz0')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 });
 
 test('as array accessible', function () {

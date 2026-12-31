@@ -34,7 +34,7 @@ test('create', function () {
     expect($result->choices[0])
         ->text->toBe("el, she elaborates more on the Corruptor's role, suggesting K")
         ->index->toBe(0)
-        ->logprobs->toBe(null)
+        ->logprobs->toBeNull()
         ->finishReason->toBe('length');
 
     expect($result->usage)
@@ -91,7 +91,7 @@ test('create streamed', function () {
     expect($result->getIterator()->current()->choices[0])
         ->text->toBe('!')
         ->index->toBe(0)
-        ->logprobs->toBe(null)
+        ->logprobs->toBeNull()
         ->finishReason->toBeNull();
 
     $iterator = iterator_to_array($result->getIterator());

@@ -9,7 +9,7 @@ test('from', function () {
     expect($result)
         ->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c')
         ->object->toBe('response.deleted')
-        ->deleted->toBe(true)
+        ->deleted->toBeTrue()
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
@@ -32,7 +32,7 @@ test('fake', function () {
 
     expect($response)
         ->id->toBe('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 });
 
 test('fake with override', function () {
@@ -43,5 +43,5 @@ test('fake with override', function () {
 
     expect($response)
         ->id->toBe('resp_1234')
-        ->deleted->toBe(false);
+        ->deleted->toBeFalse();
 });

@@ -12,6 +12,6 @@ test('from', function () {
 
     expect($category)
         ->category->toBe(Category::Hate)
-        ->violated->toBe(true)
+        ->violated->toBeTrue()
         ->score->toBe(0.1234);
 });

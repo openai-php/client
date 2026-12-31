@@ -69,7 +69,7 @@ test('delete', function () {
         ->toBeInstanceOf(DeleteContainer::class)
         ->id->toBe('container_abc123')
         ->object->toBe('container')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -87,7 +87,7 @@ test('list', function () {
         ->data->toBeArray()->toHaveCount(2)
         ->firstId->toBe('container_abc123')
         ->lastId->toBe('container_def456')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 
     expect($result->data[0])
         ->toBeInstanceOf(RetrieveContainer::class)

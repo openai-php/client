@@ -43,7 +43,7 @@ test('list', function () {
         ->data->{0}->toBeInstanceOf(VectorStoreResponse::class)
         ->firstId->toBe('vs_8VE2cQq1jTFlH7FizhYCzUz0')
         ->lastId->toBe('vs_8VE2cQq1jTFlH7FizhYCzUz0')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -114,7 +114,7 @@ test('delete', function () {
         ->toBeInstanceOf(VectorStoreDeleteResponse::class)
         ->id->toBe('vs_xzlnkCbIQE50B9A8RzmcFmtP')
         ->object->toBe('vector_store.deleted')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

@@ -40,12 +40,12 @@ test('create legacy', closure: function () {
 
     expect($result->results[0]->categories[Category::Hate->value])
         ->category->toBe(Category::Hate)
-        ->violated->toBe(false)
+        ->violated->toBeFalse()
         ->score->toBe(0.22714105248451233);
 
     expect($result->results[0]->categories[Category::Violence->value])
         ->category->toBe(Category::Violence)
-        ->violated->toBe(true)
+        ->violated->toBeTrue()
         ->score->toBe(0.9223177433013916);
 
     expect($result->meta())
@@ -77,12 +77,12 @@ test('create omni', closure: function ($input) {
 
     expect($result->results[0]->categories[Category::Illicit->value])
         ->category->toBe(Category::Illicit)
-        ->violated->toBe(false)
+        ->violated->toBeFalse()
         ->score->toBe(0.1602763684674149);
 
     expect($result->results[0]->categories[Category::IllicitViolent->value])
         ->category->toBe(Category::IllicitViolent)
-        ->violated->toBe(true)
+        ->violated->toBeTrue()
         ->score->toBe(0.9223177433013916);
 
     expect($result->results[0]->categoryAppliedInputTypes)
@@ -135,7 +135,7 @@ test('create omni with image and text', closure: function () {
 
     expect($result->results[0]->categories[Category::ViolenceGraphic->value])
         ->category->toBe(Category::ViolenceGraphic)
-        ->violated->toBe(true)
+        ->violated->toBeTrue()
         ->score->toBe(5.7929166992142E-5);
 
     expect($result->results[0]->categoryAppliedInputTypes[Category::IllicitViolent->value])

@@ -9,7 +9,7 @@ test('from', function () {
     expect($result)
         ->id->toBe('file-XjGxS3KTG0uNmNOK362iJua3')
         ->object->toBe('file')
-        ->deleted->toBe(true)
+        ->deleted->toBeTrue()
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
@@ -31,7 +31,7 @@ test('fake', function () {
 
     expect($response)
         ->id->toBe('file-XjGxS3KTG0uNmNOK362iJua3')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 });
 
 test('fake with override', function () {
@@ -42,5 +42,5 @@ test('fake with override', function () {
 
     expect($response)
         ->id->toBe('file-1234')
-        ->deleted->toBe(false);
+        ->deleted->toBeFalse();
 });
