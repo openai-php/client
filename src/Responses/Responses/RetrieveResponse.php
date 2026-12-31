@@ -69,9 +69,9 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type UsageType from CreateResponseUsage
  * @phpstan-import-type ReasoningType from CreateResponseReasoning
  * @phpstan-import-type ReferencePromptObjectType from ReferencePromptObject
- * @phpstan-import-type ToolUsageType from CreateResponse
- * @phpstan-import-type PromptCacheOptionsType from CreateResponse
- * @phpstan-import-type PromptCacheDiagnosticsType from CreateResponse
+ * @phpstan-import-type ToolUsageType from CreateResponseToolUsage
+ * @phpstan-import-type PromptCacheOptionsType from CreateResponsePromptCacheOptions
+ * @phpstan-import-type PromptCacheDiagnosticsType from CreateResponsePromptCacheDiagnostics
  * @phpstan-import-type ResponseOutputObjectTypes from OutputObjects
  * @phpstan-import-type ResponseToolChoiceTypes from ToolChoiceObjects
  * @phpstan-import-type ResponseToolObjectTypes from ToolObjects
@@ -102,9 +102,6 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
      * @param  ResponseToolObjectReturnType  $tools
      * @param  'auto'|'disabled'|null  $truncation
      * @param  array<string, string>  $metadata
-     * @param  ToolUsageType|null  $toolUsage
-     * @param  PromptCacheOptionsType|null  $promptCacheOptions
-     * @param  PromptCacheDiagnosticsType|null  $promptCacheDiagnostics
      */
     private function __construct(
         public readonly string $id,
@@ -141,10 +138,10 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
         public readonly ?string $user,
         public readonly ?string $verbosity,
         public array $metadata,
-        public readonly ?array $toolUsage,
-        public readonly ?array $promptCacheOptions,
+        public readonly ?CreateResponseToolUsage $toolUsage,
+        public readonly ?CreateResponsePromptCacheOptions $promptCacheOptions,
         public readonly ?string $promptCacheRetention,
-        public readonly ?array $promptCacheDiagnostics,
+        public readonly ?CreateResponsePromptCacheDiagnostics $promptCacheDiagnostics,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -209,10 +206,16 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             user: $attributes['user'] ?? null,
             verbosity: $attributes['text']['verbosity'] ?? $attributes['verbosity'] ?? null,
             metadata: $attributes['metadata'] ?? [],
-            toolUsage: $attributes['tool_usage'] ?? null,
-            promptCacheOptions: $attributes['prompt_cache_options'] ?? null,
+            toolUsage: isset($attributes['tool_usage'])
+                ? CreateResponseToolUsage::from($attributes['tool_usage'])
+                : null,
+            promptCacheOptions: isset($attributes['prompt_cache_options'])
+                ? CreateResponsePromptCacheOptions::from($attributes['prompt_cache_options'])
+                : null,
             promptCacheRetention: $attributes['prompt_cache_retention'] ?? null,
-            promptCacheDiagnostics: $attributes['prompt_cache_diagnostics'] ?? null,
+            promptCacheDiagnostics: isset($attributes['prompt_cache_diagnostics'])
+                ? CreateResponsePromptCacheDiagnostics::from($attributes['prompt_cache_diagnostics'])
+                : null,
             meta: $meta,
         );
     }
@@ -267,20 +270,20 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             'verbosity' => $this->verbosity,
         ];
 
-        if ($this->toolUsage !== null) {
-            $data['tool_usage'] = $this->toolUsage;
+        if ($this->toolUsage instanceof CreateResponseToolUsage) {
+            $data['tool_usage'] = $this->toolUsage->toArray();
         }
 
-        if ($this->promptCacheOptions !== null) {
-            $data['prompt_cache_options'] = $this->promptCacheOptions;
+        if ($this->promptCacheOptions instanceof CreateResponsePromptCacheOptions) {
+            $data['prompt_cache_options'] = $this->promptCacheOptions->toArray();
         }
 
         if ($this->promptCacheRetention !== null) {
             $data['prompt_cache_retention'] = $this->promptCacheRetention;
         }
 
-        if ($this->promptCacheDiagnostics !== null) {
-            $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics;
+        if ($this->promptCacheDiagnostics instanceof CreateResponsePromptCacheDiagnostics) {
+            $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics->toArray();
         }
 
         return $data;

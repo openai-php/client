@@ -2,7 +2,10 @@
 
 use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponseFormat;
+use OpenAI\Responses\Responses\CreateResponsePromptCacheDiagnostics;
+use OpenAI\Responses\Responses\CreateResponsePromptCacheOptions;
 use OpenAI\Responses\Responses\CreateResponseReasoning;
+use OpenAI\Responses\Responses\CreateResponseToolUsage;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 use OpenAI\Responses\Responses\RetrieveResponse;
 
@@ -86,8 +89,8 @@ test('from and to array with tool usage and prompt cache fields', function () {
                 'input_tokens' => 120,
                 'input_tokens_details' => ['image_tokens' => 80, 'text_tokens' => 40],
                 'output_tokens' => 256,
-                'output_tokens_details' => ['image_tokens' => 256, 'text_tokens' => 0],
                 'total_tokens' => 376,
+                'output_tokens_details' => ['image_tokens' => 256, 'text_tokens' => 0],
             ],
             'web_search' => ['num_requests' => 2],
         ],
@@ -103,10 +106,24 @@ test('from and to array with tool usage and prompt cache fields', function () {
     $response = RetrieveResponse::from([...retrieveResponseResource(), ...$fields], meta());
 
     expect($response)
-        ->toolUsage->toBe($fields['tool_usage'])
-        ->promptCacheOptions->toBe($fields['prompt_cache_options'])
+        ->toolUsage->toBeInstanceOf(CreateResponseToolUsage::class)
+        ->promptCacheOptions->toBeInstanceOf(CreateResponsePromptCacheOptions::class)
         ->promptCacheRetention->toBe('24h')
-        ->promptCacheDiagnostics->toBe($fields['prompt_cache_diagnostics']);
+        ->promptCacheDiagnostics->toBeInstanceOf(CreateResponsePromptCacheDiagnostics::class);
+
+    expect($response->toolUsage)
+        ->imageGen->totalTokens->toBe(376)
+        ->webSearch->numRequests->toBe(2);
+
+    expect($response->promptCacheOptions)
+        ->mode->toBe('implicit')
+        ->ttl->toBe('12h')
+        ->comparisonResponseId->toBe('resp_123');
+
+    expect($response->promptCacheDiagnostics)
+        ->type->toBe('cache_miss')
+        ->reason->toBe('tools_changed')
+        ->cacheMissedTokens->toBe(128);
 
     expect(array_intersect_key($response->toArray(), $fields))->toBe($fields);
 });
