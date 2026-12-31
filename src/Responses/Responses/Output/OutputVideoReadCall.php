@@ -103,7 +103,7 @@ final class OutputVideoReadCall implements ResponseContract
             $data['modalities'] = $this->modalities;
         }
 
-        if ($this->frames !== null) {
+        if ($this->frames instanceof VideoFrameOptions) {
             $data['frames'] = $this->frames->toArray();
         }
 

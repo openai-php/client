@@ -52,11 +52,11 @@ final class VideoFrameOptions implements ResponseContract
             'fps' => $this->fps,
         ];
 
-        if ($this->size !== null) {
+        if ($this->size instanceof VideoSize) {
             $data['size'] = $this->size->toArray();
         }
 
-        if ($this->crop !== null) {
+        if ($this->crop instanceof VideoCrop) {
             $data['crop'] = $this->crop->toArray();
         }
 

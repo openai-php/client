@@ -62,7 +62,7 @@ final readonly class Client implements ClientContract
     public function withHttpHeaders(array $headers): self
     {
         $transporter = clone $this->transporter;
-        $adminTransporter = $this->adminTransporter !== null ? clone $this->adminTransporter : null;
+        $adminTransporter = $this->adminTransporter instanceof TransporterContract ? clone $this->adminTransporter : null;
 
         foreach ($headers as $name => $value) {
             $transporter = $transporter->addHeader($name, $value);

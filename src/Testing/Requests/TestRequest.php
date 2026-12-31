@@ -2,7 +2,7 @@
 
 namespace OpenAI\Testing\Requests;
 
-final class TestRequest
+final readonly class TestRequest
 {
     /**
      * @param  array<string, mixed>  $args

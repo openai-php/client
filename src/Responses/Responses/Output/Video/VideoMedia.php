@@ -39,7 +39,7 @@ final class VideoMedia implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            frames: isset($attributes['frames']) ? array_map(fn (array $frame): VideoFrame => VideoFrame::from($frame), $attributes['frames']) : null,
+            frames: isset($attributes['frames']) ? array_map(VideoFrame::from(...), $attributes['frames']) : null,
             audio: isset($attributes['audio']) ? VideoAudio::from($attributes['audio']) : null,
         );
     }
@@ -55,7 +55,7 @@ final class VideoMedia implements ResponseContract
             $data['frames'] = array_map(fn (VideoFrame $frame): array => $frame->toArray(), $this->frames);
         }
 
-        if ($this->audio !== null) {
+        if ($this->audio instanceof VideoAudio) {
             $data['audio'] = $this->audio->toArray();
         }
 

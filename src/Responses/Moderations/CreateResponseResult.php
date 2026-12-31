@@ -40,7 +40,7 @@ final readonly class CreateResponseResult
             ]);
         }
 
-        return new CreateResponseResult(
+        return new self(
             $categories,
             $attributes['flagged'],
             $attributes['category_applied_input_types'] ?? null,
