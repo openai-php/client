@@ -612,9 +612,9 @@ $response = $client->conversations()->items()->retrieve('conv_123', 'msg_abc', [
     'include' => ['step_details'],
 ]);
 
-$response->id; // 'msg_abc'
-$response->type; // 'message'
-$response->status; // 'completed'
+$response->item->id; // 'msg_abc'
+$response->item->type; // 'message'
+$response->item->status; // 'completed'
 ```
 
 #### `delete`
@@ -2284,7 +2284,7 @@ $response->createdAt; // 1613779657
 $response->filename; // 'mydata.jsonl'
 $response->purpose; // 'fine-tune'
 $response->status; // 'succeeded'
-$response->status_details; // null
+$response->statusDetails; // null
 
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
 ```
@@ -2306,7 +2306,7 @@ $response->createdAt; // 1613779657
 $response->filename; // 'mydata.jsonl'
 $response->purpose; // 'fine-tune'
 $response->status; // 'succeeded'
-$response->status_details; // null
+$response->statusDetails; // null
 
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
 ```
@@ -3714,9 +3714,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -3738,9 +3738,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -3764,9 +3764,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -3958,10 +3958,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -3988,10 +3984,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -4023,10 +4015,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -4597,7 +4585,7 @@ foreach ($response->resultFiles as $result) {
     $result->filename; // 'mydata.jsonl'
     $result->purpose; // 'fine-tune'
     $result->status; // 'succeeded'
-    $result->status_details; // null
+    $result->statusDetails; // null
 }
 
 foreach ($response->validationFiles as $result) {
