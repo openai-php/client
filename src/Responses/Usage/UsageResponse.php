@@ -47,7 +47,7 @@ final class UsageResponse implements ResponseContract, ResponseHasMetaInformatio
     {
         return new self(
             object: $attributes['object'],
-            data: array_map(static fn (array $bucket): UsageResponseBucket => UsageResponseBucket::from($bucket), $attributes['data']),
+            data: array_map(UsageResponseBucket::from(...), $attributes['data']),
             hasMore: $attributes['has_more'],
             nextPage: $attributes['next_page'],
             meta: $meta,
