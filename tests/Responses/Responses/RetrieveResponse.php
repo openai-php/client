@@ -78,3 +78,47 @@ test('fake with override', function () {
         ->object->toBe('custom_response')
         ->status->toBe('failed');
 });
+
+test('from and to array with tool usage and prompt cache fields', function () {
+    $fields = [
+        'tool_usage' => [
+            'image_gen' => [
+                'input_tokens' => 120,
+                'input_tokens_details' => ['image_tokens' => 80, 'text_tokens' => 40],
+                'output_tokens' => 256,
+                'output_tokens_details' => ['image_tokens' => 256, 'text_tokens' => 0],
+                'total_tokens' => 376,
+            ],
+            'web_search' => ['num_requests' => 2],
+        ],
+        'prompt_cache_options' => ['mode' => 'implicit', 'ttl' => '12h', 'comparison_response_id' => 'resp_123'],
+        'prompt_cache_retention' => '24h',
+        'prompt_cache_diagnostics' => [
+            'type' => 'cache_miss',
+            'reason' => 'tools_changed',
+            'cache_missed_tokens' => 128,
+        ],
+    ];
+
+    $response = RetrieveResponse::from([...retrieveResponseResource(), ...$fields], meta());
+
+    expect($response)
+        ->toolUsage->toBe($fields['tool_usage'])
+        ->promptCacheOptions->toBe($fields['prompt_cache_options'])
+        ->promptCacheRetention->toBe('24h')
+        ->promptCacheDiagnostics->toBe($fields['prompt_cache_diagnostics']);
+
+    expect(array_intersect_key($response->toArray(), $fields))->toBe($fields);
+});
+
+test('to array leaves out missing tool usage and prompt cache fields', function () {
+    $fields = [
+        'tool_usage' => null,
+        'prompt_cache_options' => null,
+        'prompt_cache_retention' => null,
+        'prompt_cache_diagnostics' => null,
+    ];
+
+    expect(RetrieveResponse::from(retrieveResponseResource(), meta())->toArray())->not->toHaveKeys(array_keys($fields))
+        ->and(RetrieveResponse::from([...retrieveResponseResource(), ...$fields], meta())->toArray())->not->toHaveKeys(array_keys($fields));
+});

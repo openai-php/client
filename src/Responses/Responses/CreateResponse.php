@@ -77,7 +77,10 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ResponseToolObjectReturnType from ToolObjects
  *
  * @phpstan-type InstructionsType array<int, mixed>|string|null
- * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
+ * @phpstan-type ToolUsageType array{image_gen: array{input_tokens: int, input_tokens_details: array{image_tokens: int, text_tokens: int}, output_tokens: int, total_tokens: int, cached_tokens?: int|null, cached_tokens_details?: array{cached_image_tokens: int, cached_text_tokens: int}|null, output_tokens_details?: array{image_tokens: int, text_tokens: int}|null}, web_search: array{num_requests: int}}
+ * @phpstan-type PromptCacheOptionsType array{mode: string, ttl: string, comparison_response_id?: string|null}
+ * @phpstan-type PromptCacheDiagnosticsType array{type: string, reason?: string, cache_missed_tokens?: int, comparison_reusable_tokens?: int|null}
+ * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
  *
  * @implements ResponseContract<CreateResponseType>
  */
@@ -99,6 +102,9 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      * @param  ResponseToolObjectReturnType  $tools
      * @param  'auto'|'disabled'|null  $truncation
      * @param  array<string, string>  $metadata
+     * @param  ToolUsageType|null  $toolUsage
+     * @param  PromptCacheOptionsType|null  $promptCacheOptions
+     * @param  PromptCacheDiagnosticsType|null  $promptCacheDiagnostics
      */
     private function __construct(
         public readonly string $id,
@@ -135,6 +141,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?string $user,
         public readonly ?string $verbosity,
         public readonly array $metadata,
+        public readonly ?array $toolUsage,
+        public readonly ?array $promptCacheOptions,
+        public readonly ?string $promptCacheRetention,
+        public readonly ?array $promptCacheDiagnostics,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -199,6 +209,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             user: $attributes['user'] ?? null,
             verbosity: $attributes['text']['verbosity'] ?? $attributes['verbosity'] ?? null,
             metadata: $attributes['metadata'] ?? [],
+            toolUsage: $attributes['tool_usage'] ?? null,
+            promptCacheOptions: $attributes['prompt_cache_options'] ?? null,
+            promptCacheRetention: $attributes['prompt_cache_retention'] ?? null,
+            promptCacheDiagnostics: $attributes['prompt_cache_diagnostics'] ?? null,
             meta: $meta,
         );
     }
@@ -208,9 +222,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      */
     public function toArray(): array
     {
-        // https://github.com/phpstan/phpstan/issues/8438
-        // @phpstan-ignore return.type
-        return [
+        $data = [
             'id' => $this->id,
             'background' => $this->background,
             'object' => $this->object,
@@ -254,5 +266,23 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             'verbosity' => $this->verbosity,
             'output_text' => $this->outputText,
         ];
+
+        if ($this->toolUsage !== null) {
+            $data['tool_usage'] = $this->toolUsage;
+        }
+
+        if ($this->promptCacheOptions !== null) {
+            $data['prompt_cache_options'] = $this->promptCacheOptions;
+        }
+
+        if ($this->promptCacheRetention !== null) {
+            $data['prompt_cache_retention'] = $this->promptCacheRetention;
+        }
+
+        if ($this->promptCacheDiagnostics !== null) {
+            $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics;
+        }
+
+        return $data;
     }
 }
