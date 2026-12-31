@@ -1,6 +1,21 @@
 <?php
 
 /**
+ * @return array{background: string, output_format: string, quality: string, size: string, model: string, safety_identifier: string}
+ */
+function imageResponseMetadata(): array
+{
+    return [
+        'background' => 'opaque',
+        'output_format' => 'png',
+        'quality' => 'low',
+        'size' => '1024x1024',
+        'model' => 'gpt-image-2.6-flare',
+        'safety_identifier' => 'user-123',
+    ];
+}
+
+/**
  * @return array<string, mixed>
  */
 function imageCreateWithUrl(): array
@@ -217,6 +232,22 @@ function imageVariationWithUsage(): array
             ],
         ],
     ];
+}
+
+/**
+ * @return resource
+ */
+function imageCreateStream()
+{
+    return fopen(__DIR__.'/Streams/ImageCreate.txt', 'r');
+}
+
+/**
+ * @return resource
+ */
+function imageEditStream()
+{
+    return fopen(__DIR__.'/Streams/ImageEdit.txt', 'r');
 }
 
 /**

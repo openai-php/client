@@ -37,3 +37,18 @@ test('to array', function () {
             'name' => 'Test Container',
         ]);
 });
+
+test('from with memory limit and network policy', function () {
+    $attributes = [
+        ...retrieveContainerResource(),
+        'memory_limit' => '1g',
+        'network_policy' => ['type' => 'disabled'],
+    ];
+
+    $result = RetrieveContainer::from($attributes, meta());
+
+    expect($result->toArray())->toBe($attributes)
+        ->and($result)
+        ->memoryLimit->toBe('1g')
+        ->networkPolicy->toBe(['type' => 'disabled']);
+});

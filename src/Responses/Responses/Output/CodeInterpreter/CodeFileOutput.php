@@ -39,7 +39,7 @@ final class CodeFileOutput implements ResponseContract
     public static function from(array $attributes): self
     {
         $files = array_map(
-            static fn (array $file): CodeFileObject => CodeFileObject::from($file),
+            CodeFileObject::from(...),
             $attributes['files']
         );
 

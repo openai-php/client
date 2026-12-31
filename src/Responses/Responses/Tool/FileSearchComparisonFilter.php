@@ -9,7 +9,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type ComparisonFilterType array{key: string, type: 'eq'|'ne'|'gt'|'gte'|'lt'|'lte', value: string|int|bool}
+ * @phpstan-type ComparisonFilterType array{key: string, type: 'eq'|'ne'|'gt'|'gte'|'lt'|'lte'|'in'|'nin', value: string|int|float|bool|array<int, string|int|float>}
  *
  * @implements ResponseContract<ComparisonFilterType>
  */
@@ -23,12 +23,13 @@ final class FileSearchComparisonFilter implements ResponseContract
     use Fakeable;
 
     /**
-     * @param  'eq'|'ne'|'gt'|'gte'|'lt'|'lte'  $type
+     * @param  'eq'|'ne'|'gt'|'gte'|'lt'|'lte'|'in'|'nin'  $type
+     * @param  string|int|float|bool|array<int, string|int|float>  $value
      */
     private function __construct(
         public readonly string $key,
         public readonly string $type,
-        public readonly string|int|bool $value,
+        public readonly string|int|float|bool|array $value,
     ) {}
 
     /**

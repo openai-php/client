@@ -17,7 +17,7 @@ it('records a thread run create request', function () {
         ],
     );
 
-    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $parameters) {
+    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $parameters): bool {
         return $method === 'create' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $parameters['assistant_id'] === 'asst_gxzBkD1wkKEloYqZ410pT5pd';
@@ -34,7 +34,7 @@ it('records a thread run retrieve request', function () {
         runId: 'run_4RCYyYzX9m41WQicoJtUQAb8',
     );
 
-    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId) {
+    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId): bool {
         return $method === 'retrieve' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $runId === 'run_4RCYyYzX9m41WQicoJtUQAb8';
@@ -56,7 +56,7 @@ it('records a thread run modify request', function () {
         ],
     );
 
-    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId, $parameters) {
+    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId, $parameters): bool {
         return $method === 'modify' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $runId === 'run_4RCYyYzX9m41WQicoJtUQAb8' &&
@@ -76,7 +76,7 @@ it('records a thread run cancel request', function () {
         runId: 'run_4RCYyYzX9m41WQicoJtUQAb8',
     );
 
-    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId) {
+    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId): bool {
         return $method === 'cancel' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $runId === 'run_4RCYyYzX9m41WQicoJtUQAb8';
@@ -101,7 +101,7 @@ it('records a thread run submit tool outputs request', function () {
         ]
     );
 
-    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId, $parameters) {
+    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $runId, $parameters): bool {
         return $method === 'submitToolOutputs' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $runId === 'run_4RCYyYzX9m41WQicoJtUQAb8' &&
@@ -126,7 +126,7 @@ it('records a thread run list request', function () {
         ],
     );
 
-    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $parameters) {
+    $fake->assertSent(ThreadsRuns::class, function ($method, $threadId, $parameters): bool {
         return $method === 'list' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $parameters['limit'] === 10;

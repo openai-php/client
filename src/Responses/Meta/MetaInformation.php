@@ -24,7 +24,7 @@ final class MetaInformation implements MetaInformationContract
     ) {}
 
     /**
-     * @param  array<string, array<int, string>>  $headers
+     * @param  array<array<string>>  $headers
      */
     public static function from(array $headers): self
     {
@@ -77,11 +77,11 @@ final class MetaInformation implements MetaInformationContract
 
         $customHeaders = [];
         foreach ($headers as $name => $values) {
-            if (in_array($name, $knownHeaders, true)) {
+            if (in_array($name, $knownHeaders, strict: true)) {
                 continue;
             }
 
-            $customHeaders[$name] = $values[0] ?? null;
+            $customHeaders[(string) $name] = $values[0] ?? null;
         }
 
         $custom = MetaInformationCustom::from($customHeaders);

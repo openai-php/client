@@ -8,25 +8,34 @@ use OpenAI\Contracts\ResponseContract;
 use OpenAI\Contracts\ResponseStreamContract;
 use OpenAI\Responses\StreamResponse;
 use OpenAI\Testing\Requests\TestRequest;
+use OpenAI\Testing\Resources\AgentsTestResource;
 use OpenAI\Testing\Resources\AssistantsTestResource;
 use OpenAI\Testing\Resources\AudioTestResource;
 use OpenAI\Testing\Resources\BatchesTestResource;
 use OpenAI\Testing\Resources\ChatTestResource;
 use OpenAI\Testing\Resources\CompletionsTestResource;
 use OpenAI\Testing\Resources\ContainersTestResource;
+use OpenAI\Testing\Resources\ContentProvenanceChecksTestResource;
 use OpenAI\Testing\Resources\ConversationsTestResource;
+use OpenAI\Testing\Resources\DecisionsTestResource;
 use OpenAI\Testing\Resources\EditsTestResource;
 use OpenAI\Testing\Resources\EmbeddingsTestResource;
 use OpenAI\Testing\Resources\FilesTestResource;
 use OpenAI\Testing\Resources\FineTunesTestResource;
 use OpenAI\Testing\Resources\FineTuningTestResource;
 use OpenAI\Testing\Resources\ImagesTestResource;
+use OpenAI\Testing\Resources\LiveTestResource;
 use OpenAI\Testing\Resources\ModelsTestResource;
 use OpenAI\Testing\Resources\ModerationsTestResource;
 use OpenAI\Testing\Resources\RealtimeTestResource;
 use OpenAI\Testing\Resources\ResponsesTestResource;
+use OpenAI\Testing\Resources\SkillsTestResource;
 use OpenAI\Testing\Resources\ThreadsTestResource;
+use OpenAI\Testing\Resources\UploadsTestResource;
+use OpenAI\Testing\Resources\UsageTestResource;
+use OpenAI\Testing\Resources\VaultsTestResource;
 use OpenAI\Testing\Resources\VectorStoresTestResource;
+use OpenAI\Testing\Resources\WebhooksTestResource;
 use PHPUnit\Framework\Assert as PHPUnit;
 use Throwable;
 
@@ -41,6 +50,16 @@ class ClientFake implements ClientContract
      * @param  array<array-key, ResponseContract|StreamResponse|Throwable|string>  $responses
      */
     public function __construct(protected array $responses = []) {}
+
+    /**
+     * Keeps the same response queue and request history when client code configures HTTP headers.
+     *
+     * @param  array<string, string>  $headers
+     */
+    public function withHttpHeaders(array $headers): self
+    {
+        return $this;
+    }
 
     /**
      * @param  array<array-key, ResponseContract|StreamResponse|Throwable|string>  $responses
@@ -146,6 +165,11 @@ class ClientFake implements ClientContract
         return new ConversationsTestResource($this);
     }
 
+    public function live(): LiveTestResource
+    {
+        return new LiveTestResource($this);
+    }
+
     public function realtime(): RealtimeTestResource
     {
         return new RealtimeTestResource($this);
@@ -164,6 +188,21 @@ class ClientFake implements ClientContract
     public function containers(): ContainersTestResource
     {
         return new ContainersTestResource($this);
+    }
+
+    public function skills(): SkillsTestResource
+    {
+        return new SkillsTestResource($this);
+    }
+
+    public function agents(): AgentsTestResource
+    {
+        return new AgentsTestResource($this);
+    }
+
+    public function vaults(): VaultsTestResource
+    {
+        return new VaultsTestResource($this);
     }
 
     public function embeddings(): EmbeddingsTestResource
@@ -186,6 +225,16 @@ class ClientFake implements ClientContract
         return new FilesTestResource($this);
     }
 
+    public function usage(): UsageTestResource
+    {
+        return new UsageTestResource($this);
+    }
+
+    public function uploads(): UploadsTestResource
+    {
+        return new UploadsTestResource($this);
+    }
+
     public function models(): ModelsTestResource
     {
         return new ModelsTestResource($this);
@@ -201,9 +250,19 @@ class ClientFake implements ClientContract
         return new FineTuningTestResource($this);
     }
 
+    public function decisions(): DecisionsTestResource
+    {
+        return new DecisionsTestResource($this);
+    }
+
     public function moderations(): ModerationsTestResource
     {
         return new ModerationsTestResource($this);
+    }
+
+    public function contentProvenanceChecks(): ContentProvenanceChecksTestResource
+    {
+        return new ContentProvenanceChecksTestResource($this);
     }
 
     public function images(): ImagesTestResource
@@ -229,5 +288,10 @@ class ClientFake implements ClientContract
     public function vectorStores(): VectorStoresContract
     {
         return new VectorStoresTestResource($this);
+    }
+
+    public function webhooks(): WebhooksTestResource
+    {
+        return new WebhooksTestResource($this);
     }
 }

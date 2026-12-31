@@ -6,47 +6,55 @@ namespace OpenAI\Responses\Chat;
 
 /**
  * @phpstan-import-type CreateResponseChoiceAudioType from CreateResponseChoiceAudio
+ * @phpstan-import-type CreateResponseChoiceImageType from CreateResponseChoiceImage
  */
-final class CreateResponseMessage
+final readonly class CreateResponseMessage
 {
     /**
      * @param  array<int, CreateResponseToolCall>  $toolCalls
      * @param  array<int, CreateResponseChoiceAnnotations>  $annotations
+     * @param  array<int, CreateResponseChoiceImage>|null  $images
      */
     private function __construct(
-        public readonly string $role,
-        public readonly ?string $content,
-        public readonly array $annotations,
-        public readonly array $toolCalls,
-        public readonly ?CreateResponseFunctionCall $functionCall,
-        public readonly ?CreateResponseChoiceAudio $audio = null,
+        public string $role,
+        public ?string $content,
+        public ?string $reasoningContent,
+        public array $annotations,
+        public array $toolCalls,
+        public ?CreateResponseFunctionCall $functionCall,
+        public ?CreateResponseChoiceAudio $audio = null,
+        public ?array $images = null,
+        public ?string $refusal = null,
     ) {}
 
     /**
-     * @param  array{role: string, content: ?string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call: ?array{name: string, arguments: string}, tool_calls: ?array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>, audio?: CreateResponseChoiceAudioType}  $attributes
+     * @param  array{role: string, content: ?string, reasoning_content?: ?string, reasoning?: ?string, refusal?: ?string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function?: array{name: string, arguments: string}, custom?: array{name: string, input: string}}>, audio?: CreateResponseChoiceAudioType, images?: array<int, CreateResponseChoiceImageType>}  $attributes
      */
     public static function from(array $attributes): self
     {
-        $toolCalls = array_map(fn (array $result): CreateResponseToolCall => CreateResponseToolCall::from(
-            $result
-        ), $attributes['tool_calls'] ?? []);
+        $toolCalls = array_map(CreateResponseToolCall::from(...), $attributes['tool_calls'] ?? []);
 
-        $annotations = array_map(fn (array $result): CreateResponseChoiceAnnotations => CreateResponseChoiceAnnotations::from(
-            $result,
-        ), $attributes['annotations'] ?? []);
+        $annotations = array_map(CreateResponseChoiceAnnotations::from(...), $attributes['annotations'] ?? []);
+
+        $images = isset($attributes['images'])
+            ? array_map(CreateResponseChoiceImage::from(...), $attributes['images'])
+            : null;
 
         return new self(
-            $attributes['role'],
-            $attributes['content'] ?? null,
-            $annotations,
-            $toolCalls,
-            isset($attributes['function_call']) ? CreateResponseFunctionCall::from($attributes['function_call']) : null,
-            isset($attributes['audio']) ? CreateResponseChoiceAudio::from($attributes['audio']) : null,
+            role: $attributes['role'],
+            content: $attributes['content'] ?? null,
+            reasoningContent: $attributes['reasoning_content'] ?? $attributes['reasoning'] ?? null,
+            annotations: $annotations,
+            toolCalls: $toolCalls,
+            functionCall: isset($attributes['function_call']) ? CreateResponseFunctionCall::from($attributes['function_call']) : null,
+            audio: isset($attributes['audio']) ? CreateResponseChoiceAudio::from($attributes['audio']) : null,
+            images: $images,
+            refusal: $attributes['refusal'] ?? null,
         );
     }
 
     /**
-     * @return array{role: string, content: string|null, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function: array{name: string, arguments: string}}>, audio?: CreateResponseChoiceAudioType}
+     * @return array{role: string, content: string|null, reasoning_content?: string, refusal?: string, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function?: array{name: string, arguments: string}, custom?: array{name: string, input: string}}>, audio?: CreateResponseChoiceAudioType, images?: array<int, CreateResponseChoiceImageType>}
      */
     public function toArray(): array
     {
@@ -54,6 +62,14 @@ final class CreateResponseMessage
             'role' => $this->role,
             'content' => $this->content,
         ];
+
+        if ($this->reasoningContent !== null) {
+            $data['reasoning_content'] = $this->reasoningContent;
+        }
+
+        if ($this->refusal !== null) {
+            $data['refusal'] = $this->refusal;
+        }
 
         if ($this->annotations !== []) {
             $data['annotations'] = array_map(fn (CreateResponseChoiceAnnotations $annotations): array => $annotations->toArray(), $this->annotations);
@@ -69,6 +85,10 @@ final class CreateResponseMessage
 
         if ($this->audio instanceof CreateResponseChoiceAudio) {
             $data['audio'] = $this->audio->toArray();
+        }
+
+        if ($this->images !== null && $this->images !== []) {
+            $data['images'] = array_map(fn (CreateResponseChoiceImage $image): array => $image->toArray(), $this->images);
         }
 
         return $data;

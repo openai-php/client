@@ -55,6 +55,6 @@ final class FunctionToolCallOutputImage implements ResponseContract
             'detail' => $this->detail,
             'file_id' => $this->fileId,
             'image_url' => $this->imageUrl,
-        ], fn ($value) => $value !== null);
+        ], fn (?string $value): bool => $value !== null);
     }
 }

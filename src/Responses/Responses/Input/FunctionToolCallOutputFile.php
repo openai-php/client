@@ -58,6 +58,6 @@ final class FunctionToolCallOutputFile implements ResponseContract
             'file_id' => $this->fileId,
             'file_url' => $this->fileUrl,
             'filename' => $this->filename,
-        ], fn ($value) => $value !== null);
+        ], fn (?string $value): bool => $value !== null);
     }
 }

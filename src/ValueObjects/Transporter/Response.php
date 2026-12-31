@@ -28,9 +28,11 @@ final readonly class Response
     /**
      * Creates a new Response value object from the given data and meta information.
      *
-     * @param  TData  $data
-     * @param  array<string, array<int, string>>  $headers
-     * @return Response<TData>
+     * @template TFrom of array
+     *
+     * @param  TFrom  $data
+     * @param  array<array<string>>  $headers
+     * @return Response<TFrom>
      */
     public static function from(array $data, array $headers): self
     {

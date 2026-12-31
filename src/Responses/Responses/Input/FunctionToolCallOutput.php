@@ -6,14 +6,16 @@ namespace OpenAI\Responses\Responses\Input;
 
 use OpenAI\Contracts\ResponseContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
+use OpenAI\Responses\Responses\Output\OutputFunctionToolCallCaller;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
  * @phpstan-import-type FunctionToolCallOutputTextType from FunctionToolCallOutputText
  * @phpstan-import-type FunctionToolCallOutputImageType from FunctionToolCallOutputImage
  * @phpstan-import-type FunctionToolCallOutputFileType from FunctionToolCallOutputFile
+ * @phpstan-import-type OutputFunctionToolCallCallerType from OutputFunctionToolCallCaller
  *
- * @phpstan-type FunctionToolCallOutputType array{call_id: string, id: string, output: string|array<int, FunctionToolCallOutputTextType|FunctionToolCallOutputImageType|FunctionToolCallOutputFileType>, type: 'function_call_output', status: 'in_progress'|'completed'|'incompleted'}
+ * @phpstan-type FunctionToolCallOutputType array{call_id: string, id: string, output: string|array<int, FunctionToolCallOutputTextType|FunctionToolCallOutputImageType|FunctionToolCallOutputFileType>, type: 'function_call_output', status: 'in_progress'|'completed'|'incompleted', caller?: OutputFunctionToolCallCallerType|null}
  *
  * @implements ResponseContract<FunctionToolCallOutputType>
  */
@@ -37,6 +39,7 @@ final class FunctionToolCallOutput implements ResponseContract
         public readonly string|array $output,
         public readonly string $type,
         public readonly string $status,
+        public readonly ?OutputFunctionToolCallCaller $caller,
     ) {}
 
     /**
@@ -63,6 +66,9 @@ final class FunctionToolCallOutput implements ResponseContract
             output: $output,
             type: $attributes['type'],
             status: $attributes['status'],
+            caller: isset($attributes['caller'])
+                ? OutputFunctionToolCallCaller::from($attributes['caller'])
+                : null,
         );
     }
 
@@ -71,7 +77,7 @@ final class FunctionToolCallOutput implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        return array_filter([
             'call_id' => $this->callId,
             'id' => $this->id,
             'output' => is_array($this->output)
@@ -82,6 +88,7 @@ final class FunctionToolCallOutput implements ResponseContract
                 : $this->output,
             'type' => $this->type,
             'status' => $this->status,
-        ];
+            'caller' => $this->caller?->toArray(),
+        ], fn (mixed $value): bool => $value !== null);
     }
 }

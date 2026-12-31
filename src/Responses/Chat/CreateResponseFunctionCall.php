@@ -7,11 +7,11 @@ namespace OpenAI\Responses\Chat;
 /**
  * @deprecated
  */
-final class CreateResponseFunctionCall
+final readonly class CreateResponseFunctionCall
 {
     private function __construct(
-        public readonly string $name,
-        public readonly string $arguments,
+        public string $name,
+        public string $arguments,
     ) {}
 
     /**

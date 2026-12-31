@@ -9,12 +9,12 @@ use OpenAI\Contracts\StringableContract;
 /**
  * @internal
  */
-final class ApiKey implements StringableContract
+final readonly class ApiKey implements StringableContract
 {
     /**
      * Creates a new API token value object.
      */
-    private function __construct(public readonly string $apiKey)
+    private function __construct(public string $apiKey)
     {
         // ..
     }

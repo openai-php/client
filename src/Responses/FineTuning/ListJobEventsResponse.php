@@ -12,12 +12,12 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @implements ResponseContract<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}>, has_more: bool}>
+ * @implements ResponseContract<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data?: array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}|null, type: string}>, has_more: bool}>
  */
 final class ListJobEventsResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
-     * @use ArrayAccessible<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}>, has_more: bool}>
+     * @use ArrayAccessible<array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data?: array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}|null, type: string}>, has_more: bool}>
      */
     use ArrayAccessible;
 
@@ -37,13 +37,11 @@ final class ListJobEventsResponse implements ResponseContract, ResponseHasMetaIn
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data: array{step: int, train_loss: float, train_mean_token_accuracy: float}|null, type: string}>, has_more: bool}  $attributes
+     * @param  array{object: string, data: array<int, array{object: string, id: string, created_at: int, level: string, message: string, data?: array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}|null, type: string}>, has_more: bool}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $data = array_map(fn (array $result): ListJobEventsResponseEvent => ListJobEventsResponseEvent::from(
-            $result
-        ), $attributes['data']);
+        $data = array_map(ListJobEventsResponseEvent::from(...), $attributes['data']);
 
         return new self(
             $attributes['object'],

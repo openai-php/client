@@ -1,5 +1,10 @@
 <?php
 
+use OpenAI\Client;
+use OpenAI\Exceptions\ErrorException;
+use OpenAI\Exceptions\UnknownEventException;
+use OpenAI\Responses\Meta\MetaInformation;
+
 test('contracts')
     ->expect('OpenAI\Contracts')
     ->toOnlyUse([
@@ -33,8 +38,8 @@ test('responses')->expect('OpenAI\Responses')->toOnlyUse([
     'Http\Discovery\Psr17Factory',
     'OpenAI\Actions',
     'OpenAI\Enums',
-    'OpenAI\Exceptions\ErrorException',
-    'OpenAI\Exceptions\UnknownEventException',
+    ErrorException::class,
+    UnknownEventException::class,
     'OpenAI\Contracts',
     'OpenAI\Testing\Responses\Concerns',
     'Psr\Http\Message\ResponseInterface',
@@ -46,19 +51,21 @@ test('value objects')->expect('OpenAI\ValueObjects')->toOnlyUse([
     'Http\Message\MultipartStream\MultipartStreamBuilder',
     'Psr\Http\Message\RequestInterface',
     'Psr\Http\Message\StreamInterface',
+    'Psr\Http\Message\UploadedFileInterface',
     'OpenAI\Enums',
     'OpenAI\Contracts',
-    'OpenAI\Responses\Meta\MetaInformation',
+    'OpenAI\Exceptions',
+    MetaInformation::class,
 ]);
 
-test('client')->expect('OpenAI\Client')->toOnlyUse([
+test('client')->expect(Client::class)->toOnlyUse([
     'OpenAI\Resources',
     'OpenAI\Contracts',
 ]);
 
 test('openai')->expect('OpenAI')->toOnlyUse([
     'GuzzleHttp\Client',
-    'GuzzleHttp\Exception\ClientException',
+    'GuzzleHttp\Exception\BadResponseException',
     'Http\Discovery\Psr17Factory',
     'Http\Discovery\Psr18ClientDiscovery',
     'Http\Message\MultipartStream\MultipartStreamBuilder',
@@ -68,4 +75,5 @@ test('openai')->expect('OpenAI')->toOnlyUse([
     'Psr\Http\Message\RequestInterface',
     'Psr\Http\Message\ResponseInterface',
     'Psr\Http\Message\StreamInterface',
+    'Psr\Http\Message\UploadedFileInterface',
 ])->ignoring('OpenAI\Testing');

@@ -4,6 +4,123 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+# v0.22.0 (2026-10-31)
+### Added
+ * Add Skills API. ([#808](https://github.com/openai-php/client/pull/808))
+ * Add support for `shell` tool and skill attachments in Responses API. ([#811](https://github.com/openai-php/client/pull/811))
+ * Add Decisions API. ([#812](https://github.com/openai-php/client/pull/812))
+ * Add Agents API. ([#817](https://github.com/openai-php/client/pull/817))
+ * Add Vaults API. ([#818](https://github.com/openai-php/client/pull/818))
+ * Add Agent Environments API. ([#819](https://github.com/openai-php/client/pull/819))
+ * Add Agent Sessions API. ([#820](https://github.com/openai-php/client/pull/820))
+
+### Fixed
+ * Fix missing `chunking_strategy` in vector store file responses. ([#805](https://github.com/openai-php/client/pull/805))
+ * Trim streamed response data before decoding. ([#806](https://github.com/openai-php/client/pull/806))
+ * Handle undocumented text web search results. ([#807](https://github.com/openai-php/client/pull/807))
+ * Allow null names and boolean choice values in Decisions. ([#815](https://github.com/openai-php/client/pull/815))
+ * Handle rate limit and server errors on Guzzle stream requests. ([#816](https://github.com/openai-php/client/pull/816))
+ * Allow null `country` in web search user location. ([#821](https://github.com/openai-php/client/pull/821))
+ * Keep keys of nested multipart parameters. ([#822](https://github.com/openai-php/client/pull/822))
+ * Stop beta headers leaking into later requests. ([#823](https://github.com/openai-php/client/pull/823))
+ * Read `reasoning_content` in streamed chat deltas. ([#824](https://github.com/openai-php/client/pull/824))
+ * Support the `computer` tool and its batched actions. ([#825](https://github.com/openai-php/client/pull/825))
+
+### Security
+ * Harden `ResourceUri` against HttpClient path traversal. ([GHSA-g2jm-j3rw-vqcm](https://github.com/openai-php/client/security/advisories/GHSA-g2jm-j3rw-vqcm), [#813](https://github.com/openai-php/client/pull/813))
+
+# v0.21.0 (2026-09-17)
+### Added
+ * Add support for programmatic tool calling in Responses API. ([#790](https://github.com/openai-php/client/pull/790))
+ * Add support for `apply_patch` tool in Responses API. ([#794](https://github.com/openai-php/client/pull/794))
+
+### Fixed
+ * Optimize streamed response processing. ([#795](https://github.com/openai-php/client/pull/795))
+ * Allow null `ranking_options` and `max_num_results` in `FileSearchTool`. ([#798](https://github.com/openai-php/client/pull/798))
+ * Add `cache_write_tokens` to `CreateResponseUsagePromptTokensDetails`. ([#803](https://github.com/openai-php/client/pull/803))
+ * Support web search image results and settings. ([#799](https://github.com/openai-php/client/pull/799))
+
+# v0.20.1 (2026-07-20)
+### Fixed
+ * Fix `tool_search` missing from streaming. ([#789](https://github.com/openai-php/client/pull/789))
+ * Fix missing namespaces from function tool call object. ([#788](https://github.com/openai-php/client/pull/788))
+ * Fix nullable properties on mcp call & web search user location objects. ([#786](https://github.com/openai-php/client/pull/786))
+ * Fix `compaction` missing from streaming. ([#787](https://github.com/openai-php/client/pull/787))
+
+# v0.20.0 (2026-06-12)
+### Added
+ * Add support for `compaction` to Responses. ([#778](https://github.com/openai-php/client/pull/778))
+ * Add support for `tool_search` to Responses. ([#772](https://github.com/openai-php/client/pull/772))
+ * Add support for `extra_content` on Chat. ([#768](https://github.com/openai-php/client/pull/768))
+
+### Fixed
+ * Fix missing support for sequence numbers. ([#764](https://github.com/openai-php/client/pull/764))
+ * Fix crash when missing vector store description. ([#765](https://github.com/openai-php/client/pull/765))
+ * Fix crash for new `keep_alive` streaming type. ([#770](https://github.com/openai-php/client/pull/770))
+
+# v0.19.2 (2026-04-19)
+### Added
+ * Add `phase` property to `OutputMessage`. ([#754](https://github.com/openai-php/client/pull/754))
+ * Add streaming Ratelimit event. ([#761](https://github.com/openai-php/client/pull/761))
+
+### Fixed
+ * Fix reasoning content streaming. ([#751](https://github.com/openai-php/client/pull/751))
+ * Fix `VectorStoreResponseFileCounts` attribute order. ([#756](https://github.com/openai-php/client/pull/756))
+ * React properly to server and 'high demand' errors. ([#757](https://github.com/openai-php/client/pull/757))
+
+# v0.19.1 (2026-03-17)
+### Added
+ * Add missing fields for output image generation. ([#742](https://github.com/openai-php/client/pull/742))
+ * Add missing fields for file properties. ([#746](https://github.com/openai-php/client/pull/746))
+ * Add missing vector store description. ([#747](https://github.com/openai-php/client/pull/747))
+ * Add missing contract definition for `updateAttributes`. ([#748](https://github.com/openai-php/client/pull/748))
+
+### Fixed
+ * Add default call type for functions for Mistral compatibility. ([#744](https://github.com/openai-php/client/pull/744))
+
+# v0.19.0 (2026-02-09)
+### Added
+
+* Add response streaming types ([#711](https://github.com/openai-php/client/pull/711))
+* Add `response.queued` event to streamed responses ([#712](https://github.com/openai-php/client/pull/712))
+* Add streamed response retrieval ([#713](https://github.com/openai-php/client/pull/713))
+* Add image streaming support ([#720](https://github.com/openai-php/client/pull/720))
+* Add webhook signature verification ([#722](https://github.com/openai-php/client/pull/722))
+* Add `reasoning_content` field to `CreateResponseMessage` ([#737](https://github.com/openai-php/client/pull/737))
+
+### Fixed
+
+* Fix list items for conversation when `file_id` is null and `file_data` is missing ([#715](https://github.com/openai-php/client/pull/715))
+* Handle optional values correctly in `Responses\CreateResponseType` ([#728](https://github.com/openai-php/client/pull/728))
+* Add support for missing `url` on web search output ([#733](https://github.com/openai-php/client/pull/733))
+* Add support for empty `keepalive` stream events ([#734](https://github.com/openai-php/client/pull/734))
+* Do not bail early on `text/plain` responses unless JSON parsing fails ([#736](https://github.com/openai-php/client/pull/736))
+
+### Build
+
+* Test against PHP 8.5 ([#714](https://github.com/openai-php/client/pull/714))
+* Bump `actions/checkout` from 5 to 6 ([#716](https://github.com/openai-php/client/pull/716))
+* Bump `actions/cache` from 4 to 5 ([#724](https://github.com/openai-php/client/pull/724))
+
+# v0.18.0 (2025-10-31)
+### Added
+
+* Add support for Gemini Flash (2.5 - Nano Banana) ([#685](https://github.com/openai-php/client/pull/685))
+* Add diarized JSON response in TranscriptionResponseSegment ([#706](https://github.com/openai-php/client/pull/706))
+* Add support for actions on web_search_call ([#707](https://github.com/openai-php/client/pull/707))
+* Add usage to streamed completions ([#708](https://github.com/openai-php/client/pull/708))
+
+### Fixed
+
+* Fix missing properties on container file annotation ([#703](https://github.com/openai-php/client/pull/703))
+* Fix missing containers interface on client ([#704](https://github.com/openai-php/client/pull/704))
+* Allow bytes to be nullable on ContainerFileResponse ([#705](https://github.com/openai-php/client/pull/705))
+
+# v0.17.1 (2025-10-09)
+### Fixed
+* Fix missing `Open-AI-Beta` header on all Assistant related requests. ([#701](https://github.com/openai-php/client/pull/701))
+* Fix missing `filename` property on text annotation file. ([#696](https://github.com/openai-php/client/pull/701))
+
 # v0.17.0 (2025-10-02)
 ### Added
 

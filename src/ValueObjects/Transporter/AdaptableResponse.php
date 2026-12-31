@@ -28,9 +28,11 @@ final readonly class AdaptableResponse
     /**
      * Creates a new AdaptableResponse value object from the given data and meta information.
      *
-     * @param  TData  $data
-     * @param  array<string, array<int, string>>  $headers
-     * @return AdaptableResponse<TData>
+     * @template TFrom of array|string
+     *
+     * @param  TFrom  $data
+     * @param  array<array<string>>  $headers
+     * @return AdaptableResponse<TFrom>
      */
     public static function from(array|string $data, array $headers): self
     {

@@ -74,7 +74,7 @@ it('asserts a create request was sent', function () {
         'input' => 'what was a positive news story from today?',
     ]);
 
-    $fake->assertSent(Responses::class, function ($method, $parameters) {
+    $fake->assertSent(Responses::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'gpt-4o' &&
             $parameters['tools'][0]['type'] === 'web_search_preview' &&
@@ -89,7 +89,7 @@ it('asserts a retrieve request was sent', function () {
 
     $fake->responses()->retrieve('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 
-    $fake->assertSent(Responses::class, function ($method, $responseId) {
+    $fake->assertSent(Responses::class, function ($method, $responseId): bool {
         return $method === 'retrieve' &&
             $responseId === 'resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c';
     });
@@ -102,7 +102,7 @@ it('asserts a delete request was sent', function () {
 
     $fake->responses()->delete('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 
-    $fake->assertSent(Responses::class, function ($method, $responseId) {
+    $fake->assertSent(Responses::class, function ($method, $responseId): bool {
         return $method === 'delete' &&
             $responseId === 'resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c';
     });
@@ -115,7 +115,7 @@ it('asserts a list request was sent', function () {
 
     $fake->responses()->list('resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c');
 
-    $fake->assertSent(Responses::class, function ($method, $responseId) {
+    $fake->assertSent(Responses::class, function ($method, $responseId): bool {
         return $method === 'list' &&
             $responseId === 'resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c';
     });
@@ -152,7 +152,7 @@ it('throws an exception if a request was not sent', function () {
         CreateResponse::fake(),
     ]);
 
-    $fake->assertSent(Responses::class, function ($method, $parameters) {
+    $fake->assertSent(Responses::class, function ($method, $parameters): bool {
         return $method === 'create';
     });
 })->throws(ExpectationFailedException::class);

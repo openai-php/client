@@ -16,7 +16,7 @@ it('records a thread run step retrieve request', function () {
         stepId: 'step_1spQXgbAabXFm1YXrwiGIMUz',
     );
 
-    $fake->assertSent(ThreadsRunsSteps::class, function ($method, $threadId, $runId, $stepId) {
+    $fake->assertSent(ThreadsRunsSteps::class, function ($method, $threadId, $runId, $stepId): bool {
         return $method === 'retrieve' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $runId === 'run_4RCYyYzX9m41WQicoJtUQAb8' &&
@@ -37,7 +37,7 @@ it('records a thread run step list request', function () {
         ],
     );
 
-    $fake->assertSent(ThreadsRunsSteps::class, function ($method, $threadId, $runId, $parameters) {
+    $fake->assertSent(ThreadsRunsSteps::class, function ($method, $threadId, $runId, $parameters): bool {
         return $method === 'list' &&
             $threadId === 'thread_tKFLqzRN9n7MnyKKvc1Q7868' &&
             $runId === 'run_4RCYyYzX9m41WQicoJtUQAb8' &&

@@ -41,9 +41,7 @@ final class VariationResponse implements ResponseContract, ResponseHasMetaInform
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $results = array_map(fn (array $result): VariationResponseData => VariationResponseData::from(
-            $result
-        ), $attributes['data']);
+        $results = array_map(VariationResponseData::from(...), $attributes['data']);
 
         return new self(
             $attributes['created'],
@@ -66,7 +64,7 @@ final class VariationResponse implements ResponseContract, ResponseHasMetaInform
             ),
         ];
 
-        if ($this->usage !== null) {
+        if ($this->usage instanceof ImageResponseUsage) {
             $result['usage'] = $this->usage->toArray();
         }
 

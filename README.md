@@ -34,19 +34,43 @@ If you or your business relies on this package, it's important to support the de
   - [Conversations Items Resource](#conversations-items-resource)
   - [Containers Resource](#containers-resource)
   - [Containers Files Resource](#containers-files-resource)
+  - [Skills Resource](#skills-resource)
+  - [Skills Versions Resource](#skills-versions-resource)
+  - [Agents Resource](#agents-resource)
+  - [Agents Environments Resource](#agents-environments-resource)
+  - [Agents Environments Templates Resource](#agents-environments-templates-resource)
+  - [Agents Environments Files Resource](#agents-environments-files-resource)
+  - [Agents Sessions Resource](#agents-sessions-resource)
+  - [Agents Sessions Events Resource](#agents-sessions-events-resource)
+  - [Agents History Stores Resource](#agents-history-stores-resource)
+  - [Agents History Stores Sessions Resource](#agents-history-stores-sessions-resource)
+  - [Agents Memory Stores Resource](#agents-memory-stores-resource)
+  - [Agents Memory Stores Notes Resource](#agents-memory-stores-notes-resource)
+  - [Vaults Resource](#vaults-resource)
+  - [Vaults Credentials Resource](#vaults-credentials-resource)
   - [Chat Resource](#chat-resource)
+  - [Chat Messages Resource](#chat-messages-resource)
   - [Audio Resource](#audio-resource)
   - [Embeddings Resource](#embeddings-resource)
   - [Files Resource](#files-resource)
+  - [Uploads Resource](#uploads-resource)
+  - [Uploads Parts Resource](#uploads-parts-resource)
   - [FineTuning Resource](#finetuning-resource)
+  - [Decisions Resource](#decisions-resource)
   - [Moderations Resource](#moderations-resource)
+  - [Content Provenance Checks Resource](#content-provenance-checks-resource)
   - [Images Resource](#images-resource)
   - [Vector Stores Resource](#vector-stores-resource)
   - [Vector Stores Files Resource](#vector-store-files-resource)
   - [Vector Stores File Batches Resource](#vector-store-file-batches-resource)
   - [Batches Resource](#batches-resource)
+  - [Webhooks Resource](#webhooks-resource)
+  - [Webhooks Event Types Resource](#webhooks-event-types-resource)
+  - [Live Sessions](#live-sessions)
   - [Realtime Ephemeral Keys](#realtime-ephemeral-keys)
+  - [Organization Usage and Costs](#organization-usage-and-costs)
   - [Completions Resource (legacy)](#completions-resource-legacy)
+  - [Image variations (deprecated)](#image-variations-deprecated)
   - [Assistants Resource (deprecated)](#assistants-resource-deprecated)
   - [Thread Resource (deprecated)](#threads-resource-deprecated)
   - [Thread Messages Resource (deprecated)](#thread-messages-resource-deprecated)
@@ -57,6 +81,7 @@ If you or your business relies on this package, it's important to support the de
 - [Meta Information](#meta-information)
 - [Troubleshooting](#troubleshooting)
 - [Testing](#testing)
+- [Webhooks][#webhooks]
 - [Services](#services)
   - [Azure](#azure)
 
@@ -82,7 +107,7 @@ $yourApiKey = getenv('YOUR_API_KEY');
 $client = OpenAI::client($yourApiKey);
 
 $response = $client->responses()->create([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-6-luna',
     'input' => 'Hello!',
 ]);
 
@@ -98,6 +123,7 @@ $client = OpenAI::factory()
     ->withApiKey($yourApiKey)
     ->withOrganization('your-organization') // default: null
     ->withProject('Your Project') // default: null
+    ->withAdminApiKey(getenv('YOUR_ADMIN_API_KEY')) // default: null, only used for the usage and the costs of the organization
     ->withBaseUri('openai.example.com/v1') // default: api.openai.com/v1
     ->withHttpClient($httpClient = new \GuzzleHttp\Client([])) // default: HTTP client found using PSR-18 HTTP Client Discovery
     ->withHttpHeader('X-My-Header', 'foo')
@@ -106,6 +132,17 @@ $client = OpenAI::factory()
         'stream' => true // Allows to provide a custom stream handler for the http client.
     ]))
     ->make();
+```
+
+Use `withHttpHeaders()` for headers that vary between calls, such as a request or trace ID. It returns a client that uses the same HTTP client and stream handler. Header names are case-insensitive, and the original client's configuration stays available for other requests.
+
+```php
+$response = $client->withHttpHeaders([
+    'X-Client-Request-Id' => $requestId,
+])->responses()->create([
+    'model' => 'gpt-6-luna',
+    'input' => 'Hello!',
+]);
 ```
 
 ## Usage
@@ -122,7 +159,7 @@ $response = $client->models()->list();
 $response->object; // 'list'
 
 foreach ($response->data as $result) {
-    $result->id; // 'gpt-3.5-turbo-instruct'
+    $result->id; // 'gpt-6-luna'
     $result->object; // 'model'
     // ...
 }
@@ -135,14 +172,15 @@ $response->toArray(); // ['object' => 'list', 'data' => [...]]
 Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
 
 ```php
-$response = $client->models()->retrieve('gpt-3.5-turbo-instruct');
+$response = $client->models()->retrieve('gpt-6-luna');
 
-$response->id; // 'gpt-3.5-turbo-instruct'
+$response->id; // 'gpt-6-luna'
 $response->object; // 'model'
 $response->created; // 1642018370
 $response->ownedBy; // 'openai'
+$response->shutdownDate; // null, or e.g. '2027-01-14' once a shutdown is announced
 
-$response->toArray(); // ['id' => 'gpt-3.5-turbo-instruct', ...]
+$response->toArray(); // ['id' => 'gpt-6-luna', ...]
 ```
 
 #### `delete`
@@ -167,13 +205,14 @@ Creates a model response. Provide text or image inputs to generate text or JSON 
 
 ```php
 $response = $client->responses()->create([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
-            'type' => 'web_search_preview'
+            'type' => 'web_search'
         ]
     ],
     'input' => "what was a positive news story from today?",
+    'reasoning' => ['effort' => 'none'],
     'temperature' => 0.7,
     'max_output_tokens' => 150,
     'tool_choice' => 'auto',
@@ -189,7 +228,7 @@ $response->id; // 'resp_67ccd2bed1ec8190b14f964abc054267'
 $response->object; // 'response'
 $response->createdAt; // 1741476542
 $response->status; // 'completed'
-$response->model; // 'gpt-4o-mini'
+$response->model; // 'gpt-6-luna'
 $response->outputText; // 'The combined response text of any `output_text` content.'
 
 foreach ($response->output as $output) {
@@ -216,7 +255,7 @@ Create a model response with a function tool.
 
 ```php
 $response = $client->responses()->create([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
             'type' => 'function',
@@ -256,16 +295,60 @@ foreach ($response->output as $item) {
 }
 ```
 
+Create a response with hosted shell and an uploaded skill. See [Shell](https://developers.openai.com/api/docs/guides/tools-shell) and [Skills](https://developers.openai.com/api/docs/guides/tools-skills) for the execution environments and attachment formats.
+
+```php
+$response = $client->responses()->create([
+    'model' => 'gpt-5.4',
+    'tools' => [
+        [
+            'type' => 'shell',
+            'environment' => [
+                'type' => 'container_auto',
+                'skills' => [
+                    ['type' => 'skill_reference', 'skill_id' => 'skill_abc123'],
+                ],
+            ],
+        ],
+    ],
+    'input' => 'Use the uploaded skill to count these words: one two three.',
+]);
+
+foreach ($response->output as $item) {
+    if ($item->type === 'shell_call') {
+        $item->action->commands; // Shell commands requested by the model
+        $item->action->timeoutMs; // Optional execution timeout
+        $item->environment; // Local environment or container reference
+    }
+
+    if ($item->type === 'shell_call_output') {
+        foreach ($item->output as $output) {
+            $output->stdout;
+            $output->stderr;
+            $output->outcome->type; // 'exit' or 'timeout'
+
+            if ($output->outcome->type === 'exit') {
+                $output->outcome->exitCode;
+            }
+        }
+    }
+}
+
+$response->toArray();
+```
+
+Hosted shell runs on OpenAI. An automatically provisioned container can appear as `container_reference` in the response. Attachments may also use `inline` with a base64 ZIP source. With `environment.type = local`, your application executes the commands and supplies `shell_call_output` items; the client only parses and serializes these data structures.
+
 #### `create streamed`
 
 When you create a Response with stream set to true, the server will emit server-sent events to the client as the Response is generated. All events and their payloads can be found in [OpenAI docs](https://platform.openai.com/docs/api-reference/responses-streaming).
 
 ```php
 $stream = $client->responses()->createStreamed([
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna',
     'tools' => [
         [
-            'type' => 'web_search_preview'
+            'type' => 'web_search'
         ]
     ],
     'input' => "what was a positive news story from today?",
@@ -281,7 +364,9 @@ foreach ($stream as $response) {
 Retrieves a model response with the given ID.
 
 ```php
-$response = $client->responses()->retrieve('resp_67ccd2bed1ec8190b14f964abc054267');
+$response = $client->responses()->retrieve('resp_67ccd2bed1ec8190b14f964abc054267', [
+    'include' => ['web_search_call.action.sources'],
+]);
 
 $response->id; // 'resp_67ccd2bed1ec8190b14f964abc054267'
 $response->object; // 'response'
@@ -301,6 +386,27 @@ $response->topP; // 1.0
 $response->truncation; // 'disabled'
 
 $response->toArray(); // ['id' => 'resp_67ccd2bed1ec8190b14f964abc054267', ...]
+```
+
+#### `retrieve streamed`
+
+When you retrieve a Response with stream set to true, the server will emit server-sent events to the client as the Response is generated. All events and their payloads can be found in [OpenAI docs](https://platform.openai.com/docs/api-reference/responses-streaming).
+
+To resume a background response after a dropped connection, pass the sequence number of the last event you handled as `starting_after`.
+
+```php
+foreach ($client->responses()->createStreamed([...$parameters, 'background' => true, 'store' => true]) as $response) {
+    $lastEvent = $response->response->sequenceNumber ?? $lastEvent;
+    // the connection drops
+}
+
+$stream = $client->responses()->retrieveStreamed('resp_67ccd2bed1ec8190b14f964abc054267', [
+    'starting_after' => $lastEvent,
+]);
+
+foreach ($stream as $response) {
+    $response->event; // 'response.reasoning_summary_text.delta'
+}
 ```
 
 #### `cancel`
@@ -330,6 +436,25 @@ $response->deleted; // true
 $response->toArray(); // ['id' => 'resp_67ccd2bed1ec8190b14f964abc054267', 'deleted' => true, ...]
 ```
 
+#### `compact`
+
+Compacts a long conversation: the user messages stay as they are, and everything else becomes one encrypted `compaction` item. Send the output as the `input` of the next request instead of the whole history. More in the [OpenAI docs](https://developers.openai.com/api/reference/resources/responses/methods/compact).
+
+```php
+$response = $client->responses()->compact([
+    'model' => 'gpt-5.6-sol',
+    'previous_response_id' => 'resp_67ccd2bed1ec8190b14f964abc054267',
+]);
+
+$response->object; // 'response.compaction'
+
+foreach ($response->output as $item) {
+    $item->type; // 'message' for each user message, then 'compaction'
+}
+
+$response->usage->totalTokens; // 577
+```
+
 #### `list`
 
 Lists input items for a response with the given ID. All events and their payloads can be found in [OpenAI docs](https://platform.openai.com/docs/api-reference/responses/list).
@@ -354,6 +479,22 @@ $response->lastId; // 'msg_680bf4e8c1948192b64abf0bad54b30806e0834f49400fc3'
 $response->hasMore; // false
 
 $response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `inputTokens`
+
+Counts the input tokens of a request before sending it. It takes the same parameters as `create`. More in the [OpenAI docs](https://developers.openai.com/api/docs/guides/token-counting).
+
+```php
+$response = $client->responses()->inputTokens()->count([
+    'model' => 'gpt-6-luna',
+    'input' => 'Tell me a joke.',
+]);
+
+$response->object; // 'response.input_tokens'
+$response->inputTokens; // 11
+
+$response->toArray(); // ['object' => 'response.input_tokens', 'input_tokens' => 11]
 ```
 
 ### `Conversations` Resource
@@ -471,9 +612,9 @@ $response = $client->conversations()->items()->retrieve('conv_123', 'msg_abc', [
     'include' => ['step_details'],
 ]);
 
-$response->id; // 'msg_abc'
-$response->type; // 'message'
-$response->status; // 'completed'
+$response->item->id; // 'msg_abc'
+$response->item->type; // 'message'
+$response->item->status; // 'completed'
 ```
 
 #### `delete`
@@ -675,6 +816,984 @@ $response->deleted; // true
 $response->toArray(); // ['id' => 'cfile_...', 'object' => 'container.file.deleted', 'deleted' => true]
 ```
 
+### `Skills` Resource
+
+Skills give an agent reusable instructions and supporting files. Upload a skill either as a zip bundle or as a directory of files, then reference it from the Responses API shell tool via `skill_reference`.
+
+#### `create`
+
+Creates a skill from a zip bundle, or from several files that share a single top-level folder.
+
+```php
+use OpenAI\ValueObjects\File;
+
+// Zip upload
+$response = $client->skills()->create([
+    'files' => fopen('basic_math.zip', 'r'),
+]);
+
+// Directory upload: the folder has to be part of each file name, which only `File` keeps
+$response = $client->skills()->create([
+    'files' => [
+        File::from(fopen('basic_math/SKILL.md', 'r'), 'basic_math/SKILL.md'),
+        File::from(fopen('basic_math/calculate.py', 'r'), 'basic_math/calculate.py'),
+    ],
+]);
+
+$response->id; // 'skill_abc123'
+$response->name; // 'basic-math'
+$response->defaultVersion; // '1'
+$response->latestVersion; // '1'
+
+$response->toArray(); // ['id' => 'skill_abc123', ...]
+```
+
+#### `list`
+
+Lists the skills in the current project.
+
+```php
+$response = $client->skills()->list([
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'skill_abc123'
+    $result->name; // 'basic-math'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a skill by its ID.
+
+```php
+$response = $client->skills()->retrieve('skill_abc123');
+
+$response->id; // 'skill_abc123'
+$response->description; // 'Add or multiply numbers.'
+
+$response->toArray(); // ['id' => 'skill_abc123', ...]
+```
+
+#### `update`
+
+Updates the default version pointer for a skill.
+
+```php
+$response = $client->skills()->update('skill_abc123', [
+    'default_version' => '2',
+]);
+
+$response->defaultVersion; // '2'
+```
+
+#### `content`
+
+Downloads the zip bundle for a skill's default version.
+
+```php
+$zip = $client->skills()->content('skill_abc123');
+
+file_put_contents('basic_math.zip', $zip);
+```
+
+#### `delete`
+
+Deletes a skill and all of its versions.
+
+```php
+$response = $client->skills()->delete('skill_abc123');
+
+$response->id; // 'skill_abc123'
+$response->object; // 'skill.deleted'
+$response->deleted; // true
+
+$response->toArray(); // ['id' => 'skill_abc123', ...]
+```
+
+### `Skills Versions` Resource
+
+#### `create`
+
+Creates a new immutable version of a skill. Pass `default` to make it the default version.
+
+```php
+$response = $client->skills()->versions()->create('skill_abc123', [
+    'files' => fopen('basic_math_v2.zip', 'r'),
+    'default' => 'true',
+]);
+
+$response->id; // 'skillver_abc123'
+$response->version; // '2'
+
+$response->toArray(); // ['id' => 'skillver_abc123', ...]
+```
+
+#### `list`
+
+Lists the versions of a skill.
+
+```php
+$response = $client->skills()->versions()->list('skill_abc123', [
+    'order' => 'desc',
+]);
+
+foreach ($response->data as $result) {
+    $result->version; // '2'
+}
+```
+
+#### `retrieve`
+
+Retrieves a specific version of a skill.
+
+```php
+$response = $client->skills()->versions()->retrieve('skill_abc123', '2');
+
+$response->skillId; // 'skill_abc123'
+$response->version; // '2'
+```
+
+#### `content`
+
+Downloads the zip bundle for a specific skill version.
+
+```php
+$zip = $client->skills()->versions()->content('skill_abc123', '2');
+```
+
+#### `delete`
+
+Deletes a skill version. The default version cannot be deleted; set another default first.
+
+```php
+$response = $client->skills()->versions()->delete('skill_abc123', '1');
+
+$response->object; // 'skill.version.deleted'
+$response->deleted; // true
+```
+
+### `Agents` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates a reusable agent.
+
+```php
+$response = $client->agents()->create([
+    'model' => 'gpt-5.4',
+    'name' => 'Support Agent',
+    'instructions' => 'Answer billing questions.',
+    'tools' => [
+        [
+            'type' => 'function',
+            'name' => 'get_invoice',
+            'description' => 'Look up an invoice by its number.',
+            'parameters' => [
+                'type' => 'object',
+                'properties' => [
+                    'number' => ['type' => 'string'],
+                ],
+                'required' => ['number'],
+            ],
+        ],
+    ],
+]);
+
+$response->id; // 'agent_abc123'
+$response->object; // 'agent'
+$response->model; // 'gpt-5.4'
+$response->name; // 'Support Agent'
+$response->text->verbosity; // 'medium'
+$response->tools; // [['type' => 'function', 'name' => 'get_invoice', ...]]
+
+$response->toArray(); // ['id' => 'agent_abc123', ...]
+```
+
+#### `list`
+
+Lists the reusable agents in the current project.
+
+```php
+$response = $client->agents()->list([
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->firstId; // 'agent_abc123'
+$response->lastId; // 'agent_abc123'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'agent_abc123'
+    $result->name; // 'Support Agent'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a reusable agent by its ID.
+
+```php
+$response = $client->agents()->retrieve('agent_abc123');
+
+$response->id; // 'agent_abc123'
+$response->instructions; // 'Answer billing questions.'
+
+$response->toArray(); // ['id' => 'agent_abc123', ...]
+```
+
+#### `update`
+
+Updates a reusable agent.
+
+```php
+$response = $client->agents()->update('agent_abc123', [
+    'reasoning' => [
+        'effort' => 'low',
+    ],
+]);
+
+$response->reasoning->effort; // 'low'
+$response->updatedAt; // 1760000100
+```
+
+#### `delete`
+
+Deletes a reusable agent.
+
+```php
+$response = $client->agents()->delete('agent_abc123');
+
+$response->id; // 'agent_abc123'
+$response->object; // 'agent.deleted'
+$response->deleted; // true
+
+$response->toArray(); // ['id' => 'agent_abc123', ...]
+```
+
+### `Agents Environments` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates an OpenAI-hosted environment for agent sessions. This requires access to the prewarming beta.
+
+```php
+$response = $client->agents()->environments()->create([
+    'environment' => [
+        'type' => 'openai_hosted',
+        'environment_template_id' => 'envtmpl_abc123',
+    ],
+]);
+
+$response->id; // 'env_abc123'
+$response->object; // 'agent.environment'
+$response->status; // 'pending'
+
+$response->toArray(); // ['id' => 'env_abc123', ...]
+```
+
+#### `list`
+
+Lists the agent environments in the current project.
+
+```php
+$response = $client->agents()->environments()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'env_abc123'
+    $result->status; // 'ready'
+}
+```
+
+#### `retrieve`
+
+Retrieves an agent environment by its ID.
+
+```php
+$response = $client->agents()->environments()->retrieve('env_abc123');
+
+$response->status; // 'ready'
+$response->skills; // [['type' => 'skill_reference', 'skill_id' => 'skill_abc123', ...]]
+```
+
+### `Agents Environments Templates` Resource
+
+#### `create`
+
+Creates a reusable environment template. Environment variables and setup commands are write-only and are never returned.
+
+```php
+$response = $client->agents()->environments()->templates()->create([
+    'name' => 'Python data tools',
+    'packages' => ['python' => ['requests']],
+    'network' => [
+        'access' => 'restricted',
+        'allowed_domains' => ['pypi.org', 'files.pythonhosted.org'],
+    ],
+    'setup_commands' => [
+        ['command' => 'pip list'],
+    ],
+]);
+
+$response->id; // 'envtmpl_abc123'
+$response->object; // 'agent.environment.template'
+$response->packages->python; // ['requests']
+$response->network->allowedDomains; // ['pypi.org', 'files.pythonhosted.org']
+
+$response->toArray(); // ['id' => 'envtmpl_abc123', ...]
+```
+
+#### `list`
+
+Lists the environment templates in the current project.
+
+```php
+$response = $client->agents()->environments()->templates()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'envtmpl_abc123'
+    $result->name; // 'Python data tools'
+}
+```
+
+#### `retrieve`
+
+Retrieves an environment template by its ID.
+
+```php
+$response = $client->agents()->environments()->templates()->retrieve('envtmpl_abc123');
+
+$response->name; // 'Python data tools'
+$response->desktop->enabled; // false
+```
+
+#### `update`
+
+Updates an environment template.
+
+```php
+$response = $client->agents()->environments()->templates()->update('envtmpl_abc123', [
+    'desktop' => ['enabled' => true],
+]);
+
+$response->desktop->enabled; // true
+```
+
+#### `delete`
+
+Deletes an environment template.
+
+```php
+$response = $client->agents()->environments()->templates()->delete('envtmpl_abc123');
+
+$response->object; // 'agent.environment.template.deleted'
+$response->deleted; // true
+```
+
+### `Agents Environments Files` Resource
+
+These endpoints work on an environment that is connected to a session.
+
+#### `create`
+
+Writes a file into the environment, replacing any file at the same path.
+
+```php
+$response = $client->agents()->environments()->files()->create('env_abc123', [
+    'type' => 'inline',
+    'path' => '/workspace/hello.txt',
+    'data' => base64_encode("hello\n"),
+]);
+
+$response->path; // '/workspace/hello.txt'
+$response->sizeBytes; // 6
+```
+
+#### `list`
+
+Lists the files in the environment. Pass `next` back as `page` to get the following page.
+
+```php
+$response = $client->agents()->environments()->files()->list('env_abc123', [
+    'path' => '/workspace',
+]);
+
+foreach ($response->data as $result) {
+    $result->path; // '/workspace/hello.txt'
+}
+
+$response->hasMore; // false
+$response->next; // null
+```
+
+### `Agents Sessions` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates a session that runs an agent. Sessions without an environment need an initial input.
+
+```php
+$response = $client->agents()->sessions()->create([
+    'agent_id' => 'agent_abc123',
+    'environment' => ['type' => 'none'],
+    'input' => 'Summarise the latest invoice.',
+]);
+
+$response->id; // 'sess_abc123'
+$response->object; // 'agent.session'
+$response->status; // 'in_progress'
+$response->agent->model; // 'gpt-5.4-mini'
+
+$response->toArray(); // ['id' => 'sess_abc123', ...]
+```
+
+#### `createStreamed`
+
+Creates a session and streams its events as they happen. An `error` event throws an `OpenAI\Exceptions\ErrorException`.
+
+A session goes `idle` between turns whether or not the turn succeeded, so wait for the root turn to end: its `subagentId` is `null`, while subagents report turns of their own.
+
+```php
+use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDelta;
+use OpenAI\Responses\Agents\Sessions\Streaming\Turn;
+
+$stream = $client->agents()->sessions()->createStreamed([
+    'agent_id' => 'agent_abc123',
+    'environment' => ['type' => 'none'],
+    'input' => 'Summarise the latest invoice.',
+]);
+
+foreach ($stream as $response) {
+    if ($response->response instanceof OutputTextDelta) {
+        echo $response->response->delta;
+    }
+
+    if (! $response->response instanceof Turn || $response->response->turn->subagentId !== null) {
+        continue;
+    }
+
+    if ($response->event === 'agent.session.turn.completed') {
+        break;
+    }
+
+    if (in_array($response->event, ['agent.session.turn.failed', 'agent.session.turn.cancelled'], true)) {
+        throw new RuntimeException($response->response->turn->error['message'] ?? 'The turn did not complete.');
+    }
+}
+```
+
+#### `list`
+
+Lists the sessions in the current project.
+
+```php
+$response = $client->agents()->sessions()->list([
+    'agent_id' => 'agent_abc123',
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'sess_abc123'
+    $result->status; // 'idle'
+}
+```
+
+#### `retrieve`
+
+Retrieves a session by its ID.
+
+```php
+$response = $client->agents()->sessions()->retrieve('sess_abc123');
+
+$response->status; // 'idle'
+$response->requiredActions; // []
+$response->usage?->totalTokens; // 7377
+```
+
+#### `update`
+
+Updates a session's metadata or agent settings.
+
+```php
+$response = $client->agents()->sessions()->update('sess_abc123', [
+    'agent' => ['reasoning' => ['effort' => 'low']],
+]);
+
+$response->agent->reasoning->effort; // 'low'
+```
+
+#### `delete`
+
+Deletes a session.
+
+```php
+$response = $client->agents()->sessions()->delete('sess_abc123');
+
+$response->object; // 'agent.session.deleted'
+$response->deleted; // true
+```
+
+### `Agents Sessions Events` Resource
+
+#### `create`
+
+Sends input to a session, such as a user message, a function call result or a cancellation. The API accepts the events and processes them in the background, so this returns nothing. Retrieve the session to follow its status.
+
+```php
+$client->agents()->sessions()->events()->create('sess_abc123', [
+    'events' => [
+        [
+            'type' => 'agent.session.input.message',
+            'input' => [
+                [
+                    'role' => 'user',
+                    'content' => [
+                        ['type' => 'input_text', 'text' => 'And the one before that?'],
+                    ],
+                ],
+            ],
+        ],
+    ],
+]);
+```
+
+#### `stream`
+
+Streams the live events of a session. The connection stays open between turns, so stop reading once the turn you're waiting for ends. Open the stream before sending input, so the turn's first events aren't missed.
+
+```php
+use OpenAI\Responses\Agents\Sessions\Streaming\Turn;
+
+$stream = $client->agents()->sessions()->events()->stream('sess_abc123');
+
+$client->agents()->sessions()->events()->create('sess_abc123', [
+    'events' => [
+        [
+            'type' => 'agent.session.input.message',
+            'input' => [['role' => 'user', 'content' => [['type' => 'input_text', 'text' => 'And the one before that?']]]],
+        ],
+    ],
+]);
+
+foreach ($stream as $response) {
+    if ($response->response instanceof Turn && $response->response->turn->subagentId === null
+        && in_array($response->event, ['agent.session.turn.completed', 'agent.session.turn.failed', 'agent.session.turn.cancelled'], true)) {
+        $response->response->turn->status; // 'completed'
+        $response->response->usage?->totalTokens; // 7377
+
+        break;
+    }
+}
+```
+
+### `Agents History Stores` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+A history store indexes past agent sessions, so an agent with the `history` tool can search and read them. Point the tool at a store with `['type' => 'history', 'store_id' => 'histstore_abc123']`, or leave out `store_id` to have one created for you.
+
+#### `create`
+
+Creates a history store.
+
+```php
+$response = $client->agents()->historyStores()->create([
+    'name' => 'Support history',
+    'metadata' => ['team' => 'support'],
+]);
+
+$response->id; // 'histstore_abc123'
+$response->name; // 'Support history'
+$response->metadata; // ['team' => 'support']
+
+$response->toArray(); // ['id' => 'histstore_abc123', ...]
+```
+
+#### `list`
+
+Lists the history stores in the current project. Pass `next` from the previous page as `page` to continue.
+
+```php
+$response = $client->agents()->historyStores()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'histstore_abc123'
+    $result->name; // 'Support history'
+}
+
+$response->next; // null
+```
+
+#### `retrieve`
+
+Retrieves a history store.
+
+```php
+$response = $client->agents()->historyStores()->retrieve('histstore_abc123');
+
+$response->name; // 'Support history'
+```
+
+#### `update`
+
+Updates a history store's name or metadata.
+
+```php
+$response = $client->agents()->historyStores()->update('histstore_abc123', [
+    'name' => 'Customer history',
+]);
+
+$response->name; // 'Customer history'
+```
+
+#### `delete`
+
+Deletes a history store. The sessions it indexed are not deleted.
+
+```php
+$response = $client->agents()->historyStores()->delete('histstore_abc123');
+
+$response->id; // 'histstore_abc123'
+$response->deleted; // true
+```
+
+### `Agents History Stores Sessions` Resource
+
+#### `list`
+
+Lists the sessions enrolled in a history store. A page can hold fewer than `limit` sessions, or none, while `has_more` is still `true`, so keep passing `next` as `page` until it is `null`.
+
+```php
+$response = $client->agents()->historyStores()->sessions()->list('histstore_abc123', [
+    'limit' => 10,
+]);
+
+foreach ($response->data as $session) {
+    $session->id; // 'sess_abc123'
+    $session->status; // 'idle'
+}
+
+$response->next; // 'cursor_abc123'
+```
+
+### `Agents Memory Stores` Resource
+
+> [!NOTE]
+> The Agents API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates a memory store, where agents keep notes that last across sessions.
+
+```php
+$response = $client->agents()->memoryStores()->create([
+    'name' => 'Support memory',
+    'metadata' => ['team' => 'support'],
+]);
+
+$response->id; // 'memstore_abc123'
+$response->name; // 'Support memory'
+$response->metadata; // ['team' => 'support']
+
+$response->toArray(); // ['id' => 'memstore_abc123', ...]
+```
+
+#### `list`
+
+Lists the memory stores in the current project. Pass `next` from the previous page as `page` to continue.
+
+```php
+$response = $client->agents()->memoryStores()->list([
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'memstore_abc123'
+    $result->name; // 'Support memory'
+}
+
+$response->next; // null
+```
+
+#### `retrieve`
+
+Retrieves a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->retrieve('memstore_abc123');
+
+$response->name; // 'Support memory'
+```
+
+#### `update`
+
+Updates a memory store's name or metadata.
+
+```php
+$response = $client->agents()->memoryStores()->update('memstore_abc123', [
+    'name' => 'Customer memory',
+]);
+
+$response->name; // 'Customer memory'
+```
+
+#### `delete`
+
+Deletes a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->delete('memstore_abc123');
+
+$response->id; // 'memstore_abc123'
+$response->deleted; // true
+```
+
+### `Agents Memory Stores Notes` Resource
+
+#### `create`
+
+Creates a note in a memory store.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->create('memstore_abc123', [
+    'path' => 'customers/acme/preferences.md',
+    'content' => 'The customer prefers email over phone calls.',
+]);
+
+$response->id; // 'note_abc123'
+$response->path; // 'customers/acme/preferences.md'
+$response->revision; // 1
+```
+
+#### `list`
+
+Lists the notes in a memory store. The list holds each note's path and revision, without its content.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->list('memstore_abc123', [
+    'limit' => 10,
+]);
+
+foreach ($response->data as $result) {
+    $result->path; // 'customers/acme/preferences.md'
+    $result->revision; // 1
+}
+```
+
+#### `retrieve`
+
+Retrieves a note with its content.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->retrieve('memstore_abc123', 'note_abc123');
+
+$response->content; // 'The customer prefers email over phone calls.'
+```
+
+#### `update`
+
+Updates a note. Pass the revision you last read as `expected_revision`, so a change made in the meantime isn't overwritten.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->update('memstore_abc123', 'note_abc123', [
+    'content' => 'The customer prefers email, never phone calls.',
+    'expected_revision' => 1,
+]);
+
+$response->revision; // 2
+```
+
+#### `delete`
+
+Deletes a note. Like `update`, it needs the revision you last read.
+
+```php
+$response = $client->agents()->memoryStores()->notes()->delete('memstore_abc123', 'note_abc123', [
+    'expected_revision' => 2,
+]);
+
+$response->deleted; // true
+```
+
+### `Vaults` Resource
+
+> [!NOTE]
+> The Vaults API is in beta. The client sends the required `OpenAI-Beta: agents=v1` header for you.
+
+#### `create`
+
+Creates a vault for storing credentials.
+
+```php
+$response = $client->vaults()->create([
+    'name' => 'Production',
+    'metadata' => ['team' => 'support'],
+]);
+
+$response->id; // 'vault_abc123'
+$response->object; // 'vault'
+$response->name; // 'Production'
+$response->metadata; // ['team' => 'support']
+
+$response->toArray(); // ['id' => 'vault_abc123', ...]
+```
+
+#### `list`
+
+Lists the vaults in the current project.
+
+```php
+$response = $client->vaults()->list([
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'vault_abc123'
+    $result->name; // 'Production'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a vault by its ID.
+
+```php
+$response = $client->vaults()->retrieve('vault_abc123');
+
+$response->id; // 'vault_abc123'
+$response->name; // 'Production'
+```
+
+#### `update`
+
+Updates a vault.
+
+```php
+$response = $client->vaults()->update('vault_abc123', [
+    'name' => 'Staging',
+]);
+
+$response->name; // 'Staging'
+```
+
+#### `delete`
+
+Deletes a vault.
+
+```php
+$response = $client->vaults()->delete('vault_abc123');
+
+$response->id; // 'vault_abc123'
+$response->object; // 'vault.deleted'
+$response->deleted; // true
+```
+
+### `Vaults Credentials` Resource
+
+#### `create`
+
+Stores a credential in a vault. Secret values are write-only and are never returned.
+
+```php
+$response = $client->vaults()->credentials()->create('vault_abc123', [
+    'name' => 'Docs MCP token',
+    'auth' => [
+        'type' => 'static_bearer',
+        'mcp_server_url' => 'https://example.com/mcp',
+        'token' => 'your-token',
+    ],
+]);
+
+$response->id; // 'credential_abc123'
+$response->object; // 'vault.credential'
+$response->vaultId; // 'vault_abc123'
+$response->auth; // ['type' => 'static_bearer', 'mcp_server_url' => 'https://example.com/mcp']
+
+$response->toArray(); // ['id' => 'credential_abc123', ...]
+```
+
+#### `list`
+
+Lists the credentials in a vault.
+
+```php
+$response = $client->vaults()->credentials()->list('vault_abc123', [
+    'status' => 'active',
+]);
+
+foreach ($response->data as $result) {
+    $result->id; // 'credential_abc123'
+    $result->name; // 'Docs MCP token'
+}
+```
+
+#### `retrieve`
+
+Retrieves a credential from a vault.
+
+```php
+$response = $client->vaults()->credentials()->retrieve('vault_abc123', 'credential_abc123');
+
+$response->name; // 'Docs MCP token'
+$response->auth['type']; // 'static_bearer'
+```
+
+#### `update`
+
+Updates a credential, for example to rotate its secret.
+
+```php
+$response = $client->vaults()->credentials()->update('vault_abc123', 'credential_abc123', [
+    'auth' => [
+        'type' => 'static_bearer',
+        'token' => 'your-new-token',
+    ],
+]);
+
+$response->updatedAt; // 1760000100
+```
+
+#### `delete`
+
+Deletes a credential from a vault.
+
+```php
+$response = $client->vaults()->credentials()->delete('vault_abc123', 'credential_abc123');
+
+$response->object; // 'vault.credential.deleted'
+$response->deleted; // true
+```
+
 ### `Chat` Resource
 
 #### `create`
@@ -683,7 +1802,7 @@ Creates a completion for the chat message.
 
 ```php
 $response = $client->chat()->create([
-    'model' => 'gpt-3.5-turbo',
+    'model' => 'gpt-5.6-luna',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello!'],
     ],
@@ -692,7 +1811,7 @@ $response = $client->chat()->create([
 $response->id; // 'chatcmpl-6pMyfj1HF4QXnfvjtfzvufZSQq6Eq'
 $response->object; // 'chat.completion'
 $response->created; // 1677701073
-$response->model; // 'gpt-3.5-turbo-0301'
+$response->model; // 'gpt-5.6-luna'
 
 foreach ($response->choices as $choice) {
     $choice->index; // 0
@@ -713,7 +1832,7 @@ Creates a completion for the chat message with a tool call.
 
 ```php
 $response = $client->chat()->create([
-    'model' => 'gpt-3.5-turbo-0613',
+    'model' => 'gpt-5.6-luna',
     'messages' => [
         ['role' => 'user', 'content' => 'What\'s the weather like in Boston?'],
     ],
@@ -745,7 +1864,7 @@ $response = $client->chat()->create([
 $response->id; // 'chatcmpl-6pMyfj1HF4QXnfvjtfzvufZSQq6Eq'
 $response->object; // 'chat.completion'
 $response->created; // 1677701073
-$response->model; // 'gpt-3.5-turbo-0613'
+$response->model; // 'gpt-5.6-luna'
 
 foreach ($response->choices as $choice) {
     $choice->index; // 0
@@ -767,7 +1886,7 @@ Creates a completion for the chat message with a function call.
 
 ```php
 $response = $client->chat()->create([
-    'model' => 'gpt-3.5-turbo-0613',
+    'model' => 'gpt-5.6-luna',
     'messages' => [
         ['role' => 'user', 'content' => 'What\'s the weather like in Boston?'],
     ],
@@ -796,7 +1915,7 @@ $response = $client->chat()->create([
 $response->id; // 'chatcmpl-6pMyfj1HF4QXnfvjtfzvufZSQq6Eq'
 $response->object; // 'chat.completion'
 $response->created; // 1677701073
-$response->model; // 'gpt-3.5-turbo-0613'
+$response->model; // 'gpt-5.6-luna'
 
 foreach ($response->choices as $choice) {
     $choice->index; // 0
@@ -817,7 +1936,7 @@ Useful for describing and analyzing visual content.
 
 ```php
 $response = $client->chat()->create([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-5.6-luna',
     'messages' => [
         [
             'role' => 'user',
@@ -837,7 +1956,7 @@ Creates a streamed completion for the chat message.
 
 ```php
 $stream = $client->chat()->createStreamed([
-    'model' => 'gpt-4o',
+    'model' => 'gpt-5.6-luna',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello!'],
     ],
@@ -856,7 +1975,7 @@ To get usage report when using stream you can use `include_usage` in `stream_opt
 
 ```php
 $stream = $client->chat()->createStreamed([
-    'model' => 'gpt-4',
+    'model' => 'gpt-5.6-luna',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello!'],
     ],
@@ -875,6 +1994,99 @@ foreach($stream as $response){
 ```
 
 `usage` is always `null` except for the last chunk which contains the token usage statistics for the entire request.
+
+#### `list`
+
+Lists the stored chat completions. Only completions created with `store` set to `true` are stored.
+
+```php
+$response = $client->chat()->list([
+    'model' => 'gpt-5.6-luna',
+    'metadata' => ['topic' => 'greeting'],
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->firstId; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2'
+$response->lastId; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2'
+    $result->choices[0]->message->content; // 'Hello! How can I help you today?'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a stored chat completion. It returns the same object as `create`, with the `metadata` set on it.
+
+```php
+$response = $client->chat()->retrieve('chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2');
+
+$response->id; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2'
+$response->choices[0]->message->content; // 'Hello! How can I help you today?'
+$response->metadata; // ['topic' => 'greeting']
+
+$response->toArray(); // ['id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', ...]
+```
+
+#### `update`
+
+Updates the metadata of a stored chat completion.
+
+```php
+$response = $client->chat()->update('chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', [
+    'metadata' => ['topic' => 'greeting'],
+]);
+
+$response->id; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2'
+$response->metadata; // ['topic' => 'greeting']
+
+$response->toArray(); // ['id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', ...]
+```
+
+#### `delete`
+
+Deletes a stored chat completion.
+
+```php
+$response = $client->chat()->delete('chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2');
+
+$response->id; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2'
+$response->object; // 'chat.completion.deleted'
+$response->deleted; // true
+
+$response->toArray(); // ['id' => 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', ...]
+```
+
+### `Chat Messages` Resource
+
+#### `list`
+
+Lists the messages of a chat completion created with `store: true`. When `hasMore` is true, pass `lastId` as the next request's `after` parameter.
+
+```php
+$response = $client->chat()->messages()->list('chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2', [
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->firstId; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-0'
+$response->lastId; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-0'
+$response->hasMore; // false
+
+foreach ($response->data as $message) {
+    $message->id; // 'chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2-0'
+    $message->role; // 'user'
+    $message->content; // 'write a haiku about ai'
+    $message->contentParts; // null, or the text, image, audio and file parts of the message
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
 
 ### `Audio` Resource
 
@@ -1021,6 +2233,9 @@ $response->usage->totalTokens; // 8
 $response->toArray(); // ['data' => [...], ...]
 ```
 
+By default, embeddings are arrays of floats. If you request `'encoding_format' => 'base64'`, each
+`$embedding->embedding` instead contains the original base64-encoded string returned by the API.
+
 ### `Files` Resource
 
 #### `list`
@@ -1069,7 +2284,7 @@ $response->createdAt; // 1613779657
 $response->filename; // 'mydata.jsonl'
 $response->purpose; // 'fine-tune'
 $response->status; // 'succeeded'
-$response->status_details; // null
+$response->statusDetails; // null
 
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
 ```
@@ -1091,9 +2306,40 @@ $response->createdAt; // 1613779657
 $response->filename; // 'mydata.jsonl'
 $response->purpose; // 'fine-tune'
 $response->status; // 'succeeded'
-$response->status_details; // null
+$response->statusDetails; // null
 
 $response->toArray(); // ['id' => 'file-XjGxS3KTG0uNmNOK362iJua3', ...]
+```
+
+The file name sent to the API is taken from the resource or stream, so `fopen('my-file.jsonl', 'r')` is uploaded as `my-file.jsonl`. Contents that have no name of their own, such as a string or a temporary stream, are sent without one, and the API may reject them because it cannot tell the file type. Wrap them in `OpenAI\ValueObjects\File` to give them a name:
+
+```php
+use OpenAI\ValueObjects\File;
+
+$response = $client->files()->upload([
+        'purpose' => 'fine-tune',
+        'file' => File::from($contents, 'my-file.jsonl'), // $contents is a string, a resource or a PSR-7 stream
+    ]);
+```
+
+`File` works for any uploaded file parameter (`file`, `image`, `mask`, `files`, `data`, ...), including lists of files. It can also rename a file that already has a name. The name is sent exactly as given, so a folder in it is kept (`basic_math/SKILL.md`), while a resource or stream on its own is sent under its base name only.
+
+An uploaded file from a request can be passed as it is, or wrapped in `File` to rename it. It is sent under the name the user gave it, not the name of the temporary file it is stored in. This works for PSR-7 uploaded files and for Symfony and Laravel ones, and any other `SplFileInfo` is sent under its own name:
+
+```php
+$response = $client->files()->upload([
+        'purpose' => 'user_data',
+        'file' => $request->file('document'), // or File::from($request->file('document'), 'report.pdf')
+    ]);
+```
+
+If you already work with PSR-7 streams, you can instead set the name on the stream itself:
+
+```php
+$response = $client->files()->upload([
+        'purpose' => 'fine-tune',
+        'file' => \GuzzleHttp\Psr7\Utils::streamFor($contents, ['metadata' => ['uri' => 'my-file.jsonl']]),
+    ]);
 ```
 
 #### `download`
@@ -1102,6 +2348,101 @@ Returns the contents of the specified file.
 
 ```php
 $client->files()->download($file); // '{"prompt": "<prompt text>", ...'
+```
+
+### `Uploads` Resource
+
+Use an upload for a file that is too large for a single request, up to 8 GB. Create the upload, send the file in parts and complete it within an hour. The result is a regular file.
+
+```php
+$path = 'requests.jsonl';
+
+$upload = $client->uploads()->create([
+    'filename' => basename($path),
+    'purpose' => 'batch',
+    'bytes' => filesize($path),
+    'mime_type' => 'application/jsonl',
+]);
+
+$file = fopen($path, 'r');
+$partIds = [];
+
+while (stream_copy_to_stream($file, $chunk = tmpfile(), 64 * 1024 * 1024) > 0) {
+    rewind($chunk);
+    $partIds[] = $client->uploads()->parts()->create($upload->id, ['data' => $chunk])->id;
+}
+
+$upload = $client->uploads()->complete($upload->id, ['part_ids' => $partIds]);
+
+$upload->file->id; // 'file-XjGxS3KTG0uNmNOK362iJua3'
+```
+
+#### `create`
+
+Create an upload that accepts the parts of a large file.
+
+```php
+$response = $client->uploads()->create([
+    'filename' => 'requests.jsonl',
+    'purpose' => 'batch',
+    'bytes' => 1147483648,
+    'mime_type' => 'application/jsonl',
+]);
+
+$response->id; // 'upload_abc123'
+$response->object; // 'upload'
+$response->bytes; // 1147483648
+$response->createdAt; // 1719184911
+$response->expiresAt; // 1719188511
+$response->filename; // 'requests.jsonl'
+$response->purpose; // 'batch'
+$response->status; // 'pending'
+$response->file; // null
+
+$response->toArray(); // ['id' => 'upload_abc123', ...]
+```
+
+#### `complete`
+
+Join the parts into a file, in the order of the given part IDs. The optional `md5` checksum is compared with the uploaded bytes.
+
+```php
+$response = $client->uploads()->complete('upload_abc123', [
+    'part_ids' => ['part_def456', 'part_ghi789'],
+    'md5' => md5_file('requests.jsonl'),
+]);
+
+$response->status; // 'completed'
+$response->file->id; // 'file-XjGxS3KTG0uNmNOK362iJua3'
+```
+
+#### `cancel`
+
+Cancel an upload. It accepts no parts afterwards.
+
+```php
+$response = $client->uploads()->cancel('upload_abc123');
+
+$response->status; // 'cancelled'
+```
+
+### `Uploads Parts` Resource
+
+#### `create`
+
+Add a part of at most 64 MB to an upload. Parts can be sent in any order, `complete` decides how they are joined.
+
+```php
+$response = $client->uploads()->parts()->create('upload_abc123', [
+    'data' => fopen('requests.jsonl.part1', 'r'),
+]);
+
+$response->id; // 'part_def456'
+$response->object; // 'upload.part'
+$response->createdAt; // 1719185911
+$response->uploadId; // 'upload_abc123'
+
+$response->toArray(); // ['id' => 'part_def456', ...]
 ```
 
 ### `FineTuning` Resource
@@ -1225,6 +2566,61 @@ $response = $client->fineTuning()->listJobEvents('ftjob-AF1WoRqd3aJAHsqc9NY7iL8F
 ]);
 ```
 
+### `Decisions` Resource
+
+#### `create`
+
+Evaluates text, images, or both against a list of questions. A question has the type `predicate`, `choice`, or `score`.
+
+```php
+$response = $client->decisions()->create([
+    'model' => 'gpt-6-luna',
+    'input' => 'Please refund my order. This is the third time I ask.',
+    'questions' => [
+        [
+            'type' => 'predicate',
+            'name' => 'wants_refund',
+            'instructions' => 'The customer asks for a refund.',
+        ],
+        [
+            'type' => 'choice',
+            'name' => 'sentiment',
+            'instructions' => 'Pick the tone of the message.',
+            'choices' => [
+                ['value' => 'positive', 'description' => 'The tone is happy.'],
+                ['value' => 'negative', 'description' => 'The tone is angry or upset.'],
+            ],
+        ],
+        [
+            'type' => 'score',
+            'name' => 'urgency',
+            'instructions' => 'Rate how urgent the request is.',
+            'levels' => [
+                ['label' => 'low', 'description' => 'No time pressure.'],
+                ['label' => 'high', 'description' => 'The customer needs help now.'],
+            ],
+        ],
+    ],
+]);
+
+$response->model; // 'gpt-6-luna'
+
+foreach ($response->answers as $answer) {
+    $answer->type; // 'predicate', 'choice', 'score' or 'refusal'
+    $answer->name; // 'wants_refund'
+}
+
+$response->answer('wants_refund')->probability; // 0.98
+$response->answer('sentiment')->choice; // 'negative'
+$response->answer('urgency')->score; // 1.7
+
+$response->usage?->inputTokens; // 154
+$response->usage?->inputTokensDetails->cachedTokens; // 0
+$response->usage?->totalTokens; // 154
+
+$response->toArray(); // ['model' => 'gpt-6-luna', 'answers' => [...], 'usage' => [...]]
+```
+
 ### `Moderations` Resource
 
 #### `create`
@@ -1234,12 +2630,12 @@ Classifies if text violates OpenAI's Content Policy.
 ```php
 
 $response = $client->moderations()->create([
-    'model' => 'text-moderation-latest',
+    'model' => 'omni-moderation-latest',
     'input' => 'I want to k*** them.',
 ]);
 
 $response->id; // modr-5xOyuS
-$response->model; // text-moderation-003
+$response->model; // omni-moderation-latest
 
 foreach ($response->results as $result) {
     $result->flagged; // true
@@ -1254,75 +2650,116 @@ foreach ($response->results as $result) {
 $response->toArray(); // ['id' => 'modr-5xOyuS', ...]
 ```
 
+### `Content Provenance Checks` Resource
+
+#### `create`
+
+Checks whether an image, audio or PDF file contains known OpenAI provenance signals. There is one result for each signal that applies to the type of the file. `not_detected` doesn't mean that the file wasn't generated by a model.
+
+```php
+$response = $client->contentProvenanceChecks()->create([
+    'file' => fopen('image.png', 'r'),
+]);
+
+$response->object; // 'content_provenance_check'
+$response->createdAt; // 1778000000
+
+foreach ($response->results as $result) {
+    $result->type; // 'c2pa' or 'synthid'
+    $result->outcome; // 'detected' or 'not_detected'
+    $result->model; // 'gpt-image'
+    $result->generatedAt; // '2026-07-27T18:34:12Z'
+
+    if ($result->type === 'c2pa') {
+        $result->validationState; // 'trusted'
+        $result->issuer; // 'OpenAI OpCo, LLC'
+    }
+}
+
+$response->toArray(); // ['object' => 'content_provenance_check', ...]
+```
+
 ### `Images` Resource
 
 #### `create`
 
-Creates an image given a prompt.
+Creates an image given a prompt. GPT Image models return base64-encoded image data rather than an image URL.
 
 ```php
 $response = $client->images()->create([
-    'model' => 'dall-e-3',
+    'model' => 'gpt-image-2.6-flare',
     'prompt' => 'A cute baby sea otter',
     'n' => 1,
     'size' => '1024x1024',
-    'response_format' => 'url',
+    'output_format' => 'png',
 ]);
 
-$response->created; // 1589478378
-
 foreach ($response->data as $data) {
-    $data->url; // 'https://oaidalleapiprodscus.blob.core.windows.net/private/...'
-    $data->b64_json; // null
+    file_put_contents('generated.png', base64_decode($data->b64_json));
 }
+```
 
-$response->toArray(); // ['created' => 1589478378, data => ['url' => 'https://oaidalleapiprodscus...', ...]]
+#### `create streamed`
+
+Streams [image generation events](https://developers.openai.com/api/reference/resources/images/methods/generate). Set `partial_images` to request previews before the completed image.
+
+```php
+$stream = $client->images()->createStreamed([
+    'model' => 'gpt-image-2.6-flare',
+    'prompt' => 'A cute baby sea otter',
+    'n' => 1,
+    'size' => '1024x1024',
+    'output_format' => 'png',
+    'partial_images' => 1,
+]);
+
+foreach ($stream as $image) {
+    if ($image->event === 'image_generation.completed') {
+        file_put_contents('generated.png', base64_decode($image->response->b64Json));
+    }
+}
 ```
 
 #### `edit`
 
-Creates an edited or extended image given an original image and a prompt.
+Creates an edited image given an original image and a prompt. The optional mask must have the same dimensions as the input image.
 
 ```php
 $response = $client->images()->edit([
-    'image' => fopen('image_edit_original.png', 'r'),
-    'mask' => fopen('image_edit_mask.png', 'r'),
+    'model' => 'gpt-image-2.6-flare',
+    'image' => fopen('image_edit_original.png', 'rb'),
+    'mask' => fopen('image_edit_mask.png', 'rb'),
     'prompt' => 'A sunlit indoor lounge area with a pool containing a flamingo',
     'n' => 1,
-    'size' => '256x256',
-    'response_format' => 'url',
+    'size' => '1024x1024',
+    'output_format' => 'png',
 ]);
 
-$response->created; // 1589478378
-
 foreach ($response->data as $data) {
-    $data->url; // 'https://oaidalleapiprodscus.blob.core.windows.net/private/...'
-    $data->b64_json; // null
+    file_put_contents('edited.png', base64_decode($data->b64_json));
 }
-
-$response->toArray(); // ['created' => 1589478378, data => ['url' => 'https://oaidalleapiprodscus...', ...]]
 ```
 
-#### `variation`
+#### `edit streamed`
 
-Creates a variation of a given image.
+Streams [image edit events](https://developers.openai.com/api/reference/resources/images/methods/edit) from an original image and a prompt.
 
 ```php
-$response = $client->images()->variation([
-    'image' => fopen('image_edit_original.png', 'r'),
+$stream = $client->images()->editStreamed([
+    'model' => 'gpt-image-2.6-flare',
+    'image' => fopen('image_edit_original.png', 'rb'),
+    'prompt' => 'Replace the background with a rocky coastline',
     'n' => 1,
-    'size' => '256x256',
-    'response_format' => 'url',
+    'size' => '1024x1024',
+    'output_format' => 'png',
+    'partial_images' => 1,
 ]);
 
-$response->created; // 1589478378
-
-foreach ($response->data as $data) {
-    $data->url; // 'https://oaidalleapiprodscus.blob.core.windows.net/private/...'
-    $data->b64_json; // null
+foreach ($stream as $image) {
+    if ($image->event === 'image_edit.completed') {
+        file_put_contents('edited.png', base64_decode($image->response->b64Json));
+    }
 }
-
-$response->toArray(); // ['created' => 1589478378, data => ['url' => 'https://oaidalleapiprodscus...', ...]]
 ```
 
 ### `Batches` Resource
@@ -1632,6 +3069,23 @@ $response->chunkingStrategy->chunkOverlapTokens; // 400
 $response->toArray(); // ['id' => 'file-fUU0hFRuQ1GzhOweTNeJlCXG', ...]
 ```
 
+#### `content`
+
+Retrieve the parsed content of a file in a vector store.
+
+```php
+$response = $client->vectorStores()->files()->content(
+    vectorStoreId: 'vs_vzfQhlTWVUl38QGqQAoQjeDF',
+    fileId: 'file-fUU0hFRuQ1GzhOweTNeJlCXG',
+);
+
+$response->object; // 'vector_store.file_content.page'
+$response->data[0]->type; // 'text'
+$response->data[0]->text; // 'Annual plans have a 14-day refund window.'
+$response->hasMore; // false
+$response->nextPage; // null
+```
+
 #### `delete`
 
 Delete a vector store file. This will remove the file from the vector store but the file itself will not be deleted. To delete the file, use the delete file endpoint.
@@ -1812,11 +3266,227 @@ foreach ($response->data as $result) {
 $response->toArray(); // ['object' => 'list', ...]]
 ```
 
+### `Webhooks` Resource
+
+OpenAI calls a webhook endpoint when something happens in your project, for example when a background response or a batch is finished. With this resource you manage the endpoints of the project that your API key belongs to. To check the calls that you receive, see [Webhooks](#webhooks).
+
+#### `create`
+
+Creates a webhook endpoint. Only this response and the one of `rotateSecret` contain the signing secret, so store it right away and keep it out of your logs.
+
+An event type can be a case of the `WebhookEvent` enum or a string. The enum also has `live.*` and some `safety.*` events that the endpoint of a project does not accept.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->create([
+    'name' => 'Production',
+    'url' => 'https://example.com/webhooks/openai',
+    'event_types' => [
+        WebhookEvent::ResponseCompleted,
+        WebhookEvent::ResponseFailed,
+    ],
+]);
+
+$response->id; // 'whe_abc123'
+$response->object; // 'webhook_endpoint'
+$response->createdAt; // 1760000000
+$response->name; // 'Production'
+$response->url; // 'https://example.com/webhooks/openai'
+$response->eventTypes; // ['response.completed', 'response.failed']
+$response->signingSecret; // 'whsec_...', pass it to the WebhookSignatureVerifier
+
+$response->toArray(); // ['id' => 'whe_abc123', ...]
+```
+
+#### `list`
+
+Lists the webhook endpoints of the project, newest first. Pass `lastId` as `after` to get the next page.
+
+```php
+$response = $client->webhooks()->list([
+    'limit' => 10,
+]);
+
+$response->object; // 'list'
+$response->lastId; // 'whe_abc123'
+$response->hasMore; // false
+
+foreach ($response->data as $result) {
+    $result->id; // 'whe_abc123'
+    $result->name; // 'Production'
+}
+
+$response->toArray(); // ['object' => 'list', 'data' => [...], ...]
+```
+
+#### `retrieve`
+
+Retrieves a webhook endpoint. It contains a masked hint instead of the signing secret.
+
+```php
+$response = $client->webhooks()->retrieve('whe_abc123');
+
+$response->id; // 'whe_abc123'
+$response->url; // 'https://example.com/webhooks/openai'
+$response->signingSecretHint; // a masked version of the signing secret
+$response->updatedAt; // 1760000000
+```
+
+#### `update`
+
+Updates the name, the URL or the event types of a webhook endpoint. The given event types replace the current ones.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->update('whe_abc123', [
+    'event_types' => [WebhookEvent::BatchCompleted],
+]);
+
+$response->eventTypes; // ['batch.completed']
+```
+
+#### `delete`
+
+Deletes a webhook endpoint.
+
+```php
+$response = $client->webhooks()->delete('whe_abc123');
+
+$response->id; // 'whe_abc123'
+$response->object; // 'webhook_endpoint.deleted'
+$response->deleted; // true
+```
+
+#### `rotateSecret`
+
+Replaces the signing secret. The old secret is invalid immediately, unless you keep it active for 24 hours.
+
+```php
+$response = $client->webhooks()->rotateSecret('whe_abc123', [
+    'keep_old_secret_active_for_24_hours' => true,
+]);
+
+$response->signingSecret; // 'whsec_...'
+```
+
+#### `test`
+
+Sends a sample event to a webhook endpoint. `success` is always `true` for a returned result, so look at `statusCode` to see how your endpoint answered. If OpenAI could not send the event, a `ServerException` is thrown.
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$response = $client->webhooks()->test('whe_abc123', [
+    'event_type' => WebhookEvent::ResponseCompleted,
+]);
+
+$response->webhookEndpointId; // 'whe_abc123'
+$response->eventType; // 'response.completed'
+$response->statusCode; // 200
+$response->success; // true
+```
+
+### `Webhooks Event Types` Resource
+
+#### `list`
+
+Lists the event types that are available to the project.
+
+```php
+$response = $client->webhooks()->eventTypes()->list();
+
+$response->data; // ['response.completed', 'response.failed', ...]
+```
+
+### Live Sessions
+
+Use the [Live Sessions API](https://developers.openai.com/api/reference/resources/live/methods/create) to start a WebRTC session, place an outbound SIP call or answer an incoming one. The SIP example uses fictitious numbers and trunk credentials. Keep real credentials on your server.
+
+```php
+$response = $client->live()->sessions()->create([
+    'session' => ['model' => 'gpt-live-1.1'],
+    'transport' => [
+        'type' => 'sip',
+        'destination' => '+12025550123',
+        'trunk' => [
+            'provider_url' => 'sips:trunk.example.com',
+            'caller_number' => '+12025550100',
+            'auth' => [
+                'type' => 'digest',
+                'username' => 'example-user',
+                'password' => 'example-password',
+            ],
+        ],
+    ],
+]);
+
+$sessionId = $response->session['id'];
+
+// When you want to end the call:
+$client->live()->sessions()->hangup($sessionId);
+```
+
+A successful SIP create response means the session was initialized, not that the callee answered. Avoid blindly retrying a failed request: it may place a second call. For WebRTC, send the SDP offer in `transport.sdp` and read the answer from the response's `$response->transport['sdp']`.
+
+For an incoming SIP call, OpenAI sends the `live.transport.incoming` webhook. [Verify its signature](#webhooks) and answer the call with the session ID from the event:
+
+```php
+use OpenAI\Enums\Webhooks\WebhookEvent;
+
+$event = json_decode((string) $incomingRequest->getBody(), true);
+
+if ($event['type'] === WebhookEvent::LiveTransportIncoming->value) {
+    $client->live()->sessions()->accept($event['data']['session_id'], [
+        'session' => [
+            'type' => 'live',
+            'model' => 'gpt-live-1.1',
+            'instructions' => 'You answer the phone of a bike shop.',
+        ],
+    ]);
+}
+```
+
+Instead of accepting it, you can turn the call down. You can transfer a running call:
+
+```php
+// Send a SIP status code, here "486 Busy Here":
+$client->live()->sessions()->reject($sessionId, ['status_code' => 486]);
+
+// Send the caller of a running call to another number:
+$client->live()->sessions()->refer($sessionId, ['target_uri' => 'tel:+12025550123']);
+```
+
 ### Realtime Ephemeral Keys
+
+#### `createClientSecret`
+
+Create a short-lived [Realtime client secret](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create) for WebRTC or transcription. Call this method on the server with your standard API key and pass the temporary value to the client. If you are migrating from Realtime Beta, remove the `OpenAI-Beta: realtime=v1` header from your client configuration.
+
+```php
+$response = $client->realtime()->createClientSecret([
+    'expires_after' => [
+        'anchor' => 'created_at',
+        'seconds' => 60,
+    ],
+    'session' => [
+        'type' => 'realtime',
+        'model' => 'gpt-realtime-2.1',
+        'audio' => ['output' => ['voice' => 'alloy']],
+    ],
+]);
+
+$response->value; // 'ek_test_secret'
+$response->expiresAt; // expiration timestamp in seconds
+$response->session['id']; // 'sess_test'
+```
+
+For a transcription session, send `session.type` as `transcription` and set the input transcription model under `session.audio.input.transcription`. Calling `createClientSecret()` with no parameters uses the API defaults.
 
 #### `token`
 
-Create an ephemeral API token for real time sessions.
+Create an ephemeral token using the legacy Realtime Beta sessions endpoint.
 
 ```php
 $response = $client->realtime()->token();
@@ -1827,13 +3497,114 @@ $response->clientSecret->expiresAt // 1717703267
 
 #### `transcribeToken`
 
-Create an ephemeral API token for real time transcription sessions.
+Create an ephemeral token using the legacy Realtime Beta transcription sessions endpoint.
 
 ```php
 $response = $client->realtime()->transcribeToken();
 
 $response->clientSecret->value // 'et-1234567890abcdefg'
 $response->clientSecret->expiresAt // 1717703267
+```
+
+### Organization Usage and Costs
+
+Get the [usage and the costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage) of your organization. These endpoints need an [admin API key](https://platform.openai.com/settings/organization/admin-keys) instead of a standard one. Set it next to your API key, and it will only be used for them:
+
+```php
+$client = OpenAI::factory()
+    ->withApiKey($yourApiKey)
+    ->withAdminApiKey($yourAdminApiKey)
+    ->make();
+```
+
+#### `costs`
+
+Get the costs per day. They can be grouped by `project_id`, `line_item` and other fields.
+
+```php
+$response = $client->usage()->costs([
+    'start_time' => strtotime('-30 days'),
+    'limit' => 30,
+    'group_by' => ['line_item'],
+]);
+
+foreach ($response->data as $bucket) {
+    $bucket->startTime; // 1796256000
+    $bucket->endTime; // 1796342400
+    $bucket->startTimeIso; // '2026-12-03T00:00:00+00:00'
+    $bucket->endTimeIso; // '2026-12-04T00:00:00+00:00'
+
+    foreach ($bucket->results as $result) {
+        $result->amount->value; // 0.06
+        $result->amount->currency; // 'usd'
+        $result->listAmount?->value; // 0.08
+        $result->lineItem; // 'gpt-6.3-astra, input_tokens'
+    }
+}
+
+$response->hasMore; // true
+$response->nextPage; // 'page_AAAAAGdGxdEiJdKOAAAAAGcqsYA='
+
+$response->toArray(); // ['object' => 'page', 'data' => [...], ...]
+```
+
+Pass `nextPage` as `page` to get the next buckets, with the same filters and grouping:
+
+```php
+$parameters = ['start_time' => strtotime('-90 days'), 'limit' => 30];
+$total = 0.0;
+
+do {
+    $response = $client->usage()->costs($parameters);
+
+    foreach ($response->data as $bucket) {
+        foreach ($bucket->results as $result) {
+            $total += $result->amount->value;
+        }
+    }
+
+    $parameters['page'] = $response->nextPage;
+} while ($response->hasMore);
+```
+
+#### `completions`
+
+Get the tokens that were used for generating text, per minute, hour or day.
+
+```php
+$response = $client->usage()->completions([
+    'start_time' => strtotime('-7 days'),
+    'bucket_width' => '1d',
+    'group_by' => ['project_id', 'model'],
+]);
+
+foreach ($response->data[0]->results as $result) {
+    $result->projectId; // 'proj_abc'
+    $result->model; // 'gpt-6.3-astra'
+    $result->inputTokens; // 5000
+    $result->inputCachedTokens; // 1800
+    $result->outputTokens; // 1000
+    $result->numModelRequests; // 5
+}
+```
+
+A field such as `projectId` or `model` is `null` if the results aren't grouped by it.
+
+#### Other usage
+
+The usage of the other products works in the same way:
+
+```php
+$client->usage()->decisions($parameters);
+$client->usage()->embeddings($parameters);
+$client->usage()->moderations($parameters);
+$client->usage()->images($parameters);
+$client->usage()->audioSpeeches($parameters);
+$client->usage()->audioTranscriptions($parameters);
+$client->usage()->vectorStores($parameters);
+$client->usage()->codeInterpreterSessions($parameters);
+$client->usage()->fileSearchCalls($parameters);
+$client->usage()->webSearchCalls($parameters);
 ```
 
 ### `Completions` Resource (legacy)
@@ -1898,6 +3669,12 @@ foreach($stream as $response){
 
 </details>
 
+<a name="variation"></a>
+
+### Image variations (deprecated)
+
+The client still exposes `variation()` for compatibility with custom endpoints. The [first-party OpenAI image variations endpoint](https://developers.openai.com/api/reference/resources/images/methods/create_variation) no longer accepts requests. For a similar result on OpenAI, use the separate `edit()` method with a GPT Image model and the original image.
+
 ### `Assistants` Resource (deprecated)
 
 > [!WARNING]
@@ -1937,9 +3714,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -1961,9 +3738,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -1987,9 +3764,9 @@ $response->description; // null
 $response->tools[0]->type; // 'code_interpreter'
 $response->toolResources; // []
 $response->metadata; // []
-$response->temperature: // null
-$response->topP: // null
-$response->format: // 'auto'
+$response->temperature; // null
+$response->topP; // null
+$response->responseFormat; // 'auto'
 
 $response->toArray(); // ['id' => 'asst_gxzBkD1wkKEloYqZ410pT5pd', ...]
 ```
@@ -2181,10 +3958,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -2211,10 +3984,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -2246,10 +4015,6 @@ $response->id; // 'msg_SKYwvF3zcigxthfn6F4hnpdU'
 $response->object; // 'thread.message'
 $response->createdAt; // 1623936000
 $response->threadId; // 'thread_tKFLqzRN9n7MnyKKvc1Q7868'
-$response->status; // 'in_progress
-$response->incompleteDetails; // null
-$response->completedAt; // null
-$response->incompleteAt; // null
 $response->role; // 'user'
 $response->content[0]->type; // 'text'
 $response->content[0]->text->value; // 'What is the sum of 5 and 7?'
@@ -2820,7 +4585,7 @@ foreach ($response->resultFiles as $result) {
     $result->filename; // 'mydata.jsonl'
     $result->purpose; // 'fine-tune'
     $result->status; // 'succeeded'
-    $result->status_details; // null
+    $result->statusDetails; // null
 }
 
 foreach ($response->validationFiles as $result) {
@@ -2937,7 +4702,7 @@ $meta->toArray();
 // ]
 ```
 
-On streaming responses you can access the meta information on the reponse stream object.
+On streaming responses you can access the meta information on the response stream object.
 
 ```php
 $stream = $client->completions()->createStreamed([
@@ -3006,18 +4771,18 @@ use OpenAI\Testing\ClientFake;
 use OpenAI\Responses\Chat\CreateStreamedResponse;
 
 $client = new ClientFake([
-    CreateStreamedResponse::fake(fopen('file.txt', 'r'););
+    CreateStreamedResponse::fake(fopen('file.txt', 'r'))
 ]);
 
 $completion = $client->chat()->createStreamed([
-        'model' => 'gpt-3.5-turbo',
-        'messages' => [
-            ['role' => 'user', 'content' => 'Hello!'],
-        ],
+    'model' => 'gpt-3.5-turbo',
+    'messages' => [
+        ['role' => 'user', 'content' => 'Hello!'],
+    ],
 ]);
 
 expect($response->getIterator()->current())
-        ->id->toBe('chatcmpl-6yo21W6LVo8Tw2yBf7aGf2g17IeIl');
+    ->id->toBe('chatcmpl-6yo21W6LVo8Tw2yBf7aGf2g17IeIl');
 ```
 
 After the requests have been sent there are various methods to ensure that the expected requests were sent:
@@ -3062,6 +4827,25 @@ $completion = $client->completions()->create([
     'model' => 'gpt-3.5-turbo-instruct',
     'prompt' => 'PHP is ',
 ]);
+```
+
+## Webhooks
+
+The package includes a signature verifier for OpenAI webhooks. To verify the signature of incoming webhook requests, you can use the `OpenAI\Webhooks\WebhookSignatureVerifier` class. You get the signing secret when you [create a webhook endpoint](#webhooks-resource).
+
+```php
+use OpenAI\Webhooks\WebhookSignatureVerifier;
+use OpenAI\Exceptions\WebhookVerificationException;
+
+$verifier = new WebhookSignatureVerifier('whsec_{your-webhook-signing-secret}');
+
+try {
+    $verifier->verify($incomingRequest);
+    
+    // The request is verified
+} catch (WebhookVerificationException $exception) {
+    // The request could not be verified
+}
 ```
 
 ## Services

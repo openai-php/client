@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OpenAI\Contracts\Resources;
 
+use OpenAI\Responses\Responses\CompactedResponse;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\DeleteResponse;
@@ -39,8 +40,20 @@ interface ResponsesContract
      * Retrieves a model response with the given ID.
      *
      * @see https://platform.openai.com/docs/api-reference/responses/retrieve
+     *
+     * @param  array<string, mixed>  $parameters
      */
-    public function retrieve(string $id): RetrieveResponse;
+    public function retrieve(string $id, array $parameters = []): RetrieveResponse;
+
+    /**
+     * Retrieves a streamed response.
+     *
+     * @see https://platform.openai.com/docs/api-reference/responses/retrieve
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return StreamResponse<CreateStreamedResponse>
+     */
+    public function retrieveStreamed(string $id, array $parameters = []): StreamResponse;
 
     /**
      * Cancels a model response with the given ID. Must be marked as 'background' to be cancellable.
@@ -57,6 +70,15 @@ interface ResponsesContract
     public function delete(string $id): DeleteResponse;
 
     /**
+     * Compacts a conversation into the user messages and one encrypted compaction item.
+     *
+     * @see https://developers.openai.com/api/reference/resources/responses/methods/compact
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public function compact(array $parameters): CompactedResponse;
+
+    /**
      * Returns a list of input items for a given response.
      *
      * @see https://platform.openai.com/docs/api-reference/responses/input-items
@@ -64,6 +86,11 @@ interface ResponsesContract
      * @param  array<string, mixed>  $parameters
      */
     public function list(string $id, array $parameters = []): ListInputItems;
+
+    /**
+     * Count the input tokens of a request before sending it.
+     */
+    public function inputTokens(): ResponsesInputTokensContract;
 
     /**
      * Manage conversations as a sub-resource of Responses namespace for convenience in tests.

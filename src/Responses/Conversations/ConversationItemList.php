@@ -48,9 +48,12 @@ final class ConversationItemList implements ResponseContract, ResponseHasMetaInf
     public static function from(array $attributes, MetaInformation $meta): self
     {
         $items = array_map(
-            fn (array $item): ConversationItem => ConversationItem::from($item),
+            ConversationItem::from(...),
             $attributes['data'],
         );
+
+        // The parsed items are no longer needed, and their large shape degrades PHPStan type narrowing.
+        unset($attributes['data']);
 
         return new self(
             object: $attributes['object'],

@@ -15,7 +15,7 @@ it('records a edits create request', function () {
         'instruction' => 'Fix the spelling mistakes',
     ]);
 
-    $fake->assertSent(Edits::class, function ($method, $parameters) {
+    $fake->assertSent(Edits::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'text-davinci-edit-001' &&
             $parameters['input'] === 'What day of the wek is it?' &&

@@ -40,8 +40,8 @@ final class InputMessageContentInputImage implements ResponseContract
         return new self(
             type: $attributes['type'],
             detail: $attributes['detail'],
-            fileId: $attributes['file_id'],
-            imageUrl: $attributes['image_url'],
+            fileId: $attributes['file_id'] ?? null,
+            imageUrl: $attributes['image_url'] ?? null,
         );
     }
 

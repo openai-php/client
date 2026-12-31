@@ -6,12 +6,12 @@ namespace OpenAI\Responses\Moderations;
 
 use OpenAI\Enums\Moderations\Category;
 
-final class CreateResponseCategory
+final readonly class CreateResponseCategory
 {
     private function __construct(
-        public readonly Category $category,
-        public readonly bool $violated,
-        public readonly float $score,
+        public Category $category,
+        public bool $violated,
+        public float $score,
     ) {}
 
     /**

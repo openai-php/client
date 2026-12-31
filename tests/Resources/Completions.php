@@ -14,7 +14,7 @@ test('create', function () {
     $client = mockClient('POST', 'completions', [
         'model' => 'da-vince',
         'prompt' => 'hi',
-    ], \OpenAI\ValueObjects\Transporter\Response::from(completion(), metaHeaders()));
+    ], OpenAI\ValueObjects\Transporter\Response::from(completion(), metaHeaders()));
 
     $result = $client->completions()->create([
         'model' => 'da-vince',
@@ -93,6 +93,11 @@ test('create streamed', function () {
         ->index->toBe(0)
         ->logprobs->toBe(null)
         ->finishReason->toBeNull();
+
+    $iterator = iterator_to_array($result->getIterator());
+    $last = end($iterator);
+    expect($last->usage)
+        ->toBeInstanceOf(CreateResponseUsage::class);
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

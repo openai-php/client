@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Edits;
 
-final class CreateResponseChoice
+final readonly class CreateResponseChoice
 {
     private function __construct(
-        public readonly string $text,
-        public readonly int $index,
+        public string $text,
+        public int $index,
     ) {}
 
     /**

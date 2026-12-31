@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * @return array<string, array<string, string>|int|string>
+ */
 function conversationResource(): array
 {
     return [
@@ -10,6 +13,9 @@ function conversationResource(): array
     ];
 }
 
+/**
+ * @return array<string, bool|string>
+ */
 function conversationDeletedResource(): array
 {
     return [
@@ -19,6 +25,9 @@ function conversationDeletedResource(): array
     ];
 }
 
+/**
+ * @return array<string, array<int, array<string, string>>|string>
+ */
 function conversationItemResource(): array
 {
     return [

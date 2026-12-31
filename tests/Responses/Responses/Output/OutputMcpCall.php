@@ -16,7 +16,45 @@ test('from', function () {
         ->type->toBe('mcp_call')
         ->approvalRequestId->toBeNull()
         ->error->toBeNull()
-        ->output->toBeNull();
+        ->output->toBeNull()
+        ->status->toBeNull();
+});
+
+test('from with status', function (string $status) {
+    $payload = [
+        ...outputMcpCall(),
+        'status' => $status,
+    ];
+
+    $response = OutputMcpCall::from($payload);
+
+    expect($response)
+        ->toBeInstanceOf(OutputMcpCall::class)
+        ->status->toBe($status)
+        ->and($response->toArray())
+        ->toBe($payload);
+})->with(['in_progress', 'completed', 'incomplete', 'calling', 'failed']);
+
+test('from without optional keys', function () {
+    $attributes = outputMcpCall();
+
+    unset($attributes['approval_request_id'], $attributes['output']);
+
+    set_error_handler(static fn (int $errno, string $errstr): bool => throw new ErrorException($errstr), E_WARNING);
+
+    try {
+        $response = OutputMcpCall::from($attributes);
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($response)
+        ->toBeInstanceOf(OutputMcpCall::class)
+        ->approvalRequestId->toBeNull()
+        ->output->toBeNull()
+        ->status->toBeNull()
+        ->and($response->toArray())
+        ->not->toHaveKey('status');
 });
 
 test('from error as http object', function () {
@@ -27,8 +65,37 @@ test('from error as http object', function () {
         ->error->toBeInstanceOf(GenericResponseError::class)
         ->and($response->error)
         ->code->toBe('401')
-        ->message->toBe('Unauthorized');
+        ->message->toBe('Unauthorized')
+        ->type->toBe('http_error');
 });
+
+test('from error with type', function (string $errorType, int $code, string $message) {
+    $payload = outputMcpErrorCallObject();
+    $payload['error'] = [
+        'type' => $errorType,
+        'code' => $code,
+        'message' => $message,
+    ];
+
+    $response = OutputMcpCall::from($payload);
+
+    expect($response)
+        ->toBeInstanceOf(OutputMcpCall::class)
+        ->error->toBeInstanceOf(GenericResponseError::class)
+        ->and($response->error)
+        ->code->toBe((string) $code)
+        ->message->toBe($message)
+        ->type->toBe($errorType)
+        ->and($response->toArray()['error'])
+        ->toBe([
+            'code' => (string) $code,
+            'message' => $message,
+            'type' => $errorType,
+        ]);
+})->with([
+    'http error' => ['http_error', 401, 'Unauthorized'],
+    'mcp protocol error' => ['mcp_protocol_error', -32602, 'Invalid params'],
+]);
 
 test('from error as string', function () {
     $response = OutputMcpCall::from(outputMcpErrorCallString());
@@ -38,8 +105,13 @@ test('from error as string', function () {
         ->error->toBeInstanceOf(GenericResponseError::class)
         ->and($response->error)
         ->code->toBe('unknown_error')
-        ->message->toBe('Missing or invalid authorization token.');
-
+        ->message->toBe('Missing or invalid authorization token.')
+        ->type->toBeNull()
+        ->and($response->toArray()['error'])
+        ->toBe([
+            'code' => 'unknown_error',
+            'message' => 'Missing or invalid authorization token.',
+        ]);
 });
 
 test('from error as mcp tool execution error', function () {

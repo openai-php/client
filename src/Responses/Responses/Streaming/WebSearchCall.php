@@ -12,7 +12,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type WebSearchCallType array{item_id: string, output_index: int}
+ * @phpstan-type WebSearchCallType array{type: string, item_id: string, output_index: int, sequence_number?: int}
  *
  * @implements ResponseContract<WebSearchCallType>
  */
@@ -27,8 +27,10 @@ final class WebSearchCall implements ResponseContract, ResponseHasMetaInformatio
     use HasMetaInformation;
 
     private function __construct(
+        public readonly string $type,
         public readonly string $itemId,
         public readonly int $outputIndex,
+        public readonly ?int $sequenceNumber,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -38,8 +40,10 @@ final class WebSearchCall implements ResponseContract, ResponseHasMetaInformatio
     public static function from(array $attributes, MetaInformation $meta): self
     {
         return new self(
+            type: $attributes['type'],
             itemId: $attributes['item_id'],
             outputIndex: $attributes['output_index'],
+            sequenceNumber: $attributes['sequence_number'] ?? null,
             meta: $meta,
         );
     }
@@ -49,9 +53,16 @@ final class WebSearchCall implements ResponseContract, ResponseHasMetaInformatio
      */
     public function toArray(): array
     {
-        return [
+        $attributes = [
+            'type' => $this->type,
             'item_id' => $this->itemId,
             'output_index' => $this->outputIndex,
         ];
+
+        if ($this->sequenceNumber !== null) {
+            $attributes['sequence_number'] = $this->sequenceNumber;
+        }
+
+        return $attributes;
     }
 }

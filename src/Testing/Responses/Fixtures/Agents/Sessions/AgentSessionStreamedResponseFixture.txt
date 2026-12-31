@@ -1,0 +1,18 @@
+event: agent.session.created
+data: {"type":"agent.session.created","event_id":"evt_001","session":{"id":"sess_abc123","object":"agent.session","created_at":1792606459,"last_active_at":1792606461,"status":"in_progress","error":null,"metadata":{"purpose":"support"},"vault_ids":[],"agent":{"id":"agent_abc123","model":"gpt-5.4-mini","name":null,"instructions":"Keep every reply to one word.","multi_agent":{"enabled":false,"max_concurrent_subagents":null},"reasoning":{"effort":"low","summary":null},"service_tier":"auto","text":{"format":{"type":"text"},"verbosity":"medium"},"tools":[]},"environment":{"type":"none"},"required_actions":[],"usage":{"input_tokens":7372,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":7377}}}
+
+event: agent.session.turn.created
+data: {"type":"agent.session.turn.created","event_id":"evt_006","session_id":"sess_abc123","turn_id":"turn_abc123","turn":{"id":"turn_abc123","object":"agent.session.turn","agent_id":"agent_abc123","session_id":"sess_abc123","subagent_id":null,"status":"queued","created_at":1792606459,"started_at":null,"completed_at":null,"error":null,"usage":null,"prompt_cache_options":null}}
+
+event: agent.session.turn.output_text.delta
+data: {"type":"agent.session.turn.output_text.delta","event_id":"evt_020","session_id":"sess_abc123","turn_id":"turn_abc123","item_id":"msg_abc123","output_index":1,"content_index":0,"delta":"Paid","obfuscation":"a1b2c3d4e5f6"}
+
+event: agent.session.turn.output_text.done
+data: {"type":"agent.session.turn.output_text.done","event_id":"evt_021","session_id":"sess_abc123","turn_id":"turn_abc123","item_id":"msg_abc123","output_index":1,"content_index":0,"text":"Paid"}
+
+event: agent.session.turn.completed
+data: {"type":"agent.session.turn.completed","event_id":"evt_024","session_id":"sess_abc123","turn_id":"turn_abc123","turn":{"id":"turn_abc123","object":"agent.session.turn","agent_id":"agent_abc123","session_id":"sess_abc123","subagent_id":null,"status":"completed","created_at":1792606459,"started_at":1792606460,"completed_at":1792606461,"error":null,"usage":{"input_tokens":7372,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":7377},"prompt_cache_options":null},"usage":{"input_tokens":7372,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":7377}}
+
+event: agent.session.idle
+data: {"type":"agent.session.idle","event_id":"evt_035","session":{"id":"sess_abc123","object":"agent.session","created_at":1792606459,"last_active_at":1792606461,"status":"idle","error":null,"metadata":{"purpose":"support"},"vault_ids":[],"agent":{"id":"agent_abc123","model":"gpt-5.4-mini","name":null,"instructions":"Keep every reply to one word.","multi_agent":{"enabled":false,"max_concurrent_subagents":null},"reasoning":{"effort":"low","summary":null},"service_tier":"auto","text":{"format":{"type":"text"},"verbosity":"medium"},"tools":[]},"environment":{"type":"none"},"required_actions":[],"usage":{"input_tokens":7372,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":7377}}}
+

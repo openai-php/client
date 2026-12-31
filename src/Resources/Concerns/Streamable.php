@@ -8,14 +8,15 @@ trait Streamable
 {
     /**
      * @param  array<string, mixed>  $parameters
+     * @param  array<int, mixed>  $streamValues
      */
-    private function ensureNotStreamed(array $parameters, string $fallbackFunction = 'createStreamed'): void
+    private function ensureNotStreamed(array $parameters, string $fallbackFunction = 'createStreamed', array $streamValues = [true]): void
     {
         if (! isset($parameters['stream'])) {
             return;
         }
 
-        if ($parameters['stream'] !== true) {
+        if (! in_array($parameters['stream'], $streamValues, true)) {
             return;
         }
 
@@ -28,9 +29,9 @@ trait Streamable
      * @param  array<string, mixed>  $parameters
      * @return array<string, mixed>
      */
-    private function setStreamParameter(array $parameters): array
+    private function setStreamParameter(array $parameters, mixed $streamValue = true): array
     {
-        $parameters['stream'] = true;
+        $parameters['stream'] = $streamValue;
 
         return $parameters;
     }

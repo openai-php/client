@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Embeddings;
 
-final class CreateResponseEmbedding
+final readonly class CreateResponseEmbedding
 {
     /**
-     * @param  array<int, float>  $embedding
+     * @param  array<int, float>|string  $embedding
      */
     private function __construct(
-        public readonly string $object,
-        public readonly ?int $index,
-        public readonly array $embedding,
+        public string $object,
+        public ?int $index,
+        public array|string $embedding,
     ) {}
 
     /**
-     * @param  array{object: string, index?: int, embedding: array<int, float>}  $attributes
+     * @param  array{object: string, index?: int, embedding: array<int, float>|string}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -28,7 +28,7 @@ final class CreateResponseEmbedding
     }
 
     /**
-     * @return array{object: string, index?: int, embedding: array<int, float>}
+     * @return array{object: string, index?: int, embedding: array<int, float>|string}
      */
     public function toArray(): array
     {

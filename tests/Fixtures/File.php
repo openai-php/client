@@ -10,6 +10,7 @@ function fileResource(): array
         'object' => 'file',
         'bytes' => 140,
         'created_at' => 1613779121,
+        'expires_at' => null,
         'filename' => 'mydata.jsonl',
         'purpose' => 'fine-tune',
         'status' => 'succeeded',
@@ -27,6 +28,7 @@ function fileWithErrorStatusResource(): array
         'object' => 'file',
         'bytes' => 181023,
         'created_at' => 1678253244,
+        'expires_at' => null,
         'filename' => 'mydata_corrupt.jsonl',
         'purpose' => 'fine-tune',
         'status' => 'error',
@@ -62,6 +64,26 @@ function fileContentResource(): string
 function fileResourceResource()
 {
     return fopen(__DIR__.'/MyFile.jsonl', 'r');
+}
+
+/**
+ * An upload as Symfony and Laravel hand it over: the contents sit in a nameless temporary file,
+ * and the name the user gave it is only known to the object.
+ */
+function frameworkUploadedFile(string $clientName): SplFileInfo
+{
+    return new class(__DIR__.'/MyFile.jsonl', $clientName) extends SplFileInfo
+    {
+        public function __construct(string $path, private readonly string $clientName)
+        {
+            parent::__construct($path);
+        }
+
+        public function getClientOriginalName(): string
+        {
+            return $this->clientName;
+        }
+    };
 }
 
 /**

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Embeddings;
 
-final class CreateResponseUsage
+final readonly class CreateResponseUsage
 {
     private function __construct(
-        public readonly int $promptTokens,
-        public readonly int $totalTokens,
+        public int $promptTokens,
+        public int $totalTokens,
     ) {}
 
     /**

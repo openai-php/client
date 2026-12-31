@@ -16,7 +16,7 @@ it('records a containers create request', function () {
         'name' => 'Test Container',
     ]);
 
-    $fake->assertSent(Containers::class, function ($method, $parameters) {
+    $fake->assertSent(Containers::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['name'] === 'Test Container';
     });
@@ -29,7 +29,7 @@ it('records a containers retrieve request', function () {
 
     $fake->containers()->retrieve('container_abc123');
 
-    $fake->assertSent(Containers::class, function ($method, $id) {
+    $fake->assertSent(Containers::class, function ($method, $id): bool {
         return $method === 'retrieve' &&
             $id === 'container_abc123';
     });
@@ -42,7 +42,7 @@ it('records a containers delete request', function () {
 
     $fake->containers()->delete('container_abc123');
 
-    $fake->assertSent(Containers::class, function ($method, $id) {
+    $fake->assertSent(Containers::class, function ($method, $id): bool {
         return $method === 'delete' &&
             $id === 'container_abc123';
     });
@@ -55,7 +55,7 @@ it('records a containers list request', function () {
 
     $fake->containers()->list();
 
-    $fake->assertSent(Containers::class, function ($method) {
+    $fake->assertSent(Containers::class, function ($method): bool {
         return $method === 'list';
     });
 });
@@ -69,7 +69,7 @@ it('records a containers list request with parameters', function () {
         'limit' => 2,
     ]);
 
-    $fake->assertSent(Containers::class, function ($method, $parameters) {
+    $fake->assertSent(Containers::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 2;
     });

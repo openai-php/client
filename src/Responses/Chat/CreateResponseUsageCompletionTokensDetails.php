@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace OpenAI\Responses\Chat;
 
-final class CreateResponseUsageCompletionTokensDetails
+final readonly class CreateResponseUsageCompletionTokensDetails
 {
     private function __construct(
-        public readonly ?int $audioTokens,
-        public readonly ?int $reasoningTokens,
-        public readonly ?int $acceptedPredictionTokens,
-        public readonly ?int $rejectedPredictionTokens
+        public ?int $audioTokens,
+        public ?int $reasoningTokens,
+        public ?int $acceptedPredictionTokens,
+        public ?int $rejectedPredictionTokens,
+        public ?int $textTokens = null,
     ) {}
 
     /**
-     * @param  array{audio_tokens?:int|null, reasoning_tokens?:int|null, accepted_prediction_tokens?:int|null, rejected_prediction_tokens?:int|null}  $attributes
+     * @param  array{audio_tokens?:int|null, reasoning_tokens?:int|null, accepted_prediction_tokens?:int|null, rejected_prediction_tokens?:int|null, text_tokens?:int}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -23,11 +24,12 @@ final class CreateResponseUsageCompletionTokensDetails
             $attributes['reasoning_tokens'] ?? null,
             $attributes['accepted_prediction_tokens'] ?? null,
             $attributes['rejected_prediction_tokens'] ?? null,
+            $attributes['text_tokens'] ?? null,
         );
     }
 
     /**
-     * @return array{audio_tokens?:int, reasoning_tokens?:int, accepted_prediction_tokens?:int, rejected_prediction_tokens?:int}
+     * @return array{audio_tokens?:int, reasoning_tokens?:int, accepted_prediction_tokens?:int, rejected_prediction_tokens?:int, text_tokens?:int}
      */
     public function toArray(): array
     {
@@ -47,6 +49,10 @@ final class CreateResponseUsageCompletionTokensDetails
 
         if (! is_null($this->audioTokens)) {
             $result['audio_tokens'] = $this->audioTokens;
+        }
+
+        if (! is_null($this->textTokens)) {
+            $result['text_tokens'] = $this->textTokens;
         }
 
         return $result;

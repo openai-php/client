@@ -15,7 +15,7 @@ it('records a completions create request', function () {
         'prompt' => 'PHP is ',
     ]);
 
-    $fake->assertSent(Completions::class, function ($method, $parameters) {
+    $fake->assertSent(Completions::class, function ($method, $parameters): bool {
         return $method === 'create' &&
             $parameters['model'] === 'gpt-3.5-turbo-instruct' &&
             $parameters['prompt'] === 'PHP is ';
@@ -32,7 +32,7 @@ it('records a streamed completions create request', function () {
         'prompt' => 'PHP is ',
     ]);
 
-    $fake->assertSent(Completions::class, function ($method, $parameters) {
+    $fake->assertSent(Completions::class, function ($method, $parameters): bool {
         return $method === 'createStreamed' &&
             $parameters['model'] === 'gpt-3.5-turbo-instruct' &&
             $parameters['prompt'] === 'PHP is ';

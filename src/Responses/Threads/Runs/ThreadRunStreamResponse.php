@@ -5,6 +5,7 @@ namespace OpenAI\Responses\Threads\Runs;
 use OpenAI\Contracts\ResponseContract;
 use OpenAI\Exceptions\UnknownEventException;
 use OpenAI\Responses\Concerns\ArrayAccessible;
+use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Threads\Messages\Delta\ThreadMessageDeltaResponse;
 use OpenAI\Responses\Threads\Messages\ThreadMessageResponse;
 use OpenAI\Responses\Threads\Runs\Steps\Delta\ThreadRunStepDeltaResponse;
@@ -40,13 +41,19 @@ class ThreadRunStreamResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         $event = $attributes['__event'];
+
+        if (! is_string($event)) {
+            throw new UnknownEventException('Invalid event type in streamed response');
+        }
+
         unset($attributes['__event']);
 
+        /** @var MetaInformation $meta */
         $meta = $attributes['__meta'];
         unset($attributes['__meta']);
 
         $response = match ($event) {
-            'thread.created' => ThreadResponse::from($attributes, $meta), // @phpstan-ignore-line
+            'thread.created' => ThreadResponse::from($attributes, $meta), // @phpstan-ignore argument.type
             'thread.run.created',
             'thread.run.queued',
             'thread.run.in_progress',
@@ -56,24 +63,24 @@ class ThreadRunStreamResponse implements ResponseContract
             'thread.run.failed',
             'thread.run.cancelling',
             'thread.run.cancelled',
-            'thread.run.expired' => ThreadRunResponse::from($attributes, $meta), // @phpstan-ignore-line
+            'thread.run.expired' => ThreadRunResponse::from($attributes, $meta), // @phpstan-ignore argument.type
             'thread.run.step.created',
             'thread.run.step.in_progress',
             'thread.run.step.completed',
             'thread.run.step.failed',
             'thread.run.step.cancelled',
-            'thread.run.step.expired' => ThreadRunStepResponse::from($attributes, $meta), // @phpstan-ignore-line
-            'thread.run.step.delta' => ThreadRunStepDeltaResponse::from($attributes), // @phpstan-ignore-line
+            'thread.run.step.expired' => ThreadRunStepResponse::from($attributes, $meta), // @phpstan-ignore argument.type
+            'thread.run.step.delta' => ThreadRunStepDeltaResponse::from($attributes), // @phpstan-ignore argument.type
             'thread.message.created',
             'thread.message.in_progress',
             'thread.message.completed',
-            'thread.message.incomplete' => ThreadMessageResponse::from($attributes, $meta), // @phpstan-ignore-line
-            'thread.message.delta' => ThreadMessageDeltaResponse::from($attributes), // @phpstan-ignore-line
+            'thread.message.incomplete' => ThreadMessageResponse::from($attributes, $meta), // @phpstan-ignore argument.type
+            'thread.message.delta' => ThreadMessageDeltaResponse::from($attributes), // @phpstan-ignore argument.type
             default => throw new UnknownEventException('Unknown event: '.$event),
         };
 
         return new self(
-            $event, // @phpstan-ignore-line
+            $event,
             $response,
         );
     }

@@ -10,8 +10,9 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
  * @phpstan-import-type ReasoningSummaryType from OutputReasoningSummary
+ * @phpstan-import-type ReasoningTextType from OutputReasoningText
  *
- * @phpstan-type OutputReasoningType array{id: string, summary: array<int, ReasoningSummaryType>, type: 'reasoning', encrypted_content: string|null, status?: 'in_progress'|'completed'|'incomplete'|null}
+ * @phpstan-type OutputReasoningType array{id: string, summary: array<int, ReasoningSummaryType>, type: 'reasoning', content?: array<int, ReasoningTextType>|null, encrypted_content: string|null, status?: 'in_progress'|'completed'|'incomplete'|null}
  *
  * @implements ResponseContract<OutputReasoningType>
  */
@@ -28,6 +29,7 @@ final class OutputReasoning implements ResponseContract
      * @param  array<int, OutputReasoningSummary>  $summary
      * @param  'reasoning'  $type
      * @param  'in_progress'|'completed'|'incomplete'|null  $status
+     * @param  array<int, OutputReasoningText>|null  $content
      */
     private function __construct(
         public readonly string $id,
@@ -35,6 +37,7 @@ final class OutputReasoning implements ResponseContract
         public readonly string $type,
         public readonly ?string $encryptedContent,
         public readonly ?string $status,
+        public readonly ?array $content = null,
     ) {}
 
     /**
@@ -43,9 +46,17 @@ final class OutputReasoning implements ResponseContract
     public static function from(array $attributes): self
     {
         $summary = array_map(
-            static fn (array $summary): OutputReasoningSummary => OutputReasoningSummary::from($summary),
+            OutputReasoningSummary::from(...),
             $attributes['summary'],
         );
+
+        $rawContent = $attributes['content'] ?? null;
+        $content = is_array($rawContent)
+            ? array_map(
+                OutputReasoningText::from(...),
+                $rawContent,
+            )
+            : null;
 
         return new self(
             id: $attributes['id'],
@@ -53,6 +64,7 @@ final class OutputReasoning implements ResponseContract
             type: $attributes['type'],
             encryptedContent: $attributes['encrypted_content'] ?? null,
             status: $attributes['status'] ?? null,
+            content: $content,
         );
     }
 
@@ -61,15 +73,28 @@ final class OutputReasoning implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $summary = array_map(
+            static fn (OutputReasoningSummary $summary): array => $summary->toArray(),
+            $this->summary,
+        );
+
+        $content = $this->content === null
+            ? null
+            : array_map(
+                static fn (OutputReasoningText $part): array => $part->toArray(),
+                $this->content,
+            );
+
+        /** @var OutputReasoningType $payload */
+        $payload = [
             'id' => $this->id,
-            'summary' => array_map(
-                static fn (OutputReasoningSummary $summary): array => $summary->toArray(),
-                $this->summary,
-            ),
+            'summary' => $summary,
             'type' => $this->type,
+            ...($content === null ? [] : ['content' => $content]),
             'encrypted_content' => $this->encryptedContent,
             'status' => $this->status,
         ];
+
+        return $payload;
     }
 }

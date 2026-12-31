@@ -14,7 +14,7 @@ it('records a files retrieve request', function () {
 
     $fake->files()->retrieve('file-XjGxS3KTG0uNmNOK362iJua3');
 
-    $fake->assertSent(Files::class, function ($method, $parameters) {
+    $fake->assertSent(Files::class, function ($method, $parameters): bool {
         return $method === 'retrieve' &&
             $parameters === 'file-XjGxS3KTG0uNmNOK362iJua3';
     });
@@ -27,7 +27,7 @@ it('records a files list request', function () {
 
     $fake->files()->list();
 
-    $fake->assertSent(Files::class, function ($method) {
+    $fake->assertSent(Files::class, function ($method): bool {
         return $method === 'list';
     });
 });
@@ -41,7 +41,7 @@ it('records a file list request with parameters', function () {
         'limit' => 1,
     ]);
 
-    $fake->assertSent(Files::class, function ($method, $parameters) {
+    $fake->assertSent(Files::class, function ($method, $parameters): bool {
         return $method === 'list' &&
             $parameters['limit'] === 1;
     });
@@ -54,7 +54,7 @@ it('records a files download request', function () {
 
     $fake->files()->download('file-XjGxS3KTG0uNmNOK362iJua3');
 
-    $fake->assertSent(Files::class, function ($method, $parameters) {
+    $fake->assertSent(Files::class, function ($method, $parameters): bool {
         return $method === 'download' &&
             $parameters === 'file-XjGxS3KTG0uNmNOK362iJua3';
     });
@@ -67,7 +67,7 @@ it('records a files delete request', function () {
 
     $fake->files()->delete('file-XjGxS3KTG0uNmNOK362iJua3');
 
-    $fake->assertSent(Files::class, function ($method, $parameters) {
+    $fake->assertSent(Files::class, function ($method, $parameters): bool {
         return $method === 'delete' &&
             $parameters === 'file-XjGxS3KTG0uNmNOK362iJua3';
     });
@@ -82,7 +82,7 @@ it('records a files upload request', function () {
         'purpose' => 'fine-tune',
     ]);
 
-    $fake->assertSent(Files::class, function ($method, $parameters) {
+    $fake->assertSent(Files::class, function ($method, $parameters): bool {
         return $method === 'upload' &&
             $parameters['purpose'] === 'fine-tune';
     });

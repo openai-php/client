@@ -5,38 +5,69 @@ declare(strict_types=1);
 namespace OpenAI;
 
 use OpenAI\Contracts\ClientContract;
+use OpenAI\Contracts\Resources\LiveContract;
 use OpenAI\Contracts\Resources\RealtimeContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
 use OpenAI\Contracts\TransporterContract;
+use OpenAI\Resources\Agents;
 use OpenAI\Resources\Assistants;
 use OpenAI\Resources\Audio;
 use OpenAI\Resources\Batches;
 use OpenAI\Resources\Chat;
 use OpenAI\Resources\Completions;
 use OpenAI\Resources\Containers;
+use OpenAI\Resources\ContentProvenanceChecks;
 use OpenAI\Resources\Conversations;
+use OpenAI\Resources\Decisions;
 use OpenAI\Resources\Edits;
 use OpenAI\Resources\Embeddings;
 use OpenAI\Resources\Files;
 use OpenAI\Resources\FineTunes;
 use OpenAI\Resources\FineTuning;
 use OpenAI\Resources\Images;
+use OpenAI\Resources\Live;
 use OpenAI\Resources\Models;
 use OpenAI\Resources\Moderations;
 use OpenAI\Resources\Realtime;
 use OpenAI\Resources\Responses;
+use OpenAI\Resources\Skills;
 use OpenAI\Resources\Threads;
+use OpenAI\Resources\Uploads;
+use OpenAI\Resources\Usage;
+use OpenAI\Resources\Vaults;
 use OpenAI\Resources\VectorStores;
+use OpenAI\Resources\Webhooks;
 
-final class Client implements ClientContract
+final readonly class Client implements ClientContract
 {
     /**
      * Creates a Client instance with the given API token.
+     * The admin transporter is used for the requests that need an admin API key, if there is one.
      */
-    public function __construct(private readonly TransporterContract $transporter)
-    {
+    public function __construct(
+        private TransporterContract $transporter,
+        private ?TransporterContract $adminTransporter = null,
+    ) {
         // ..
+    }
+
+    /**
+     * Creates a client with additional headers, using the same HTTP client and configuration.
+     *
+     * @param  array<string, string>  $headers
+     */
+    public function withHttpHeaders(array $headers): self
+    {
+        $transporter = clone $this->transporter;
+        $adminTransporter = $this->adminTransporter !== null ? clone $this->adminTransporter : null;
+
+        foreach ($headers as $name => $value) {
+            $transporter = $transporter->addHeader($name, $value);
+            $adminTransporter = $adminTransporter?->addHeader($name, $value);
+        }
+
+        return new self($transporter, $adminTransporter);
     }
 
     /**
@@ -91,6 +122,36 @@ final class Client implements ClientContract
     }
 
     /**
+     * Create and manage skills for use with the Responses API shell tools.
+     *
+     * @see https://developers.openai.com/api/reference/resources/skills
+     */
+    public function skills(): Skills
+    {
+        return new Skills($this->transporter);
+    }
+
+    /**
+     * Create and manage reusable agents.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents
+     */
+    public function agents(): Agents
+    {
+        return new Agents($this->transporter);
+    }
+
+    /**
+     * Store credentials for MCP servers and OpenAI-hosted environments.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/vaults
+     */
+    public function vaults(): Vaults
+    {
+        return new Vaults($this->transporter);
+    }
+
+    /**
      * Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
      *
      * @see https://platform.openai.com/docs/api-reference/embeddings
@@ -131,6 +192,27 @@ final class Client implements ClientContract
     }
 
     /**
+     * Get the usage and the costs of an organization. This requires an admin API key,
+     * which can be set next to the other one with `OpenAI::factory()->withAdminApiKey()`.
+     *
+     * @see https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage
+     */
+    public function usage(): Usage
+    {
+        return new Usage($this->adminTransporter ?? $this->transporter);
+    }
+
+    /**
+     * Upload large files in several parts.
+     *
+     * @see https://developers.openai.com/api/reference/resources/uploads
+     */
+    public function uploads(): Uploads
+    {
+        return new Uploads($this->transporter);
+    }
+
+    /**
      * List and describe the various models available in the API.
      *
      * @see https://platform.openai.com/docs/api-reference/models
@@ -163,6 +245,16 @@ final class Client implements ClientContract
     }
 
     /**
+     * Evaluate text, images, or both against a list of questions.
+     *
+     * @see https://developers.openai.com/api/docs/guides/decisions
+     */
+    public function decisions(): Decisions
+    {
+        return new Decisions($this->transporter);
+    }
+
+    /**
      * Given an input text, outputs if the model classifies it as violating OpenAI's content policy.
      *
      * @see https://platform.openai.com/docs/api-reference/moderations
@@ -170,6 +262,16 @@ final class Client implements ClientContract
     public function moderations(): Moderations
     {
         return new Moderations($this->transporter);
+    }
+
+    /**
+     * Check whether a file contains known OpenAI provenance signals.
+     *
+     * @see https://developers.openai.com/api/reference/resources/content_provenance_checks
+     */
+    public function contentProvenanceChecks(): ContentProvenanceChecks
+    {
+        return new ContentProvenanceChecks($this->transporter);
     }
 
     /**
@@ -190,6 +292,16 @@ final class Client implements ClientContract
     public function assistants(): Assistants
     {
         return new Assistants($this->transporter);
+    }
+
+    /**
+     * Manage Live sessions.
+     *
+     * @see https://developers.openai.com/api/reference/resources/live
+     */
+    public function live(): LiveContract
+    {
+        return new Live($this->transporter);
     }
 
     /**
@@ -230,5 +342,15 @@ final class Client implements ClientContract
     public function vectorStores(): VectorStoresContract
     {
         return new VectorStores($this->transporter);
+    }
+
+    /**
+     * Manage the endpoints that receive webhook events of the current project.
+     *
+     * @see https://developers.openai.com/api/reference/resources/webhooks/methods/create
+     */
+    public function webhooks(): Webhooks
+    {
+        return new Webhooks($this->transporter);
     }
 }

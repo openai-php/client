@@ -30,6 +30,36 @@ test('from without id', function () {
         ->choices->each->toBeInstanceOf(CreateStreamedResponseChoice::class);
 });
 
+test('from with system fingerprint', function () {
+    $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithSystemFingerprint());
+
+    expect($completion)
+        ->toBeInstanceOf(CreateStreamedResponse::class)
+        ->systemFingerprint->toBe('fp_44709d6fcb')
+        ->and($completion->toArray())->toBe(chatCompletionStreamFirstChunkWithSystemFingerprint());
+});
+
+test('from without system fingerprint', function () {
+    $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
+
+    expect($completion->systemFingerprint)->toBeNull();
+});
+
+test('from with service tier', function () {
+    $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunkWithServiceTier());
+
+    expect($completion)
+        ->toBeInstanceOf(CreateStreamedResponse::class)
+        ->serviceTier->toBe('default')
+        ->and($completion->toArray())->toBe(chatCompletionStreamFirstChunkWithServiceTier());
+});
+
+test('from without service tier', function () {
+    $completion = CreateStreamedResponse::from(chatCompletionStreamFirstChunk());
+
+    expect($completion->serviceTier)->toBeNull();
+});
+
 test('from usage chunk', function () {
     $completion = CreateStreamedResponse::from(chatCompletionStreamUsageChunk());
 

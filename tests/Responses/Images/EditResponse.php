@@ -5,6 +5,7 @@ use OpenAI\Responses\Images\EditResponseData;
 use OpenAI\Responses\Images\ImageResponseUsage;
 use OpenAI\Responses\Images\ImageResponseUsageInputTokensDetails;
 use OpenAI\Responses\Meta\MetaInformation;
+use OpenAI\Testing\Enums\OverrideStrategy;
 
 test('from with url', function () {
     $response = EditResponse::from(imageEditWithUrl(), meta());
@@ -22,6 +23,10 @@ test('as array accessible with url', function () {
     $response = EditResponse::from(imageEditWithUrl(), meta());
 
     expect($response['created'])->toBe(1664136088);
+
+    foreach (array_keys(imageResponseMetadata()) as $key) {
+        expect(isset($response[$key]))->toBeFalse();
+    }
 });
 
 test('to array with url', function () {
@@ -97,6 +102,28 @@ test('to array with usage', function () {
     expect($response->toArray())
         ->toBeArray()
         ->toBe(imageEditWithUsage());
+});
+
+test('from with GPT Image metadata', function () {
+    $attributes = [...imageEditWithB46Json(), ...imageResponseMetadata()];
+    $response = EditResponse::from($attributes, meta());
+
+    expect($response->toArray())->toBe($attributes);
+
+    expect($response)
+        ->background->toBe('opaque')
+        ->outputFormat->toBe('png')
+        ->quality->toBe('low')
+        ->size->toBe('1024x1024')
+        ->model->toBe('gpt-image-2.6-flare')
+        ->safetyIdentifier->toBe('user-123');
+});
+
+test('fake with GPT Image metadata', function () {
+    $attributes = [...imageEditWithB46Json(), ...imageResponseMetadata()];
+    $response = EditResponse::fake($attributes, strategy: OverrideStrategy::Replace);
+
+    expect($response->toArray())->toBe($attributes);
 });
 
 test('fake', function () {

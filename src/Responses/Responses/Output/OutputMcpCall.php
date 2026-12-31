@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ErrorType from GenericResponseError
  * @phpstan-import-type McpErrorType from McpGenericResponseError
  *
- * @phpstan-type OutputMcpCallType array{id: string, server_label: string, type: 'mcp_call', approval_request_id: ?string, arguments: string, error: string|McpErrorType|ErrorType|null, name: string, output: ?string}
+ * @phpstan-type OutputMcpCallType array{id: string, server_label: string, type: 'mcp_call', approval_request_id: ?string, arguments: string, error: string|McpErrorType|ErrorType|null, name: string, output: ?string, status?: 'in_progress'|'completed'|'incomplete'|'calling'|'failed'|null}
  *
  * @implements ResponseContract<OutputMcpCallType>
  */
@@ -29,6 +29,7 @@ final class OutputMcpCall implements ResponseContract
 
     /**
      * @param  'mcp_call'  $type
+     * @param  'in_progress'|'completed'|'incomplete'|'calling'|'failed'|null  $status
      */
     private function __construct(
         public readonly string $id,
@@ -39,6 +40,7 @@ final class OutputMcpCall implements ResponseContract
         public readonly ?string $approvalRequestId = null,
         public readonly McpGenericResponseError|GenericResponseError|null $error = null,
         public readonly ?string $output = null,
+        public readonly ?string $status = null,
     ) {}
 
     /**
@@ -69,9 +71,10 @@ final class OutputMcpCall implements ResponseContract
             type: $attributes['type'],
             arguments: $attributes['arguments'],
             name: $attributes['name'],
-            approvalRequestId: $attributes['approval_request_id'],
+            approvalRequestId: $attributes['approval_request_id'] ?? null,
             error: $errorType,
-            output: $attributes['output'],
+            output: $attributes['output'] ?? null,
+            status: $attributes['status'] ?? null,
         );
     }
 
@@ -80,7 +83,7 @@ final class OutputMcpCall implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'id' => $this->id,
             'server_label' => $this->serverLabel,
             'type' => $this->type,
@@ -92,5 +95,11 @@ final class OutputMcpCall implements ResponseContract
                 : $this->error,
             'output' => $this->output,
         ];
+
+        if ($this->status !== null) {
+            $data['status'] = $this->status;
+        }
+
+        return $data;
     }
 }
