@@ -645,6 +645,29 @@ test('unserializable response has the status code', function (int $statusCode) {
     });
 })->with([200, 403, 413]);
 
+test('unserializable response names the error status in its message', function (int $statusCode, string $contentType, string $contents, ?string $suffix) {
+    $response = new Response($statusCode, array_filter(['Content-Type' => $contentType]), $contents);
+
+    $this->client
+        ->shouldReceive('sendRequest')
+        ->once()
+        ->andReturn($response);
+
+    expect(fn () => $this->http->requestObject(Payload::list('models')))->toThrow(function (UnserializableResponse $e) use ($statusCode, $suffix) {
+        // The JSON error itself differs between PHP versions ("Syntax error", "Syntax error near location 1:1").
+        expect($e->getMessage())->toStartWith('Syntax error')
+            ->and($e->getStatusCode())->toBe($statusCode);
+
+        $suffix === null
+            ? expect($e->getMessage())->not->toContain('(HTTP')
+            : expect($e->getMessage())->toEndWith($suffix);
+    });
+})->with([
+    'empty 404' => [404, '', '', ' (HTTP 404)'],
+    'plain text 403' => [403, 'text/plain', 'RBAC: access denied', ' (HTTP 403)'],
+    'successful status' => [200, 'application/json', 'err', null],
+]);
+
 test('request string or object text', function () {
     $payload = Payload::upload('audio/transcriptions', []);
 
