@@ -12,7 +12,14 @@ final class UnserializableResponse extends Exception
 {
     public function __construct(JsonException $exception, public ResponseInterface $response)
     {
-        parent::__construct($exception->getMessage(), 0, $exception);
+        $message = $exception->getMessage();
+
+        // An error status with a body that is not JSON (an empty 404, a plain text 403, an HTML page of a proxy) says more than the JSON error does.
+        if ($response->getStatusCode() >= 400) {
+            $message .= " (HTTP {$response->getStatusCode()})";
+        }
+
+        parent::__construct($message, 0, $exception);
     }
 
     /**
