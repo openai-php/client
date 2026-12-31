@@ -6,10 +6,13 @@ namespace OpenAI\Responses\Agents\Sessions;
 
 use OpenAI\Contracts\ResponseContract;
 use OpenAI\Exceptions\UnknownEventException;
+use OpenAI\Responses\Agents\Sessions\Streaming\BudgetConsumedPercentage;
 use OpenAI\Responses\Agents\Sessions\Streaming\CommandExecutionOutputDelta;
 use OpenAI\Responses\Agents\Sessions\Streaming\ContentPart;
 use OpenAI\Responses\Agents\Sessions\Streaming\Environment;
 use OpenAI\Responses\Agents\Sessions\Streaming\EnvironmentReset;
+use OpenAI\Responses\Agents\Sessions\Streaming\Outcome;
+use OpenAI\Responses\Agents\Sessions\Streaming\OutcomeEvaluation;
 use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDelta;
 use OpenAI\Responses\Agents\Sessions\Streaming\OutputTextDone;
 use OpenAI\Responses\Agents\Sessions\Streaming\ReasoningSummaryPart;
@@ -39,7 +42,7 @@ final class AgentSessionStreamedResponse implements ResponseContract
 
     private function __construct(
         public readonly string $event,
-        public readonly Session|Environment|EnvironmentReset|Turn|TurnItem|ContentPart|OutputTextDelta|OutputTextDone|ReasoningSummaryPart|ReasoningSummaryTextDelta|ReasoningSummaryTextDone|CommandExecutionOutputDelta|Subagent $response,
+        public readonly Session|Environment|EnvironmentReset|Turn|TurnItem|ContentPart|OutputTextDelta|OutputTextDone|ReasoningSummaryPart|ReasoningSummaryTextDelta|ReasoningSummaryTextDone|CommandExecutionOutputDelta|Subagent|BudgetConsumedPercentage|Outcome|OutcomeEvaluation $response,
     ) {}
 
     /**
@@ -92,6 +95,14 @@ final class AgentSessionStreamedResponse implements ResponseContract
             'agent.session.subagent.created',
             'agent.session.subagent.active',
             'agent.session.subagent.closed' => Subagent::from($attributes, $meta), // @phpstan-ignore argument.type
+            'agent.session.budget_consumed_percentage' => BudgetConsumedPercentage::from($attributes, $meta), // @phpstan-ignore argument.type
+            'agent.session.outcome.set',
+            'agent.session.outcome.cleared' => Outcome::from($attributes, $meta), // @phpstan-ignore argument.type
+            'agent.session.outcome.evaluation.started',
+            'agent.session.outcome.evaluation.heartbeat',
+            'agent.session.outcome.evaluation.completed',
+            'agent.session.outcome.evaluation.failed',
+            'agent.session.outcome.evaluation.interrupted' => OutcomeEvaluation::from($attributes, $meta), // @phpstan-ignore argument.type
             default => throw new UnknownEventException('Unknown agent session streaming event: '.$event),
         };
 
