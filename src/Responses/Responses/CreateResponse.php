@@ -157,8 +157,8 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         $toolChoice = ToolChoiceObjects::parse($attributes['tool_choice']);
         $tools = ToolObjects::parse($attributes['tools']);
 
-        // The parsed output is no longer needed, and its large shape degrades PHPStan type narrowing.
-        unset($attributes['output']);
+        // The parsed values are no longer needed, and their large shapes degrade PHPStan type narrowing.
+        unset($attributes['output'], $attributes['tool_choice'], $attributes['tools']);
 
         return new self(
             id: $attributes['id'],
