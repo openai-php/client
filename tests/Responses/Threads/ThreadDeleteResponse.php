@@ -9,7 +9,7 @@ test('from', function () {
     expect($result)
         ->id->toBe('thread_agvtHUGezjTCt4SKgQg0NJ2Y')
         ->object->toBe('thread.deleted')
-        ->deleted->toBe(true)
+        ->deleted->toBeTrue()
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
 
@@ -32,7 +32,7 @@ test('fake', function () {
 
     expect($response)
         ->id->toBe('thread_agvtHUGezjTCt4SKgQg0NJ2Y')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 });
 
 test('fake with override', function () {
@@ -43,5 +43,5 @@ test('fake with override', function () {
 
     expect($response)
         ->id->toBe('thread_1234')
-        ->deleted->toBe(false);
+        ->deleted->toBeFalse();
 });

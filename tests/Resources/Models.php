@@ -55,7 +55,7 @@ test('delete fine tuned model', function () {
         ->toBeInstanceOf(DeleteResponse::class)
         ->id->toBe('curie:ft-acmeco-2021-03-03-21-44-20')
         ->object->toBe('model')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

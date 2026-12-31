@@ -15,7 +15,7 @@ test('as array accessible', function () {
     $result = SkillDeleteResponse::from(skillDeleteResource(), meta());
 
     expect($result['deleted'])
-        ->toBe(true);
+        ->toBeTrue();
 });
 
 test('to array', function () {

@@ -118,7 +118,7 @@ test('responses.conversations.items create', function () {
         ->data->{0}->toBeInstanceOf(ConversationItem::class)
         ->firstId->toBe('msg_abc')
         ->lastId->toBe('msg_abc')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

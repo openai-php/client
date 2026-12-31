@@ -125,7 +125,7 @@ test('delete', function () {
         ->toBeInstanceOf(ThreadDeleteResponse::class)
         ->id->toBe('thread_agvtHUGezjTCt4SKgQg0NJ2Y')
         ->object->toBe('thread.deleted')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

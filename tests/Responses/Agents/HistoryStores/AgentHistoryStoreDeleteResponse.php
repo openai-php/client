@@ -14,7 +14,7 @@ test('as array accessible', function () {
     $result = AgentHistoryStoreDeleteResponse::from(agentHistoryStoreDeleteResource(), meta());
 
     expect($result['deleted'])
-        ->toBe(true);
+        ->toBeTrue();
 });
 
 test('to array', function () {

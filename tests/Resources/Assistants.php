@@ -133,7 +133,7 @@ test('delete', function () {
         ->toBeInstanceOf(AssistantDeleteResponse::class)
         ->id->toBe('asst_SMzoVX8XmCZEg1EbMHoAm8tc')
         ->object->toBe('assistant.deleted')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

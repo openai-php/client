@@ -69,7 +69,7 @@ test('list', function () {
         ->data->{0}->toBeInstanceOf(ContainerFileResponse::class)
         ->firstId->toBe('cfile_682e0e8a43c88191a7978f477a09bdf5')
         ->lastId->toBe('cfile_682e0e8a43c88191a7978f477a09bdf5')
-        ->hasMore->toBe(false);
+        ->hasMore->toBeFalse();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);
@@ -135,7 +135,7 @@ test('delete', function () {
         ->toBeInstanceOf(ContainerFileDeleteResponse::class)
         ->id->toBe('cfile_682e0e8a43c88191a7978f477a09bdf5')
         ->object->toBe('container.file.deleted')
-        ->deleted->toBe(true);
+        ->deleted->toBeTrue();
 
     expect($result->meta())
         ->toBeInstanceOf(MetaInformation::class);

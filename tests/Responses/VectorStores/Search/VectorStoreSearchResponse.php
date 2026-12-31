@@ -11,8 +11,8 @@ test('from', function () {
         ->searchQuery->toBe('What is the return policy?')
         ->data->toBeArray()->toHaveCount(2)
         ->data->{0}->toBeInstanceOf(VectorStoreSearchResponseFile::class)
-        ->hasMore->toBe(false)
-        ->nextPage->toBe(null);
+        ->hasMore->toBeFalse()
+        ->nextPage->toBeNull();
 });
 
 test('as array accessible', function () {
@@ -35,8 +35,8 @@ test('fake', function () {
     expect($response)
         ->object->toBe('vector_store.search_results.page')
         ->searchQuery->toBe('What is the return policy?')
-        ->hasMore->toBe(false)
-        ->nextPage->toBe(null);
+        ->hasMore->toBeFalse()
+        ->nextPage->toBeNull();
 });
 
 test('fake with override', function () {
@@ -50,6 +50,6 @@ test('fake with override', function () {
     expect($response)
         ->object->toBe('custom_object')
         ->searchQuery->toBe('Custom query')
-        ->hasMore->toBe(false)
+        ->hasMore->toBeFalse()
         ->nextPage->toBeNull();
 });

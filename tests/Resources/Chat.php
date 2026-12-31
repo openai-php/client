@@ -39,7 +39,7 @@ test('create', function () {
         ->message->role->toBe('assistant')
         ->message->content->toBe("\n\nHello there, how may I assist you today?")
         ->index->toBe(0)
-        ->logprobs->toBe(null)
+        ->logprobs->toBeNull()
         ->finishReason->toBe('stop');
 
     expect($result->usage)
@@ -97,7 +97,7 @@ test('create streamed', function () {
         ->delta->role->toBeNull()
         ->delta->content->toBe('Hello')
         ->index->toBe(0)
-        ->logprobs->toBe(null)
+        ->logprobs->toBeNull()
         ->finishReason->toBeNull();
 
     expect($result->meta())
