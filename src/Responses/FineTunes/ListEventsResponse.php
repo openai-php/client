@@ -40,9 +40,7 @@ final class ListEventsResponse implements ResponseContract, ResponseHasMetaInfor
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $data = array_map(fn (array $result): RetrieveResponseEvent => RetrieveResponseEvent::from(
-            $result
-        ), $attributes['data']);
+        $data = array_map(RetrieveResponseEvent::from(...), $attributes['data']);
 
         return new self(
             $attributes['object'],

@@ -42,7 +42,7 @@ final class OutputMessageContentOutputTextLogprob implements ResponseContract
             logprob: $attributes['logprob'],
             bytes: $attributes['bytes'],
             topLogprobs: array_map(
-                fn (array $topLogprob): OutputMessageContentOutputTextTopLogprob => OutputMessageContentOutputTextTopLogprob::from($topLogprob),
+                OutputMessageContentOutputTextTopLogprob::from(...),
                 $attributes['top_logprobs'],
             ),
         );

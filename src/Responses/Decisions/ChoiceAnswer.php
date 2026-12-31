@@ -32,7 +32,7 @@ final readonly class ChoiceAnswer
             $attributes['name'],
             $attributes['choice'],
             array_map(
-                static fn (array $probability): ChoiceProbability => ChoiceProbability::from($probability),
+                ChoiceProbability::from(...),
                 $attributes['probabilities'],
             ),
             (float) $attributes['confidence'],

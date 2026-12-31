@@ -46,7 +46,7 @@ final class ComputerToolCallOutput implements ResponseContract
     public static function from(array $attributes): self
     {
         $acknowledgedSafetyChecks = array_map(
-            fn (array $acknowledgedSafetyCheck): AcknowledgedSafetyCheck => AcknowledgedSafetyCheck::from($acknowledgedSafetyCheck),
+            AcknowledgedSafetyCheck::from(...),
             $attributes['acknowledged_safety_checks'] ?? [],
         );
 

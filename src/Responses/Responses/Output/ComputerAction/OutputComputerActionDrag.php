@@ -39,7 +39,7 @@ final class OutputComputerActionDrag implements ResponseContract
     public static function from(array $attributes): self
     {
         $paths = array_map(
-            static fn (array $path): OutputComputerDragPath => OutputComputerDragPath::from($path),
+            OutputComputerDragPath::from(...),
             $attributes['path'],
         );
 

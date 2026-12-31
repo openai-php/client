@@ -72,7 +72,7 @@ final class OutputComputerToolCall implements ResponseContract
         };
 
         $pendingSafetyChecks = array_map(
-            fn (array $safetyCheck): OutputComputerPendingSafetyCheck => OutputComputerPendingSafetyCheck::from($safetyCheck),
+            OutputComputerPendingSafetyCheck::from(...),
             $attributes['pending_safety_checks'] ?? []
         );
 

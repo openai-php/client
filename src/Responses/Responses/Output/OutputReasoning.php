@@ -46,14 +46,14 @@ final class OutputReasoning implements ResponseContract
     public static function from(array $attributes): self
     {
         $summary = array_map(
-            static fn (array $summary): OutputReasoningSummary => OutputReasoningSummary::from($summary),
+            OutputReasoningSummary::from(...),
             $attributes['summary'],
         );
 
         $rawContent = $attributes['content'] ?? null;
         $content = is_array($rawContent)
             ? array_map(
-                static fn (array $part): OutputReasoningText => OutputReasoningText::from($part),
+                OutputReasoningText::from(...),
                 $rawContent,
             )
             : null;

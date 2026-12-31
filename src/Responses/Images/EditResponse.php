@@ -47,9 +47,7 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $results = array_map(fn (array $result): EditResponseData => EditResponseData::from(
-            $result
-        ), $attributes['data']);
+        $results = array_map(EditResponseData::from(...), $attributes['data']);
 
         return new self(
             $attributes['created'],

@@ -58,13 +58,9 @@ final class TranscriptionResponse implements ResponseContract, ResponseHasMetaIn
             $attributes = ['text' => $attributes];
         }
 
-        $segments = isset($attributes['segments']) ? array_map(fn (array $result): TranscriptionResponseSegment => TranscriptionResponseSegment::from(
-            $result
-        ), $attributes['segments']) : [];
+        $segments = isset($attributes['segments']) ? array_map(TranscriptionResponseSegment::from(...), $attributes['segments']) : [];
 
-        $words = isset($attributes['words']) ? array_map(fn (array $result): TranscriptionResponseWord => TranscriptionResponseWord::from(
-            $result
-        ), $attributes['words']) : [];
+        $words = isset($attributes['words']) ? array_map(TranscriptionResponseWord::from(...), $attributes['words']) : [];
 
         $logprobs = isset($attributes['logprobs']) ? array_map(fn (array $result): Logprobs => Logprobs::from(
             $result,

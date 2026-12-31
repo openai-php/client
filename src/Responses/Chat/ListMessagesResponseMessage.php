@@ -38,7 +38,7 @@ final class ListMessagesResponseMessage implements ResponseContract
     public static function from(array $attributes): self
     {
         $contentParts = isset($attributes['content_parts'])
-            ? array_map(fn (array $part): ListMessagesResponseContentPart => ListMessagesResponseContentPart::from($part), $attributes['content_parts'])
+            ? array_map(ListMessagesResponseContentPart::from(...), $attributes['content_parts'])
             : null;
 
         return new self(

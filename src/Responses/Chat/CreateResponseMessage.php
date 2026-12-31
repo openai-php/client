@@ -32,16 +32,12 @@ final readonly class CreateResponseMessage
      */
     public static function from(array $attributes): self
     {
-        $toolCalls = array_map(fn (array $result): CreateResponseToolCall => CreateResponseToolCall::from(
-            $result
-        ), $attributes['tool_calls'] ?? []);
+        $toolCalls = array_map(CreateResponseToolCall::from(...), $attributes['tool_calls'] ?? []);
 
-        $annotations = array_map(fn (array $result): CreateResponseChoiceAnnotations => CreateResponseChoiceAnnotations::from(
-            $result,
-        ), $attributes['annotations'] ?? []);
+        $annotations = array_map(CreateResponseChoiceAnnotations::from(...), $attributes['annotations'] ?? []);
 
         $images = isset($attributes['images'])
-            ? array_map(fn (array $result): CreateResponseChoiceImage => CreateResponseChoiceImage::from($result), $attributes['images'])
+            ? array_map(CreateResponseChoiceImage::from(...), $attributes['images'])
             : null;
 
         return new self(

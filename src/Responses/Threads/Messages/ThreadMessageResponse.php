@@ -60,7 +60,7 @@ final class ThreadMessageResponse implements ResponseContract, ResponseHasMetaIn
         );
 
         $attachments = array_map(
-            fn (array $attachment): ThreadMessageResponseAttachment => ThreadMessageResponseAttachment::from($attachment),
+            ThreadMessageResponseAttachment::from(...),
             $attributes['attachments'] ?? []
         );
 

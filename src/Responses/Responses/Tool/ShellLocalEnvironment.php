@@ -40,7 +40,7 @@ final class ShellLocalEnvironment implements ResponseContract
     {
         return new self(
             type: $attributes['type'],
-            skills: isset($attributes['skills']) ? array_map(fn (array $skill): ShellLocalSkill => ShellLocalSkill::from($skill), $attributes['skills']) : null,
+            skills: isset($attributes['skills']) ? array_map(ShellLocalSkill::from(...), $attributes['skills']) : null,
         );
     }
 

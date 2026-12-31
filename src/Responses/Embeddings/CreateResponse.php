@@ -42,9 +42,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {
-        $embeddings = array_map(fn (array $result): CreateResponseEmbedding => CreateResponseEmbedding::from(
-            $result
-        ), $attributes['data']);
+        $embeddings = array_map(CreateResponseEmbedding::from(...), $attributes['data']);
 
         return new self(
             $attributes['object'],

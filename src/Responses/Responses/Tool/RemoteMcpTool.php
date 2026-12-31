@@ -53,9 +53,7 @@ final class RemoteMcpTool implements ResponseContract
         $requireApproval = $attributes['require_approval'] ?? null;
         if (is_array($requireApproval)) {
             $requireApproval = array_map(
-                function (array $approvalAttributes): McpToolNamesFilter {
-                    return McpToolNamesFilter::from($approvalAttributes);
-                },
+                McpToolNamesFilter::from(...),
                 array_filter($requireApproval, fn (?array $item): bool => $item !== null)
             );
         }
