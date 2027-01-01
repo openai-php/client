@@ -1,4 +1,8 @@
 parameters:
-    level: 0
+    level: 1
     paths:
         - tests
+
+    # properties set on $this in beforeEach()
+    universalObjectCratesClasses:
+        - Pest\PendingCalls\TestCall
