@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type CustomToolInputTypes from CustomToolInputObjects
  *
- * @phpstan-type CustomToolType array{name: string, type: 'custom', defer_loading?: bool, description?: string, format?: CustomToolInputTypes, allowed_callers?: array<int, 'direct'|'programmatic'>|null}
+ * @phpstan-type CustomToolType array{name: string, type: 'custom', defer_loading?: bool, description?: string, format?: CustomToolInputTypes, allowed_callers?: array<int, 'direct'|'programmatic'>|null, async?: bool|null}
  *
  * @implements ResponseContract<CustomToolType>
  */
@@ -38,6 +38,7 @@ final class CustomTool implements ResponseContract
         public readonly ?string $description = null,
         public readonly TextInput|GrammarInput|null $format = null,
         public readonly ?array $allowedCallers = null,
+        public readonly ?bool $async = null,
     ) {}
 
     /**
@@ -54,6 +55,7 @@ final class CustomTool implements ResponseContract
                 ? CustomToolInputObjects::parse($attributes['format'])
                 : null,
             allowedCallers: $attributes['allowed_callers'] ?? null,
+            async: $attributes['async'] ?? null,
         );
     }
 
@@ -69,6 +71,7 @@ final class CustomTool implements ResponseContract
             'description' => $this->description,
             'format' => $this->format?->toArray(),
             'allowed_callers' => $this->allowedCallers,
+            'async' => $this->async,
         ], fn (mixed $value): bool => $value !== null);
     }
 }

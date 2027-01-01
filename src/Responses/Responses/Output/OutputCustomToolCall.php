@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type OutputFunctionToolCallCallerType from OutputFunctionToolCallCaller
  *
- * @phpstan-type OutputCustomToolCallType array{call_id: string, input: string, name: string, type: 'custom_tool_call', id: string, caller?: OutputFunctionToolCallCallerType|null}
+ * @phpstan-type OutputCustomToolCallType array{call_id: string, input: string, name: string, type: 'custom_tool_call', id: string, caller?: OutputFunctionToolCallCallerType|null, async?: bool|null}
  *
  * @implements ResponseContract<OutputCustomToolCallType>
  */
@@ -34,6 +34,7 @@ final class OutputCustomToolCall implements ResponseContract
         public readonly string $id,
         public readonly string $type,
         public readonly ?OutputFunctionToolCallCaller $caller,
+        public readonly ?bool $async = null,
     ) {}
 
     /**
@@ -50,6 +51,7 @@ final class OutputCustomToolCall implements ResponseContract
             caller: isset($attributes['caller'])
                 ? OutputFunctionToolCallCaller::from($attributes['caller'])
                 : null,
+            async: $attributes['async'] ?? null,
         );
     }
 
@@ -65,6 +67,7 @@ final class OutputCustomToolCall implements ResponseContract
             'name' => $this->name,
             'id' => $this->id,
             'caller' => $this->caller?->toArray(),
+            'async' => $this->async,
         ], fn (mixed $value): bool => $value !== null);
     }
 }

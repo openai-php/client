@@ -16,3 +16,15 @@ it('can parse custom tool call output', function () {
 
     expect($response->toArray())->toBe(outputCustomToolCall());
 });
+
+test('round trips the optional async field', function (array $async) {
+    $attributes = outputCustomToolCall() + $async;
+    $response = OutputCustomToolCall::from($attributes);
+
+    expect($response->toArray())->toBe($attributes)
+        ->and($response->async)->toBe($async['async'] ?? null);
+})->with([
+    'true' => [['async' => true]],
+    'false' => [['async' => false]],
+    'absent' => [[]],
+]);

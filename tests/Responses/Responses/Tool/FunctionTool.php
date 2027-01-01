@@ -34,3 +34,16 @@ test('from without parameters and strict', function () {
         ->strict->toBeNull();
     expect($response->toArray())->toBe($attributes);
 });
+
+test('round trips the optional async field', function (array $async) {
+    $attributes = toolFunctionProgrammatic() + $async;
+
+    $response = FunctionTool::from($attributes);
+
+    expect($response->toArray())->toBe($attributes)
+        ->and($response->async)->toBe($async['async'] ?? null);
+})->with([
+    'true' => [['async' => true]],
+    'false' => [['async' => false]],
+    'absent' => [[]],
+]);
