@@ -14,7 +14,7 @@ trait Testable
     abstract protected function resource(): string;
 
     /**
-     * @param  array<string, mixed>  $args
+     * @param  array<array-key, mixed>  $args
      */
     protected function record(string $method, array $args = []): ResponseContract|ResponseStreamContract|string
     {
@@ -26,7 +26,7 @@ trait Testable
         $this->fake->assertSent($this->resource(), $callback);
     }
 
-    public function assertNotSent(callable|int|null $callback = null): void
+    public function assertNotSent(?callable $callback = null): void
     {
         $this->fake->assertNotSent($this->resource(), $callback);
     }
