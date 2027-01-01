@@ -12,6 +12,7 @@ use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
+use OpenAI\Responses\Responses\Output\OutputConfigurationUpdate;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
@@ -25,6 +26,7 @@ use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
 use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
 use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputConfigurationUpdateFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -174,5 +176,15 @@ test('lists additional tools items', function () {
     $response = ListInputItems::from($attributes, meta());
 
     expect($response->data[0])->toBeInstanceOf(OutputAdditionalTools::class);
+    expect($response->toArray()['data'])->toBe($attributes['data']);
+});
+
+test('lists configuration update items', function () {
+    $attributes = listInputItemsResource();
+    $attributes['data'] = [OutputConfigurationUpdateFixture::ATTRIBUTES];
+
+    $response = ListInputItems::from($attributes, meta());
+
+    expect($response->data[0])->toBeInstanceOf(OutputConfigurationUpdate::class);
     expect($response->toArray()['data'])->toBe($attributes['data']);
 });
