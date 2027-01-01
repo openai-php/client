@@ -42,6 +42,11 @@ trait Fakeable
         ]);
     }
 
+    /**
+     * @param  array<string, mixed>  $original
+     * @param  array<string, mixed>  $override
+     * @return array<string, mixed>
+     */
     private static function buildAttributes(
         array $original,
         array $override,

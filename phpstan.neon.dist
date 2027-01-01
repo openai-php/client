@@ -11,7 +11,5 @@ parameters:
             identifiers:
                 - argument.type
                 - arguments.count
-                - missingType.generics
-                - missingType.iterableValue
                 - return.type
             path: src/Testing

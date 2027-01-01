@@ -15,6 +15,7 @@ trait Testable
 
     /**
      * @param  array<array-key, mixed>  $args
+     * @return ResponseContract<*>|ResponseStreamContract<*>|string
      */
     protected function record(string $method, array $args = []): ResponseContract|ResponseStreamContract|string
     {

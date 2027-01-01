@@ -47,7 +47,7 @@ class ClientFake implements ClientContract
     private array $requests = [];
 
     /**
-     * @param  array<array-key, ResponseContract|StreamResponse|Throwable|string>  $responses
+     * @param  array<array-key, ResponseContract<*>|StreamResponse<*>|Throwable|string>  $responses
      */
     public function __construct(protected array $responses = []) {}
 
@@ -62,7 +62,7 @@ class ClientFake implements ClientContract
     }
 
     /**
-     * @param  array<array-key, ResponseContract|StreamResponse|Throwable|string>  $responses
+     * @param  array<array-key, ResponseContract<*>|StreamResponse<*>|Throwable|string>  $responses
      */
     public function addResponses(array $responses): void
     {
@@ -138,6 +138,9 @@ class ClientFake implements ClientContract
         return array_filter($this->requests, fn (TestRequest $request): bool => $request->resource() === $type);
     }
 
+    /**
+     * @return ResponseContract<*>|ResponseStreamContract<*>|string
+     */
     public function record(TestRequest $request): ResponseContract|ResponseStreamContract|string
     {
         $this->requests[] = $request;
