@@ -12,12 +12,12 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string}>
+ * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string}>
  */
 final class EditResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
-     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string}>
+     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string}>
      */
     use ArrayAccessible;
 
@@ -43,7 +43,7 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null, model?: string|null, safety_identifier?: string|null}  $attributes
+     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null, model?: string|null, safety_identifier?: string|null}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {

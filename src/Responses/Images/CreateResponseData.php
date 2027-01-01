@@ -8,12 +8,12 @@ use OpenAI\Contracts\ResponseContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
 
 /**
- * @implements ResponseContract<array{url: string, revised_prompt?: string}|array{b64_json: string, revised_prompt?: string}>
+ * @implements ResponseContract<array{url: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}|array{b64_json: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}>
  */
 final class CreateResponseData implements ResponseContract
 {
     /**
-     * @use ArrayAccessible<array{url: string, revised_prompt?: string}|array{b64_json: string, revised_prompt?: string}>
+     * @use ArrayAccessible<array{url: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}|array{b64_json: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}>
      */
     use ArrayAccessible;
 
@@ -21,12 +21,14 @@ final class CreateResponseData implements ResponseContract
         public readonly string $url,
         public readonly string $b64_json,
         public readonly ?string $revisedPrompt,
+        public readonly ?string $encryptedEditState = null,
+        public readonly ?string $generationId = null,
     ) {}
 
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{url?: string, b64_json?: string, revised_prompt?: string}  $attributes
+     * @param  array{url?: string, b64_json?: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -34,6 +36,8 @@ final class CreateResponseData implements ResponseContract
             $attributes['url'] ?? '',
             $attributes['b64_json'] ?? '',
             $attributes['revised_prompt'] ?? null,
+            $attributes['encrypted_edit_state'] ?? null,
+            $attributes['generation_id'] ?? null,
         );
     }
 
@@ -48,6 +52,14 @@ final class CreateResponseData implements ResponseContract
 
         if ($this->revisedPrompt !== null) {
             $data['revised_prompt'] = $this->revisedPrompt;
+        }
+
+        if ($this->encryptedEditState !== null) {
+            $data['encrypted_edit_state'] = $this->encryptedEditState;
+        }
+
+        if ($this->generationId !== null) {
+            $data['generation_id'] = $this->generationId;
         }
 
         return $data;
