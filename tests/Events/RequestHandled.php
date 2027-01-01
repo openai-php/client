@@ -219,17 +219,17 @@ it('is not dispatched when the API returns an error', function (Response $respon
     $dispatcher = recordingDispatcher();
     $client = eventClient($dispatcher, [$response]);
 
-    expect(fn () => $client->models()->list())->toThrow($exception)
+    expect(fn (): ListResponse => $client->models()->list())->toThrow($exception)
         ->and($dispatcher->events)->toBeEmpty();
 })->with([
     'an error payload' => [
-        fn () => jsonHttpResponse(['error' => ['message' => 'Incorrect API key provided.', 'type' => 'invalid_request_error', 'param' => null, 'code' => 'invalid_api_key']], 401),
+        fn (): Response => jsonHttpResponse(['error' => ['message' => 'Incorrect API key provided.', 'type' => 'invalid_request_error', 'param' => null, 'code' => 'invalid_api_key']], 401),
         ErrorException::class,
     ],
-    'a rate limit' => [fn () => new Response(429), RateLimitException::class],
-    'a server error' => [fn () => new Response(500), ServerException::class],
+    'a rate limit' => [fn (): Response => new Response(429), RateLimitException::class],
+    'a server error' => [fn (): Response => new Response(500), ServerException::class],
     'an unserializable body' => [
-        fn () => new Response(200, ['Content-Type' => 'application/json'], '{not json'),
+        fn (): Response => new Response(200, ['Content-Type' => 'application/json'], '{not json'),
         UnserializableResponse::class,
     ],
 ]);
@@ -244,7 +244,7 @@ it('is not dispatched when the request can not be sent', function () {
 
     $client = new Client($transporter, new Dispatcher($dispatcher));
 
-    expect(fn () => $client->models()->list())->toThrow(TransporterException::class)
+    expect(fn (): ListResponse => $client->models()->list())->toThrow(TransporterException::class)
         ->and($dispatcher->events)->toBeEmpty();
 });
 
@@ -252,7 +252,7 @@ it('is not dispatched when the request is refused before it is sent', function (
     $dispatcher = recordingDispatcher();
     $client = eventClient($dispatcher, []);
 
-    expect(fn () => $client->chat()->create(['model' => 'gpt-4o', 'messages' => [], 'stream' => true]))
+    expect(fn (): CreateResponse => $client->chat()->create(['model' => 'gpt-4o', 'messages' => [], 'stream' => true]))
         ->toThrow(InvalidArgumentException::class)
         ->and($dispatcher->events)->toBeEmpty();
 });

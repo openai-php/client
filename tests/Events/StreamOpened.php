@@ -7,6 +7,7 @@ use OpenAI\Events\RequestHandled;
 use OpenAI\Events\StreamOpened;
 use OpenAI\Exceptions\ErrorException;
 use OpenAI\Responses\Meta\MetaInformation;
+use OpenAI\Responses\StreamResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\RequestInterface;
@@ -74,7 +75,7 @@ it('is not dispatched when the stream can not be opened', function () {
         'error' => ['message' => 'Incorrect API key provided.', 'type' => 'invalid_request_error', 'param' => null, 'code' => 'invalid_api_key'],
     ])));
 
-    expect(fn () => $client->chat()->createStreamed(['model' => 'gpt-4o', 'messages' => []]))
+    expect(fn (): StreamResponse => $client->chat()->createStreamed(['model' => 'gpt-4o', 'messages' => []]))
         ->toThrow(ErrorException::class)
         ->and($dispatcher->events)->toBeEmpty();
 });
