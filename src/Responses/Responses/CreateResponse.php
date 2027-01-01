@@ -76,6 +76,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type UsageType from CreateResponseUsage
  * @phpstan-import-type ReasoningType from CreateResponseReasoning
  * @phpstan-import-type ReferencePromptObjectType from ReferencePromptObject
+ * @phpstan-import-type ModerationType from CreateResponseModeration
  * @phpstan-import-type ToolUsageType from CreateResponseToolUsage
  * @phpstan-import-type PromptCacheOptionsType from CreateResponsePromptCacheOptions
  * @phpstan-import-type PromptCacheDiagnosticsType from CreateResponsePromptCacheDiagnostics
@@ -87,7 +88,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ResponseToolObjectReturnType from ToolObjects
  *
  * @phpstan-type InstructionsType array<int, mixed>|string|null
- * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
+ * @phpstan-type CreateResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, moderation?: ModerationType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
  *
  * @implements ResponseContract<CreateResponseType>
  */
@@ -149,6 +150,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
         public readonly ?CreateResponsePromptCacheOptions $promptCacheOptions,
         public readonly ?string $promptCacheRetention,
         public readonly ?CreateResponsePromptCacheDiagnostics $promptCacheDiagnostics,
+        public readonly ?CreateResponseModeration $moderation,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -223,6 +225,9 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
             promptCacheDiagnostics: isset($attributes['prompt_cache_diagnostics'])
                 ? CreateResponsePromptCacheDiagnostics::from($attributes['prompt_cache_diagnostics'])
                 : null,
+            moderation: isset($attributes['moderation'])
+                ? CreateResponseModeration::from($attributes['moderation'])
+                : null,
             meta: $meta,
         );
     }
@@ -291,6 +296,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
 
         if ($this->promptCacheDiagnostics instanceof CreateResponsePromptCacheDiagnostics) {
             $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics->toArray();
+        }
+
+        if ($this->moderation instanceof CreateResponseModeration) {
+            $data['moderation'] = $this->moderation->toArray();
         }
 
         return $data;

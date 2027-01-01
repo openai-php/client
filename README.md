@@ -297,6 +297,23 @@ foreach ($response->output as $item) {
 }
 ```
 
+Check the input and the output for harmful content in the same request. `chat()` has the same option, with a list of `results` for each side.
+
+```php
+$response = $client->responses()->create([
+    'model' => 'gpt-5.4',
+    'input' => 'Write a friendly reply to this customer.',
+    'moderation' => ['model' => 'omni-moderation-latest'],
+]);
+
+$moderation = $response->moderation->input; // Or ->output
+
+if ($moderation->type === 'moderation_result') { // Or 'error'
+    $moderation->flagged; // false
+    $moderation->categories['violence']->score; // 0.0000068148
+}
+```
+
 Create a response with hosted shell and an uploaded skill. See [Shell](https://developers.openai.com/api/docs/guides/tools-shell) and [Skills](https://developers.openai.com/api/docs/guides/tools-skills) for the execution environments and attachment formats.
 
 ```php
