@@ -40,3 +40,15 @@ test('to array', function () {
         ->toBeArray()
         ->toBe(outputFileSearchToolCall());
 });
+
+test('results with a vector store id', function () {
+    $payload = outputFileSearchToolCall();
+    $payload['results'][0]['vector_store_id'] = 'vs_6939ad669c648191821c3a46f90cf33d';
+
+    $response = OutputFileSearchToolCall::from($payload);
+
+    expect($response->results[0]->vectorStoreId)
+        ->toBe('vs_6939ad669c648191821c3a46f90cf33d')
+        ->and($response->toArray())
+        ->toBe($payload);
+});

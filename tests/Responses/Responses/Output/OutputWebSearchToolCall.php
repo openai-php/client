@@ -237,3 +237,27 @@ test('from with a find in page action', function () {
     expect($response->toArray())
         ->toBe($payload);
 });
+
+test('search sources with a name instead of a url', function () {
+    $payload = outputWebSearchToolCall();
+    $payload['action']['sources'] = [
+        ['type' => 'api', 'name' => 'oai-weather'],
+        ['type' => 'url', 'url' => 'https://example.com/weather'],
+    ];
+
+    $response = OutputWebSearchToolCall::from($payload);
+
+    expect($response->action->sources[0])
+        ->type->toBe('api')
+        ->url->toBeNull()
+        ->name->toBe('oai-weather')
+        ->and($response->action->sources[1])
+        ->type->toBe('url')
+        ->url->toBe('https://example.com/weather')
+        ->name->toBeNull()
+        ->and($response->toArray()['action']['sources'])
+        ->toBe([
+            ['type' => 'api', 'url' => null, 'name' => 'oai-weather'],
+            ['type' => 'url', 'url' => 'https://example.com/weather'],
+        ]);
+});
