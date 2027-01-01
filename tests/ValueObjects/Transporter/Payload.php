@@ -9,6 +9,7 @@ use OpenAI\ValueObjects\Transporter\BaseUri;
 use OpenAI\ValueObjects\Transporter\Headers;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\QueryParams;
+use Psr\Http\Message\StreamInterface;
 
 it('has a method', function () {
     $payload = Payload::create('models', []);
@@ -226,7 +227,7 @@ test('builds upload request with a named file', function (mixed $contents) {
 })->with([
     'a string' => [fn (): string => '{"prompt": "<prompt text>", "completion": "<ideal generated text>"}'],
     'a resource' => [fn () => fileResourceResource()],
-    'a stream' => [fn () => (new Psr17Factory)->createStream('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}')],
+    'a stream' => [fn (): StreamInterface => (new Psr17Factory)->createStream('{"prompt": "<prompt text>", "completion": "<ideal generated text>"}')],
 ]);
 
 test('builds upload request with an uploaded file under the name the user gave it', function (Closure $upload) {
