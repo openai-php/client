@@ -163,3 +163,68 @@ function moderationOmniWithTextAndImageResource(): array
         ],
     ];
 }
+
+/**
+ * @return array<string, mixed>
+ */
+function inlineModerationResult(): array
+{
+    return [
+        'type' => 'moderation_result',
+        'model' => 'omni-moderation-latest',
+        'categories' => [
+            'harassment' => true,
+            'illicit' => false,
+            'violence' => true,
+        ],
+        'category_scores' => [
+            'harassment' => 0.3998791611998704,
+            'illicit' => 0.0943894540155202,
+            'violence' => 0.9530094249314258,
+        ],
+        'flagged' => true,
+        'category_applied_input_types' => [
+            'harassment' => ['text'],
+            'illicit' => ['text'],
+            'violence' => ['text'],
+        ],
+    ];
+}
+
+/**
+ * @return array<string, string>
+ */
+function inlineModerationError(): array
+{
+    return [
+        'type' => 'error',
+        'code' => 'server_error',
+        'message' => 'The output could not be moderated.',
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function responseModeration(): array
+{
+    return [
+        'input' => inlineModerationResult(),
+        'output' => inlineModerationError(),
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
+function chatModeration(): array
+{
+    return [
+        'input' => [
+            'type' => 'moderation_results',
+            'model' => 'omni-moderation-latest',
+            'results' => [inlineModerationResult()],
+        ],
+        'output' => inlineModerationError(),
+    ];
+}
