@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<PackagesType>
  */
-final class Packages implements ResponseContract
+final readonly class Packages implements ResponseContract
 {
     /**
      * @use ArrayAccessible<PackagesType>
@@ -28,9 +28,9 @@ final class Packages implements ResponseContract
      * @param  array<int, string>  $system
      */
     private function __construct(
-        public readonly array $npm,
-        public readonly array $python,
-        public readonly array $system,
+        public array $npm,
+        public array $python,
+        public array $system,
     ) {}
 
     /**

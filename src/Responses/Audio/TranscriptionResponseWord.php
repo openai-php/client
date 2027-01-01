@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{word: string, start: float, end: float}>
  */
-final class TranscriptionResponseWord implements ResponseContract
+final readonly class TranscriptionResponseWord implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{word: string, start: float, end: float}>
@@ -18,9 +18,9 @@ final class TranscriptionResponseWord implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $word,
-        public readonly float $start,
-        public readonly float $end,
+        public string $word,
+        public float $start,
+        public float $end,
     ) {}
 
     /**

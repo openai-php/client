@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<InputTokenCountResponseType>
  */
-final class InputTokenCountResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class InputTokenCountResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<InputTokenCountResponseType>
@@ -30,9 +30,9 @@ final class InputTokenCountResponse implements ResponseContract, ResponseHasMeta
      * @param  'response.input_tokens'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $inputTokens,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public int $inputTokens,
+        private MetaInformation $meta,
     ) {}
 
     /**

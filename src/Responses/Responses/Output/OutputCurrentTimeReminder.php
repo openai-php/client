@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputCurrentTimeReminderType>
  */
-final class OutputCurrentTimeReminder implements ResponseContract
+final readonly class OutputCurrentTimeReminder implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputCurrentTimeReminderType>
@@ -26,9 +26,9 @@ final class OutputCurrentTimeReminder implements ResponseContract
      * @param  'current_time_reminder'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $currentTime,
-        public readonly string $type,
+        public string $id,
+        public string $currentTime,
+        public string $type,
     ) {}
 
     /**

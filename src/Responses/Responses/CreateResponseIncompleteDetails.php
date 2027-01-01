@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<IncompleteDetailsType>
  */
-final class CreateResponseIncompleteDetails implements ResponseContract
+final readonly class CreateResponseIncompleteDetails implements ResponseContract
 {
     /**
      * @use ArrayAccessible<IncompleteDetailsType>
@@ -23,7 +23,7 @@ final class CreateResponseIncompleteDetails implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $reason,
+        public string $reason,
     ) {}
 
     /**

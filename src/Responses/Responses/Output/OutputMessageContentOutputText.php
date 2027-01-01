@@ -23,7 +23,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputTextType>
  */
-final class OutputMessageContentOutputText implements ResponseContract
+final readonly class OutputMessageContentOutputText implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputTextType>
@@ -38,10 +38,10 @@ final class OutputMessageContentOutputText implements ResponseContract
      * @param  array<int, OutputMessageContentOutputTextLogprob>|null  $logprobs
      */
     private function __construct(
-        public readonly array $annotations,
-        public readonly string $text,
-        public readonly string $type,
-        public readonly ?array $logprobs,
+        public array $annotations,
+        public string $text,
+        public string $type,
+        public ?array $logprobs,
     ) {}
 
     /**

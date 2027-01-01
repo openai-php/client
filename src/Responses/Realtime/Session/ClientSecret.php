@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ClientSecretType>
  */
-final class ClientSecret implements ResponseContract
+final readonly class ClientSecret implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ClientSecretType>
@@ -23,8 +23,8 @@ final class ClientSecret implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $expiresAt,
-        public readonly string $value,
+        public int $expiresAt,
+        public string $value,
     ) {}
 
     /**

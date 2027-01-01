@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<GrammarInputType>
  */
-final class GrammarInput implements ResponseContract
+final readonly class GrammarInput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<GrammarInputType>
@@ -26,9 +26,9 @@ final class GrammarInput implements ResponseContract
      * @param  'grammar'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $definition,
-        public readonly string $syntax,
+        public string $type,
+        public string $definition,
+        public string $syntax,
     ) {}
 
     /**

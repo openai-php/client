@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoReadToolType>
  */
-final class VideoReadTool implements ResponseContract
+final readonly class VideoReadTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoReadToolType>
@@ -27,8 +27,8 @@ final class VideoReadTool implements ResponseContract
      * @param  'client'|'server'  $execution
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $execution,
+        public string $type,
+        public string $execution,
     ) {}
 
     /**

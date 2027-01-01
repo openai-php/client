@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellCallCommandType>
  */
-final class ShellCallCommand implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ShellCallCommand implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ShellCallCommandType>
@@ -27,12 +27,12 @@ final class ShellCallCommand implements ResponseContract, ResponseHasMetaInforma
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly int $commandIndex,
-        public readonly int $outputIndex,
-        public readonly int $sequenceNumber,
-        public readonly string $command,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public int $commandIndex,
+        public int $outputIndex,
+        public int $sequenceNumber,
+        public string $command,
+        private MetaInformation $meta,
     ) {}
 
     /**

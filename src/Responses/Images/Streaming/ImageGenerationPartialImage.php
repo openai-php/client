@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ImageGenerationPartialImageType>
  */
-final class ImageGenerationPartialImage implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ImageGenerationPartialImage implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ImageGenerationPartialImageType>
@@ -27,15 +27,15 @@ final class ImageGenerationPartialImage implements ResponseContract, ResponseHas
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $b64Json,
-        public readonly int $createdAt,
-        public readonly string $size,
-        public readonly string $quality,
-        public readonly string $background,
-        public readonly string $outputFormat,
-        public readonly int $partialImageIndex,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $b64Json,
+        public int $createdAt,
+        public string $size,
+        public string $quality,
+        public string $background,
+        public string $outputFormat,
+        public int $partialImageIndex,
+        private MetaInformation $meta,
     ) {}
 
     /**

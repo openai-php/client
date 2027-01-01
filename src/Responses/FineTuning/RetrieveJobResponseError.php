@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{code: string, param: ?string, message: string}>
  */
-final class RetrieveJobResponseError implements ResponseContract
+final readonly class RetrieveJobResponseError implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{code: string, param: ?string, message: string}>
@@ -18,9 +18,9 @@ final class RetrieveJobResponseError implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $code,
-        public readonly ?string $param,
-        public readonly string $message,
+        public string $code,
+        public ?string $param,
+        public string $message,
     ) {}
 
     /**

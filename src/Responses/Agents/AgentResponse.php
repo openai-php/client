@@ -24,7 +24,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentType>
  */
-final class AgentResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentType>
@@ -42,22 +42,22 @@ final class AgentResponse implements ResponseContract, ResponseHasMetaInformatio
      * @param  array{time_awareness: bool}|null  $experimental
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly int $updatedAt,
-        public readonly string $model,
-        public readonly ?string $name,
-        public readonly ?string $instructions,
-        public readonly array $metadata,
-        public readonly MultiAgent $multiAgent,
-        public readonly Reasoning $reasoning,
-        public readonly string $serviceTier,
-        public readonly Text $text,
-        public readonly array $tools,
-        public readonly ?array $compaction,
-        public readonly ?array $experimental,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public int $updatedAt,
+        public string $model,
+        public ?string $name,
+        public ?string $instructions,
+        public array $metadata,
+        public MultiAgent $multiAgent,
+        public Reasoning $reasoning,
+        public string $serviceTier,
+        public Text $text,
+        public array $tools,
+        public ?array $compaction,
+        public ?array $experimental,
+        private MetaInformation $meta,
     ) {}
 
     /**

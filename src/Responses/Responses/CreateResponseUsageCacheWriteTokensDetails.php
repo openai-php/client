@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CacheWriteTokensDetailsType>
  */
-final class CreateResponseUsageCacheWriteTokensDetails implements ResponseContract
+final readonly class CreateResponseUsageCacheWriteTokensDetails implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CacheWriteTokensDetailsType>
@@ -23,8 +23,8 @@ final class CreateResponseUsageCacheWriteTokensDetails implements ResponseContra
     use Fakeable;
 
     private function __construct(
-        public readonly int $ttl30mTokens,
-        public readonly int $ttl12hTokens,
+        public int $ttl30mTokens,
+        public int $ttl12hTokens,
     ) {}
 
     /**

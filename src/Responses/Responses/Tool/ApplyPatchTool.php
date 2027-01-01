@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ApplyPatchToolType>
  */
-final class ApplyPatchTool implements ResponseContract
+final readonly class ApplyPatchTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ApplyPatchToolType>
@@ -27,8 +27,8 @@ final class ApplyPatchTool implements ResponseContract
      * @param  array<int, 'direct'|'programmatic'>|null  $allowedCallers
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?array $allowedCallers,
+        public string $type,
+        public ?array $allowedCallers,
     ) {}
 
     /**

@@ -31,7 +31,7 @@ use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
  *
  * @implements ResponseContract<AgentSessionStreamedResponseType>
  */
-final class AgentSessionStreamedResponse implements ResponseContract
+final readonly class AgentSessionStreamedResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<AgentSessionStreamedResponseType>
@@ -41,8 +41,8 @@ final class AgentSessionStreamedResponse implements ResponseContract
     use FakeableForStreamedResponse;
 
     private function __construct(
-        public readonly string $event,
-        public readonly Session|Environment|EnvironmentReset|Turn|TurnItem|ContentPart|OutputTextDelta|OutputTextDone|ReasoningSummaryPart|ReasoningSummaryTextDelta|ReasoningSummaryTextDone|CommandExecutionOutputDelta|Subagent|BudgetConsumedPercentage|Outcome|OutcomeEvaluation $response,
+        public string $event,
+        public Session|Environment|EnvironmentReset|Turn|TurnItem|ContentPart|OutputTextDelta|OutputTextDone|ReasoningSummaryPart|ReasoningSummaryTextDelta|ReasoningSummaryTextDone|CommandExecutionOutputDelta|Subagent|BudgetConsumedPercentage|Outcome|OutcomeEvaluation $response,
     ) {}
 
     /**

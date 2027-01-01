@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ErrorType>
  */
-final class Error implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class Error implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ErrorType>
@@ -27,11 +27,11 @@ final class Error implements ResponseContract, ResponseHasMetaInformationContrac
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $code,
-        public readonly string $message,
-        public readonly ?string $param,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public ?string $code,
+        public string $message,
+        public ?string $param,
+        private MetaInformation $meta,
     ) {}
 
     /**

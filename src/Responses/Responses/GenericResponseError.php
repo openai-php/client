@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ErrorType>
  */
-final class GenericResponseError implements ResponseContract
+final readonly class GenericResponseError implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ErrorType>
@@ -23,9 +23,9 @@ final class GenericResponseError implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $code,
-        public readonly string $message,
-        public readonly ?string $type = null,
+        public string $code,
+        public string $message,
+        public ?string $type = null,
     ) {}
 
     /**

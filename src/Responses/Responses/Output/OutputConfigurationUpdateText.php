@@ -16,7 +16,7 @@ use OpenAI\Responses\Responses\Format\TextFormat;
  *
  * @implements ResponseContract<OutputConfigurationUpdateTextType>
  */
-final class OutputConfigurationUpdateText implements ResponseContract
+final readonly class OutputConfigurationUpdateText implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateTextType>
@@ -24,7 +24,7 @@ final class OutputConfigurationUpdateText implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly TextFormat|JsonSchemaFormat $format,
+        public TextFormat|JsonSchemaFormat $format,
     ) {}
 
     /**

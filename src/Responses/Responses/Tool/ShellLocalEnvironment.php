@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellLocalEnvironmentType>
  */
-final class ShellLocalEnvironment implements ResponseContract
+final readonly class ShellLocalEnvironment implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellLocalEnvironmentType>
@@ -29,8 +29,8 @@ final class ShellLocalEnvironment implements ResponseContract
      * @param  array<int, ShellLocalSkill>|null  $skills
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?array $skills,
+        public string $type,
+        public ?array $skills,
     ) {}
 
     /**

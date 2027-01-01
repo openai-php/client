@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TextContentType>
  */
-final class TextContent implements ResponseContract
+final readonly class TextContent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TextContentType>
@@ -26,8 +26,8 @@ final class TextContent implements ResponseContract
      * @param  'text'  $type
      */
     private function __construct(
-        public readonly string $text,
-        public readonly string $type
+        public string $text,
+        public string $type
     ) {}
 
     /**

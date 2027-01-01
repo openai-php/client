@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentEnvironmentFileListType>
  */
-final class AgentEnvironmentFileListResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentEnvironmentFileListResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentEnvironmentFileListType>
@@ -33,11 +33,11 @@ final class AgentEnvironmentFileListResponse implements ResponseContract, Respon
      * @param  AgentEnvironmentFileResponse[]  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly bool $hasMore,
-        public readonly ?string $next,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public bool $hasMore,
+        public ?string $next,
+        private MetaInformation $meta,
     ) {}
 
     /**

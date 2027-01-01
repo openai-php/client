@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ComparisonFilterType>
  */
-final class FileSearchComparisonFilter implements ResponseContract
+final readonly class FileSearchComparisonFilter implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ComparisonFilterType>
@@ -27,9 +27,9 @@ final class FileSearchComparisonFilter implements ResponseContract
      * @param  string|int|float|bool|array<int, string|int|float>  $value
      */
     private function __construct(
-        public readonly string $key,
-        public readonly string $type,
-        public readonly string|int|float|bool|array $value,
+        public string $key,
+        public string $type,
+        public string|int|float|bool|array $value,
     ) {}
 
     /**

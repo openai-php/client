@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<DragType>
  */
-final class OutputComputerActionDrag implements ResponseContract
+final readonly class OutputComputerActionDrag implements ResponseContract
 {
     /**
      * @use ArrayAccessible<DragType>
@@ -29,8 +29,8 @@ final class OutputComputerActionDrag implements ResponseContract
      * @param  'drag'  $type
      */
     private function __construct(
-        public readonly array $path,
-        public readonly string $type,
+        public array $path,
+        public string $type,
     ) {}
 
     /**

@@ -21,7 +21,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutcomeEvaluationEventType>
  */
-final class OutcomeEvaluation implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class OutcomeEvaluation implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<OutcomeEvaluationEventType>
@@ -32,13 +32,13 @@ final class OutcomeEvaluation implements ResponseContract, ResponseHasMetaInform
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $eventId,
-        public readonly string $sessionId,
-        public readonly string $turnId,
-        public readonly OutcomeEvaluationObject $evaluation,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $eventId,
+        public string $sessionId,
+        public string $turnId,
+        public OutcomeEvaluationObject $evaluation,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

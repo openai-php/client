@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{file_id: string, filename: string, score: float, attributes: array<string, mixed>, content: array<int, array{type: string, text: string}>}>
  */
-final class VectorStoreSearchResponseFile implements ResponseContract
+final readonly class VectorStoreSearchResponseFile implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{file_id: string, filename: string, score: float, attributes: array<string, mixed>, content: array<int, array{type: string, text: string}>}>
@@ -25,11 +25,11 @@ final class VectorStoreSearchResponseFile implements ResponseContract
      * @param  array<int, VectorStoreSearchResponseContent>  $content
      */
     private function __construct(
-        public readonly string $fileId,
-        public readonly string $filename,
-        public readonly float $score,
-        public readonly array $attributes,
-        public readonly array $content,
+        public string $fileId,
+        public string $filename,
+        public float $score,
+        public array $attributes,
+        public array $content,
     ) {}
 
     /**

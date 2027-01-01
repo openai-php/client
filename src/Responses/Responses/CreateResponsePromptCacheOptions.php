@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<PromptCacheOptionsType>
  */
-final class CreateResponsePromptCacheOptions implements ResponseContract
+final readonly class CreateResponsePromptCacheOptions implements ResponseContract
 {
     /**
      * @use ArrayAccessible<PromptCacheOptionsType>
@@ -23,9 +23,9 @@ final class CreateResponsePromptCacheOptions implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $mode,
-        public readonly string $ttl,
-        public readonly ?string $comparisonResponseId = null,
+        public string $mode,
+        public string $ttl,
+        public ?string $comparisonResponseId = null,
     ) {}
 
     /**

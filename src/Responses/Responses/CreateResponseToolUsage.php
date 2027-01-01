@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ToolUsageType>
  */
-final class CreateResponseToolUsage implements ResponseContract
+final readonly class CreateResponseToolUsage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ToolUsageType>
@@ -26,8 +26,8 @@ final class CreateResponseToolUsage implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly CreateResponseToolUsageImageGen $imageGen,
-        public readonly CreateResponseToolUsageWebSearch $webSearch,
+        public CreateResponseToolUsageImageGen $imageGen,
+        public CreateResponseToolUsageWebSearch $webSearch,
     ) {}
 
     /**

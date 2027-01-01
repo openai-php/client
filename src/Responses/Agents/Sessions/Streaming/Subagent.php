@@ -21,7 +21,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SubagentEventType>
  */
-final class Subagent implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class Subagent implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<SubagentEventType>
@@ -32,11 +32,11 @@ final class Subagent implements ResponseContract, ResponseHasMetaInformationCont
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $eventId,
-        public readonly SubagentObject $subagent,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $eventId,
+        public SubagentObject $subagent,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

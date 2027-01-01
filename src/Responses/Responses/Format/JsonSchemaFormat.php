@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<JsonSchemaFormatType>
  */
-final class JsonSchemaFormat implements ResponseContract
+final readonly class JsonSchemaFormat implements ResponseContract
 {
     /**
      * @use ArrayAccessible<JsonSchemaFormatType>
@@ -27,11 +27,11 @@ final class JsonSchemaFormat implements ResponseContract
      * @param  'json_schema'  $type
      */
     private function __construct(
-        public readonly string $name,
-        public readonly array $schema,
-        public readonly string $type,
-        public readonly ?string $description,
-        public readonly ?bool $strict = null,
+        public string $name,
+        public array $schema,
+        public string $type,
+        public ?string $description,
+        public ?bool $strict = null,
     ) {}
 
     /**

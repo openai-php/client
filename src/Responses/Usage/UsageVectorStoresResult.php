@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageVectorStoresResultType>
  */
-final class UsageVectorStoresResult implements ResponseContract
+final readonly class UsageVectorStoresResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageVectorStoresResultType> */
     use ArrayAccessible;
@@ -21,9 +21,9 @@ final class UsageVectorStoresResult implements ResponseContract
      * @param  'organization.usage.vector_stores.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $usageBytes,
-        public readonly ?string $projectId,
+        public string $object,
+        public int $usageBytes,
+        public ?string $projectId,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<MultiAgentType>
  */
-final class MultiAgent implements ResponseContract
+final readonly class MultiAgent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<MultiAgentType>
@@ -23,8 +23,8 @@ final class MultiAgent implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly bool $enabled,
-        public readonly ?int $maxConcurrentSubagents,
+        public bool $enabled,
+        public ?int $maxConcurrentSubagents,
     ) {}
 
     /**

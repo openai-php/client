@@ -20,7 +20,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TranscriptTextDoneType>
  */
-final class TranscriptTextDone implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class TranscriptTextDone implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<TranscriptTextDoneType>
@@ -35,11 +35,11 @@ final class TranscriptTextDone implements ResponseContract, ResponseHasMetaInfor
      * @param  array<int, array{code: string}>|null  $languages
      */
     private function __construct(
-        public readonly ?array $logprobs,
-        public readonly string $text,
-        public readonly ?array $languages,
-        public readonly ?TranscriptionResponseUsage $usage,
-        public readonly MetaInformation $meta,
+        public ?array $logprobs,
+        public string $text,
+        public ?array $languages,
+        public ?TranscriptionResponseUsage $usage,
+        public MetaInformation $meta,
     ) {}
 
     /**

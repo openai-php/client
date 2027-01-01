@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<WebSearchFiltersType>
  */
-final class WebSearchFilters implements ResponseContract
+final readonly class WebSearchFilters implements ResponseContract
 {
     /**
      * @use ArrayAccessible<WebSearchFiltersType>
@@ -27,8 +27,8 @@ final class WebSearchFilters implements ResponseContract
      * @param  array<int, string>|null  $blockedDomains
      */
     private function __construct(
-        public readonly ?array $allowedDomains,
-        public readonly ?array $blockedDomains,
+        public ?array $allowedDomains,
+        public ?array $blockedDomains,
     ) {}
 
     /**

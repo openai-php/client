@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{url: string}|array{b64_json: string}>
  */
-final class VariationResponseData implements ResponseContract
+final readonly class VariationResponseData implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{url: string}|array{b64_json: string}>
@@ -18,8 +18,8 @@ final class VariationResponseData implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $url,
-        public readonly string $b64_json,
+        public string $url,
+        public string $b64_json,
     ) {}
 
     /**

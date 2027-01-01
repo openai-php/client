@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SkillVersionDeleteType>
  */
-final class SkillVersionDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class SkillVersionDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<SkillVersionDeleteType>
@@ -30,11 +30,11 @@ final class SkillVersionDeleteResponse implements ResponseContract, ResponseHasM
      * @param  'skill.version.deleted'  $object
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly bool $deleted,
-        public readonly string $version,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public bool $deleted,
+        public string $version,
+        private MetaInformation $meta,
     ) {}
 
     /**

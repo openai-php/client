@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoMetadataType>
  */
-final class VideoMetadata implements ResponseContract
+final readonly class VideoMetadata implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoMetadataType>
@@ -23,11 +23,11 @@ final class VideoMetadata implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly float $durationSeconds,
-        public readonly int $width,
-        public readonly int $height,
-        public readonly ?float $sourceFps,
-        public readonly bool $hasAudio,
+        public float $durationSeconds,
+        public int $width,
+        public int $height,
+        public ?float $sourceFps,
+        public bool $hasAudio,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SummaryTextType>
  */
-final class SummaryText implements ResponseContract
+final readonly class SummaryText implements ResponseContract
 {
     /**
      * @use ArrayAccessible<SummaryTextType>
@@ -26,8 +26,8 @@ final class SummaryText implements ResponseContract
      * @param  'summary_text'  $type
      */
     private function __construct(
-        public readonly string $text,
-        public readonly string $type
+        public string $text,
+        public string $type
     ) {}
 
     /**

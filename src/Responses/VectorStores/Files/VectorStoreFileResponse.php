@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}>
  */
-final class VectorStoreFileResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VectorStoreFileResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, usage_bytes: int, created_at: int, vector_store_id: string, status: string, attributes: array<string, string>, last_error: ?array{code: string, message: string}, chunking_strategy: array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}|array{type: 'other'}|null}>
@@ -28,16 +28,16 @@ final class VectorStoreFileResponse implements ResponseContract, ResponseHasMeta
      * @param  array<string, string>  $attributes
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $usageBytes,
-        public readonly int $createdAt,
-        public readonly string $vectorStoreId,
-        public readonly string $status,
-        public readonly array $attributes,
-        public readonly ?VectorStoreFileResponseLastError $lastError,
-        public readonly VectorStoreFileResponseChunkingStrategyStatic|VectorStoreFileResponseChunkingStrategyOther|null $chunkingStrategy,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $usageBytes,
+        public int $createdAt,
+        public string $vectorStoreId,
+        public string $status,
+        public array $attributes,
+        public ?VectorStoreFileResponseLastError $lastError,
+        public VectorStoreFileResponseChunkingStrategyStatic|VectorStoreFileResponseChunkingStrategyOther|null $chunkingStrategy,
+        private MetaInformation $meta,
     ) {}
 
     /**

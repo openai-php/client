@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ReasoningType>
  */
-final class CreateResponseReasoning implements ResponseContract
+final readonly class CreateResponseReasoning implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ReasoningType>
@@ -26,12 +26,12 @@ final class CreateResponseReasoning implements ResponseContract
      * @param  array{persistent?: array{deadline: string}|null}|null  $experimental
      */
     private function __construct(
-        public readonly ?string $effort,
-        public readonly ?string $generateSummary,
-        public readonly ?string $summary,
-        public readonly ?string $context,
-        public readonly ?string $mode,
-        public readonly ?array $experimental,
+        public ?string $effort,
+        public ?string $generateSummary,
+        public ?string $summary,
+        public ?string $context,
+        public ?string $mode,
+        public ?array $experimental,
     ) {}
 
     /**

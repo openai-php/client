@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, object: string, created: ?int, created_at?: ?int, owned_by: ?string, shutdown_date?: ?string}>
  */
-final class RetrieveResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class RetrieveResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, created: ?int, owned_by: ?string, shutdown_date?: ?string}>
@@ -25,12 +25,12 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly ?int $created,
-        public readonly ?string $ownedBy,
-        public readonly ?string $shutdownDate,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public ?int $created,
+        public ?string $ownedBy,
+        public ?string $shutdownDate,
+        private MetaInformation $meta,
     ) {}
 
     /**

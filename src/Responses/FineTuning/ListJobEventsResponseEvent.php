@@ -11,7 +11,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{object: string, id: string, created_at: int, level: string, message: string, data?: array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}|null, type: string}>
  */
-final class ListJobEventsResponseEvent implements ResponseContract
+final readonly class ListJobEventsResponseEvent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{object: string, id: string, created_at: int, level: string, message: string, data?: array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}|null, type: string}>
@@ -19,13 +19,13 @@ final class ListJobEventsResponseEvent implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $object,
-        public readonly string $id,
-        public readonly int $createdAt,
-        public readonly FineTuningEventLevel $level,
-        public readonly string $message,
-        public readonly ?ListJobEventsResponseEventData $data,
-        public readonly string $type,
+        public string $object,
+        public string $id,
+        public int $createdAt,
+        public FineTuningEventLevel $level,
+        public string $message,
+        public ?ListJobEventsResponseEventData $data,
+        public string $type,
     ) {}
 
     /**

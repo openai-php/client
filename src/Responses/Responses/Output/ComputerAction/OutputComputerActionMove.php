@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<MoveType>
  */
-final class OutputComputerActionMove implements ResponseContract
+final readonly class OutputComputerActionMove implements ResponseContract
 {
     /**
      * @use ArrayAccessible<MoveType>
@@ -26,9 +26,9 @@ final class OutputComputerActionMove implements ResponseContract
      * @param  'move'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly int $x,
-        public readonly int $y,
+        public string $type,
+        public int $x,
+        public int $y,
     ) {}
 
     /**

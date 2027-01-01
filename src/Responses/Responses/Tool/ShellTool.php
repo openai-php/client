@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellToolType>
  */
-final class ShellTool implements ResponseContract
+final readonly class ShellTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellToolType>
@@ -31,9 +31,9 @@ final class ShellTool implements ResponseContract
      * @param  array<int, 'direct'|'programmatic'>|null  $allowedCallers
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ShellContainerAuto|ShellContainerReference|ShellLocalEnvironment|null $environment,
-        public readonly ?array $allowedCallers,
+        public string $type,
+        public ShellContainerAuto|ShellContainerReference|ShellLocalEnvironment|null $environment,
+        public ?array $allowedCallers,
     ) {}
 
     /**

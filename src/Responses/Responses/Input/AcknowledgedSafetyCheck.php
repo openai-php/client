@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AcknowledgedSafetyCheckType>
  */
-final class AcknowledgedSafetyCheck implements ResponseContract
+final readonly class AcknowledgedSafetyCheck implements ResponseContract
 {
     /**
      * @use ArrayAccessible<AcknowledgedSafetyCheckType>
@@ -23,9 +23,9 @@ final class AcknowledgedSafetyCheck implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $code,
-        public readonly string $id,
-        public readonly string $message,
+        public string $code,
+        public string $id,
+        public string $message,
     ) {}
 
     /**

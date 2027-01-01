@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters?: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}>
  */
-final class RetrieveJobResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class RetrieveJobResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters?: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}>
@@ -28,21 +28,21 @@ final class RetrieveJobResponse implements ResponseContract, ResponseHasMetaInfo
      * @param  array<int, string>  $resultFiles
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly string $model,
-        public readonly int $createdAt,
-        public readonly ?int $finishedAt,
-        public readonly ?string $fineTunedModel,
-        public readonly ?RetrieveJobResponseHyperparameters $hyperparameters,
-        public readonly string $organizationId,
-        public readonly array $resultFiles,
-        public readonly string $status,
-        public readonly ?string $validationFile,
-        public readonly string $trainingFile,
-        public readonly ?int $trainedTokens,
-        public readonly ?RetrieveJobResponseError $error,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public string $model,
+        public int $createdAt,
+        public ?int $finishedAt,
+        public ?string $fineTunedModel,
+        public ?RetrieveJobResponseHyperparameters $hyperparameters,
+        public string $organizationId,
+        public array $resultFiles,
+        public string $status,
+        public ?string $validationFile,
+        public string $trainingFile,
+        public ?int $trainedTokens,
+        public ?RetrieveJobResponseError $error,
+        private MetaInformation $meta,
     ) {}
 
     /**

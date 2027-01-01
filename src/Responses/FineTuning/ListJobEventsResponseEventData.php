@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}>
  */
-final class ListJobEventsResponseEventData implements ResponseContract
+final readonly class ListJobEventsResponseEventData implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}>
@@ -21,10 +21,10 @@ final class ListJobEventsResponseEventData implements ResponseContract
      * @param  array{step?: int, train_loss?: float, train_mean_token_accuracy?: float, ...}  $data
      */
     private function __construct(
-        public readonly ?int $step,
-        public readonly ?float $trainLoss,
-        public readonly ?float $trainMeanTokenAccuracy,
-        private readonly array $data,
+        public ?int $step,
+        public ?float $trainLoss,
+        public ?float $trainMeanTokenAccuracy,
+        private array $data,
     ) {}
 
     /**

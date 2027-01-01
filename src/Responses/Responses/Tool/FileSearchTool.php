@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<FileSearchToolType>
  */
-final class FileSearchTool implements ResponseContract
+final readonly class FileSearchTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<FileSearchToolType>
@@ -31,11 +31,11 @@ final class FileSearchTool implements ResponseContract
      * @param  'file_search'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly array $vectorStoreIds,
-        public readonly FileSearchComparisonFilter|FileSearchCompoundFilter|null $filters,
-        public readonly ?int $maxNumResults,
-        public readonly ?FileSearchRankingOption $rankingOptions,
+        public string $type,
+        public array $vectorStoreIds,
+        public FileSearchComparisonFilter|FileSearchCompoundFilter|null $filters,
+        public ?int $maxNumResults,
+        public ?FileSearchRankingOption $rankingOptions,
     ) {}
 
     /**

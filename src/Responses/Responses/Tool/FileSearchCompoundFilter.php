@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CompoundFilterType>
  */
-final class FileSearchCompoundFilter implements ResponseContract
+final readonly class FileSearchCompoundFilter implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CompoundFilterType>
@@ -30,8 +30,8 @@ final class FileSearchCompoundFilter implements ResponseContract
      * @param  'and'|'or'  $type
      */
     private function __construct(
-        public readonly array $filters,
-        public readonly string $type,
+        public array $filters,
+        public string $type,
     ) {}
 
     /**

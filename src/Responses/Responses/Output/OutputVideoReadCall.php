@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputVideoReadCallType>
  */
-final class OutputVideoReadCall implements ResponseContract
+final readonly class OutputVideoReadCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputVideoReadCallType>
@@ -32,18 +32,18 @@ final class OutputVideoReadCall implements ResponseContract
      * @param  array<int, 'frames'|'audio'>|null  $modalities
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $id,
-        public readonly string $callId,
-        public readonly string $status,
-        public readonly ?string $execution,
-        public readonly ?string $fileId,
-        public readonly ?string $videoId,
-        public readonly ?float $startSeconds,
-        public readonly ?float $endSeconds,
-        public readonly ?array $modalities,
-        public readonly ?VideoFrameOptions $frames,
-        public readonly ?float $compression,
+        public string $type,
+        public string $id,
+        public string $callId,
+        public string $status,
+        public ?string $execution,
+        public ?string $fileId,
+        public ?string $videoId,
+        public ?float $startSeconds,
+        public ?float $endSeconds,
+        public ?array $modalities,
+        public ?VideoFrameOptions $frames,
+        public ?float $compression,
     ) {}
 
     /**

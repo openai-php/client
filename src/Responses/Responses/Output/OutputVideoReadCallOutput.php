@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputVideoReadCallOutputType>
  */
-final class OutputVideoReadCallOutput implements ResponseContract
+final readonly class OutputVideoReadCallOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputVideoReadCallOutputType>
@@ -31,12 +31,12 @@ final class OutputVideoReadCallOutput implements ResponseContract
      * @param  'in_progress'|'completed'|'incomplete'  $status
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $id,
-        public readonly string $callId,
-        public readonly string $execution,
-        public readonly string $status,
-        public readonly VideoMedia|string|null $output,
+        public string $type,
+        public string $id,
+        public string $callId,
+        public string $execution,
+        public string $status,
+        public VideoMedia|string|null $output,
     ) {}
 
     /**

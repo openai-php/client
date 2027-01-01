@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
 /**
  * @implements ResponseContract<array{object: string, created_at: int, level: string, message: string}>
  */
-final class RetrieveStreamedResponseEvent implements ResponseContract
+final readonly class RetrieveStreamedResponseEvent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{object: string, created_at: int, level: string, message: string}>
@@ -21,10 +21,10 @@ final class RetrieveStreamedResponseEvent implements ResponseContract
     use FakeableForStreamedResponse;
 
     private function __construct(
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly string $level,
-        public readonly string $message,
+        public string $object,
+        public int $createdAt,
+        public string $level,
+        public string $message,
     ) {}
 
     /**

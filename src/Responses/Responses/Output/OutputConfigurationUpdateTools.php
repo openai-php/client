@@ -15,7 +15,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<OutputConfigurationUpdateToolsType>
  */
-final class OutputConfigurationUpdateTools implements ResponseContract
+final readonly class OutputConfigurationUpdateTools implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateToolsType>
@@ -28,9 +28,9 @@ final class OutputConfigurationUpdateTools implements ResponseContract
      * @param  list<OutputConfigurationUpdateToolEntry>|null  $replace
      */
     private function __construct(
-        public readonly ?array $add,
-        public readonly ?array $remove,
-        public readonly ?array $replace,
+        public ?array $add,
+        public ?array $remove,
+        public ?array $replace,
     ) {}
 
     /**

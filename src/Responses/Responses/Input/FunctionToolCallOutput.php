@@ -19,7 +19,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<FunctionToolCallOutputType>
  */
-final class FunctionToolCallOutput implements ResponseContract
+final readonly class FunctionToolCallOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<FunctionToolCallOutputType>
@@ -34,12 +34,12 @@ final class FunctionToolCallOutput implements ResponseContract
      * @param  ResponseToolCallOutputReturnType  $output  Output can be a string (for text/JSON) or array (for structured content like files/images/audio)
      */
     private function __construct(
-        public readonly string $callId,
-        public readonly string $id,
-        public readonly string|array $output,
-        public readonly string $type,
-        public readonly string $status,
-        public readonly ?OutputFunctionToolCallCaller $caller,
+        public string $callId,
+        public string $id,
+        public string|array $output,
+        public string $type,
+        public string $status,
+        public ?OutputFunctionToolCallCaller $caller,
     ) {}
 
     /**

@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContainerFileType>
  */
-final class ContainerFileResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ContainerFileResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ContainerFileType>
@@ -31,14 +31,14 @@ final class ContainerFileResponse implements ResponseContract, ResponseHasMetaIn
      * @param  'user'|'assistant'  $source
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly ?int $bytes,
-        public readonly string $containerId,
-        public readonly string $path,
-        public readonly string $source,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public ?int $bytes,
+        public string $containerId,
+        public string $path,
+        public string $source,
+        private MetaInformation $meta,
     ) {}
 
     /**

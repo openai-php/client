@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, object: string, created_at: int, vector_store_id: string, status: string, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}}>
  */
-final class VectorStoreFileBatchResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VectorStoreFileBatchResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, created_at: int, vector_store_id: string, status: string, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}}>
@@ -26,13 +26,13 @@ final class VectorStoreFileBatchResponse implements ResponseContract, ResponseHa
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly string $vectorStoreId,
-        public readonly string $status,
-        public readonly VectorStoreResponseFileCounts $fileCounts,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public string $vectorStoreId,
+        public string $status,
+        public VectorStoreResponseFileCounts $fileCounts,
+        private MetaInformation $meta,
     ) {}
 
     /**

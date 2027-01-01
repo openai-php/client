@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CodeImageOutputType>
  */
-final class CodeImageOutput implements ResponseContract
+final readonly class CodeImageOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CodeImageOutputType>
@@ -26,8 +26,8 @@ final class CodeImageOutput implements ResponseContract
      * @param  'image'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $url,
+        public string $type,
+        public string $url,
     ) {}
 
     /**

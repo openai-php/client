@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<WebhookEndpointWithSecretType>
  */
-final class WebhookEndpointWithSecretResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class WebhookEndpointWithSecretResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<WebhookEndpointWithSecretType>
@@ -32,16 +32,16 @@ final class WebhookEndpointWithSecretResponse implements ResponseContract, Respo
      * @param  string  $signingSecret  Only returned when the endpoint is created or its secret is rotated.
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly string $name,
-        public readonly string $url,
-        public readonly array $eventTypes,
-        public readonly ?string $signingSecretHint,
-        public readonly ?int $updatedAt,
-        public readonly string $signingSecret,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public string $name,
+        public string $url,
+        public array $eventTypes,
+        public ?string $signingSecretHint,
+        public ?int $updatedAt,
+        public string $signingSecret,
+        private MetaInformation $meta,
     ) {}
 
     /**

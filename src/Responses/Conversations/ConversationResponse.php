@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ConversationType>
  */
-final class ConversationResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ConversationResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ConversationType>
@@ -31,11 +31,11 @@ final class ConversationResponse implements ResponseContract, ResponseHasMetaInf
      * @param  array<string, mixed>  $metadata
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly array $metadata,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public array $metadata,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentMemoryStoreListType>
  */
-final class AgentMemoryStoreListResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentMemoryStoreListResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentMemoryStoreListType>
@@ -33,11 +33,11 @@ final class AgentMemoryStoreListResponse implements ResponseContract, ResponseHa
      * @param  AgentMemoryStoreResponse[]  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly bool $hasMore,
-        public readonly ?string $next,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public bool $hasMore,
+        public ?string $next,
+        private MetaInformation $meta,
     ) {}
 
     /**

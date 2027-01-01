@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<FunctionToolType>
  */
-final class FunctionTool implements ResponseContract
+final readonly class FunctionTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<FunctionToolType>
@@ -27,10 +27,10 @@ final class FunctionTool implements ResponseContract
      * @param  'function'  $type
      */
     private function __construct(
-        public readonly string $description,
-        public readonly string $name,
-        public readonly array $parameters,
-        public readonly string $type,
+        public string $description,
+        public string $name,
+        public array $parameters,
+        public string $type,
     ) {}
 
     /**

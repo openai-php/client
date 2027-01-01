@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContentInputFileType>
  */
-final class InputMessageContentInputFile implements ResponseContract
+final readonly class InputMessageContentInputFile implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ContentInputFileType>
@@ -27,12 +27,12 @@ final class InputMessageContentInputFile implements ResponseContract
      * @param  'auto'|'low'|'high'|null  $detail
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $fileData,
-        public readonly ?string $fileId,
-        public readonly ?string $filename,
-        public readonly ?string $fileUrl,
-        public readonly ?string $detail,
+        public string $type,
+        public ?string $fileData,
+        public ?string $fileId,
+        public ?string $filename,
+        public ?string $fileUrl,
+        public ?string $detail,
     ) {}
 
     /**

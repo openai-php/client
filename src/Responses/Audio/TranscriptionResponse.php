@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int|string, start: float, end: float, text: string, seek?: int, tokens?: array<int, int>, temperature?: float, avg_logprob?: float, compression_ratio?: float, no_speech_prob?: float, transient?: bool, speaker?: string, type?: string}>, words: array<int, array{word: string, start: float, end: float}>, text: string, languages?: array<int, array{code: string}>, logprobs?: array<int, LogprobsType>, usage?: TranscriptionResponseUsageType}>
  */
-final class TranscriptionResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class TranscriptionResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int|string, start: float, end: float, text: string, seek?: int, tokens?: array<int, int>, temperature?: float, avg_logprob?: float, compression_ratio?: float, no_speech_prob?: float, transient?: bool, speaker?: string, type?: string}>, words: array<int, array{word: string, start: float, end: float}>, text: string, languages?: array<int, array{code: string}>, logprobs?: array<int, LogprobsType>, usage?: TranscriptionResponseUsageType}>
@@ -35,16 +35,16 @@ final class TranscriptionResponse implements ResponseContract, ResponseHasMetaIn
      * @param  array<int, Logprobs>|null  $logprobs
      */
     private function __construct(
-        public readonly ?string $task,
-        public readonly ?string $language,
-        public readonly ?float $duration,
-        public readonly array $segments,
-        public readonly array $words,
-        public readonly string $text,
-        public readonly ?array $languages,
-        public readonly ?array $logprobs,
-        public readonly ?TranscriptionResponseUsage $usage,
-        private readonly MetaInformation $meta,
+        public ?string $task,
+        public ?string $language,
+        public ?float $duration,
+        public array $segments,
+        public array $words,
+        public string $text,
+        public ?array $languages,
+        public ?array $logprobs,
+        public ?TranscriptionResponseUsage $usage,
+        private MetaInformation $meta,
     ) {}
 
     /**

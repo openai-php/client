@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CustomToolCallInputDoneType>
  */
-final class CustomToolCallInputDone implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CustomToolCallInputDone implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<CustomToolCallInputDoneType>
@@ -27,12 +27,12 @@ final class CustomToolCallInputDone implements ResponseContract, ResponseHasMeta
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $input,
-        public readonly string $itemId,
-        public readonly int $outputIndex,
-        public readonly int $sequenceNumber,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $input,
+        public string $itemId,
+        public int $outputIndex,
+        public int $sequenceNumber,
+        private MetaInformation $meta,
     ) {}
 
     /**

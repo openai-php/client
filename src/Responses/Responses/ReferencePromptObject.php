@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ReferencePromptObjectType>
  */
-final class ReferencePromptObject implements ResponseContract
+final readonly class ReferencePromptObject implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ReferencePromptObjectType>
@@ -26,9 +26,9 @@ final class ReferencePromptObject implements ResponseContract
      * @param  array<string, string>|null  $variables
      */
     private function __construct(
-        public readonly string $id,
-        public readonly ?array $variables = null,
-        public readonly ?string $version = null,
+        public string $id,
+        public ?array $variables = null,
+        public ?string $version = null,
     ) {}
 
     /**

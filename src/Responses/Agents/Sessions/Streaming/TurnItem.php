@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TurnItemType>
  */
-final class TurnItem implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class TurnItem implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<TurnItemType>
@@ -32,14 +32,14 @@ final class TurnItem implements ResponseContract, ResponseHasMetaInformationCont
      * @param  array<string, mixed>  $item
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $eventId,
-        public readonly string $sessionId,
-        public readonly ?string $turnId,
-        public readonly ?int $outputIndex,
-        public readonly array $item,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $eventId,
+        public string $sessionId,
+        public ?string $turnId,
+        public ?int $outputIndex,
+        public array $item,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

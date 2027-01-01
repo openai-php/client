@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{id: int|string, start: float, end: float, text: string, seek?: int, tokens?: array<int, int>, temperature?: float, avg_logprob?: float, compression_ratio?: float, no_speech_prob?: float, transient?: bool, speaker?: string, type?: string}>
  */
-final class TranscriptionResponseSegment implements ResponseContract
+final readonly class TranscriptionResponseSegment implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{id: int|string, start: float, end: float, text: string, seek?: int, tokens?: array<int, int>, temperature?: float, avg_logprob?: float, compression_ratio?: float, no_speech_prob?: float, transient?: bool, speaker?: string, type?: string}>
@@ -22,19 +22,19 @@ final class TranscriptionResponseSegment implements ResponseContract
      * @param  array<int, int>  $tokens
      */
     private function __construct(
-        public readonly int|string $id,
-        public readonly float $start,
-        public readonly float $end,
-        public readonly string $text,
-        public readonly ?int $seek,
-        public readonly ?array $tokens,
-        public readonly ?float $temperature,
-        public readonly ?float $avgLogprob,
-        public readonly ?float $compressionRatio,
-        public readonly ?float $noSpeechProb,
-        public readonly ?bool $transient,
-        public readonly ?string $speaker,
-        public readonly ?string $type,
+        public int|string $id,
+        public float $start,
+        public float $end,
+        public string $text,
+        public ?int $seek,
+        public ?array $tokens,
+        public ?float $temperature,
+        public ?float $avgLogprob,
+        public ?float $compressionRatio,
+        public ?float $noSpeechProb,
+        public ?bool $transient,
+        public ?string $speaker,
+        public ?string $type,
     ) {}
 
     /**

@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CreateResponseType>
  */
-final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /** @use ArrayAccessible<CreateResponseType> */
     use ArrayAccessible;
@@ -31,9 +31,9 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      * @param  TransportType  $transport
      */
     private function __construct(
-        public readonly array $session,
-        public readonly array $transport,
-        private readonly MetaInformation $meta,
+        public array $session,
+        public array $transport,
+        private MetaInformation $meta,
     ) {}
 
     /**

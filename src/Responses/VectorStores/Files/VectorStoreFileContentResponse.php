@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{object: string, data: array<int, array{type: ?string, text: ?string}>, has_more: bool, next_page: ?string}>
  */
-final class VectorStoreFileContentResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VectorStoreFileContentResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{object: string, data: array<int, array{type: ?string, text: ?string}>, has_more: bool, next_page: ?string}>
@@ -28,11 +28,11 @@ final class VectorStoreFileContentResponse implements ResponseContract, Response
      * @param  array<int, VectorStoreFileContentResponseChunk>  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly bool $hasMore,
-        public readonly ?string $nextPage,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public bool $hasMore,
+        public ?string $nextPage,
+        private MetaInformation $meta,
     ) {}
 
     /**

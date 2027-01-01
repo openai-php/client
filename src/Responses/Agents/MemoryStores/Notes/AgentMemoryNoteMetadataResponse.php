@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentMemoryNoteMetadataType>
  */
-final class AgentMemoryNoteMetadataResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentMemoryNoteMetadataResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentMemoryNoteMetadataType>
@@ -27,12 +27,12 @@ final class AgentMemoryNoteMetadataResponse implements ResponseContract, Respons
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly int $createdAt,
-        public readonly string $path,
-        public readonly int $revision,
-        public readonly int $updatedAt,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public int $createdAt,
+        public string $path,
+        public int $revision,
+        public int $updatedAt,
+        private MetaInformation $meta,
     ) {}
 
     /**

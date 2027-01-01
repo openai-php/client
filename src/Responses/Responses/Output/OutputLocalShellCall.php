@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputLocalShellCallType>
  */
-final class OutputLocalShellCall implements ResponseContract
+final readonly class OutputLocalShellCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputLocalShellCallType>
@@ -28,11 +28,11 @@ final class OutputLocalShellCall implements ResponseContract
      * @param  'local_shell_call'  $type
      */
     private function __construct(
-        public readonly OutputLocalShellCallAction $action,
-        public readonly string $callId,
-        public readonly string $id,
-        public readonly string $status,
-        public readonly string $type,
+        public OutputLocalShellCallAction $action,
+        public string $callId,
+        public string $id,
+        public string $status,
+        public string $type,
     ) {}
 
     /**

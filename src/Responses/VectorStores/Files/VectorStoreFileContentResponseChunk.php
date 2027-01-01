@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{type: ?string, text: ?string}>
  */
-final class VectorStoreFileContentResponseChunk implements ResponseContract
+final readonly class VectorStoreFileContentResponseChunk implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{type: ?string, text: ?string}>
@@ -18,8 +18,8 @@ final class VectorStoreFileContentResponseChunk implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly ?string $type,
-        public readonly ?string $text,
+        public ?string $type,
+        public ?string $text,
     ) {}
 
     /**

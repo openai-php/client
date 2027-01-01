@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SkillVersionListType>
  */
-final class SkillVersionListResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class SkillVersionListResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<SkillVersionListType>
@@ -33,12 +33,12 @@ final class SkillVersionListResponse implements ResponseContract, ResponseHasMet
      * @param  SkillVersionResponse[]  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly ?string $firstId,
-        public readonly ?string $lastId,
-        public readonly bool $hasMore,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public ?string $firstId,
+        public ?string $lastId,
+        public bool $hasMore,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellInlineSkillType>
  */
-final class ShellInlineSkill implements ResponseContract
+final readonly class ShellInlineSkill implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellInlineSkillType>
@@ -28,10 +28,10 @@ final class ShellInlineSkill implements ResponseContract
      * @param  'inline'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $name,
-        public readonly string $description,
-        public readonly ShellInlineSkillSource $source,
+        public string $type,
+        public string $name,
+        public string $description,
+        public ShellInlineSkillSource $source,
     ) {}
 
     /**

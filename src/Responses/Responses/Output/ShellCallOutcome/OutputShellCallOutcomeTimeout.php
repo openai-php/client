@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputShellCallOutcomeTimeoutType>
  */
-final class OutputShellCallOutcomeTimeout implements ResponseContract
+final readonly class OutputShellCallOutcomeTimeout implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputShellCallOutcomeTimeoutType>
@@ -26,7 +26,7 @@ final class OutputShellCallOutcomeTimeout implements ResponseContract
      * @param  'timeout'  $type
      */
     private function __construct(
-        public readonly string $type,
+        public string $type,
     ) {}
 
     /**

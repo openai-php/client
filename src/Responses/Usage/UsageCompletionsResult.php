@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageCompletionsResultType>
  */
-final class UsageCompletionsResult implements ResponseContract
+final readonly class UsageCompletionsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageCompletionsResultType> */
     use ArrayAccessible;
@@ -21,32 +21,32 @@ final class UsageCompletionsResult implements ResponseContract
      * @param  'organization.usage.completions.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $inputTokens,
-        public readonly ?int $inputCachedTokens,
-        public readonly ?int $inputCacheWriteTokens,
-        public readonly ?int $inputCacheWrite30mTokens,
-        public readonly ?int $inputCacheWrite12hTokens,
-        public readonly ?int $inputUncachedTokens,
-        public readonly int $outputTokens,
-        public readonly ?int $inputTextTokens,
-        public readonly ?int $outputTextTokens,
-        public readonly ?int $inputCachedTextTokens,
-        public readonly ?int $inputAudioTokens,
-        public readonly ?int $inputCachedAudioTokens,
-        public readonly ?int $outputAudioTokens,
-        public readonly ?int $inputImageTokens,
-        public readonly ?int $inputCachedImageTokens,
-        public readonly ?int $outputImageTokens,
-        public readonly int $numModelRequests,
-        public readonly ?string $projectId,
-        public readonly ?string $userId,
-        public readonly ?string $apiKeyId,
-        public readonly ?string $model,
-        public readonly ?bool $batch,
-        public readonly ?string $serviceTier,
-        public readonly ?string $apiSource,
-        public readonly ?string $completionWindow,
+        public string $object,
+        public int $inputTokens,
+        public ?int $inputCachedTokens,
+        public ?int $inputCacheWriteTokens,
+        public ?int $inputCacheWrite30mTokens,
+        public ?int $inputCacheWrite12hTokens,
+        public ?int $inputUncachedTokens,
+        public int $outputTokens,
+        public ?int $inputTextTokens,
+        public ?int $outputTextTokens,
+        public ?int $inputCachedTextTokens,
+        public ?int $inputAudioTokens,
+        public ?int $inputCachedAudioTokens,
+        public ?int $outputAudioTokens,
+        public ?int $inputImageTokens,
+        public ?int $inputCachedImageTokens,
+        public ?int $outputImageTokens,
+        public int $numModelRequests,
+        public ?string $projectId,
+        public ?string $userId,
+        public ?string $apiKeyId,
+        public ?string $model,
+        public ?bool $batch,
+        public ?string $serviceTier,
+        public ?string $apiSource,
+        public ?string $completionWindow,
     ) {}
 
     /**

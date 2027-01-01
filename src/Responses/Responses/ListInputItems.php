@@ -57,7 +57,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ListInputItemsType>
  */
-final class ListInputItems implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ListInputItems implements ResponseContract, ResponseHasMetaInformationContract
 {
     /** @use ArrayAccessible<ListInputItemsType> */
     use ArrayAccessible;
@@ -70,12 +70,12 @@ final class ListInputItems implements ResponseContract, ResponseHasMetaInformati
      * @param  'list'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly string $firstId,
-        public readonly string $lastId,
-        public readonly bool $hasMore,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public string $firstId,
+        public string $lastId,
+        public bool $hasMore,
+        private MetaInformation $meta,
     ) {}
 
     /**

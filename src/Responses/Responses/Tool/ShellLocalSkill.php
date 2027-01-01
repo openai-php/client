@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellLocalSkillType>
  */
-final class ShellLocalSkill implements ResponseContract
+final readonly class ShellLocalSkill implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellLocalSkillType>
@@ -23,9 +23,9 @@ final class ShellLocalSkill implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $name,
-        public readonly string $description,
-        public readonly string $path,
+        public string $name,
+        public string $description,
+        public string $path,
     ) {}
 
     /**

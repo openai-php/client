@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<WebSearchImageSettingsType>
  */
-final class WebSearchImageSettings implements ResponseContract
+final readonly class WebSearchImageSettings implements ResponseContract
 {
     /**
      * @use ArrayAccessible<WebSearchImageSettingsType>
@@ -23,8 +23,8 @@ final class WebSearchImageSettings implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly ?int $maxResults,
-        public readonly ?bool $caption,
+        public ?int $maxResults,
+        public ?bool $caption,
     ) {}
 
     /**

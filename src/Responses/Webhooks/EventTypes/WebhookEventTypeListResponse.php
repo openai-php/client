@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<WebhookEventTypeListType>
  */
-final class WebhookEventTypeListResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class WebhookEventTypeListResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<WebhookEventTypeListType>
@@ -31,9 +31,9 @@ final class WebhookEventTypeListResponse implements ResponseContract, ResponseHa
      * @param  array<int, string>  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        private MetaInformation $meta,
     ) {}
 
     /**

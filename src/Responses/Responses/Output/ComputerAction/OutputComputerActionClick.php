@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ClickType>
  */
-final class OutputComputerActionClick implements ResponseContract
+final readonly class OutputComputerActionClick implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ClickType>
@@ -27,10 +27,10 @@ final class OutputComputerActionClick implements ResponseContract
      * @param  'click'  $type
      */
     private function __construct(
-        public readonly string $button,
-        public readonly string $type,
-        public readonly int $x,
-        public readonly int $y,
+        public string $button,
+        public string $type,
+        public int $x,
+        public int $y,
     ) {}
 
     /**

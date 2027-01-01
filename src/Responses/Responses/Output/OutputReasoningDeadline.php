@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputReasoningDeadlineType>
  */
-final class OutputReasoningDeadline implements ResponseContract
+final readonly class OutputReasoningDeadline implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputReasoningDeadlineType>
@@ -27,10 +27,10 @@ final class OutputReasoningDeadline implements ResponseContract
      * @param  'reasoning_deadline'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $deadline,
-        public readonly string $reason,
-        public readonly string $type,
+        public string $id,
+        public string $deadline,
+        public string $reason,
+        public string $type,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<McpToolChoiceType>
  */
-final class McpToolChoice implements ResponseContract
+final readonly class McpToolChoice implements ResponseContract
 {
     /**
      * @use ArrayAccessible<McpToolChoiceType>
@@ -26,9 +26,9 @@ final class McpToolChoice implements ResponseContract
      * @param  'mcp'  $type
      */
     private function __construct(
-        public readonly string $serverLabel,
-        public readonly string $type,
-        public readonly ?string $name,
+        public string $serverLabel,
+        public string $type,
+        public ?string $name,
     ) {}
 
     /**

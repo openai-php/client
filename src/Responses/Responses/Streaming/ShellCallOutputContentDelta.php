@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellCallOutputContentDeltaType>
  */
-final class ShellCallOutputContentDelta implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ShellCallOutputContentDelta implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ShellCallOutputContentDeltaType>
@@ -30,13 +30,13 @@ final class ShellCallOutputContentDelta implements ResponseContract, ResponseHas
      * @param  array{stdout?: string, stderr?: string}  $delta
      */
     private function __construct(
-        public readonly string $type,
-        public readonly int $commandIndex,
-        public readonly int $outputIndex,
-        public readonly int $sequenceNumber,
-        public readonly string $itemId,
-        public readonly array $delta,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public int $commandIndex,
+        public int $outputIndex,
+        public int $sequenceNumber,
+        public string $itemId,
+        public array $delta,
+        private MetaInformation $meta,
     ) {}
 
     /**

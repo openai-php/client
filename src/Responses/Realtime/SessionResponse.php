@@ -22,7 +22,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SessionType>
  */
-final class SessionResponse implements ResponseContract
+final readonly class SessionResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<SessionType>
@@ -41,18 +41,18 @@ final class SessionResponse implements ResponseContract
      * @param  'alloy'|'ash'|'ballad'|'coral'|'echo'|'sage'|'shimmer'|'verse'  $voice
      */
     private function __construct(
-        public readonly ClientSecret $clientSecret,
-        public readonly string $inputAudioFormat,
-        public readonly ?InputAudioTranscription $inputAudioTranscription,
-        public readonly string $instructions,
-        public readonly int|string $maxResponseOutputTokens,
-        public readonly array $modalities,
-        public readonly string $outputAudioFormat,
-        public readonly float $temperature,
-        public readonly string $toolChoice,
-        public readonly array $tools,
-        public readonly ?TurnDetection $turnDetection,
-        public readonly string $voice,
+        public ClientSecret $clientSecret,
+        public string $inputAudioFormat,
+        public ?InputAudioTranscription $inputAudioTranscription,
+        public string $instructions,
+        public int|string $maxResponseOutputTokens,
+        public array $modalities,
+        public string $outputAudioFormat,
+        public float $temperature,
+        public string $toolChoice,
+        public array $tools,
+        public ?TurnDetection $turnDetection,
+        public string $voice,
     ) {}
 
     /**

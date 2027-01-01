@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<LocalShellCallOutputType>
  */
-final class LocalShellCallOutput implements ResponseContract
+final readonly class LocalShellCallOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<LocalShellCallOutputType>
@@ -27,10 +27,10 @@ final class LocalShellCallOutput implements ResponseContract
      * @param  'in_progress'|'completed'|'incomplete'|null  $status
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $output,
-        public readonly string $type,
-        public readonly ?string $status,
+        public string $id,
+        public string $output,
+        public string $type,
+        public ?string $status,
     ) {}
 
     /**

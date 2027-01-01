@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TurnDetectionType>
  */
-final class TurnDetection implements ResponseContract
+final readonly class TurnDetection implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TurnDetectionType>
@@ -26,10 +26,10 @@ final class TurnDetection implements ResponseContract
      * @param  'server_vad'  $type
      */
     private function __construct(
-        public readonly int $prefixPaddingMs,
-        public readonly int $silenceDurationMs,
-        public readonly float $threshold,
-        public readonly string $type,
+        public int $prefixPaddingMs,
+        public int $silenceDurationMs,
+        public float $threshold,
+        public string $type,
     ) {}
 
     /**

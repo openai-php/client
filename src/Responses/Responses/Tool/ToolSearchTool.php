@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ToolSearchToolType>
  */
-final class ToolSearchTool implements ResponseContract
+final readonly class ToolSearchTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ToolSearchToolType>
@@ -27,10 +27,10 @@ final class ToolSearchTool implements ResponseContract
      * @param  'server'|'client'|null  $execution
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $description,
-        public readonly ?string $execution,
-        public readonly mixed $parameters
+        public string $type,
+        public ?string $description,
+        public ?string $execution,
+        public mixed $parameters
     ) {}
 
     /**

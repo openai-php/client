@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TurnType>
  */
-final class Turn implements ResponseContract
+final readonly class Turn implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TurnType>
@@ -32,19 +32,19 @@ final class Turn implements ResponseContract
      * @param  array{ttl: string}|null  $promptCacheOptions
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly string $agentId,
-        public readonly string $sessionId,
-        public readonly ?string $subagentId,
-        public readonly string $status,
-        public readonly int $createdAt,
-        public readonly ?int $startedAt,
-        public readonly ?int $completedAt,
-        public readonly ?array $error,
-        public readonly ?CreateResponseUsage $usage,
-        public readonly ?array $promptCacheOptions,
-        private readonly bool $hasPromptCacheOptions,
+        public string $id,
+        public string $object,
+        public string $agentId,
+        public string $sessionId,
+        public ?string $subagentId,
+        public string $status,
+        public int $createdAt,
+        public ?int $startedAt,
+        public ?int $completedAt,
+        public ?array $error,
+        public ?CreateResponseUsage $usage,
+        public ?array $promptCacheOptions,
+        private bool $hasPromptCacheOptions,
     ) {}
 
     /**

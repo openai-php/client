@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellContainerReferenceType>
  */
-final class ShellContainerReference implements ResponseContract
+final readonly class ShellContainerReference implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellContainerReferenceType>
@@ -26,8 +26,8 @@ final class ShellContainerReference implements ResponseContract
      * @param  'container_reference'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $containerId,
+        public string $type,
+        public string $containerId,
     ) {}
 
     /**

@@ -19,7 +19,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<InputMessageType>
  */
-final class InputMessage implements ResponseContract
+final readonly class InputMessage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<InputMessageType>
@@ -35,11 +35,11 @@ final class InputMessage implements ResponseContract
      * @param  'message'  $type
      */
     private function __construct(
-        public readonly array $content,
-        public readonly string $id,
-        public readonly string $role,
-        public readonly string $status,
-        public readonly string $type,
+        public array $content,
+        public string $id,
+        public string $role,
+        public string $status,
+        public string $type,
     ) {}
 
     /**

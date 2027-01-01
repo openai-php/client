@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<UsageType>
  */
-final class CreateResponseUsage implements ResponseContract
+final readonly class CreateResponseUsage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<UsageType>
@@ -26,11 +26,11 @@ final class CreateResponseUsage implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $inputTokens,
-        public readonly CreateResponseUsageInputTokenDetails $inputTokensDetails,
-        public readonly int $outputTokens,
-        public readonly CreateResponseUsageOutputTokenDetails $outputTokensDetails,
-        public readonly int $totalTokens,
+        public int $inputTokens,
+        public CreateResponseUsageInputTokenDetails $inputTokensDetails,
+        public int $outputTokens,
+        public CreateResponseUsageOutputTokenDetails $outputTokensDetails,
+        public int $totalTokens,
     ) {}
 
     /**

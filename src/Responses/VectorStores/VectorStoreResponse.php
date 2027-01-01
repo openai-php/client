@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, object: string, created_at: int, name: ?string, description: ?string, usage_bytes: int, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}, status: string, expires_after: ?array{anchor: string, days: int}, expires_at: ?int, last_active_at: ?int, metadata: array<string, string>}>
  */
-final class VectorStoreResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VectorStoreResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, created_at: int, name: ?string, description: ?string, usage_bytes: int, file_counts: array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}, status: string, expires_after: ?array{anchor: string, days: int}, expires_at: ?int, last_active_at: ?int, metadata: array<string, string>}>
@@ -28,19 +28,19 @@ final class VectorStoreResponse implements ResponseContract, ResponseHasMetaInfo
      * @param  array<string, string>  $metadata
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly ?string $name,
-        public readonly ?string $description,
-        public readonly int $usageBytes,
-        public readonly VectorStoreResponseFileCounts $fileCounts,
-        public readonly string $status,
-        public readonly ?VectorStoreResponseExpiresAfter $expiresAfter,
-        public readonly ?int $expiresAt,
-        public readonly ?int $lastActiveAt,
-        public readonly array $metadata,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public ?string $name,
+        public ?string $description,
+        public int $usageBytes,
+        public VectorStoreResponseFileCounts $fileCounts,
+        public string $status,
+        public ?VectorStoreResponseExpiresAfter $expiresAfter,
+        public ?int $expiresAt,
+        public ?int $lastActiveAt,
+        public array $metadata,
+        private MetaInformation $meta,
     ) {}
 
     /**

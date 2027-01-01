@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<UrlCitationType>
  */
-final class OutputMessageContentOutputTextAnnotationsUrlCitation implements ResponseContract
+final readonly class OutputMessageContentOutputTextAnnotationsUrlCitation implements ResponseContract
 {
     /**
      * @use ArrayAccessible<UrlCitationType>
@@ -26,11 +26,11 @@ final class OutputMessageContentOutputTextAnnotationsUrlCitation implements Resp
      * @param  'url_citation'  $type
      */
     private function __construct(
-        public readonly int $endIndex,
-        public readonly int $startIndex,
-        public readonly string $title,
-        public readonly string $type,
-        public readonly string $url,
+        public int $endIndex,
+        public int $startIndex,
+        public string $title,
+        public string $type,
+        public string $url,
     ) {}
 
     /**

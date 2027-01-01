@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputProgramType>
  */
-final class OutputProgram implements ResponseContract
+final readonly class OutputProgram implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputProgramType>
@@ -26,11 +26,11 @@ final class OutputProgram implements ResponseContract
      * @param  'program'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $callId,
-        public readonly string $code,
-        public readonly string $fingerprint,
-        public readonly string $type,
+        public string $id,
+        public string $callId,
+        public string $code,
+        public string $fingerprint,
+        public string $type,
     ) {}
 
     /**

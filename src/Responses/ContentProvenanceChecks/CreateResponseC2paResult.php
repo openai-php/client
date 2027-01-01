@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<C2paResultType>
  */
-final class CreateResponseC2paResult implements ResponseContract
+final readonly class CreateResponseC2paResult implements ResponseContract
 {
     /** @use ArrayAccessible<C2paResultType> */
     use ArrayAccessible;
@@ -23,12 +23,12 @@ final class CreateResponseC2paResult implements ResponseContract
      * @param  'trusted'|'valid'|'invalid'|'not_present'  $validationState
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $outcome,
-        public readonly string $validationState,
-        public readonly ?string $issuer,
-        public readonly ?string $model,
-        public readonly ?string $generatedAt,
+        public string $type,
+        public string $outcome,
+        public string $validationState,
+        public ?string $issuer,
+        public ?string $model,
+        public ?string $generatedAt,
     ) {}
 
     /**

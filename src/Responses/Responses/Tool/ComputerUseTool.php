@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ComputerUseToolType>
  */
-final class ComputerUseTool implements ResponseContract
+final readonly class ComputerUseTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ComputerUseToolType>
@@ -26,10 +26,10 @@ final class ComputerUseTool implements ResponseContract
      * @param  'computer_use_preview'  $type
      */
     private function __construct(
-        public readonly int $displayHeight,
-        public readonly int $displayWidth,
-        public readonly string $environment,
-        public readonly string $type,
+        public int $displayHeight,
+        public int $displayWidth,
+        public string $environment,
+        public string $type,
     ) {}
 
     /**

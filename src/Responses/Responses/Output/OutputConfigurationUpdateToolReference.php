@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<OutputConfigurationUpdateToolReferenceType>
  */
-final class OutputConfigurationUpdateToolReference implements ResponseContract
+final readonly class OutputConfigurationUpdateToolReference implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateToolReferenceType>
@@ -20,10 +20,10 @@ final class OutputConfigurationUpdateToolReference implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $name,
-        public readonly ?string $namespace,
-        public readonly ?string $serverLabel,
+        public string $type,
+        public ?string $name,
+        public ?string $namespace,
+        public ?string $serverLabel,
     ) {}
 
     /**

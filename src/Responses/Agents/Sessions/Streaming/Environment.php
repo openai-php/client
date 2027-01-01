@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<EnvironmentType>
  */
-final class Environment implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class Environment implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<EnvironmentType>
@@ -32,13 +32,13 @@ final class Environment implements ResponseContract, ResponseHasMetaInformationC
      * @param  array{id: string, error: array{code: string, message: string, type: string}|null, status: string, type: string}  $environment
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $eventId,
-        public readonly string $sessionId,
-        public readonly ?string $turnId,
-        public readonly array $environment,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $eventId,
+        public string $sessionId,
+        public ?string $turnId,
+        public array $environment,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

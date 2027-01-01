@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TranscriptTextDeltaType>
  */
-final class TranscriptTextDelta implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class TranscriptTextDelta implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<TranscriptTextDeltaType>
@@ -32,10 +32,10 @@ final class TranscriptTextDelta implements ResponseContract, ResponseHasMetaInfo
      * @param  array<int, Logprobs>|null  $logprobs
      */
     private function __construct(
-        public readonly ?array $logprobs,
-        public readonly string $delta,
-        public readonly ?string $segmentId,
-        public readonly MetaInformation $meta,
+        public ?array $logprobs,
+        public string $delta,
+        public ?string $segmentId,
+        public MetaInformation $meta,
     ) {}
 
     /**

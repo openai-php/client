@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, text: string}>
  */
-final class TranslationResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class TranslationResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{task: ?string, language: ?string, duration: ?float, segments: array<int, array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>, text: string}>
@@ -28,12 +28,12 @@ final class TranslationResponse implements ResponseContract, ResponseHasMetaInfo
      * @param  array<int, TranslationResponseSegment>  $segments
      */
     private function __construct(
-        public readonly ?string $task,
-        public readonly ?string $language,
-        public readonly ?float $duration,
-        public readonly array $segments,
-        public readonly string $text,
-        private readonly MetaInformation $meta,
+        public ?string $task,
+        public ?string $language,
+        public ?float $duration,
+        public array $segments,
+        public string $text,
+        private MetaInformation $meta,
     ) {}
 
     /**

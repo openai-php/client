@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<InputTokenDetailsType>
  */
-final class CreateResponseUsageInputTokenDetails implements ResponseContract
+final readonly class CreateResponseUsageInputTokenDetails implements ResponseContract
 {
     /**
      * @use ArrayAccessible<InputTokenDetailsType>
@@ -25,9 +25,9 @@ final class CreateResponseUsageInputTokenDetails implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $cachedTokens,
-        public readonly ?int $cacheWriteTokens = null,
-        public readonly ?CreateResponseUsageCacheWriteTokensDetails $cacheWriteTokensDetails = null,
+        public int $cachedTokens,
+        public ?int $cacheWriteTokens = null,
+        public ?CreateResponseUsageCacheWriteTokensDetails $cacheWriteTokensDetails = null,
     ) {}
 
     /**

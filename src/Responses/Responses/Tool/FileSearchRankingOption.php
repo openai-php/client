@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<RankingOptionType>
  */
-final class FileSearchRankingOption implements ResponseContract
+final readonly class FileSearchRankingOption implements ResponseContract
 {
     /**
      * @use ArrayAccessible<RankingOptionType>
@@ -23,8 +23,8 @@ final class FileSearchRankingOption implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $ranker,
-        public readonly float $scoreThreshold,
+        public string $ranker,
+        public float $scoreThreshold,
     ) {}
 
     /**

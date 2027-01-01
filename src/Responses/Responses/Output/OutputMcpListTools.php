@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputMcpListToolsType>
  */
-final class OutputMcpListTools implements ResponseContract
+final readonly class OutputMcpListTools implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputMcpListToolsType>
@@ -29,10 +29,10 @@ final class OutputMcpListTools implements ResponseContract
      * @param  array<int, OutputMcpListToolsTool>  $tools
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $serverLabel,
-        public readonly string $type,
-        public readonly array $tools,
+        public string $id,
+        public string $serverLabel,
+        public string $type,
+        public array $tools,
     ) {}
 
     /**

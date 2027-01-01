@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<UploadType>
  */
-final class UploadResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class UploadResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /** @use ArrayAccessible<UploadType> */
     use ArrayAccessible;
@@ -26,16 +26,16 @@ final class UploadResponse implements ResponseContract, ResponseHasMetaInformati
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $bytes,
-        public readonly int $createdAt,
-        public readonly int $expiresAt,
-        public readonly string $filename,
-        public readonly string $purpose,
-        public readonly string $status,
-        public readonly ?RetrieveResponse $file,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $bytes,
+        public int $createdAt,
+        public int $expiresAt,
+        public string $filename,
+        public string $purpose,
+        public string $status,
+        public ?RetrieveResponse $file,
+        private MetaInformation $meta,
     ) {}
 
     /**

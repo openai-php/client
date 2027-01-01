@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<DesktopType>
  */
-final class Desktop implements ResponseContract
+final readonly class Desktop implements ResponseContract
 {
     /**
      * @use ArrayAccessible<DesktopType>
@@ -23,7 +23,7 @@ final class Desktop implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly bool $enabled,
+        public bool $enabled,
     ) {}
 
     /**

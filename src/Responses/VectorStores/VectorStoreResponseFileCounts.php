@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}>
  */
-final class VectorStoreResponseFileCounts implements ResponseContract
+final readonly class VectorStoreResponseFileCounts implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{in_progress: int, completed: int, failed: int, cancelled: int, total: int}>
@@ -21,11 +21,11 @@ final class VectorStoreResponseFileCounts implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $inProgress,
-        public readonly int $completed,
-        public readonly int $failed,
-        public readonly int $cancelled,
-        public readonly int $total,
+        public int $inProgress,
+        public int $completed,
+        public int $failed,
+        public int $cancelled,
+        public int $total,
     ) {}
 
     /**

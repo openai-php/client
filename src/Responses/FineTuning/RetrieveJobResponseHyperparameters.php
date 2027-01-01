@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}>
  */
-final class RetrieveJobResponseHyperparameters implements ResponseContract
+final readonly class RetrieveJobResponseHyperparameters implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}>
@@ -18,9 +18,9 @@ final class RetrieveJobResponseHyperparameters implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly int|string $nEpochs,
-        public readonly int|string|null $batchSize,
-        public readonly float|string|null $learningRateMultiplier,
+        public int|string $nEpochs,
+        public int|string|null $batchSize,
+        public float|string|null $learningRateMultiplier,
     ) {}
 
     /**

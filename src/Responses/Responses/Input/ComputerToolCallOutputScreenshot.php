@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ComputerToolCallOutputScreenshotType>
  */
-final class ComputerToolCallOutputScreenshot implements ResponseContract
+final readonly class ComputerToolCallOutputScreenshot implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ComputerToolCallOutputScreenshotType>
@@ -26,10 +26,10 @@ final class ComputerToolCallOutputScreenshot implements ResponseContract
      * @param  'computer_screenshot'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $fileId,
-        public readonly ?string $imageUrl,
-        public readonly ?string $detail,
+        public string $type,
+        public ?string $fileId,
+        public ?string $imageUrl,
+        public ?string $detail,
     ) {}
 
     /**

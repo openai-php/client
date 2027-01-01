@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContentInputImageType>
  */
-final class InputMessageContentInputImage implements ResponseContract
+final readonly class InputMessageContentInputImage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ContentInputImageType>
@@ -26,10 +26,10 @@ final class InputMessageContentInputImage implements ResponseContract
      * @param  'input_image'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $detail,
-        public readonly ?string $fileId,
-        public readonly ?string $imageUrl,
+        public string $type,
+        public string $detail,
+        public ?string $fileId,
+        public ?string $imageUrl,
     ) {}
 
     /**

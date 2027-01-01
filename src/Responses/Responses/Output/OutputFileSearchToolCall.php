@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputFileSearchToolCallType>
  */
-final class OutputFileSearchToolCall implements ResponseContract
+final readonly class OutputFileSearchToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputFileSearchToolCallType>
@@ -31,11 +31,11 @@ final class OutputFileSearchToolCall implements ResponseContract
      * @param  ?array<int, OutputFileSearchToolCallResult>  $results
      */
     private function __construct(
-        public readonly string $id,
-        public readonly array $queries,
-        public readonly string $status,
-        public readonly string $type,
-        public readonly ?array $results = null,
+        public string $id,
+        public array $queries,
+        public string $status,
+        public string $type,
+        public ?array $results = null,
     ) {}
 
     /**

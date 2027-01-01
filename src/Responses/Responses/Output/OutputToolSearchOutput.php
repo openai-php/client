@@ -34,7 +34,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputToolSearchOutputType>
  */
-final class OutputToolSearchOutput implements ResponseContract
+final readonly class OutputToolSearchOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputToolSearchOutputType>
@@ -50,13 +50,13 @@ final class OutputToolSearchOutput implements ResponseContract
      * @param  'tool_search_output'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly ?string $callId,
-        public readonly string $execution,
-        public readonly string $status,
-        public readonly array $tools,
-        public readonly string $type,
-        public readonly ?string $createdBy,
+        public string $id,
+        public ?string $callId,
+        public string $execution,
+        public string $status,
+        public array $tools,
+        public string $type,
+        public ?string $createdBy,
     ) {}
 
     /**

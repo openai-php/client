@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}>
  */
-final class VectorStoreFileResponseChunkingStrategyStatic implements ResponseContract
+final readonly class VectorStoreFileResponseChunkingStrategyStatic implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{type: 'static', static: array{max_chunk_size_tokens: int, chunk_overlap_tokens: int}}>
@@ -24,9 +24,9 @@ final class VectorStoreFileResponseChunkingStrategyStatic implements ResponseCon
      * @param  'static'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly int $maxChunkSizeTokens,
-        public readonly int $chunkOverlapTokens,
+        public string $type,
+        public int $maxChunkSizeTokens,
+        public int $chunkOverlapTokens,
     ) {}
 
     /**

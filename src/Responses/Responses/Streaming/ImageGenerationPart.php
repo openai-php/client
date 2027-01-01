@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ImageGenerationPartType>
  */
-final class ImageGenerationPart implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ImageGenerationPart implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ImageGenerationPartType>
@@ -27,11 +27,11 @@ final class ImageGenerationPart implements ResponseContract, ResponseHasMetaInfo
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly int $outputIndex,
-        public readonly string $itemId,
-        public readonly int $sequenceNumber,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public int $outputIndex,
+        public string $itemId,
+        public int $sequenceNumber,
+        private MetaInformation $meta,
     ) {}
 
     /**

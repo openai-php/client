@@ -19,7 +19,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CreateContainerType>
  */
-final class CreateContainer implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CreateContainer implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<CreateContainerType>
@@ -35,16 +35,16 @@ final class CreateContainer implements ResponseContract, ResponseHasMetaInformat
      * @param  array{type: 'allowlist'|'disabled', allowed_domains?: array<int, string>}|null  $networkPolicy
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly string $status,
-        public readonly ExpiresAfter $expiresAfter,
-        public readonly int $lastActiveAt,
-        public readonly string $name,
-        public readonly ?string $memoryLimit,
-        public readonly ?array $networkPolicy,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public string $status,
+        public ExpiresAfter $expiresAfter,
+        public int $lastActiveAt,
+        public string $name,
+        public ?string $memoryLimit,
+        public ?array $networkPolicy,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<UserLocationType>
  */
-final class WebSearchUserLocation implements ResponseContract
+final readonly class WebSearchUserLocation implements ResponseContract
 {
     /**
      * @use ArrayAccessible<UserLocationType>
@@ -26,11 +26,11 @@ final class WebSearchUserLocation implements ResponseContract
      * @param  'approximate'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $city,
-        public readonly ?string $country,
-        public readonly ?string $region,
-        public readonly ?string $timezone,
+        public string $type,
+        public ?string $city,
+        public ?string $country,
+        public ?string $region,
+        public ?string $timezone,
     ) {}
 
     /**

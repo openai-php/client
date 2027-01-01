@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ClockToolType>
  */
-final class ClockTool implements ResponseContract
+final readonly class ClockTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ClockToolType>
@@ -26,7 +26,7 @@ final class ClockTool implements ResponseContract
      * @param  'clock'  $type
      */
     private function __construct(
-        public readonly string $type,
+        public string $type,
     ) {}
 
     /**

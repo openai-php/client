@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VaultType>
  */
-final class VaultResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VaultResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<VaultType>
@@ -31,12 +31,12 @@ final class VaultResponse implements ResponseContract, ResponseHasMetaInformatio
      * @param  array<string, string>  $metadata
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly ?string $name,
-        public readonly array $metadata,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public ?string $name,
+        public array $metadata,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -14,7 +14,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<OutputConfigurationUpdateReasoningType>
  */
-final class OutputConfigurationUpdateReasoning implements ResponseContract
+final readonly class OutputConfigurationUpdateReasoning implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateReasoningType>
@@ -25,8 +25,8 @@ final class OutputConfigurationUpdateReasoning implements ResponseContract
      * @param  'none'|'minimal'|'low'|'medium'|'high'|'xhigh'|'max'|null  $effort
      */
     private function __construct(
-        public readonly ?string $effort,
-        public readonly ?OutputConfigurationUpdateReasoningExperimental $experimental,
+        public ?string $effort,
+        public ?OutputConfigurationUpdateReasoningExperimental $experimental,
     ) {}
 
     /**

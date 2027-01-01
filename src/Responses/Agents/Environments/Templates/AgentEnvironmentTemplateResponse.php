@@ -26,7 +26,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentEnvironmentTemplateType>
  */
-final class AgentEnvironmentTemplateResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentEnvironmentTemplateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentEnvironmentTemplateType>
@@ -44,19 +44,19 @@ final class AgentEnvironmentTemplateResponse implements ResponseContract, Respon
      * @param  array<int, AgentEnvironmentTemplateSkillType>  $skills
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly int $updatedAt,
-        public readonly ?string $name,
-        public readonly array $capabilityDirectories,
-        public readonly Desktop $desktop,
-        public readonly Network $network,
-        public readonly Packages $packages,
-        public readonly array $files,
-        public readonly array $plugins,
-        public readonly array $skills,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public int $updatedAt,
+        public ?string $name,
+        public array $capabilityDirectories,
+        public Desktop $desktop,
+        public Network $network,
+        public Packages $packages,
+        public array $files,
+        public array $plugins,
+        public array $skills,
+        private MetaInformation $meta,
     ) {}
 
     /**

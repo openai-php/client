@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputFunctionToolCallType>
  */
-final class OutputFunctionToolCall implements ResponseContract
+final readonly class OutputFunctionToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputFunctionToolCallType>
@@ -29,15 +29,15 @@ final class OutputFunctionToolCall implements ResponseContract
      * @param  'in_progress'|'completed'|'incomplete'|null  $status
      */
     private function __construct(
-        public readonly string $arguments,
-        public readonly string $callId,
-        public readonly string $name,
-        public readonly string $type,
-        public readonly string $id,
-        public readonly ?string $status,
-        public readonly ?string $namespace,
-        public readonly ?OutputFunctionToolCallCaller $caller,
-        public readonly ?bool $async = null,
+        public string $arguments,
+        public string $callId,
+        public string $name,
+        public string $type,
+        public string $id,
+        public ?string $status,
+        public ?string $namespace,
+        public ?OutputFunctionToolCallCaller $caller,
+        public ?bool $async = null,
     ) {}
 
     /**

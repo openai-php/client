@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ModerationType>
  */
-final class CreateResponseModeration implements ResponseContract
+final readonly class CreateResponseModeration implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ModerationType>
@@ -28,8 +28,8 @@ final class CreateResponseModeration implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly ModerationResult|ModerationError $input,
-        public readonly ModerationResult|ModerationError $output,
+        public ModerationResult|ModerationError $input,
+        public ModerationResult|ModerationError $output,
     ) {}
 
     /**

@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
  */
-final class EditResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class EditResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
@@ -30,17 +30,17 @@ final class EditResponse implements ResponseContract, ResponseHasMetaInformation
      * @param  array<int, EditResponseData>  $data
      */
     private function __construct(
-        public readonly int $created,
-        public readonly array $data,
-        private readonly MetaInformation $meta,
-        public readonly ?ImageResponseUsage $usage = null,
-        public readonly ?string $background = null,
-        public readonly ?string $outputFormat = null,
-        public readonly ?string $quality = null,
-        public readonly ?string $size = null,
-        public readonly ?string $model = null,
-        public readonly ?string $safetyIdentifier = null,
-        public readonly ?ImageResponseSvgUsage $svgUsage = null,
+        public int $created,
+        public array $data,
+        private MetaInformation $meta,
+        public ?ImageResponseUsage $usage = null,
+        public ?string $background = null,
+        public ?string $outputFormat = null,
+        public ?string $quality = null,
+        public ?string $size = null,
+        public ?string $model = null,
+        public ?string $safetyIdentifier = null,
+        public ?ImageResponseSvgUsage $svgUsage = null,
     ) {}
 
     /**

@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TranscriptTextSegmentType>
  */
-final class TranscriptTextSegment implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class TranscriptTextSegment implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<TranscriptTextSegmentType>
@@ -27,12 +27,12 @@ final class TranscriptTextSegment implements ResponseContract, ResponseHasMetaIn
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly float $start,
-        public readonly float $end,
-        public readonly string $text,
-        public readonly string $speaker,
-        public readonly MetaInformation $meta,
+        public string $id,
+        public float $start,
+        public float $end,
+        public string $text,
+        public string $speaker,
+        public MetaInformation $meta,
     ) {}
 
     /**
