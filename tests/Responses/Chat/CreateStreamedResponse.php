@@ -136,3 +136,19 @@ test('fake with ping', function () {
     expect($response->getIterator()->current())
         ->id->toBe('msg_0111RgCFCqN68mJbev6Rq1cz');
 });
+
+test('from and to array of the moderation chunk', function () {
+    $attributes = [
+        'id' => 'chatcmpl-EJiHvYdVHtPY1spREeUfkCzVfEk3k',
+        'object' => 'chat.completion.chunk',
+        'created' => 1788367183,
+        'model' => 'gpt-5-2025-08-07',
+        'choices' => [],
+        'moderation' => chatModeration(),
+    ];
+
+    $chunk = CreateStreamedResponse::from($attributes);
+
+    expect($chunk->moderation->input->results[0]->flagged)->toBeTrue();
+    expect($chunk->toArray())->toEqual($attributes);
+});

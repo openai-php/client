@@ -13,12 +13,14 @@ use OpenAI\Contracts\ResponseHasMetaInformationContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Responses\Concerns\HasMetaInformation;
 use OpenAI\Responses\Meta\MetaInformation;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCodeInterpreterToolCall;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
 use OpenAI\Responses\Responses\Output\OutputComputerToolCall;
+use OpenAI\Responses\Responses\Output\OutputConfigurationUpdate;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFileSearchToolCall;
@@ -74,6 +76,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type UsageType from CreateResponseUsage
  * @phpstan-import-type ReasoningType from CreateResponseReasoning
  * @phpstan-import-type ReferencePromptObjectType from ReferencePromptObject
+ * @phpstan-import-type ModerationType from CreateResponseModeration
  * @phpstan-import-type ToolUsageType from CreateResponseToolUsage
  * @phpstan-import-type PromptCacheOptionsType from CreateResponsePromptCacheOptions
  * @phpstan-import-type PromptCacheDiagnosticsType from CreateResponsePromptCacheDiagnostics
@@ -85,7 +88,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  * @phpstan-import-type ResponseToolObjectReturnType from ToolObjects
  *
  * @phpstan-type InstructionsType array<int, mixed>|string|null
- * @phpstan-type RetrieveResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
+ * @phpstan-type RetrieveResponseType array{id: string, background?: bool|null, object: 'response', created_at: int, completed_at?: int|null, status: 'completed'|'failed'|'in_progress'|'incomplete', error: ErrorType|null, incomplete_details?: IncompleteDetailsType|null, instructions: InstructionsType, max_output_tokens?: int|null, max_tool_calls?: int|null, model: string, output: ResponseOutputObjectTypes, output_text: string|null, parallel_tool_calls: bool, previous_response_id?: string|null, conversation?: ResponseConversationType|null, prompt: ReferencePromptObjectType|null, prompt_cache_key?: string|null, prompt_cache_options?: PromptCacheOptionsType|null, prompt_cache_retention?: string|null, prompt_cache_diagnostics?: PromptCacheDiagnosticsType|null, moderation?: ModerationType|null, reasoning?: ReasoningType|null, safety_identifier?: string|null, service_tier?: string|null, store?: bool|null, temperature?: float|null, text?: ResponseFormatType|null, tool_choice: ResponseToolChoiceTypes, tools: ResponseToolObjectTypes, tool_usage?: ToolUsageType|null, top_logprobs?: int|null, top_p?: float|null, truncation?: 'auto'|'disabled'|null, usage?: UsageType|null, user?: string|null, verbosity?: string|null, metadata?: array<string, string>|null}
  *
  * @implements ResponseContract<RetrieveResponseType>
  */
@@ -147,6 +150,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
         public readonly ?CreateResponsePromptCacheOptions $promptCacheOptions,
         public readonly ?string $promptCacheRetention,
         public readonly ?CreateResponsePromptCacheDiagnostics $promptCacheDiagnostics,
+        public readonly ?CreateResponseModeration $moderation,
         private readonly MetaInformation $meta,
     ) {}
 
@@ -221,6 +225,9 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             promptCacheDiagnostics: isset($attributes['prompt_cache_diagnostics'])
                 ? CreateResponsePromptCacheDiagnostics::from($attributes['prompt_cache_diagnostics'])
                 : null,
+            moderation: isset($attributes['moderation'])
+                ? CreateResponseModeration::from($attributes['moderation'])
+                : null,
             meta: $meta,
         );
     }
@@ -245,7 +252,7 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
             'metadata' => $this->metadata,
             'model' => $this->model,
             'output' => array_map(
-                fn (OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputComputerToolCall|OutputFileSearchToolCall|OutputWebSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCodeInterpreterToolCall|OutputLocalShellCall|OutputCustomToolCall|OutputToolSearchCall|OutputToolSearchOutput|OutputCompaction $output): array => $output->toArray(),
+                fn (OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputComputerToolCall|OutputFileSearchToolCall|OutputWebSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputAdditionalTools|OutputConfigurationUpdate|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCodeInterpreterToolCall|OutputLocalShellCall|OutputCustomToolCall|OutputToolSearchCall|OutputToolSearchOutput|OutputCompaction $output): array => $output->toArray(),
                 $this->output
             ),
             'output_text' => $this->outputText,
@@ -289,6 +296,10 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
 
         if ($this->promptCacheDiagnostics instanceof CreateResponsePromptCacheDiagnostics) {
             $data['prompt_cache_diagnostics'] = $this->promptCacheDiagnostics->toArray();
+        }
+
+        if ($this->moderation instanceof CreateResponseModeration) {
+            $data['moderation'] = $this->moderation->toArray();
         }
 
         return $data;

@@ -9,9 +9,11 @@ use OpenAI\Responses\Responses\CreateResponseReasoning;
 use OpenAI\Responses\Responses\CreateResponseToolUsage;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 use OpenAI\Responses\Responses\Output\ComputerAction\OutputComputerActionScreenshot;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputComputerToolCall;
+use OpenAI\Responses\Responses\Output\OutputConfigurationUpdate;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
@@ -36,6 +38,8 @@ use OpenAI\Responses\Responses\ToolChoice\CustomToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\HostedToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\McpToolChoice;
 use OpenAI\Testing\Enums\OverrideStrategy;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputConfigurationUpdateFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -554,4 +558,40 @@ test('to array leaves out missing tool usage and prompt cache fields', function 
 
     expect(CreateResponse::from(createResponseResource(), meta())->toArray())->not->toHaveKeys(array_keys($fields))
         ->and(CreateResponse::from([...createResponseResource(), ...$fields], meta())->toArray())->not->toHaveKeys(array_keys($fields));
+});
+
+test('additional tools output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [OutputAdditionalToolsFixture::ATTRIBUTES];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputAdditionalTools::class)
+            ->and($response->toArray()['output'])->toBe($payload['output']);
+    }
+});
+
+test('configuration update output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [OutputConfigurationUpdateFixture::ATTRIBUTES];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputConfigurationUpdate::class)
+            ->and($response->toArray()['output'])->toBe($payload['output']);
+    }
+});
+
+test('from and to array with moderation', function () {
+    $attributes = [...createResponseResource(), 'moderation' => responseModeration()];
+
+    $response = CreateResponse::from($attributes, meta());
+
+    expect($response->moderation->input->flagged)->toBeTrue();
+    expect($response->toArray()['moderation'])->toEqual(responseModeration());
+    expect(CreateResponse::from(createResponseResource(), meta()))
+        ->moderation->toBeNull()
+        ->toArray()->not->toHaveKey('moderation');
 });

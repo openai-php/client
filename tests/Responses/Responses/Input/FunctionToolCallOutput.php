@@ -4,6 +4,7 @@ use OpenAI\Responses\Responses\Input\FunctionToolCallOutput;
 use OpenAI\Responses\Responses\Input\FunctionToolCallOutputFile;
 use OpenAI\Responses\Responses\Input\FunctionToolCallOutputImage;
 use OpenAI\Responses\Responses\Input\FunctionToolCallOutputText;
+use OpenAI\Responses\Responses\Input\InputMessageContentInputAudio;
 
 test('from', function () {
     $response = FunctionToolCallOutput::from(functionToolCallOutputItem());
@@ -26,7 +27,7 @@ test('from with structured output', function () {
 
     expect($response)
         ->toBeInstanceOf(FunctionToolCallOutput::class)
-        ->output->toBeArray()->toHaveCount(3)
+        ->output->toBeArray()->toHaveCount(4)
         ->caller->toBeNull();
 
     expect($response->output[0])
@@ -49,6 +50,13 @@ test('from with structured output', function () {
         ->detail->toBe('high')
         ->fileData->toBeNull()
         ->fileUrl->toBeNull();
+
+    expect($response->output[3])
+        ->toBeInstanceOf(InputMessageContentInputAudio::class)
+        ->type->toBe('input_audio')
+        ->fileId->toBe('file_456')
+        ->audioUrl->toBeNull()
+        ->format->sampleRate->toBe(24000);
 });
 
 it('to array with structured output', function () {

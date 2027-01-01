@@ -308,3 +308,13 @@ test('from (OpenRouter xAI)', function () {
         ->usage->toBeInstanceOf(CreateResponseUsage::class)
         ->meta()->toBeInstanceOf(MetaInformation::class);
 });
+
+test('from and to array with moderation', function () {
+    $completion = CreateResponse::from([...chatCompletion(), 'moderation' => chatModeration()], meta());
+
+    expect($completion->moderation->input->results[0]->flagged)->toBeTrue();
+    expect($completion->toArray()['moderation'])->toEqual(chatModeration());
+    expect(CreateResponse::from(chatCompletion(), meta()))
+        ->moderation->toBeNull()
+        ->toArray()->not->toHaveKey('moderation');
+});

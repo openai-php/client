@@ -19,3 +19,8 @@ it('can be created from a string with https protocol', function () {
 
     expect($baseUri->toString())->toBe('https://api.openai.com/v1/');
 });
+
+it('does not duplicate a trailing slash', function () {
+    expect(BaseUri::from('api.openai.com/v1/')->toString())->toBe('https://api.openai.com/v1/');
+    expect(BaseUri::from('https://api.openai.com/v1/')->toString())->toBe('https://api.openai.com/v1/');
+});

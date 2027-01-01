@@ -22,5 +22,5 @@ it('hands the event to the callback and returns it untouched', function () {
 });
 
 it('lets exceptions of the callback bubble up', function () {
-    (new CallableEventDispatcher(fn (object $event) => throw new RuntimeException('Listener failed.')))->dispatch(new stdClass);
+    (new CallableEventDispatcher(fn (object $event): never => throw new RuntimeException('Listener failed.')))->dispatch(new stdClass);
 })->throws(RuntimeException::class, 'Listener failed.');

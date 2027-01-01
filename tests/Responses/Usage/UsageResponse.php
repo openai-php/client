@@ -92,7 +92,7 @@ test('as array accessible', function () {
 
 test('to array', function (string $type) {
     expect(UsageResponse::from(usageResource($type), meta())->toArray())->toBe(usageResource($type));
-})->with(fn () => array_keys(usageResults()));
+})->with(fn (): array => array_keys(usageResults()));
 
 test('fake', function () {
     $response = UsageResponse::fake([

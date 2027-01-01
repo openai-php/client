@@ -2,6 +2,7 @@
 
 use OpenAI\Responses\Images\EditResponse;
 use OpenAI\Responses\Images\EditResponseData;
+use OpenAI\Responses\Images\ImageResponseSvgUsage;
 use OpenAI\Responses\Images\ImageResponseUsage;
 use OpenAI\Responses\Images\ImageResponseUsageInputTokensDetails;
 use OpenAI\Responses\Meta\MetaInformation;
@@ -16,7 +17,8 @@ test('from with url', function () {
         ->data->toBeArray()->toHaveCount(1)
         ->data->each->toBeInstanceOf(EditResponseData::class)
         ->meta()->toBeInstanceOf(MetaInformation::class)
-        ->usage->toBeNull();
+        ->usage->toBeNull()
+        ->svgUsage->toBeNull();
 });
 
 test('as array accessible with url', function () {
@@ -102,6 +104,28 @@ test('to array with usage', function () {
     expect($response->toArray())
         ->toBeArray()
         ->toBe(imageEditWithUsage());
+});
+
+test('from with SVG usage', function () {
+    $svgUsage = [
+        'model' => 'svg-author',
+        'input_tokens' => 20,
+        'output_tokens' => 30,
+        'total_tokens' => 50,
+        'reasoning_tokens' => 10,
+    ];
+    $attributes = [...imageEditWithUsage(), 'svg_usage' => $svgUsage];
+    $response = EditResponse::from($attributes, meta());
+
+    expect($response->svgUsage)
+        ->toBeInstanceOf(ImageResponseSvgUsage::class)
+        ->model->toBe('svg-author')
+        ->inputTokens->toBe(20)
+        ->outputTokens->toBe(30)
+        ->totalTokens->toBe(50)
+        ->reasoningTokens->toBe(10);
+
+    expect($response->toArray())->toBe($attributes);
 });
 
 test('from with GPT Image metadata', function () {

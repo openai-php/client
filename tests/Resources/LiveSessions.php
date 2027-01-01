@@ -106,7 +106,7 @@ test('answers, transfers and rejects an incoming Live call', function (string $m
     expect($request->getMethod())->toBe('POST')
         ->and((string) $request->getUri())->toBe("https://api.openai.com/v1/live/sessions/live_123/{$method}")
         ->and($request->getHeaderLine('Content-Type'))->toBe('application/json')
-        ->and(json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR))->toBe($parameters);
+        ->and(json_decode((string) $request->getBody(), associative: true, flags: JSON_THROW_ON_ERROR))->toBe($parameters);
 })->with('Live call requests');
 
 test('throws when an incoming Live call is not available', function (string $method, array $parameters) {

@@ -10,5 +10,5 @@ it('records a usage request', function (string $name) {
 
     $fake->usage()->{$name}($parameters);
 
-    $fake->assertSent(Usage::class, fn ($method, $arguments) => $method === $name && $arguments === $parameters);
-})->with(fn () => array_keys(usageResults()));
+    $fake->assertSent(Usage::class, fn ($method, $arguments): bool => $method === $name && $arguments === $parameters);
+})->with(fn (): array => array_keys(usageResults()));

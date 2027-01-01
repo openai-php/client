@@ -367,6 +367,29 @@ function customToolCallOutputItem(): array
 /**
  * @return array<string, mixed>
  */
+function customToolCallOutputItemWithStructuredOutput(): array
+{
+    return [
+        'type' => 'custom_tool_call_output',
+        'call_id' => 'call_screenshot_123',
+        'id' => 'cto_123',
+        'output' => [
+            [
+                'text' => 'Screenshot of the page.',
+                'type' => 'input_text',
+            ],
+            [
+                'type' => 'input_image',
+                'detail' => 'auto',
+                'file_id' => 'file_123',
+            ],
+        ],
+    ];
+}
+
+/**
+ * @return array<string, mixed>
+ */
 function functionToolCallOutputItem(): array
 {
     return [
@@ -405,6 +428,14 @@ function functionToolCallOutputItemWithStructuredOutput(): array
                 'file_id' => 'file_123',
                 'filename' => 'inventory.pdf',
                 'detail' => 'high',
+            ],
+            [
+                'type' => 'input_audio',
+                'file_id' => 'file_456',
+                'format' => [
+                    'type' => 'audio/pcm',
+                    'sample_rate' => 24000,
+                ],
             ],
         ],
         'type' => 'function_call_output',

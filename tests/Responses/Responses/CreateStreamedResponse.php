@@ -5,9 +5,11 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperationCreateFile;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
+use OpenAI\Responses\Responses\Output\OutputConfigurationUpdate;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputCustomToolCall;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
@@ -43,6 +45,8 @@ use OpenAI\Responses\Responses\Streaming\RefusalDelta;
 use OpenAI\Responses\Responses\Streaming\RefusalDone;
 use OpenAI\Responses\Responses\Streaming\Response;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputConfigurationUpdateFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -82,7 +86,7 @@ test('response events keep the text verbosity', function () {
 test('partial image event keeps image metadata', function () {
     $response = CreateStreamedResponse::fake(responseImageGenerationStream());
 
-    $events = array_column(iterator_to_array($response->getIterator()), null, 'event');
+    $events = array_column(iterator_to_array($response->getIterator()), column_key: null, index_key: 'event');
     $event = $events['response.image_generation_call.partial_image'];
 
     expect($event)
@@ -632,6 +636,36 @@ test('content part events keep reasoning text', function (string $type) {
         ->and($response->toArray())->toBe(['event' => $type, 'data' => $attributes]);
 })->with(['response.content_part.added', 'response.content_part.done']);
 
+test('mcp events keep the item id and the output index', function (string $type) {
+    $attributes = [
+        'type' => $type,
+        'sequence_number' => 12,
+        'output_index' => 2,
+        'item_id' => 'mcp_00b9cc7a23d047270068faa0e67fb0819fa9e21302c398e9ac',
+    ];
+
+    $response = CreateStreamedResponse::from($attributes + ['__meta' => meta()]);
+
+    expect($response)
+        ->response->outputIndex->toBe(2)
+        ->response->itemId->toBe('mcp_00b9cc7a23d047270068faa0e67fb0819fa9e21302c398e9ac')
+        ->and($response->toArray())->toBe(['event' => $type, 'data' => $attributes]);
+})->with([
+    'response.mcp_list_tools.completed',
+    'response.mcp_list_tools.failed',
+    'response.mcp_call.in_progress',
+    'response.mcp_call.completed',
+    'response.mcp_call.failed',
+]);
+
+test('mcp events without an item id and an output index still parse', function (string $type) {
+    $attributes = ['type' => $type, 'sequence_number' => 12];
+
+    $response = CreateStreamedResponse::from($attributes + ['__meta' => meta()]);
+
+    expect($response->toArray())->toBe(['event' => $type, 'data' => $attributes]);
+})->with(['response.mcp_list_tools.completed', 'response.mcp_call.completed']);
+
 dataset('events with an optional sequence number', [
     'response.function_call_arguments.delta' => [['type' => 'response.function_call_arguments.delta', 'delta' => '{"city":', 'item_id' => 'fc_1', 'output_index' => 1]],
     'response.function_call_arguments.done' => [['type' => 'response.function_call_arguments.done', 'arguments' => '{"city":"Paris"}', 'item_id' => 'fc_1', 'output_index' => 1]],
@@ -675,3 +709,37 @@ test('throws on a non-string event type', function () {
 test('throws on an unknown event type', function () {
     CreateStreamedResponse::from(['type' => 'response.unknown', '__meta' => MetaInformation::from([])]);
 })->throws(UnknownEventException::class, 'Unknown Responses streaming event: response.unknown');
+
+test('output item done event with additional tools', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 2,
+        'sequence_number' => 3,
+        'item' => OutputAdditionalToolsFixture::ATTRIBUTES,
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf(OutputAdditionalTools::class);
+
+    expect($response->toArray()['data']['item'])->toBe(OutputAdditionalToolsFixture::ATTRIBUTES);
+});
+
+test('output item done event with configuration update', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 2,
+        'sequence_number' => 3,
+        'item' => OutputConfigurationUpdateFixture::ATTRIBUTES,
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf(OutputConfigurationUpdate::class);
+
+    expect($response->toArray()['data']['item'])->toBe(OutputConfigurationUpdateFixture::ATTRIBUTES);
+});

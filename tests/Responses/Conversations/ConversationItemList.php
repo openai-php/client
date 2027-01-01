@@ -3,15 +3,19 @@
 use OpenAI\Responses\Conversations\ConversationItem;
 use OpenAI\Responses\Conversations\ConversationItemList;
 use OpenAI\Responses\Meta\MetaInformation;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
+use OpenAI\Responses\Responses\Output\OutputConfigurationUpdate;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputProgram;
 use OpenAI\Responses\Responses\Output\OutputProgramOutput;
 use OpenAI\Responses\Responses\Output\OutputReasoningDeadline;
 use OpenAI\Responses\Responses\Output\OutputToolSearchCall;
 use OpenAI\Responses\Responses\Output\OutputToolSearchOutput;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputConfigurationUpdateFixture;
 
 test('from', function () {
     $response = ConversationItemList::from(conversationItemListResource(), meta());
@@ -79,4 +83,24 @@ test('lists clock call items', function () {
     expect($response->data[2]->item)->toBeInstanceOf(OutputReasoningDeadline::class);
     expect($response->data[3]->item)->toBeInstanceOf(OutputCurrentTimeReminder::class);
     expect($response->toArray()['data'])->toEqual($attributes['data']);
+});
+
+test('lists additional tools items', function () {
+    $attributes = conversationItemListResource();
+    $attributes['data'] = [OutputAdditionalToolsFixture::ATTRIBUTES];
+
+    $response = ConversationItemList::from($attributes, meta());
+
+    expect($response->data[0]->item)->toBeInstanceOf(OutputAdditionalTools::class);
+    expect($response->toArray()['data'])->toBe($attributes['data']);
+});
+
+test('lists configuration update items', function () {
+    $attributes = conversationItemListResource();
+    $attributes['data'] = [OutputConfigurationUpdateFixture::ATTRIBUTES];
+
+    $response = ConversationItemList::from($attributes, meta());
+
+    expect($response->data[0]->item)->toBeInstanceOf(OutputConfigurationUpdate::class);
+    expect($response->toArray()['data'])->toBe($attributes['data']);
 });
