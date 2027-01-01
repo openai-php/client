@@ -42,7 +42,7 @@ function mockClient(string $method, string $resource, array $params, Response|Ad
             $request = $payload->toRequest($baseUri, $headers, $queryParams);
 
             if ($validateParams) {
-                if (in_array($method, ['GET', 'DELETE'])) {
+                if (in_array($method, ['GET', 'DELETE'], true)) {
                     parse_str($request->getUri()->getQuery(), $query);
                     parse_str(http_build_query($params), $expectedQuery);
 
