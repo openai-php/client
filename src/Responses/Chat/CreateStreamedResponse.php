@@ -9,12 +9,14 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
 
 /**
- * @implements ResponseContract<array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}>
+ * @phpstan-import-type ModerationType from CreateResponseModeration
+ *
+ * @implements ResponseContract<array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, moderation?: ModerationType|null}>
  */
 final class CreateStreamedResponse implements ResponseContract
 {
     /**
-     * @use ArrayAccessible<array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}>
+     * @use ArrayAccessible<array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, delta: array{role?: string, content?: string}|array{role?: string, content: null, function_call: array{name?: string, arguments?: string}}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, moderation?: ModerationType|null}>
      */
     use ArrayAccessible;
 
@@ -32,12 +34,13 @@ final class CreateStreamedResponse implements ResponseContract
         public readonly ?string $serviceTier,
         public readonly array $choices,
         public readonly ?CreateResponseUsage $usage,
+        public readonly ?CreateResponseModeration $moderation,
     ) {}
 
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices?: array<int, array{index: int, delta: array{role?: string, content?: string}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}}  $attributes
+     * @param  array{id?: string, object?: string, created?: int, model?: string, system_fingerprint?: string, service_tier?: string|null, choices?: array<int, array{index: int, delta: array{role?: string, content?: string}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, moderation?: ModerationType|null}  $attributes
      */
     public static function from(array $attributes): self
     {
@@ -52,6 +55,7 @@ final class CreateStreamedResponse implements ResponseContract
             $attributes['service_tier'] ?? null,
             $choices,
             isset($attributes['usage']) ? CreateResponseUsage::from($attributes['usage']) : null,
+            isset($attributes['moderation']) ? CreateResponseModeration::from($attributes['moderation']) : null,
         );
     }
 
@@ -72,6 +76,7 @@ final class CreateStreamedResponse implements ResponseContract
                 $this->choices,
             ),
             'usage' => $this->usage?->toArray(),
+            'moderation' => $this->moderation?->toArray(),
         ], fn (mixed $value): bool => ! is_null($value));
     }
 }

@@ -555,3 +555,15 @@ test('to array leaves out missing tool usage and prompt cache fields', function 
     expect(CreateResponse::from(createResponseResource(), meta())->toArray())->not->toHaveKeys(array_keys($fields))
         ->and(CreateResponse::from([...createResponseResource(), ...$fields], meta())->toArray())->not->toHaveKeys(array_keys($fields));
 });
+
+test('from and to array with moderation', function () {
+    $attributes = [...createResponseResource(), 'moderation' => responseModeration()];
+
+    $response = CreateResponse::from($attributes, meta());
+
+    expect($response->moderation->input->flagged)->toBeTrue();
+    expect($response->toArray()['moderation'])->toEqual(responseModeration());
+    expect(CreateResponse::from(createResponseResource(), meta()))
+        ->moderation->toBeNull()
+        ->toArray()->not->toHaveKey('moderation');
+});
