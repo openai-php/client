@@ -6,12 +6,14 @@ namespace OpenAI\Responses\Responses\Output;
 
 use OpenAI\Contracts\ResponseContract;
 use OpenAI\Responses\Concerns\ArrayAccessible;
+use OpenAI\Responses\Images\ImageResponseSvgUsage;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
  * @phpstan-import-type ImageGenerationErrorType from OutputImageGenerationToolCallError
+ * @phpstan-import-type ImageResponseSvgUsageType from ImageResponseSvgUsage
  *
- * @phpstan-type OutputImageGenerationToolCallType array{id: string, result?: string|null, status: string, type: 'image_generation_call', action?: string|null, background?: string|null, output_format?: string|null, quality?: string|null, revised_prompt?: string|null, size?: string|null, error?: ImageGenerationErrorType|null}
+ * @phpstan-type OutputImageGenerationToolCallType array{id: string, result?: string|null, status: string, type: 'image_generation_call', action?: string|null, background?: string|null, output_format?: string|null, quality?: string|null, revised_prompt?: string|null, size?: string|null, error?: ImageGenerationErrorType|null, svg_usage?: ImageResponseSvgUsageType|null}
  *
  * @implements ResponseContract<OutputImageGenerationToolCallType>
  */
@@ -39,6 +41,7 @@ final class OutputImageGenerationToolCall implements ResponseContract
         public readonly ?string $revisedPrompt,
         public readonly ?string $size,
         public readonly ?OutputImageGenerationToolCallError $error,
+        public readonly ?ImageResponseSvgUsage $svgUsage,
     ) {}
 
     /**
@@ -59,6 +62,9 @@ final class OutputImageGenerationToolCall implements ResponseContract
             size: $attributes['size'] ?? null,
             error: isset($attributes['error'])
                 ? OutputImageGenerationToolCallError::from($attributes['error'])
+                : null,
+            svgUsage: isset($attributes['svg_usage'])
+                ? ImageResponseSvgUsage::from($attributes['svg_usage'])
                 : null,
         );
     }
@@ -83,6 +89,10 @@ final class OutputImageGenerationToolCall implements ResponseContract
 
         if ($this->error instanceof OutputImageGenerationToolCallError) {
             $data['error'] = $this->error->toArray();
+        }
+
+        if ($this->svgUsage instanceof ImageResponseSvgUsage) {
+            $data['svg_usage'] = $this->svgUsage->toArray();
         }
 
         return $data;
