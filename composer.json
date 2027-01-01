@@ -62,6 +62,7 @@
         "test:lint": "pint --test -v --parallel",
         "test:types": [
             "phpstan analyse --ansi",
+            "phpstan analyse --configuration=phpstan-testing.neon.dist --ansi",
             "phpstan analyse --configuration=phpstan-tests.neon.dist --ansi"
         ],
         "test:type-coverage": "pest --type-coverage --min=100",
