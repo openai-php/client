@@ -8,6 +8,5 @@ CHANGELOG.md       export-ignore
 CONTRIBUTING.md    export-ignore
 phpstan.neon.dist  export-ignore
 phpstan-tests.neon.dist export-ignore
-phpstan-testing.neon.dist export-ignore
 phpunit.xml.dist   export-ignore
 README.md          export-ignore

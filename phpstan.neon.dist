@@ -2,8 +2,16 @@ parameters:
     level: max
     paths:
         - src
-    excludePaths:
-            analyse:
-                - src/Testing
 
     reportUnmatchedIgnoredErrors: true
+
+    ignoreErrors:
+        # fakes build responses from loosely typed fixtures
+        -
+            identifiers:
+                - argument.type
+                - arguments.count
+                - missingType.generics
+                - missingType.iterableValue
+                - return.type
+            path: src/Testing
