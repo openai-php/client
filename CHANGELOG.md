@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+# v1.1.0 (2027-01-01)
+### Added
+ * Read the moderation results of chats and responses. ([#956](https://github.com/openai-php/client/pull/956))
+
+### Fixed
+ * Correct types of fake test resources; `assertNotSent()` no longer accepts an int. ([#946](https://github.com/openai-php/client/pull/946))
+ * Parse `additional_tools` items on Responses and Conversations. ([#950](https://github.com/openai-php/client/pull/950))
+ * Keep the SVG usage of generated images. ([#952](https://github.com/openai-php/client/pull/952))
+ * Parse custom tool call outputs given as a list, and audio outputs. ([#953](https://github.com/openai-php/client/pull/953))
+ * Do not duplicate trailing slash in base URI. ([#954](https://github.com/openai-php/client/pull/954))
+ * Keep the item id and output index of streamed MCP events. ([#955](https://github.com/openai-php/client/pull/955))
+ * Keep the edit state and output token details of images. ([#957](https://github.com/openai-php/client/pull/957))
+ * Parse `configuration_update` items. ([#959](https://github.com/openai-php/client/pull/959))
+ * Keep the `async` field of tools and tool calls. ([#963](https://github.com/openai-php/client/pull/963))
+
 # v1.0.0 (2026-12-31)
 ### Added
  * Expose `message.refusal` and `delta.refusal` on Chat. ([#835](https://github.com/openai-php/client/pull/835))
