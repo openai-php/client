@@ -13,6 +13,7 @@ use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputComputerToolCall;
+use OpenAI\Responses\Responses\Output\OutputConfigurationUpdate;
 use OpenAI\Responses\Responses\Output\OutputCurrentTimeReminder;
 use OpenAI\Responses\Responses\Output\OutputFunctionToolCall;
 use OpenAI\Responses\Responses\Output\OutputProgram;
@@ -38,6 +39,7 @@ use OpenAI\Responses\Responses\ToolChoice\HostedToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\McpToolChoice;
 use OpenAI\Testing\Enums\OverrideStrategy;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputConfigurationUpdateFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -566,6 +568,18 @@ test('additional tools output', function () {
         $response = $class::from($payload, meta());
 
         expect($response->output[0])->toBeInstanceOf(OutputAdditionalTools::class)
+            ->and($response->toArray()['output'])->toBe($payload['output']);
+    }
+});
+
+test('configuration update output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [OutputConfigurationUpdateFixture::ATTRIBUTES];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputConfigurationUpdate::class)
             ->and($response->toArray()['output'])->toBe($payload['output']);
     }
 });
