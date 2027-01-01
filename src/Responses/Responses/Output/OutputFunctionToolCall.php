@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type OutputFunctionToolCallCallerType from OutputFunctionToolCallCaller
  *
- * @phpstan-type OutputFunctionToolCallType array{arguments: string, call_id: string, name: string, namespace?: ?string, type: 'function_call', id: string, status?: 'in_progress'|'completed'|'incomplete', caller?: OutputFunctionToolCallCallerType|null}
+ * @phpstan-type OutputFunctionToolCallType array{arguments: string, call_id: string, name: string, namespace?: ?string, type: 'function_call', id: string, status?: 'in_progress'|'completed'|'incomplete', caller?: OutputFunctionToolCallCallerType|null, async?: bool|null}
  *
  * @implements ResponseContract<OutputFunctionToolCallType>
  */
@@ -37,6 +37,7 @@ final class OutputFunctionToolCall implements ResponseContract
         public readonly ?string $status,
         public readonly ?string $namespace,
         public readonly ?OutputFunctionToolCallCaller $caller,
+        public readonly ?bool $async = null,
     ) {}
 
     /**
@@ -55,6 +56,7 @@ final class OutputFunctionToolCall implements ResponseContract
             caller: isset($attributes['caller'])
                 ? OutputFunctionToolCallCaller::from($attributes['caller'])
                 : null,
+            async: $attributes['async'] ?? null,
         );
     }
 
@@ -72,6 +74,7 @@ final class OutputFunctionToolCall implements ResponseContract
             'id' => $this->id,
             'status' => $this->status,
             'caller' => $this->caller?->toArray(),
+            'async' => $this->async,
         ], fn (mixed $value): bool => $value !== null);
     }
 }

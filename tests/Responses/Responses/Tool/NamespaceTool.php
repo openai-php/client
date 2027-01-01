@@ -79,3 +79,17 @@ test('from with a function tool without parameters and strict', function () {
         ->parameters->toBeNull()
         ->strict->toBeNull();
 });
+
+test('round trips async on nested function and custom tools', function () {
+    $data = toolNamespace();
+    $data['tools'] = [
+        toolFunctionProgrammatic() + ['async' => true],
+        toolCustom() + ['async' => false],
+    ];
+
+    $response = NamespaceTool::from($data);
+
+    expect($response->toArray())->toBe($data)
+        ->and($response->tools[0]->async)->toBeTrue()
+        ->and($response->tools[1]->async)->toBeFalse();
+});

@@ -65,3 +65,15 @@ test('to array', function () {
         ->toBeArray()
         ->toBe(outputFunctionToolCall());
 });
+
+test('round trips the optional async field', function (array $async) {
+    $attributes = outputFunctionToolCall() + $async;
+    $response = OutputFunctionToolCall::from($attributes);
+
+    expect($response->toArray())->toBe($attributes)
+        ->and($response->async)->toBe($async['async'] ?? null);
+})->with([
+    'true' => [['async' => true]],
+    'false' => [['async' => false]],
+    'absent' => [[]],
+]);
