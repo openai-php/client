@@ -11,6 +11,10 @@ use OpenAI\Responses\FineTuning\RetrieveJobResponse;
 use OpenAI\ValueObjects\Transporter\Payload;
 use OpenAI\ValueObjects\Transporter\Response;
 
+/**
+ * @phpstan-import-type RetrieveJobResponseAttributes from RetrieveJobResponse
+ * @phpstan-import-type ListJobsResponseAttributes from ListJobsResponse
+ */
 final class FineTuning extends Resource implements FineTuningContract
 {
     /**
@@ -26,7 +30,7 @@ final class FineTuning extends Resource implements FineTuningContract
     {
         $payload = Payload::create('fine_tuning/jobs', $parameters);
 
-        /** @var Response<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}> $response */
+        /** @var Response<RetrieveJobResponseAttributes> $response */
         $response = $this->transporter->requestObject($payload);
 
         return $this->handled($payload, RetrieveJobResponse::from($response->data(), $response->meta()));
@@ -43,7 +47,7 @@ final class FineTuning extends Resource implements FineTuningContract
     {
         $payload = Payload::list('fine_tuning/jobs', $parameters);
 
-        /** @var Response<array{object: string, data: array<int, array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}>, has_more: bool}> $response */
+        /** @var Response<ListJobsResponseAttributes> $response */
         $response = $this->transporter->requestObject($payload);
 
         return $this->handled($payload, ListJobsResponse::from($response->data(), $response->meta()));
@@ -58,7 +62,7 @@ final class FineTuning extends Resource implements FineTuningContract
     {
         $payload = Payload::retrieve('fine_tuning/jobs', $jobId);
 
-        /** @var Response<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}> $response */
+        /** @var Response<RetrieveJobResponseAttributes> $response */
         $response = $this->transporter->requestObject($payload);
 
         return $this->handled($payload, RetrieveJobResponse::from($response->data(), $response->meta()));
@@ -73,7 +77,7 @@ final class FineTuning extends Resource implements FineTuningContract
     {
         $payload = Payload::cancel('fine_tuning/jobs', $jobId);
 
-        /** @var Response<array{id: string, object: string, model: string, created_at: int, finished_at: ?int, fine_tuned_model: ?string, hyperparameters: array{n_epochs: int|string, batch_size: int|string|null, learning_rate_multiplier: float|string|null}, organization_id: string, result_files: array<int, string>, status: string, validation_file: ?string, training_file: string, trained_tokens: ?int, error: ?array{code: string, param: ?string, message: string}}> $response */
+        /** @var Response<RetrieveJobResponseAttributes> $response */
         $response = $this->transporter->requestObject($payload);
 
         return $this->handled($payload, RetrieveJobResponse::from($response->data(), $response->meta()));
