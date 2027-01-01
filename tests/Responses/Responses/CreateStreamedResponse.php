@@ -86,7 +86,7 @@ test('response events keep the text verbosity', function () {
 test('partial image event keeps image metadata', function () {
     $response = CreateStreamedResponse::fake(responseImageGenerationStream());
 
-    $events = array_column(iterator_to_array($response->getIterator()), null, 'event');
+    $events = array_column(iterator_to_array($response->getIterator()), column_key: null, index_key: 'event');
     $event = $events['response.image_generation_call.partial_image'];
 
     expect($event)

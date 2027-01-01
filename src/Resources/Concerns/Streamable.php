@@ -16,7 +16,7 @@ trait Streamable
             return;
         }
 
-        if (! in_array($parameters['stream'], $streamValues, true)) {
+        if (! in_array($parameters['stream'], $streamValues, strict: true)) {
             return;
         }
 
