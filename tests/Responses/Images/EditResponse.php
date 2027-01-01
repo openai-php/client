@@ -169,3 +169,36 @@ test('fake with override', function () {
     expect($response['data'][0])
         ->url->toBe('https://openai.com/new-image.png');
 });
+
+test('from and to array with the edit state and the output token details', function () {
+    $attributes = [
+        'created' => 1766101010,
+        'data' => [
+            [
+                'b64_json' => 'iVBORw0KGgoAAAAN...',
+                'encrypted_edit_state' => 'gAAAAABrK8dO12...',
+                'generation_id' => '7e29f154-1880-4ca9-bb65-414261b370c0',
+            ],
+        ],
+        'usage' => [
+            'total_tokens' => 462,
+            'input_tokens' => 20,
+            'output_tokens' => 442,
+            'input_tokens_details' => ['text_tokens' => 20, 'image_tokens' => 0],
+            'output_tokens_details' => ['text_tokens' => 170, 'image_tokens' => 272],
+        ],
+    ];
+
+    $response = EditResponse::from($attributes, meta());
+
+    expect($response->data[0])
+        ->encryptedEditState->toBe('gAAAAABrK8dO12...')
+        ->generationId->toBe('7e29f154-1880-4ca9-bb65-414261b370c0');
+
+    expect($response->usage->outputTokensDetails)
+        ->textTokens->toBe(170)
+        ->imageTokens->toBe(272);
+
+    expect($response->toArray())
+        ->toBe($attributes);
+});

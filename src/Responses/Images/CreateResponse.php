@@ -14,12 +14,12 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @phpstan-import-type ImageResponseSvgUsageType from ImageResponseSvgUsage
  *
- * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
+ * @implements ResponseContract<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
  */
 final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
-     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
+     * @use ArrayAccessible<array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string, output_format?: string, quality?: string, size?: string, model?: string, safety_identifier?: string, svg_usage?: ImageResponseSvgUsageType}>
      */
     use ArrayAccessible;
 
@@ -46,7 +46,7 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
     /**
      * Acts as static factory, and returns a new Response instance.
      *
-     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null, model?: string|null, safety_identifier?: string|null, svg_usage?: ImageResponseSvgUsageType|null}  $attributes
+     * @param  array{created: int, data: array<int, array{url?: string, b64_json?: string, revised_prompt?: string, encrypted_edit_state?: string, generation_id?: string}>, usage?: array{total_tokens: int, input_tokens?: int, output_tokens?: int, input_tokens_details?: array{text_tokens: int, image_tokens: int}, output_tokens_details?: array{text_tokens: int, image_tokens: int}}, background?: string|null, output_format?: string|null, quality?: string|null, size?: string|null, model?: string|null, safety_identifier?: string|null, svg_usage?: ImageResponseSvgUsageType|null}  $attributes
      */
     public static function from(array $attributes, MetaInformation $meta): self
     {

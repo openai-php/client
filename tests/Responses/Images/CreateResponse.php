@@ -186,3 +186,36 @@ test('fake with override of b64_json', function () {
     expect($response['data'][0])
         ->b64_json->toBe('some-fake-b64-string');
 });
+
+test('from and to array with the edit state and the output token details', function () {
+    $attributes = [
+        'created' => 1766101010,
+        'data' => [
+            [
+                'b64_json' => 'iVBORw0KGgoAAAAN...',
+                'encrypted_edit_state' => 'gAAAAABrK8dO12...',
+                'generation_id' => 'a89edf9a-6558-494c-afaf-997825349fb6',
+            ],
+        ],
+        'usage' => [
+            'total_tokens' => 126,
+            'input_tokens' => 20,
+            'output_tokens' => 106,
+            'input_tokens_details' => ['text_tokens' => 20, 'image_tokens' => 0],
+            'output_tokens_details' => ['text_tokens' => 0, 'image_tokens' => 106],
+        ],
+    ];
+
+    $response = CreateResponse::from($attributes, meta());
+
+    expect($response->data[0])
+        ->encryptedEditState->toBe('gAAAAABrK8dO12...')
+        ->generationId->toBe('a89edf9a-6558-494c-afaf-997825349fb6');
+
+    expect($response->usage->outputTokensDetails)
+        ->textTokens->toBe(0)
+        ->imageTokens->toBe(106);
+
+    expect($response->toArray())
+        ->toBe($attributes);
+});

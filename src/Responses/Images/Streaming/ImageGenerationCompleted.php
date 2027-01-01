@@ -13,7 +13,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type ImageGenerationCompletedType array{type: string, b64_json: string, created_at: int, size: string, quality: string, background: string, output_format: string, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null}}
+ * @phpstan-type ImageGenerationCompletedType array{type: string, b64_json: string, created_at: int, size: string, quality: string, background: string, output_format: string, usage?: array{total_tokens: int, input_tokens: int|null, output_tokens: int|null, input_tokens_details: array{text_tokens: int, image_tokens: int}|null, output_tokens_details?: array{text_tokens: int, image_tokens: int}}}
  *
  * @implements ResponseContract<ImageGenerationCompletedType>
  */
