@@ -7,6 +7,7 @@ use OpenAI\Responses\Responses\Input\FunctionToolCallOutput;
 use OpenAI\Responses\Responses\Input\InputMessageContentInputAudio;
 use OpenAI\Responses\Responses\Input\InputMessageContentInputVideoReference;
 use OpenAI\Responses\Responses\ListInputItems;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
@@ -23,6 +24,7 @@ use OpenAI\Responses\Responses\Output\OutputVideoMetadataCall;
 use OpenAI\Responses\Responses\Output\OutputVideoMetadataCallOutput;
 use OpenAI\Responses\Responses\Output\OutputVideoReadCall;
 use OpenAI\Responses\Responses\Output\OutputVideoReadCallOutput;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -163,4 +165,14 @@ test('lists messages with video and audio input', function () {
         ->and($response->data[0]->content[1])->toBeInstanceOf(InputMessageContentInputAudio::class)
         ->format->sampleRate->toBe(24000)
         ->and($response->toArray()['data'])->toEqual($attributes['data']);
+});
+
+test('lists additional tools items', function () {
+    $attributes = listInputItemsResource();
+    $attributes['data'] = [OutputAdditionalToolsFixture::ATTRIBUTES];
+
+    $response = ListInputItems::from($attributes, meta());
+
+    expect($response->data[0])->toBeInstanceOf(OutputAdditionalTools::class);
+    expect($response->toArray()['data'])->toBe($attributes['data']);
 });

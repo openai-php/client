@@ -5,6 +5,7 @@ use OpenAI\Responses\Meta\MetaInformation;
 use OpenAI\Responses\Responses\CreateResponse;
 use OpenAI\Responses\Responses\CreateStreamedResponse;
 use OpenAI\Responses\Responses\Output\ApplyPatchOperation\OutputApplyPatchOperationCreateFile;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputApplyPatchToolCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputCompaction;
@@ -43,6 +44,7 @@ use OpenAI\Responses\Responses\Streaming\RefusalDelta;
 use OpenAI\Responses\Responses\Streaming\RefusalDone;
 use OpenAI\Responses\Responses\Streaming\Response;
 use OpenAI\Responses\Responses\Tool\WebSearchTool;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -675,3 +677,20 @@ test('throws on a non-string event type', function () {
 test('throws on an unknown event type', function () {
     CreateStreamedResponse::from(['type' => 'response.unknown', '__meta' => MetaInformation::from([])]);
 })->throws(UnknownEventException::class, 'Unknown Responses streaming event: response.unknown');
+
+test('output item done event with additional tools', function () {
+    $response = CreateStreamedResponse::from([
+        'type' => 'response.output_item.done',
+        'output_index' => 2,
+        'sequence_number' => 3,
+        'item' => OutputAdditionalToolsFixture::ATTRIBUTES,
+        '__meta' => meta(),
+    ]);
+
+    expect($response)
+        ->event->toBe('response.output_item.done')
+        ->response->toBeInstanceOf(OutputItem::class)
+        ->response->item->toBeInstanceOf(OutputAdditionalTools::class);
+
+    expect($response->toArray()['data']['item'])->toBe(OutputAdditionalToolsFixture::ATTRIBUTES);
+});
