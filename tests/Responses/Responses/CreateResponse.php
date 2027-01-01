@@ -9,6 +9,7 @@ use OpenAI\Responses\Responses\CreateResponseReasoning;
 use OpenAI\Responses\Responses\CreateResponseToolUsage;
 use OpenAI\Responses\Responses\CreateResponseUsage;
 use OpenAI\Responses\Responses\Output\ComputerAction\OutputComputerActionScreenshot;
+use OpenAI\Responses\Responses\Output\OutputAdditionalTools;
 use OpenAI\Responses\Responses\Output\OutputClockCall;
 use OpenAI\Responses\Responses\Output\OutputClockCallOutput;
 use OpenAI\Responses\Responses\Output\OutputComputerToolCall;
@@ -36,6 +37,7 @@ use OpenAI\Responses\Responses\ToolChoice\CustomToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\HostedToolChoice;
 use OpenAI\Responses\Responses\ToolChoice\McpToolChoice;
 use OpenAI\Testing\Enums\OverrideStrategy;
+use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputAdditionalToolsFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallFixture;
 use OpenAI\Testing\Responses\Fixtures\Responses\Output\OutputShellCallOutputFixture;
 
@@ -554,6 +556,18 @@ test('to array leaves out missing tool usage and prompt cache fields', function 
 
     expect(CreateResponse::from(createResponseResource(), meta())->toArray())->not->toHaveKeys(array_keys($fields))
         ->and(CreateResponse::from([...createResponseResource(), ...$fields], meta())->toArray())->not->toHaveKeys(array_keys($fields));
+});
+
+test('additional tools output', function () {
+    $payload = createResponseResource();
+    $payload['output'] = [OutputAdditionalToolsFixture::ATTRIBUTES];
+
+    foreach ([CreateResponse::class, RetrieveResponse::class] as $class) {
+        $response = $class::from($payload, meta());
+
+        expect($response->output[0])->toBeInstanceOf(OutputAdditionalTools::class)
+            ->and($response->toArray()['output'])->toBe($payload['output']);
+    }
 });
 
 test('from and to array with moderation', function () {
