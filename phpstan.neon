@@ -1,0 +1,51 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+
+    reportUnmatchedIgnoredErrors: true
+
+    # properties set on $this in beforeEach()
+    universalObjectCratesClasses:
+        - Pest\PendingCalls\TestCall
+
+    ignoreErrors:
+        # fakes build responses from loosely typed fixtures
+        -
+            identifiers:
+                - argument.type
+                - arguments.count
+                - return.type
+            path: src/Testing
+
+        # tests read loosely typed fixtures and mocks
+        -
+            identifiers:
+                - argument.templateType
+                - argument.type
+                - argument.unresolvableType
+                - arrayUnpacking.nonIterable
+                - assign.propertyType
+                - binaryOp.invalid
+                - foreach.nonIterable
+                - function.unresolvableReturnType
+                - match.unhandled
+                - method.nonObject
+                - method.notFound
+                - method.void
+                - missingType.generics
+                - missingType.iterableValue
+                - missingType.parameter
+                - missingType.return
+                - notIdentical.alwaysTrue
+                - offsetAccess.nonOffsetAccessible
+                - offsetAccess.notFound
+                - offsetAssign.dimType
+                - property.nonObject
+                - property.notFound
+                - property.onlyRead
+                - property.onlyWritten
+                - return.type
+                - return.unusedType
+            path: tests
