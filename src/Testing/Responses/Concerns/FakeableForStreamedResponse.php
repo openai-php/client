@@ -11,6 +11,7 @@ trait FakeableForStreamedResponse
 {
     /**
      * @param  resource  $resource
+     * @return StreamResponse<static>
      */
     public static function fake($resource = null): StreamResponse
     {
