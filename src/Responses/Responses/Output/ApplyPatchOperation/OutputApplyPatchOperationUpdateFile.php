@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputApplyPatchOperationUpdateFileType>
  */
-final class OutputApplyPatchOperationUpdateFile implements ResponseContract
+final readonly class OutputApplyPatchOperationUpdateFile implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputApplyPatchOperationUpdateFileType>
@@ -26,9 +26,9 @@ final class OutputApplyPatchOperationUpdateFile implements ResponseContract
      * @param  'update_file'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $diff,
-        public readonly string $path,
+        public string $type,
+        public string $diff,
+        public string $path,
     ) {}
 
     /**

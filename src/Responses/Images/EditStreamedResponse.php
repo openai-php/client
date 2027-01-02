@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
  *
  * @implements ResponseContract<EditStreamedResponseType>
  */
-final class EditStreamedResponse implements ResponseContract
+final readonly class EditStreamedResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<EditStreamedResponseType>
@@ -28,8 +28,8 @@ final class EditStreamedResponse implements ResponseContract
     use FakeableForStreamedResponse;
 
     private function __construct(
-        public readonly string $event,
-        public readonly ImageGenerationPartialImage|ImageGenerationCompleted|Error $response,
+        public string $event,
+        public ImageGenerationPartialImage|ImageGenerationCompleted|Error $response,
     ) {}
 
     /**

@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>
  */
-final class TranslationResponseSegment implements ResponseContract
+final readonly class TranslationResponseSegment implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{id: int, seek: int, start: float, end: float, text: string, tokens: array<int, int>, temperature: float, avg_logprob: float, compression_ratio: float, no_speech_prob: float, transient?: bool}>
@@ -21,17 +21,17 @@ final class TranslationResponseSegment implements ResponseContract
      * @param  array<int, int>  $tokens
      */
     private function __construct(
-        public readonly int $id,
-        public readonly int $seek,
-        public readonly float $start,
-        public readonly float $end,
-        public readonly string $text,
-        public readonly array $tokens,
-        public readonly float $temperature,
-        public readonly float $avgLogprob,
-        public readonly float $compressionRatio,
-        public readonly float $noSpeechProb,
-        public readonly ?bool $transient,
+        public int $id,
+        public int $seek,
+        public float $start,
+        public float $end,
+        public string $text,
+        public array $tokens,
+        public float $temperature,
+        public float $avgLogprob,
+        public float $compressionRatio,
+        public float $noSpeechProb,
+        public ?bool $transient,
     ) {}
 
     /**

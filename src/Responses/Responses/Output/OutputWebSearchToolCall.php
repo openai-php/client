@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputWebSearchToolCallType>
  */
-final class OutputWebSearchToolCall implements ResponseContract
+final readonly class OutputWebSearchToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputWebSearchToolCallType>
@@ -32,11 +32,11 @@ final class OutputWebSearchToolCall implements ResponseContract
      * @param  ?array<int, OutputWebSearchToolCallImageResult|OutputWebSearchToolCallTextResult>  $results
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $status,
-        public readonly string $type,
-        public readonly ?OutputWebSearchAction $action,
-        public readonly ?array $results,
+        public string $id,
+        public string $status,
+        public string $type,
+        public ?OutputWebSearchAction $action,
+        public ?array $results,
     ) {}
 
     /**

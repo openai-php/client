@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CodeInterpreterToolType>
  */
-final class CodeInterpreterTool implements ResponseContract
+final readonly class CodeInterpreterTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CodeInterpreterToolType>
@@ -29,9 +29,9 @@ final class CodeInterpreterTool implements ResponseContract
      * @param  array<int, 'direct'|'programmatic'>|null  $allowedCallers
      */
     private function __construct(
-        public readonly string|CodeInterpreterContainerAuto $container,
-        public readonly string $type,
-        public readonly ?array $allowedCallers = null,
+        public string|CodeInterpreterContainerAuto $container,
+        public string $type,
+        public ?array $allowedCallers = null,
     ) {}
 
     /**

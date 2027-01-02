@@ -14,7 +14,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<OutputConfigurationUpdateReasoningExperimentalType>
  */
-final class OutputConfigurationUpdateReasoningExperimental implements ResponseContract
+final readonly class OutputConfigurationUpdateReasoningExperimental implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateReasoningExperimentalType>
@@ -22,7 +22,7 @@ final class OutputConfigurationUpdateReasoningExperimental implements ResponseCo
     use ArrayAccessible;
 
     private function __construct(
-        public readonly OutputConfigurationUpdateReasoningPersistent $persistent,
+        public OutputConfigurationUpdateReasoningPersistent $persistent,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputShellCallActionType>
  */
-final class OutputShellCallAction implements ResponseContract
+final readonly class OutputShellCallAction implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputShellCallActionType>
@@ -26,9 +26,9 @@ final class OutputShellCallAction implements ResponseContract
      * @param  array<int, string>  $commands
      */
     private function __construct(
-        public readonly array $commands,
-        public readonly ?int $maxOutputLength,
-        public readonly ?int $timeoutMs,
+        public array $commands,
+        public ?int $maxOutputLength,
+        public ?int $timeoutMs,
     ) {}
 
     /**

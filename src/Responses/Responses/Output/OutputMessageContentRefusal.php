@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContentRefusalType>
  */
-final class OutputMessageContentRefusal implements ResponseContract
+final readonly class OutputMessageContentRefusal implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ContentRefusalType>
@@ -26,8 +26,8 @@ final class OutputMessageContentRefusal implements ResponseContract
      * @param  'refusal'  $type
      */
     private function __construct(
-        public readonly string $refusal,
-        public readonly string $type,
+        public string $refusal,
+        public string $type,
     ) {}
 
     /**

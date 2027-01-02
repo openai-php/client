@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentMemoryNoteDeleteType>
  */
-final class AgentMemoryNoteDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentMemoryNoteDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentMemoryNoteDeleteType>
@@ -27,9 +27,9 @@ final class AgentMemoryNoteDeleteResponse implements ResponseContract, ResponseH
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly bool $deleted,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public bool $deleted,
+        private MetaInformation $meta,
     ) {}
 
     /**

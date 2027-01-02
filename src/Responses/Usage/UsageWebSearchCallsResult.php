@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageWebSearchCallsResultType>
  */
-final class UsageWebSearchCallsResult implements ResponseContract
+final readonly class UsageWebSearchCallsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageWebSearchCallsResultType> */
     use ArrayAccessible;
@@ -21,15 +21,15 @@ final class UsageWebSearchCallsResult implements ResponseContract
      * @param  'organization.usage.web_searches.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $numModelRequests,
-        public readonly int $numRequests,
-        public readonly ?string $projectId,
-        public readonly ?string $userId,
-        public readonly ?string $apiKeyId,
-        public readonly ?string $model,
-        public readonly ?string $contextLevel,
-        public readonly ?string $apiSource,
+        public string $object,
+        public int $numModelRequests,
+        public int $numRequests,
+        public ?string $projectId,
+        public ?string $userId,
+        public ?string $apiKeyId,
+        public ?string $model,
+        public ?string $contextLevel,
+        public ?string $apiSource,
     ) {}
 
     /**

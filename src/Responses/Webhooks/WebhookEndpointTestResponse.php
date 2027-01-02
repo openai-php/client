@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<WebhookEndpointTestType>
  */
-final class WebhookEndpointTestResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class WebhookEndpointTestResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<WebhookEndpointTestType>
@@ -32,12 +32,12 @@ final class WebhookEndpointTestResponse implements ResponseContract, ResponseHas
      * @param  bool  $success  Whether the test request was completed. It is true even if your endpoint answered with an error.
      */
     private function __construct(
-        public readonly string $object,
-        public readonly string $webhookEndpointId,
-        public readonly string $eventType,
-        public readonly int $statusCode,
-        public readonly bool $success,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public string $webhookEndpointId,
+        public string $eventType,
+        public int $statusCode,
+        public bool $success,
+        private MetaInformation $meta,
     ) {}
 
     /**

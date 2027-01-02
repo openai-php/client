@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{anchor: string, days: int}>
  */
-final class VectorStoreResponseExpiresAfter implements ResponseContract
+final readonly class VectorStoreResponseExpiresAfter implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{anchor: string, days: int}>
@@ -21,8 +21,8 @@ final class VectorStoreResponseExpiresAfter implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $anchor,
-        public readonly int $days,
+        public string $anchor,
+        public int $days,
     ) {}
 
     /**

@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputConfigurationUpdateType>
  */
-final class OutputConfigurationUpdate implements ResponseContract
+final readonly class OutputConfigurationUpdate implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateType>
@@ -30,11 +30,11 @@ final class OutputConfigurationUpdate implements ResponseContract
      * @param  'configuration_update'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $type,
-        public readonly ?OutputConfigurationUpdateReasoning $reasoning,
-        public readonly ?OutputConfigurationUpdateText $text,
-        public readonly ?OutputConfigurationUpdateTools $tools,
+        public string $id,
+        public string $type,
+        public ?OutputConfigurationUpdateReasoning $reasoning,
+        public ?OutputConfigurationUpdateText $text,
+        public ?OutputConfigurationUpdateTools $tools,
     ) {}
 
     /**

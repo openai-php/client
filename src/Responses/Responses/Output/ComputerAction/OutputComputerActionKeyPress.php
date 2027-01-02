@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<KeyPressType>
  */
-final class OutputComputerActionKeyPress implements ResponseContract
+final readonly class OutputComputerActionKeyPress implements ResponseContract
 {
     /**
      * @use ArrayAccessible<KeyPressType>
@@ -27,8 +27,8 @@ final class OutputComputerActionKeyPress implements ResponseContract
      * @param  'keypress'  $type
      */
     private function __construct(
-        public readonly array $keys,
-        public readonly string $type,
+        public array $keys,
+        public string $type,
     ) {}
 
     /**

@@ -14,7 +14,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<ListMessagesResponseMessageType>
  */
-final class ListMessagesResponseMessage implements ResponseContract
+final readonly class ListMessagesResponseMessage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ListMessagesResponseMessageType>
@@ -25,11 +25,11 @@ final class ListMessagesResponseMessage implements ResponseContract
      * @param  array<int, ListMessagesResponseContentPart>|null  $contentParts
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $role,
-        public readonly ?string $content,
-        public readonly ?string $name,
-        public readonly ?array $contentParts,
+        public string $id,
+        public string $role,
+        public ?string $content,
+        public ?string $name,
+        public ?array $contentParts,
     ) {}
 
     /**

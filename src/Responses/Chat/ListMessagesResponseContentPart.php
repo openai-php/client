@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<ListMessagesResponseContentPartType>
  */
-final class ListMessagesResponseContentPart implements ResponseContract
+final readonly class ListMessagesResponseContentPart implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ListMessagesResponseContentPartType>
@@ -25,11 +25,11 @@ final class ListMessagesResponseContentPart implements ResponseContract
      * @param  array{file_data?: ?string, file_id?: ?string, filename?: ?string}|null  $file
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?string $text,
-        public readonly ?array $imageUrl,
-        public readonly ?array $inputAudio,
-        public readonly ?array $file,
+        public string $type,
+        public ?string $text,
+        public ?array $imageUrl,
+        public ?array $inputAudio,
+        public ?array $file,
     ) {}
 
     /**

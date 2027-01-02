@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ExpiresAfterType>
  */
-final class ExpiresAfter implements ResponseContract
+final readonly class ExpiresAfter implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ExpiresAfterType>
@@ -26,8 +26,8 @@ final class ExpiresAfter implements ResponseContract
      * @param  'last_active_at'  $anchor
      */
     private function __construct(
-        public readonly string $anchor,
-        public readonly int $minutes,
+        public string $anchor,
+        public int $minutes,
     ) {}
 
     /**

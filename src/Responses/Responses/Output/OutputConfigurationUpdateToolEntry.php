@@ -34,7 +34,7 @@ use OpenAI\Responses\Responses\Tool\WebSearchTool;
  *
  * @implements ResponseContract<OutputConfigurationUpdateToolEntryType>
  */
-final class OutputConfigurationUpdateToolEntry implements ResponseContract
+final readonly class OutputConfigurationUpdateToolEntry implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateToolEntryType>
@@ -42,8 +42,8 @@ final class OutputConfigurationUpdateToolEntry implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly ApplyPatchTool|ShellTool|CodeInterpreterTool|ComputerTool|ComputerUseTool|CustomTool|FileSearchTool|FunctionTool|ImageGenerationTool|LocalShellTool|ClockTool|VideoReadTool|NamespaceTool|ProgrammaticToolCallingTool|RemoteMcpTool|ToolSearchTool|WebSearchTool|null $definition,
-        public readonly ?OutputConfigurationUpdateToolReference $reference,
+        public ApplyPatchTool|ShellTool|CodeInterpreterTool|ComputerTool|ComputerUseTool|CustomTool|FileSearchTool|FunctionTool|ImageGenerationTool|LocalShellTool|ClockTool|VideoReadTool|NamespaceTool|ProgrammaticToolCallingTool|RemoteMcpTool|ToolSearchTool|WebSearchTool|null $definition,
+        public ?OutputConfigurationUpdateToolReference $reference,
     ) {}
 
     /**

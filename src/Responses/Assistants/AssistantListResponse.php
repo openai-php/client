@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{object: string, data: array<int, array{id: string, object: string, created_at: int, name: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: string}|array{type: string}|array{type: string, function: array{description: ?string, name: string, parameters: array<string, mixed>}}>, tool_resources: ?array{code_interpreter?: array{file_ids: array<int,string>}, file_search?: array{vector_store_ids: array<int,string>}}, metadata: array<string, string>, temperature: ?float, top_p: ?float, response_format: string|array{type: string}}>, first_id: ?string, last_id: ?string, has_more: bool}>
  */
-final class AssistantListResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AssistantListResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{object: string, data: array<int, array{id: string, object: string, created_at: int, name: ?string, description: ?string, model: string, instructions: ?string, tools: array<int, array{type: string}|array{type: string}|array{type: string, function: array{description: ?string, name: string, parameters: array<string, mixed>}}>, tool_resources: ?array{code_interpreter?: array{file_ids: array<int,string>}, file_search?: array{vector_store_ids: array<int,string>}}, metadata: array<string, string>, temperature: ?float, top_p: ?float, response_format: string|array{type: string}}>, first_id: ?string, last_id: ?string, has_more: bool}>
@@ -28,12 +28,12 @@ final class AssistantListResponse implements ResponseContract, ResponseHasMetaIn
      * @param  array<int, AssistantResponse>  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly ?string $firstId,
-        public readonly ?string $lastId,
-        public readonly bool $hasMore,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public ?string $firstId,
+        public ?string $lastId,
+        public bool $hasMore,
+        private MetaInformation $meta,
     ) {}
 
     /**

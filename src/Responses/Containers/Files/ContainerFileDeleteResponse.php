@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContainerFileDeleteType>
  */
-final class ContainerFileDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ContainerFileDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ContainerFileDeleteType>
@@ -27,10 +27,10 @@ final class ContainerFileDeleteResponse implements ResponseContract, ResponseHas
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly bool $deleted,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public bool $deleted,
+        private MetaInformation $meta,
     ) {}
 
     /**

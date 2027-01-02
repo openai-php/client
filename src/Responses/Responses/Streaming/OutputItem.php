@@ -80,7 +80,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputItemType>
  */
-final class OutputItem implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class OutputItem implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<OutputItemType>
@@ -91,11 +91,11 @@ final class OutputItem implements ResponseContract, ResponseHasMetaInformationCo
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly int $outputIndex,
-        public readonly int $sequenceNumber,
-        public readonly OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputCodeInterpreterToolCall|OutputFileSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputAdditionalTools|OutputConfigurationUpdate|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputWebSearchToolCall|OutputComputerToolCall|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCompaction|OutputToolSearchCall|OutputToolSearchOutput|OutputLocalShellCall|OutputCustomToolCall $item,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public int $outputIndex,
+        public int $sequenceNumber,
+        public OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputCodeInterpreterToolCall|OutputFileSearchToolCall|OutputFunctionToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputAdditionalTools|OutputConfigurationUpdate|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputWebSearchToolCall|OutputComputerToolCall|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCompaction|OutputToolSearchCall|OutputToolSearchOutput|OutputLocalShellCall|OutputCustomToolCall $item,
+        private MetaInformation $meta,
     ) {}
 
     /**

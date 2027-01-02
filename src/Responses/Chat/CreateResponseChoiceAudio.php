@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CreateResponseChoiceAudioType>
  */
-final class CreateResponseChoiceAudio implements ResponseContract
+final readonly class CreateResponseChoiceAudio implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CreateResponseChoiceAudioType>
@@ -23,10 +23,10 @@ final class CreateResponseChoiceAudio implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $id,
-        public readonly string $data,
-        public readonly int $expiresAt,
-        public readonly string $transcript,
+        public string $id,
+        public string $data,
+        public int $expiresAt,
+        public string $transcript,
     ) {}
 
     /**

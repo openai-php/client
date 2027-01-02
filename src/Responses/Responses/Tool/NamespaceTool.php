@@ -20,7 +20,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<NamespaceToolType>
  */
-final class NamespaceTool implements ResponseContract
+final readonly class NamespaceTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<NamespaceToolType>
@@ -34,10 +34,10 @@ final class NamespaceTool implements ResponseContract
      * @param  array<int, FunctionTool|CustomTool>  $tools
      */
     private function __construct(
-        public readonly string $description,
-        public readonly string $name,
-        public readonly array $tools,
-        public readonly string $type,
+        public string $description,
+        public string $name,
+        public array $tools,
+        public string $type,
     ) {}
 
     /**

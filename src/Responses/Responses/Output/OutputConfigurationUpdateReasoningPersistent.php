@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<OutputConfigurationUpdateReasoningPersistentType>
  */
-final class OutputConfigurationUpdateReasoningPersistent implements ResponseContract
+final readonly class OutputConfigurationUpdateReasoningPersistent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputConfigurationUpdateReasoningPersistentType>
@@ -23,7 +23,7 @@ final class OutputConfigurationUpdateReasoningPersistent implements ResponseCont
      * @param  '24h'  $deadline
      */
     private function __construct(
-        public readonly string $deadline,
+        public string $deadline,
     ) {}
 
     /**

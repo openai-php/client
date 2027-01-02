@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CodeFileOutputType>
  */
-final class CodeFileOutput implements ResponseContract
+final readonly class CodeFileOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CodeFileOutputType>
@@ -29,8 +29,8 @@ final class CodeFileOutput implements ResponseContract
      * @param  'files'  $type
      */
     private function __construct(
-        public readonly array $files,
-        public readonly string $type,
+        public array $files,
+        public string $type,
     ) {}
 
     /**

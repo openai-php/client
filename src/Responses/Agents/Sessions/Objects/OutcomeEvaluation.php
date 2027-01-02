@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutcomeEvaluationType>
  */
-final class OutcomeEvaluation implements ResponseContract
+final readonly class OutcomeEvaluation implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutcomeEvaluationType>
@@ -30,16 +30,16 @@ final class OutcomeEvaluation implements ResponseContract
      * @param  OutcomeEvaluationErrorType|null  $error
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $sessionId,
-        public readonly string $outcomeId,
-        public readonly string $turnId,
-        public readonly int $iteration,
-        public readonly string $status,
-        public readonly ?CreateResponseUsage $usage,
-        public readonly ?string $verdict,
-        public readonly ?string $feedback,
-        public readonly ?array $error,
+        public string $id,
+        public string $sessionId,
+        public string $outcomeId,
+        public string $turnId,
+        public int $iteration,
+        public string $status,
+        public ?CreateResponseUsage $usage,
+        public ?string $verdict,
+        public ?string $feedback,
+        public ?array $error,
     ) {}
 
     /**

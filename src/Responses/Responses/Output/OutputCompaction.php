@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputCompactionType>
  */
-final class OutputCompaction implements ResponseContract
+final readonly class OutputCompaction implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputCompactionType>
@@ -26,10 +26,10 @@ final class OutputCompaction implements ResponseContract
      * @param  'compaction'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $encryptedContent,
-        public readonly string $type,
-        public readonly ?string $createdBy,
+        public string $id,
+        public string $encryptedContent,
+        public string $type,
+        public ?string $createdBy,
     ) {}
 
     /**

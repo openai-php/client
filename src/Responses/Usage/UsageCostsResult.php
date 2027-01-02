@@ -14,7 +14,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageCostsResultType>
  */
-final class UsageCostsResult implements ResponseContract
+final readonly class UsageCostsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageCostsResultType> */
     use ArrayAccessible;
@@ -23,24 +23,24 @@ final class UsageCostsResult implements ResponseContract
      * @param  'organization.costs.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly UsageCostsResultAmount $amount,
-        public readonly ?UsageCostsResultAmount $listAmount,
-        public readonly ?string $lineItem,
-        public readonly ?string $model,
-        public readonly ?string $modelFamily,
-        public readonly ?string $tokenType,
-        public readonly ?string $organizationId,
-        public readonly ?string $organizationName,
-        public readonly ?string $projectId,
-        public readonly ?string $projectName,
-        public readonly ?string $userId,
-        public readonly ?string $userEmail,
-        public readonly ?string $apiKeyId,
-        public readonly ?float $quantity,
-        public readonly ?string $quantityUnit,
-        public readonly ?string $apiSource,
-        public readonly ?string $completionWindow,
+        public string $object,
+        public UsageCostsResultAmount $amount,
+        public ?UsageCostsResultAmount $listAmount,
+        public ?string $lineItem,
+        public ?string $model,
+        public ?string $modelFamily,
+        public ?string $tokenType,
+        public ?string $organizationId,
+        public ?string $organizationName,
+        public ?string $projectId,
+        public ?string $projectName,
+        public ?string $userId,
+        public ?string $userEmail,
+        public ?string $apiKeyId,
+        public ?float $quantity,
+        public ?string $quantityUnit,
+        public ?string $apiSource,
+        public ?string $completionWindow,
     ) {}
 
     /**

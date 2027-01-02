@@ -21,7 +21,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputApplyPatchToolCallType>
  */
-final class OutputApplyPatchToolCall implements ResponseContract
+final readonly class OutputApplyPatchToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputApplyPatchToolCallType>
@@ -36,13 +36,13 @@ final class OutputApplyPatchToolCall implements ResponseContract
      * @param  OutputApplyPatchToolCallCallerType|null  $caller
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $callId,
-        public readonly OutputApplyPatchOperationCreateFile|OutputApplyPatchOperationDeleteFile|OutputApplyPatchOperationUpdateFile $operation,
-        public readonly string $status,
-        public readonly string $type,
-        public readonly ?array $caller,
-        public readonly ?string $createdBy,
+        public string $id,
+        public string $callId,
+        public OutputApplyPatchOperationCreateFile|OutputApplyPatchOperationDeleteFile|OutputApplyPatchOperationUpdateFile $operation,
+        public string $status,
+        public string $type,
+        public ?array $caller,
+        public ?string $createdBy,
     ) {}
 
     /**

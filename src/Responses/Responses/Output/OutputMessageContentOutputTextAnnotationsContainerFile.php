@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContainerFileType>
  */
-final class OutputMessageContentOutputTextAnnotationsContainerFile implements ResponseContract
+final readonly class OutputMessageContentOutputTextAnnotationsContainerFile implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ContainerFileType>
@@ -26,13 +26,13 @@ final class OutputMessageContentOutputTextAnnotationsContainerFile implements Re
      * @param  'container_file_citation'  $type
      */
     private function __construct(
-        public readonly string $fileId,
-        public readonly string $filename,
-        public readonly string $type,
-        public readonly string $containerId,
-        public readonly ?string $text,
-        public readonly ?int $startIndex,
-        public readonly ?int $endIndex,
+        public string $fileId,
+        public string $filename,
+        public string $type,
+        public string $containerId,
+        public ?string $text,
+        public ?int $startIndex,
+        public ?int $endIndex,
     ) {}
 
     /**

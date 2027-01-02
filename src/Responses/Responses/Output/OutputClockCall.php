@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputClockCallType>
  */
-final class OutputClockCall implements ResponseContract
+final readonly class OutputClockCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputClockCallType>
@@ -26,9 +26,9 @@ final class OutputClockCall implements ResponseContract
      * @param  'clock_call'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $callId,
-        public readonly string $type,
+        public string $id,
+        public string $callId,
+        public string $type,
     ) {}
 
     /**

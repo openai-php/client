@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputReasoningType>
  */
-final class OutputReasoning implements ResponseContract
+final readonly class OutputReasoning implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputReasoningType>
@@ -32,12 +32,12 @@ final class OutputReasoning implements ResponseContract
      * @param  array<int, OutputReasoningText>|null  $content
      */
     private function __construct(
-        public readonly string $id,
-        public readonly array $summary,
-        public readonly string $type,
-        public readonly ?string $encryptedContent,
-        public readonly ?string $status,
-        public readonly ?array $content = null,
+        public string $id,
+        public array $summary,
+        public string $type,
+        public ?string $encryptedContent,
+        public ?string $status,
+        public ?array $content = null,
     ) {}
 
     /**

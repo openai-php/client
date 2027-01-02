@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellInlineSkillSourceType>
  */
-final class ShellInlineSkillSource implements ResponseContract
+final readonly class ShellInlineSkillSource implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellInlineSkillSourceType>
@@ -27,9 +27,9 @@ final class ShellInlineSkillSource implements ResponseContract
      * @param  'application/zip'  $mediaType
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $mediaType,
-        public readonly string $data,
+        public string $type,
+        public string $mediaType,
+        public string $data,
     ) {}
 
     /**

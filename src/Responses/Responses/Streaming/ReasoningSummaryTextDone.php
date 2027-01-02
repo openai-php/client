@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ReasoningSummaryTextDoneType>
  */
-final class ReasoningSummaryTextDone implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ReasoningSummaryTextDone implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ReasoningSummaryTextDoneType>
@@ -27,13 +27,13 @@ final class ReasoningSummaryTextDone implements ResponseContract, ResponseHasMet
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $itemId,
-        public readonly int $outputIndex,
-        public readonly int $summaryIndex,
-        public readonly string $text,
-        public readonly ?int $sequenceNumber,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $itemId,
+        public int $outputIndex,
+        public int $summaryIndex,
+        public string $text,
+        public ?int $sequenceNumber,
+        private MetaInformation $meta,
     ) {}
 
     /**

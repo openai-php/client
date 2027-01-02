@@ -25,7 +25,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputTextAnnotationAddedType>
  */
-final class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<OutputTextAnnotationAddedType>
@@ -36,14 +36,14 @@ final class OutputTextAnnotationAdded implements ResponseContract, ResponseHasMe
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly OutputMessageContentOutputTextAnnotationsContainerFile|OutputMessageContentOutputTextAnnotationsFileCitation|OutputMessageContentOutputTextAnnotationsFilePath|OutputMessageContentOutputTextAnnotationsUrlCitation $annotation,
-        public readonly int $annotationIndex,
-        public readonly int $contentIndex,
-        public readonly string $itemId,
-        public readonly int $outputIndex,
-        public readonly ?int $sequenceNumber,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public OutputMessageContentOutputTextAnnotationsContainerFile|OutputMessageContentOutputTextAnnotationsFileCitation|OutputMessageContentOutputTextAnnotationsFilePath|OutputMessageContentOutputTextAnnotationsUrlCitation $annotation,
+        public int $annotationIndex,
+        public int $contentIndex,
+        public string $itemId,
+        public int $outputIndex,
+        public ?int $sequenceNumber,
+        private MetaInformation $meta,
     ) {}
 
     /**

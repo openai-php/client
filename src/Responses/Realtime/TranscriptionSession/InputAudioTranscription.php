@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<InputAudioTranscriptionType>
  */
-final class InputAudioTranscription implements ResponseContract
+final readonly class InputAudioTranscription implements ResponseContract
 {
     /**
      * @use ArrayAccessible<InputAudioTranscriptionType>
@@ -26,9 +26,9 @@ final class InputAudioTranscription implements ResponseContract
      * @param  'gpt-4o-transcribe'|'gpt-4o-mini-transcribe'|"whisper-1"  $model
      */
     private function __construct(
-        public readonly string $language,
-        public readonly string $model,
-        public readonly string $prompt,
+        public string $language,
+        public string $model,
+        public string $prompt,
     ) {}
 
     /**

@@ -58,7 +58,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CompactedResponseType>
  */
-final class CompactedResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CompactedResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<CompactedResponseType>
@@ -73,12 +73,12 @@ final class CompactedResponse implements ResponseContract, ResponseHasMetaInform
      * @param  array<int, ApplyPatchToolCallOutput|InputMessage|OutputApplyPatchToolCall|OutputShellCall|OutputShellCallOutput|OutputMessage|OutputFileSearchToolCall|OutputComputerToolCall|ComputerToolCallOutput|LocalShellCallOutput|McpApprovalResponse|CustomToolCallOutput|OutputWebSearchToolCall|OutputFunctionToolCall|FunctionToolCallOutput|OutputReasoning|OutputMcpListTools|OutputMcpApprovalRequest|OutputMcpCall|OutputImageGenerationToolCall|OutputCodeInterpreterToolCall|OutputLocalShellCall|OutputCustomToolCall|OutputProgram|OutputProgramOutput|OutputClockCall|OutputClockCallOutput|OutputReasoningDeadline|OutputAdditionalTools|OutputConfigurationUpdate|OutputCurrentTimeReminder|OutputVideoMetadataCall|OutputVideoMetadataCallOutput|OutputVideoReadCall|OutputVideoReadCallOutput|OutputToolSearchCall|OutputToolSearchOutput|OutputCompaction>  $output
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly array $output,
-        public readonly CreateResponseUsage $usage,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public array $output,
+        public CreateResponseUsage $usage,
+        private MetaInformation $meta,
     ) {}
 
     /**

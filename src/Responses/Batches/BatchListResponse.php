@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<array{object: string, data: array<int, array{id: string, object: string, endpoint: string, errors: ?array{object: string, data: array<array-key, array{code: string, message: string, param: ?string, line: ?int}>}, input_file_id: string, completion_window: string, status: string, output_file_id: ?string, error_file_id: ?string, created_at: int, in_progress_at: ?int, expires_at: ?int, finalizing_at: ?int, completed_at: ?int, failed_at: ?int, expired_at: ?int, cancelling_at: ?int, cancelled_at: ?int, request_counts: ?array{total: int, completed: int, failed: int}, metadata: ?array<string, string>, model: ?string, usage: ?UsageType}>, first_id: ?string, last_id: ?string, has_more: bool}>
  */
-final class BatchListResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class BatchListResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{object: string, data: array<int, array{id: string, object: string, endpoint: string, errors: ?array{object: string, data: array<array-key, array{code: string, message: string, param: ?string, line: ?int}>}, input_file_id: string, completion_window: string, status: string, output_file_id: ?string, error_file_id: ?string, created_at: int, in_progress_at: ?int, expires_at: ?int, finalizing_at: ?int, completed_at: ?int, failed_at: ?int, expired_at: ?int, cancelling_at: ?int, cancelled_at: ?int, request_counts: ?array{total: int, completed: int, failed: int}, metadata: ?array<string, string>, model: ?string, usage: ?UsageType}>, first_id: ?string, last_id: ?string, has_more: bool}>
@@ -31,12 +31,12 @@ final class BatchListResponse implements ResponseContract, ResponseHasMetaInform
      * @param  array<int, BatchResponse>  $data
      */
     private function __construct(
-        public readonly string $object,
-        public readonly array $data,
-        public readonly ?string $firstId,
-        public readonly ?string $lastId,
-        public readonly bool $hasMore,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public array $data,
+        public ?string $firstId,
+        public ?string $lastId,
+        public bool $hasMore,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContentInputVideoReferenceType>
  */
-final class InputMessageContentInputVideoReference implements ResponseContract
+final readonly class InputMessageContentInputVideoReference implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ContentInputVideoReferenceType>
@@ -27,10 +27,10 @@ final class InputMessageContentInputVideoReference implements ResponseContract
      * @param  'client'|'server'  $execution
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $execution,
-        public readonly ?string $fileId,
-        public readonly ?string $videoId,
+        public string $type,
+        public string $execution,
+        public ?string $fileId,
+        public ?string $videoId,
     ) {}
 
     /**

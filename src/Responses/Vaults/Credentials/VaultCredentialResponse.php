@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VaultCredentialType>
  */
-final class VaultCredentialResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VaultCredentialResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<VaultCredentialType>
@@ -33,15 +33,15 @@ final class VaultCredentialResponse implements ResponseContract, ResponseHasMeta
      * @param  VaultCredentialAuthType  $auth
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly int $updatedAt,
-        public readonly string $vaultId,
-        public readonly string $name,
-        public readonly array $metadata,
-        public readonly array $auth,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public int $updatedAt,
+        public string $vaultId,
+        public string $name,
+        public array $metadata,
+        public array $auth,
+        private MetaInformation $meta,
     ) {}
 
     /**

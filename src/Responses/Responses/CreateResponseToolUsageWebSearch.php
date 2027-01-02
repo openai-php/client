@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ToolUsageWebSearchType>
  */
-final class CreateResponseToolUsageWebSearch implements ResponseContract
+final readonly class CreateResponseToolUsageWebSearch implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ToolUsageWebSearchType>
@@ -23,7 +23,7 @@ final class CreateResponseToolUsageWebSearch implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $numRequests,
+        public int $numRequests,
     ) {}
 
     /**

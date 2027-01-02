@@ -21,7 +21,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputCodeInterpreterToolCallType>
  */
-final class OutputCodeInterpreterToolCall implements ResponseContract
+final readonly class OutputCodeInterpreterToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputCodeInterpreterToolCallType>
@@ -35,12 +35,12 @@ final class OutputCodeInterpreterToolCall implements ResponseContract
      * @param  'code_interpreter_call'  $type
      */
     private function __construct(
-        public readonly ?string $code,
-        public readonly string $id,
-        public readonly ?array $outputs,
-        public readonly string $status,
-        public readonly string $type,
-        public readonly string $containerId,
+        public ?string $code,
+        public string $id,
+        public ?array $outputs,
+        public string $status,
+        public string $type,
+        public string $containerId,
     ) {}
 
     /**

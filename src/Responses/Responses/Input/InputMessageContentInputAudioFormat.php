@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContentInputAudioFormatType>
  */
-final class InputMessageContentInputAudioFormat implements ResponseContract
+final readonly class InputMessageContentInputAudioFormat implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ContentInputAudioFormatType>
@@ -23,8 +23,8 @@ final class InputMessageContentInputAudioFormat implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $type,
-        public readonly ?int $sampleRate,
+        public string $type,
+        public ?int $sampleRate,
     ) {}
 
     /**

@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<McpCallType>
  */
-final class McpCall implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class McpCall implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<McpCallType>
@@ -27,11 +27,11 @@ final class McpCall implements ResponseContract, ResponseHasMetaInformationContr
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly int $sequenceNumber,
-        public readonly ?int $outputIndex,
-        public readonly ?string $itemId,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public int $sequenceNumber,
+        public ?int $outputIndex,
+        public ?string $itemId,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -34,7 +34,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputAdditionalToolsType>
  */
-final class OutputAdditionalTools implements ResponseContract
+final readonly class OutputAdditionalTools implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputAdditionalToolsType>
@@ -49,10 +49,10 @@ final class OutputAdditionalTools implements ResponseContract
      * @param  ResponseToolObjectReturnType  $tools
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $type,
-        public readonly string $role,
-        public readonly array $tools,
+        public string $id,
+        public string $type,
+        public string $role,
+        public array $tools,
     ) {}
 
     /**

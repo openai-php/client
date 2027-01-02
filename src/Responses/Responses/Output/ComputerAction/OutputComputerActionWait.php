@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<WaitType>
  */
-final class OutputComputerActionWait implements ResponseContract
+final readonly class OutputComputerActionWait implements ResponseContract
 {
     /**
      * @use ArrayAccessible<WaitType>
@@ -26,7 +26,7 @@ final class OutputComputerActionWait implements ResponseContract
      * @param  'wait'  $type
      */
     private function __construct(
-        public readonly string $type,
+        public string $type,
     ) {}
 
     /**

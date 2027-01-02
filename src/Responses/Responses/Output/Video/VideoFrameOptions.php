@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoFrameOptionsType>
  */
-final class VideoFrameOptions implements ResponseContract
+final readonly class VideoFrameOptions implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoFrameOptionsType>
@@ -26,9 +26,9 @@ final class VideoFrameOptions implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly float $fps,
-        public readonly ?VideoSize $size,
-        public readonly ?VideoCrop $crop,
+        public float $fps,
+        public ?VideoSize $size,
+        public ?VideoCrop $crop,
     ) {}
 
     /**

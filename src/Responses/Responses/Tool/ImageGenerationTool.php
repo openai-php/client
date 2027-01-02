@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ImageGenerationToolType>
  */
-final class ImageGenerationTool implements ResponseContract
+final readonly class ImageGenerationTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ImageGenerationToolType>
@@ -36,23 +36,23 @@ final class ImageGenerationTool implements ResponseContract
      * @param  SvgSettingsType|null  $svg
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $background,
-        public readonly ?ImageGenerationInputImageMask $inputImageMask,
-        public readonly ?string $model,
-        public readonly string $moderation,
-        public readonly int $outputCompression,
-        public readonly string $outputFormat,
-        public readonly int $partialImages,
-        public readonly string $quality,
-        public readonly string $size,
-        public readonly ?int $n,
-        public readonly ?string $action,
-        public readonly ?string $inputFidelity,
-        public readonly ?string $complexity,
-        public readonly ?int $frameCount,
-        public readonly ?int $frameDurationMs,
-        public readonly ?array $svg,
+        public string $type,
+        public string $background,
+        public ?ImageGenerationInputImageMask $inputImageMask,
+        public ?string $model,
+        public string $moderation,
+        public int $outputCompression,
+        public string $outputFormat,
+        public int $partialImages,
+        public string $quality,
+        public string $size,
+        public ?int $n,
+        public ?string $action,
+        public ?string $inputFidelity,
+        public ?string $complexity,
+        public ?int $frameCount,
+        public ?int $frameDurationMs,
+        public ?array $svg,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CodeTextOutputType>
  */
-final class CodeTextOutput implements ResponseContract
+final readonly class CodeTextOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CodeTextOutputType>
@@ -26,8 +26,8 @@ final class CodeTextOutput implements ResponseContract
      * @param  'logs'  $type
      */
     private function __construct(
-        public readonly string $logs,
-        public readonly string $type,
+        public string $logs,
+        public string $type,
     ) {}
 
     /**

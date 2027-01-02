@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<McpErrorType>
  */
-final class McpGenericResponseError implements ResponseContract
+final readonly class McpGenericResponseError implements ResponseContract
 {
     /**
      * @use ArrayAccessible<McpErrorType>
@@ -26,8 +26,8 @@ final class McpGenericResponseError implements ResponseContract
      * @param  array<string, mixed>|null  $content
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?array $content = null,
+        public string $type,
+        public ?array $content = null,
     ) {}
 
     /**

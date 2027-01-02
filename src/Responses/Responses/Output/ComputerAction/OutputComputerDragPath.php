@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<DragPathType>
  */
-final class OutputComputerDragPath implements ResponseContract
+final readonly class OutputComputerDragPath implements ResponseContract
 {
     /**
      * @use ArrayAccessible<DragPathType>
@@ -23,8 +23,8 @@ final class OutputComputerDragPath implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $x,
-        public readonly int $y,
+        public int $x,
+        public int $y,
     ) {}
 
     /**

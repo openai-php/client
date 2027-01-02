@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<McpApprovalResponseType>
  */
-final class McpApprovalResponse implements ResponseContract
+final readonly class McpApprovalResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<McpApprovalResponseType>
@@ -26,11 +26,11 @@ final class McpApprovalResponse implements ResponseContract
      * @param  'mcp_approval_response'  $type
      */
     private function __construct(
-        public readonly string $approvalRequestId,
-        public readonly bool $approved,
-        public readonly string $id,
-        public readonly string $type,
-        public readonly ?string $reason = null,
+        public string $approvalRequestId,
+        public bool $approved,
+        public string $id,
+        public string $type,
+        public ?string $reason = null,
     ) {}
 
     /**

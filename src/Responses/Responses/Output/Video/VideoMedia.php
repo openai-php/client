@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoMediaType>
  */
-final class VideoMedia implements ResponseContract
+final readonly class VideoMedia implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoMediaType>
@@ -29,8 +29,8 @@ final class VideoMedia implements ResponseContract
      * @param  array<int, VideoFrame>|null  $frames
      */
     private function __construct(
-        public readonly ?array $frames,
-        public readonly ?VideoAudio $audio,
+        public ?array $frames,
+        public ?VideoAudio $audio,
     ) {}
 
     /**

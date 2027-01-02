@@ -27,7 +27,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageResponseBucketType>
  */
-final class UsageResponseBucket implements ResponseContract
+final readonly class UsageResponseBucket implements ResponseContract
 {
     /** @use ArrayAccessible<UsageResponseBucketType> */
     use ArrayAccessible;
@@ -36,12 +36,12 @@ final class UsageResponseBucket implements ResponseContract
      * @param  list<TResult>  $results
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $startTime,
-        public readonly int $endTime,
-        public readonly ?string $startTimeIso,
-        public readonly ?string $endTimeIso,
-        public readonly array $results,
+        public string $object,
+        public int $startTime,
+        public int $endTime,
+        public ?string $startTimeIso,
+        public ?string $endTimeIso,
+        public array $results,
     ) {}
 
     /**

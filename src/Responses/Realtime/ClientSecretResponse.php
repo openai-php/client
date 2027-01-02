@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ClientSecretResponseType>
  */
-final class ClientSecretResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ClientSecretResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /** @use ArrayAccessible<ClientSecretResponseType> */
     use ArrayAccessible;
@@ -28,10 +28,10 @@ final class ClientSecretResponse implements ResponseContract, ResponseHasMetaInf
      * @param  array<string, mixed>  $session
      */
     private function __construct(
-        public readonly string $value,
-        public readonly int $expiresAt,
-        public readonly array $session,
-        private readonly MetaInformation $meta,
+        public string $value,
+        public int $expiresAt,
+        public array $session,
+        private MetaInformation $meta,
     ) {}
 
     /**

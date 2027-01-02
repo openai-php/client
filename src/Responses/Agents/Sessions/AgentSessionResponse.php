@@ -23,7 +23,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentSessionType>
  */
-final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentSessionResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentSessionType>
@@ -45,26 +45,26 @@ final class AgentSessionResponse implements ResponseContract, ResponseHasMetaInf
      * @param  array{ttl: string}|null  $promptCacheOptions
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly int $lastActiveAt,
-        public readonly string $status,
-        public readonly ?string $error,
-        public readonly array $metadata,
-        public readonly array $vaultIds,
-        public readonly SessionAgent $agent,
-        public readonly array $environment,
-        public readonly array $requiredActions,
-        public readonly ?CreateResponseUsage $usage,
-        public readonly ?array $spendControl,
-        public readonly ?string $review,
-        public readonly ?array $accessPrograms,
-        public readonly ?array $expiresAfter,
-        public readonly ?array $promptCacheOptions,
-        private readonly bool $hasExpiresAfter,
-        private readonly bool $hasPromptCacheOptions,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public int $lastActiveAt,
+        public string $status,
+        public ?string $error,
+        public array $metadata,
+        public array $vaultIds,
+        public SessionAgent $agent,
+        public array $environment,
+        public array $requiredActions,
+        public ?CreateResponseUsage $usage,
+        public ?array $spendControl,
+        public ?string $review,
+        public ?array $accessPrograms,
+        public ?array $expiresAfter,
+        public ?array $promptCacheOptions,
+        private bool $hasExpiresAfter,
+        private bool $hasPromptCacheOptions,
+        private MetaInformation $meta,
     ) {}
 
     /**

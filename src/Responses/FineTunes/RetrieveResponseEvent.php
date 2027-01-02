@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{object: string, created_at: int, level: string, message: string}>
  */
-final class RetrieveResponseEvent implements ResponseContract
+final readonly class RetrieveResponseEvent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{object: string, created_at: int, level: string, message: string}>
@@ -18,10 +18,10 @@ final class RetrieveResponseEvent implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly string $level,
-        public readonly string $message,
+        public string $object,
+        public int $createdAt,
+        public string $level,
+        public string $message,
     ) {}
 
     /**

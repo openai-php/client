@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, model: string, results: array<int, array{categories: array<string, bool>, category_scores: array<string, float>, flagged: bool, category_applied_input_types?: array<string, array<int, string>>}>}>
  */
-final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, model: string, results: array<int, array{categories: array<string, bool>, category_scores: array<string, float>, flagged: bool, category_applied_input_types?: array<string, array<int, string>>}>}>
@@ -28,10 +28,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      * @param  array<int, CreateResponseResult>  $results
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $model,
-        public readonly array $results,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $model,
+        public array $results,
+        private MetaInformation $meta,
     ) {}
 
     /**

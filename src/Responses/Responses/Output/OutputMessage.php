@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputMessageType>
  */
-final class OutputMessage implements ResponseContract
+final readonly class OutputMessage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputMessageType>
@@ -33,12 +33,12 @@ final class OutputMessage implements ResponseContract
      * @param  'commentary'|'final_answer'|null  $phase
      */
     private function __construct(
-        public readonly array $content,
-        public readonly string $id,
-        public readonly string $role,
-        public readonly string $status,
-        public readonly string $type,
-        public readonly ?string $phase,
+        public array $content,
+        public string $id,
+        public string $role,
+        public string $status,
+        public string $type,
+        public ?string $phase,
     ) {}
 
     /**

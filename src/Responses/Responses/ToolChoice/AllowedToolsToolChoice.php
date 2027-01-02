@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AllowedToolsToolChoiceType>
  */
-final class AllowedToolsToolChoice implements ResponseContract
+final readonly class AllowedToolsToolChoice implements ResponseContract
 {
     /**
      * @use ArrayAccessible<AllowedToolsToolChoiceType>
@@ -28,9 +28,9 @@ final class AllowedToolsToolChoice implements ResponseContract
      * @param  'allowed_tools'  $type
      */
     private function __construct(
-        public readonly string $mode,
-        public readonly array $tools,
-        public readonly string $type,
+        public string $mode,
+        public array $tools,
+        public string $type,
     ) {}
 
     /**

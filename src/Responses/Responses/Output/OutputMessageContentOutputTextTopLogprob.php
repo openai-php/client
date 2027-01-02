@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<TopLogprobType>
  */
-final class OutputMessageContentOutputTextTopLogprob implements ResponseContract
+final readonly class OutputMessageContentOutputTextTopLogprob implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TopLogprobType>
@@ -23,9 +23,9 @@ final class OutputMessageContentOutputTextTopLogprob implements ResponseContract
      * @param  array<int, int>  $bytes
      */
     private function __construct(
-        public readonly string $token,
-        public readonly float $logprob,
-        public readonly array $bytes,
+        public string $token,
+        public float $logprob,
+        public array $bytes,
     ) {}
 
     /**

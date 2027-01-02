@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{type: string, text: string}>
  */
-final class VectorStoreSearchResponseContent implements ResponseContract
+final readonly class VectorStoreSearchResponseContent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{type: string, text: string}>
@@ -21,8 +21,8 @@ final class VectorStoreSearchResponseContent implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $text,
+        public string $type,
+        public string $text,
     ) {}
 
     /**

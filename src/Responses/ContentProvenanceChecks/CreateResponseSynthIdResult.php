@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<SynthIdResultType>
  */
-final class CreateResponseSynthIdResult implements ResponseContract
+final readonly class CreateResponseSynthIdResult implements ResponseContract
 {
     /** @use ArrayAccessible<SynthIdResultType> */
     use ArrayAccessible;
@@ -22,10 +22,10 @@ final class CreateResponseSynthIdResult implements ResponseContract
      * @param  'detected'|'not_detected'  $outcome
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $outcome,
-        public readonly ?string $model,
-        public readonly ?string $generatedAt,
+        public string $type,
+        public string $outcome,
+        public ?string $model,
+        public ?string $generatedAt,
     ) {}
 
     /**

@@ -22,7 +22,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CreateResponseType>
  */
-final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<CreateResponseType>
@@ -36,10 +36,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      * @param  array<int, PredicateAnswer|ChoiceAnswer|ScoreAnswer|RefusalAnswer>  $answers
      */
     private function __construct(
-        public readonly string $model,
-        public readonly array $answers,
-        public readonly ?CreateResponseUsage $usage,
-        private readonly MetaInformation $meta,
+        public string $model,
+        public array $answers,
+        public ?CreateResponseUsage $usage,
+        private MetaInformation $meta,
     ) {}
 
     /**

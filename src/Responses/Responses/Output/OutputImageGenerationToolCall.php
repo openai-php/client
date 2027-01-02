@@ -17,7 +17,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputImageGenerationToolCallType>
  */
-final class OutputImageGenerationToolCall implements ResponseContract
+final readonly class OutputImageGenerationToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputImageGenerationToolCallType>
@@ -30,18 +30,18 @@ final class OutputImageGenerationToolCall implements ResponseContract
      * @param  'image_generation_call'  $type
      */
     private function __construct(
-        public readonly string $id,
-        public readonly ?string $result,
-        public readonly string $status,
-        public readonly string $type,
-        public readonly ?string $action,
-        public readonly ?string $background,
-        public readonly ?string $outputFormat,
-        public readonly ?string $quality,
-        public readonly ?string $revisedPrompt,
-        public readonly ?string $size,
-        public readonly ?OutputImageGenerationToolCallError $error,
-        public readonly ?ImageResponseSvgUsage $svgUsage,
+        public string $id,
+        public ?string $result,
+        public string $status,
+        public string $type,
+        public ?string $action,
+        public ?string $background,
+        public ?string $outputFormat,
+        public ?string $quality,
+        public ?string $revisedPrompt,
+        public ?string $size,
+        public ?OutputImageGenerationToolCallError $error,
+        public ?ImageResponseSvgUsage $svgUsage,
     ) {}
 
     /**

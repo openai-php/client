@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputApplyPatchOperationDeleteFileType>
  */
-final class OutputApplyPatchOperationDeleteFile implements ResponseContract
+final readonly class OutputApplyPatchOperationDeleteFile implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputApplyPatchOperationDeleteFileType>
@@ -26,8 +26,8 @@ final class OutputApplyPatchOperationDeleteFile implements ResponseContract
      * @param  'delete_file'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $path,
+        public string $type,
+        public string $path,
     ) {}
 
     /**

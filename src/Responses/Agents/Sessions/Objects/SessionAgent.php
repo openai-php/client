@@ -22,7 +22,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SessionAgentType>
  */
-final class SessionAgent implements ResponseContract
+final readonly class SessionAgent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<SessionAgentType>
@@ -37,17 +37,17 @@ final class SessionAgent implements ResponseContract
      * @param  array{time_awareness: bool}|null  $experimental
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $model,
-        public readonly ?string $name,
-        public readonly ?string $instructions,
-        public readonly MultiAgent $multiAgent,
-        public readonly Reasoning $reasoning,
-        public readonly string $serviceTier,
-        public readonly Text $text,
-        public readonly array $tools,
-        public readonly ?array $compaction,
-        public readonly ?array $experimental,
+        public string $id,
+        public string $model,
+        public ?string $name,
+        public ?string $instructions,
+        public MultiAgent $multiAgent,
+        public Reasoning $reasoning,
+        public string $serviceTier,
+        public Text $text,
+        public array $tools,
+        public ?array $compaction,
+        public ?array $experimental,
     ) {}
 
     /**

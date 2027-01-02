@@ -20,7 +20,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ResponseFormatType>
  */
-final class CreateResponseFormat implements ResponseContract
+final readonly class CreateResponseFormat implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ResponseFormatType>
@@ -30,8 +30,8 @@ final class CreateResponseFormat implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly TextFormat|JsonSchemaFormat|JsonObjectFormat $format,
-        public readonly ?string $verbosity,
+        public TextFormat|JsonSchemaFormat|JsonObjectFormat $format,
+        public ?string $verbosity,
     ) {}
 
     /**

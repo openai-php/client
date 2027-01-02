@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageModerationsResultType>
  */
-final class UsageModerationsResult implements ResponseContract
+final readonly class UsageModerationsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageModerationsResultType> */
     use ArrayAccessible;
@@ -21,13 +21,13 @@ final class UsageModerationsResult implements ResponseContract
      * @param  'organization.usage.moderations.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $inputTokens,
-        public readonly int $numModelRequests,
-        public readonly ?string $projectId,
-        public readonly ?string $userId,
-        public readonly ?string $apiKeyId,
-        public readonly ?string $model,
+        public string $object,
+        public int $inputTokens,
+        public int $numModelRequests,
+        public ?string $projectId,
+        public ?string $userId,
+        public ?string $apiKeyId,
+        public ?string $model,
     ) {}
 
     /**

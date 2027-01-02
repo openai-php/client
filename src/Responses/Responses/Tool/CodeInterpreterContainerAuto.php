@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CodeInterpreterContainerAutoType>
  */
-final class CodeInterpreterContainerAuto implements ResponseContract
+final readonly class CodeInterpreterContainerAuto implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CodeInterpreterContainerAutoType>
@@ -29,10 +29,10 @@ final class CodeInterpreterContainerAuto implements ResponseContract
      * @param  array{type: 'disabled'}|array{type: 'allowlist', allowed_domains: array<int, string>, domain_secrets?: array<int, array{domain: string, name: string, value: string}>}|null  $networkPolicy
      */
     private function __construct(
-        public readonly ?array $fileIds,
-        public readonly string $type,
-        public readonly ?string $memoryLimit,
-        public readonly ?array $networkPolicy,
+        public ?array $fileIds,
+        public string $type,
+        public ?string $memoryLimit,
+        public ?array $networkPolicy,
     ) {}
 
     /**

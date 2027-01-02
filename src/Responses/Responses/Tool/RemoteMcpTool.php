@@ -15,7 +15,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<RemoteMcpToolType>
  */
-final class RemoteMcpTool implements ResponseContract
+final readonly class RemoteMcpTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<RemoteMcpToolType>
@@ -32,17 +32,17 @@ final class RemoteMcpTool implements ResponseContract
      * @param  array<int, 'direct'|'programmatic'>|null  $allowedCallers
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $serverLabel,
-        public readonly ?string $serverUrl = null,
-        public readonly string|array|null $requireApproval = null,
-        public readonly array|McpToolNamesFilter|null $allowedTools = null,
-        public readonly ?array $headers = null,
-        public readonly ?string $connectorId = null,
-        public readonly ?string $authorization = null,
-        public readonly ?string $serverDescription = null,
-        public readonly ?array $allowedCallers = null,
-        public readonly ?bool $deferLoading = null,
+        public string $type,
+        public string $serverLabel,
+        public ?string $serverUrl = null,
+        public string|array|null $requireApproval = null,
+        public array|McpToolNamesFilter|null $allowedTools = null,
+        public ?array $headers = null,
+        public ?string $connectorId = null,
+        public ?string $authorization = null,
+        public ?string $serverDescription = null,
+        public ?array $allowedCallers = null,
+        public ?bool $deferLoading = null,
     ) {}
 
     /**

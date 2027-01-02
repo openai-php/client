@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentSessionDeleteType>
  */
-final class AgentSessionDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentSessionDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentSessionDeleteType>
@@ -30,10 +30,10 @@ final class AgentSessionDeleteResponse implements ResponseContract, ResponseHasM
      * @param  'agent.session.deleted'  $object
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly bool $deleted,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public bool $deleted,
+        private MetaInformation $meta,
     ) {}
 
     /**

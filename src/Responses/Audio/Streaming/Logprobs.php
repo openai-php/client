@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<LogprobsType>
  */
-final class Logprobs implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class Logprobs implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<LogprobsType>
@@ -30,10 +30,10 @@ final class Logprobs implements ResponseContract, ResponseHasMetaInformationCont
      * @param  array<int, int>  $bytes
      */
     private function __construct(
-        public readonly array $bytes,
-        public readonly float $logprob,
-        public readonly string $token,
-        public readonly MetaInformation $meta,
+        public array $bytes,
+        public float $logprob,
+        public string $token,
+        public MetaInformation $meta,
     ) {}
 
     /**

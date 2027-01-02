@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ScrollType>
  */
-final class OutputComputerActionScroll implements ResponseContract
+final readonly class OutputComputerActionScroll implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ScrollType>
@@ -26,11 +26,11 @@ final class OutputComputerActionScroll implements ResponseContract
      * @param  'scroll'  $type
      */
     private function __construct(
-        public readonly int $scrollX,
-        public readonly int $scrollY,
-        public readonly string $type,
-        public readonly int $x,
-        public readonly int $y,
+        public int $scrollX,
+        public int $scrollY,
+        public string $type,
+        public int $x,
+        public int $y,
     ) {}
 
     /**

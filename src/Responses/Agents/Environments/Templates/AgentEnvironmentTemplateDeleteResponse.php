@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<AgentEnvironmentTemplateDeleteType>
  */
-final class AgentEnvironmentTemplateDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class AgentEnvironmentTemplateDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<AgentEnvironmentTemplateDeleteType>
@@ -30,10 +30,10 @@ final class AgentEnvironmentTemplateDeleteResponse implements ResponseContract, 
      * @param  'agent.environment.template.deleted'  $object
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly bool $deleted,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public bool $deleted,
+        private MetaInformation $meta,
     ) {}
 
     /**

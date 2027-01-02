@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputMcpCallType>
  */
-final class OutputMcpCall implements ResponseContract
+final readonly class OutputMcpCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputMcpCallType>
@@ -32,15 +32,15 @@ final class OutputMcpCall implements ResponseContract
      * @param  'in_progress'|'completed'|'incomplete'|'calling'|'failed'|null  $status
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $serverLabel,
-        public readonly string $type,
-        public readonly string $arguments,
-        public readonly string $name,
-        public readonly ?string $approvalRequestId = null,
-        public readonly McpGenericResponseError|GenericResponseError|null $error = null,
-        public readonly ?string $output = null,
-        public readonly ?string $status = null,
+        public string $id,
+        public string $serverLabel,
+        public string $type,
+        public string $arguments,
+        public string $name,
+        public ?string $approvalRequestId = null,
+        public McpGenericResponseError|GenericResponseError|null $error = null,
+        public ?string $output = null,
+        public ?string $status = null,
     ) {}
 
     /**

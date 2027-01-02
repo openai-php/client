@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CustomToolType>
  */
-final class CustomTool implements ResponseContract
+final readonly class CustomTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CustomToolType>
@@ -32,13 +32,13 @@ final class CustomTool implements ResponseContract
      * @param  array<int, 'direct'|'programmatic'>|null  $allowedCallers
      */
     private function __construct(
-        public readonly string $name,
-        public readonly string $type,
-        public readonly ?bool $deferLoading = null,
-        public readonly ?string $description = null,
-        public readonly TextInput|GrammarInput|null $format = null,
-        public readonly ?array $allowedCallers = null,
-        public readonly ?bool $async = null,
+        public string $name,
+        public string $type,
+        public ?bool $deferLoading = null,
+        public ?string $description = null,
+        public TextInput|GrammarInput|null $format = null,
+        public ?array $allowedCallers = null,
+        public ?bool $async = null,
     ) {}
 
     /**

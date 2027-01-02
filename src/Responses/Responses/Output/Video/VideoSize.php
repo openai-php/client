@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoSizeType>
  */
-final class VideoSize implements ResponseContract
+final readonly class VideoSize implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoSizeType>
@@ -23,8 +23,8 @@ final class VideoSize implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly int $width,
-        public readonly int $height,
+        public int $width,
+        public int $height,
     ) {}
 
     /**

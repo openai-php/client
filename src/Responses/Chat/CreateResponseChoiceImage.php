@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CreateResponseChoiceImageType>
  */
-final class CreateResponseChoiceImage implements ResponseContract
+final readonly class CreateResponseChoiceImage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CreateResponseChoiceImageType>
@@ -26,9 +26,9 @@ final class CreateResponseChoiceImage implements ResponseContract
      * @param  array{url: string, detail: string}  $imageUrl
      */
     private function __construct(
-        public readonly array $imageUrl,
-        public readonly int $index,
-        public readonly string $type,
+        public array $imageUrl,
+        public int $index,
+        public string $type,
     ) {}
 
     /**

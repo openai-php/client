@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<BudgetConsumedPercentageType>
  */
-final class BudgetConsumedPercentage implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class BudgetConsumedPercentage implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<BudgetConsumedPercentageType>
@@ -32,13 +32,13 @@ final class BudgetConsumedPercentage implements ResponseContract, ResponseHasMet
      * @param  array{currency: 'usd', limit: int}  $spendControl
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $eventId,
-        public readonly string $sessionId,
-        public readonly int $thresholdPercentage,
-        public readonly array $spendControl,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $eventId,
+        public string $sessionId,
+        public int $thresholdPercentage,
+        public array $spendControl,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

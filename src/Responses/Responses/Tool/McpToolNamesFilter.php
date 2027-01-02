@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<McpToolNamesFilterType>
  */
-final class McpToolNamesFilter implements ResponseContract
+final readonly class McpToolNamesFilter implements ResponseContract
 {
     /**
      * @use ArrayAccessible<McpToolNamesFilterType>
@@ -26,8 +26,8 @@ final class McpToolNamesFilter implements ResponseContract
      * @param  array<int, string>|null  $toolNames
      */
     private function __construct(
-        public readonly ?array $toolNames,
-        public readonly ?bool $readOnly = null,
+        public ?array $toolNames,
+        public ?bool $readOnly = null,
     ) {}
 
     /**

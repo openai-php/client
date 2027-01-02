@@ -14,7 +14,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<TranscriptionResponseUsageType>
  */
-final class TranscriptionResponseUsage implements ResponseContract
+final readonly class TranscriptionResponseUsage implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TranscriptionResponseUsageType>
@@ -26,12 +26,12 @@ final class TranscriptionResponseUsage implements ResponseContract
      * @param  float|null  $seconds  only for 'duration', the other fields are only for 'tokens'
      */
     private function __construct(
-        public readonly ?string $type,
-        public readonly ?int $inputTokens,
-        public readonly ?TranscriptionResponseUsageInputTokenDetails $inputTokenDetails,
-        public readonly ?int $outputTokens,
-        public readonly ?int $totalTokens,
-        public readonly ?float $seconds,
+        public ?string $type,
+        public ?int $inputTokens,
+        public ?TranscriptionResponseUsageInputTokenDetails $inputTokenDetails,
+        public ?int $outputTokens,
+        public ?int $totalTokens,
+        public ?float $seconds,
     ) {}
 
     /**

@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellContainerAutoType>
  */
-final class ShellContainerAuto implements ResponseContract
+final readonly class ShellContainerAuto implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellContainerAutoType>
@@ -33,11 +33,11 @@ final class ShellContainerAuto implements ResponseContract
      * @param  array<int, ShellSkillReference|ShellInlineSkill>|null  $skills
      */
     private function __construct(
-        public readonly string $type,
-        public readonly ?array $fileIds,
-        public readonly ?string $memoryLimit,
-        public readonly ?array $networkPolicy,
-        public readonly ?array $skills,
+        public string $type,
+        public ?array $fileIds,
+        public ?string $memoryLimit,
+        public ?array $networkPolicy,
+        public ?array $skills,
     ) {}
 
     /**

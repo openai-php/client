@@ -10,7 +10,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 /**
  * @implements ResponseContract<array{url: string, encrypted_edit_state?: string, generation_id?: string}|array{b64_json: string, encrypted_edit_state?: string, generation_id?: string}>
  */
-final class EditResponseData implements ResponseContract
+final readonly class EditResponseData implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{url: string, encrypted_edit_state?: string, generation_id?: string}|array{b64_json: string, encrypted_edit_state?: string, generation_id?: string}>
@@ -18,10 +18,10 @@ final class EditResponseData implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $url,
-        public readonly string $b64_json,
-        public readonly ?string $encryptedEditState = null,
-        public readonly ?string $generationId = null,
+        public string $url,
+        public string $b64_json,
+        public ?string $encryptedEditState = null,
+        public ?string $generationId = null,
     ) {}
 
     /**

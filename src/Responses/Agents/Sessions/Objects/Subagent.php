@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<SubagentType>
  */
-final class Subagent implements ResponseContract
+final readonly class Subagent implements ResponseContract
 {
     /**
      * @use ArrayAccessible<SubagentType>
@@ -30,17 +30,17 @@ final class Subagent implements ResponseContract
      * @param  array<int, array<string, mixed>>|null  $instructions
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly string $sessionId,
-        public readonly string $parentAgentId,
-        public readonly ?string $name,
-        public readonly string $status,
-        public readonly ?array $instructions,
-        public readonly int $openedAt,
-        public readonly ?int $closedAt,
-        public readonly ?CreateResponseUsage $usage,
-        private readonly bool $hasUsage,
+        public string $id,
+        public string $object,
+        public string $sessionId,
+        public string $parentAgentId,
+        public ?string $name,
+        public string $status,
+        public ?array $instructions,
+        public int $openedAt,
+        public ?int $closedAt,
+        public ?CreateResponseUsage $usage,
+        private bool $hasUsage,
     ) {}
 
     /**

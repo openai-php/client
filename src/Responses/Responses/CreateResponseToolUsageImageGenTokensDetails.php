@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ToolUsageImageGenTokensDetailsType>
  */
-final class CreateResponseToolUsageImageGenTokensDetails implements ResponseContract
+final readonly class CreateResponseToolUsageImageGenTokensDetails implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ToolUsageImageGenTokensDetailsType>
@@ -23,8 +23,8 @@ final class CreateResponseToolUsageImageGenTokensDetails implements ResponseCont
     use Fakeable;
 
     private function __construct(
-        public readonly int $imageTokens,
-        public readonly int $textTokens,
+        public int $imageTokens,
+        public int $textTokens,
     ) {}
 
     /**

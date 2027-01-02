@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<DoubleClickType>
  */
-final class OutputComputerActionDoubleClick implements ResponseContract
+final readonly class OutputComputerActionDoubleClick implements ResponseContract
 {
     /**
      * @use ArrayAccessible<DoubleClickType>
@@ -26,9 +26,9 @@ final class OutputComputerActionDoubleClick implements ResponseContract
      * @param  'double_click'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly float $x,
-        public readonly float $y,
+        public string $type,
+        public float $x,
+        public float $y,
     ) {}
 
     /**

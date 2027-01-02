@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageImagesResultType>
  */
-final class UsageImagesResult implements ResponseContract
+final readonly class UsageImagesResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageImagesResultType> */
     use ArrayAccessible;
@@ -21,15 +21,15 @@ final class UsageImagesResult implements ResponseContract
      * @param  'organization.usage.images.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $images,
-        public readonly int $numModelRequests,
-        public readonly ?string $source,
-        public readonly ?string $size,
-        public readonly ?string $projectId,
-        public readonly ?string $userId,
-        public readonly ?string $apiKeyId,
-        public readonly ?string $model,
+        public string $object,
+        public int $images,
+        public int $numModelRequests,
+        public ?string $source,
+        public ?string $size,
+        public ?string $projectId,
+        public ?string $userId,
+        public ?string $apiKeyId,
+        public ?string $model,
     ) {}
 
     /**

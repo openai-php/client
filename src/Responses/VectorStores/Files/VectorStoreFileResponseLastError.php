@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{code: string, message: string}>
  */
-final class VectorStoreFileResponseLastError implements ResponseContract
+final readonly class VectorStoreFileResponseLastError implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{code: string, message: string}>
@@ -21,8 +21,8 @@ final class VectorStoreFileResponseLastError implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $code,
-        public readonly string $message,
+        public string $code,
+        public string $message,
     ) {}
 
     /**

@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ImageGenerationErrorType>
  */
-final class OutputImageGenerationToolCallError implements ResponseContract
+final readonly class OutputImageGenerationToolCallError implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ImageGenerationErrorType>
@@ -27,11 +27,11 @@ final class OutputImageGenerationToolCallError implements ResponseContract
      * @param  ModerationDetailsType|null  $moderationDetails
      */
     private function __construct(
-        public readonly ?string $code,
-        public readonly string $message,
-        public readonly ?string $param,
-        public readonly string $type,
-        public readonly ?array $moderationDetails,
+        public ?string $code,
+        public string $message,
+        public ?string $param,
+        public string $type,
+        public ?array $moderationDetails,
     ) {}
 
     /**

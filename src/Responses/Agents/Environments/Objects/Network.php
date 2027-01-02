@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<NetworkType>
  */
-final class Network implements ResponseContract
+final readonly class Network implements ResponseContract
 {
     /**
      * @use ArrayAccessible<NetworkType>
@@ -26,8 +26,8 @@ final class Network implements ResponseContract
      * @param  array<int, string>  $allowedDomains
      */
     private function __construct(
-        public readonly string $access,
-        public readonly array $allowedDomains,
+        public string $access,
+        public array $allowedDomains,
     ) {}
 
     /**

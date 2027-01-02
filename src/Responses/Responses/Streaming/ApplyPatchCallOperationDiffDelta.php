@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ApplyPatchCallOperationDiffDeltaType>
  */
-final class ApplyPatchCallOperationDiffDelta implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class ApplyPatchCallOperationDiffDelta implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<ApplyPatchCallOperationDiffDeltaType>
@@ -27,13 +27,13 @@ final class ApplyPatchCallOperationDiffDelta implements ResponseContract, Respon
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $delta,
-        public readonly string $itemId,
-        public readonly int $outputIndex,
-        public readonly int $sequenceNumber,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $delta,
+        public string $itemId,
+        public int $outputIndex,
+        public int $sequenceNumber,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

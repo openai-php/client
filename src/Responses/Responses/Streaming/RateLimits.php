@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<RateLimitsType>
  */
-final class RateLimits implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class RateLimits implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<RateLimitsType>
@@ -27,7 +27,7 @@ final class RateLimits implements ResponseContract, ResponseHasMetaInformationCo
     use HasMetaInformation;
 
     private function __construct(
-        private readonly MetaInformation $meta,
+        private MetaInformation $meta,
     ) {}
 
     /**

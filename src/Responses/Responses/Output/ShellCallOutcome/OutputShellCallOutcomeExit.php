@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputShellCallOutcomeExitType>
  */
-final class OutputShellCallOutcomeExit implements ResponseContract
+final readonly class OutputShellCallOutcomeExit implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputShellCallOutcomeExitType>
@@ -26,8 +26,8 @@ final class OutputShellCallOutcomeExit implements ResponseContract
      * @param  'exit'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly int $exitCode,
+        public string $type,
+        public int $exitCode,
     ) {}
 
     /**

@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<UploadPartType>
  */
-final class UploadPartResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class UploadPartResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /** @use ArrayAccessible<UploadPartType> */
     use ArrayAccessible;
@@ -25,11 +25,11 @@ final class UploadPartResponse implements ResponseContract, ResponseHasMetaInfor
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly string $uploadId,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public int $createdAt,
+        public string $uploadId,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputTextDeltaType>
  */
-final class OutputTextDelta implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class OutputTextDelta implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<OutputTextDeltaType>
@@ -29,16 +29,16 @@ final class OutputTextDelta implements ResponseContract, ResponseHasMetaInformat
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $eventId,
-        public readonly string $sessionId,
-        public readonly ?string $turnId,
-        public readonly string $itemId,
-        public readonly int $outputIndex,
-        public readonly int $contentIndex,
-        public readonly string $delta,
-        public readonly ?string $obfuscation,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $eventId,
+        public string $sessionId,
+        public ?string $turnId,
+        public string $itemId,
+        public int $outputIndex,
+        public int $contentIndex,
+        public string $delta,
+        public ?string $obfuscation,
+        private MetaInformation $meta,
     ) {}
 
     /**

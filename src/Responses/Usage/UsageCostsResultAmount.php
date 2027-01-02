@@ -12,14 +12,14 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<array{value: float, currency: string}>
  */
-final class UsageCostsResultAmount implements ResponseContract
+final readonly class UsageCostsResultAmount implements ResponseContract
 {
     /** @use ArrayAccessible<array{value: float, currency: string}> */
     use ArrayAccessible;
 
     private function __construct(
-        public readonly float $value,
-        public readonly string $currency,
+        public float $value,
+        public string $currency,
     ) {}
 
     /**

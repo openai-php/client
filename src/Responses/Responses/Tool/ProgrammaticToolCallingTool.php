@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ProgrammaticToolCallingToolType>
  */
-final class ProgrammaticToolCallingTool implements ResponseContract
+final readonly class ProgrammaticToolCallingTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ProgrammaticToolCallingToolType>
@@ -26,7 +26,7 @@ final class ProgrammaticToolCallingTool implements ResponseContract
      * @param  'programmatic_tool_calling'  $type
      */
     private function __construct(
-        public readonly string $type,
+        public string $type,
     ) {}
 
     /**

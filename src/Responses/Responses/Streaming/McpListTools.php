@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<McpListToolsType>
  */
-final class McpListTools implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class McpListTools implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<McpListToolsType>
@@ -27,11 +27,11 @@ final class McpListTools implements ResponseContract, ResponseHasMetaInformation
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly int $sequenceNumber,
-        public readonly ?int $outputIndex,
-        public readonly ?string $itemId,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public int $sequenceNumber,
+        public ?int $outputIndex,
+        public ?string $itemId,
+        private MetaInformation $meta,
     ) {}
 
     /**

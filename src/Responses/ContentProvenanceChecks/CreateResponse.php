@@ -19,7 +19,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ContentProvenanceCheckType>
  */
-final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /** @use ArrayAccessible<ContentProvenanceCheckType> */
     use ArrayAccessible;
@@ -31,10 +31,10 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      * @param  array<int, CreateResponseC2paResult|CreateResponseSynthIdResult>  $results
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $createdAt,
-        public readonly array $results,
-        private readonly MetaInformation $meta,
+        public string $object,
+        public int $createdAt,
+        public array $results,
+        private MetaInformation $meta,
     ) {}
 
     /**

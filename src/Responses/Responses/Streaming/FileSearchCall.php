@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<FileSearchCallType>
  */
-final class FileSearchCall implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class FileSearchCall implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<FileSearchCallType>
@@ -27,11 +27,11 @@ final class FileSearchCall implements ResponseContract, ResponseHasMetaInformati
     use HasMetaInformation;
 
     private function __construct(
-        public readonly string $type,
-        public readonly string $itemId,
-        public readonly int $outputIndex,
-        public readonly ?int $sequenceNumber,
-        private readonly MetaInformation $meta,
+        public string $type,
+        public string $itemId,
+        public int $outputIndex,
+        public ?int $sequenceNumber,
+        private MetaInformation $meta,
     ) {}
 
     /**

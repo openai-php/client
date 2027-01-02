@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoFrameType>
  */
-final class VideoFrame implements ResponseContract
+final readonly class VideoFrame implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoFrameType>
@@ -23,8 +23,8 @@ final class VideoFrame implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly float $timestampSeconds,
-        public readonly ?string $imageUrl,
+        public float $timestampSeconds,
+        public ?string $imageUrl,
     ) {}
 
     /**

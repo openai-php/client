@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ModerationResultType>
  */
-final class ModerationResult implements ResponseContract
+final readonly class ModerationResult implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ModerationResultType>
@@ -28,11 +28,11 @@ final class ModerationResult implements ResponseContract
      * @param  array<string, array<int, string>>|null  $categoryAppliedInputTypes
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $model,
-        public readonly array $categories,
-        public readonly bool $flagged,
-        public readonly ?array $categoryAppliedInputTypes,
+        public string $type,
+        public string $model,
+        public array $categories,
+        public bool $flagged,
+        public ?array $categoryAppliedInputTypes,
     ) {}
 
     /**

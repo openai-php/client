@@ -14,7 +14,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>
  */
-final class RetrieveResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class RetrieveResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, model: string, created_at: int, events: array<int, array{object: string, created_at: int, level: string, message: string}>, fine_tuned_model: ?string, hyperparams: array{batch_size: ?int, learning_rate_multiplier: ?float, n_epochs: int, prompt_loss_weight: float}, organization_id: string, result_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, status: string, validation_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, training_files: array<int, array{id: string, object: string, created_at: int, expires_at: int|null, bytes: int, filename: string, purpose: string, status: string, status_details: array<array-key, mixed>|string|null}>, updated_at: int}>
@@ -31,20 +31,20 @@ final class RetrieveResponse implements ResponseContract, ResponseHasMetaInforma
      * @param  array<int, RetrieveResponseFile>  $trainingFiles
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly string $model,
-        public readonly int $createdAt,
-        public readonly array $events,
-        public readonly ?string $fineTunedModel,
-        public readonly RetrieveResponseHyperparams $hyperparams,
-        public readonly string $organizationId,
-        public readonly array $resultFiles,
-        public readonly string $status,
-        public readonly array $validationFiles,
-        public readonly array $trainingFiles,
-        public readonly int $updatedAt,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public string $model,
+        public int $createdAt,
+        public array $events,
+        public ?string $fineTunedModel,
+        public RetrieveResponseHyperparams $hyperparams,
+        public string $organizationId,
+        public array $resultFiles,
+        public string $status,
+        public array $validationFiles,
+        public array $trainingFiles,
+        public int $updatedAt,
+        private MetaInformation $meta,
     ) {}
 
     /**

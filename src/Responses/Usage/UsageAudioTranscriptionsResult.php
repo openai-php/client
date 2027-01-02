@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageAudioTranscriptionsResultType>
  */
-final class UsageAudioTranscriptionsResult implements ResponseContract
+final readonly class UsageAudioTranscriptionsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageAudioTranscriptionsResultType> */
     use ArrayAccessible;
@@ -21,14 +21,14 @@ final class UsageAudioTranscriptionsResult implements ResponseContract
      * @param  'organization.usage.audio_transcriptions.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $seconds,
-        public readonly ?int $videoSeconds,
-        public readonly int $numModelRequests,
-        public readonly ?string $projectId,
-        public readonly ?string $userId,
-        public readonly ?string $apiKeyId,
-        public readonly ?string $model,
+        public string $object,
+        public int $seconds,
+        public ?int $videoSeconds,
+        public int $numModelRequests,
+        public ?string $projectId,
+        public ?string $userId,
+        public ?string $apiKeyId,
+        public ?string $model,
     ) {}
 
     /**

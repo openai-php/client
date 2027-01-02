@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VideoAudioType>
  */
-final class VideoAudio implements ResponseContract
+final readonly class VideoAudio implements ResponseContract
 {
     /**
      * @use ArrayAccessible<VideoAudioType>
@@ -23,8 +23,8 @@ final class VideoAudio implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly float $startSeconds,
-        public readonly ?string $audioUrl,
+        public float $startSeconds,
+        public ?string $audioUrl,
     ) {}
 
     /**

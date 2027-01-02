@@ -22,7 +22,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<TranscriptionSessionType>
  */
-final class TranscriptionSessionResponse implements ResponseContract
+final readonly class TranscriptionSessionResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TranscriptionSessionType>
@@ -36,11 +36,11 @@ final class TranscriptionSessionResponse implements ResponseContract
      * @param  array<string>|null  $modalities
      */
     private function __construct(
-        public readonly ClientSecret $clientSecret,
-        public readonly string $inputAudioFormat,
-        public readonly ?InputAudioTranscription $inputAudioTranscription,
-        public readonly ?array $modalities,
-        public readonly ?TurnDetection $turnDetection,
+        public ClientSecret $clientSecret,
+        public string $inputAudioFormat,
+        public ?InputAudioTranscription $inputAudioTranscription,
+        public ?array $modalities,
+        public ?TurnDetection $turnDetection,
     ) {}
 
     /**

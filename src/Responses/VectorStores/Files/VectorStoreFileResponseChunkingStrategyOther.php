@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
 /**
  * @implements ResponseContract<array{type: 'other'}>
  */
-final class VectorStoreFileResponseChunkingStrategyOther implements ResponseContract
+final readonly class VectorStoreFileResponseChunkingStrategyOther implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{type: 'other'}>
@@ -24,7 +24,7 @@ final class VectorStoreFileResponseChunkingStrategyOther implements ResponseCont
      * @param  'other'  $type
      */
     private function __construct(
-        public readonly string $type,
+        public string $type,
     ) {}
 
     /**

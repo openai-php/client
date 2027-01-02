@@ -19,7 +19,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<CustomToolCallOutputType>
  */
-final class CustomToolCallOutput implements ResponseContract
+final readonly class CustomToolCallOutput implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CustomToolCallOutputType>
@@ -33,11 +33,11 @@ final class CustomToolCallOutput implements ResponseContract
      * @param  'custom_tool_call_output'  $type
      */
     private function __construct(
-        public readonly string $callId,
-        public readonly string|array $output,
-        public readonly string $type,
-        public readonly string $id,
-        public readonly ?OutputFunctionToolCallCaller $caller,
+        public string $callId,
+        public string|array $output,
+        public string $type,
+        public string $id,
+        public ?OutputFunctionToolCallCaller $caller,
     ) {}
 
     /**

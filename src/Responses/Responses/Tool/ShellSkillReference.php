@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ShellSkillReferenceType>
  */
-final class ShellSkillReference implements ResponseContract
+final readonly class ShellSkillReference implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ShellSkillReferenceType>
@@ -26,9 +26,9 @@ final class ShellSkillReference implements ResponseContract
      * @param  'skill_reference'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $skillId,
-        public readonly ?string $version,
+        public string $type,
+        public string $skillId,
+        public ?string $version,
     ) {}
 
     /**

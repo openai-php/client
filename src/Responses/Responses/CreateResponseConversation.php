@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ResponseConversationType>
  */
-final class CreateResponseConversation implements ResponseContract
+final readonly class CreateResponseConversation implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ResponseConversationType>
@@ -23,7 +23,7 @@ final class CreateResponseConversation implements ResponseContract
     use Fakeable;
 
     private function __construct(
-        public readonly string $id,
+        public string $id,
     ) {}
 
     /**

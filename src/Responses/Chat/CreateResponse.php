@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<array{id?: string, object: string, created: int, model: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, message: array{role: string, content: string|null, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function?: array{name: string, arguments: string}, custom?: array{name: string, input: string}}>}, logprobs: ?array{content: ?array<int, array{token: string, logprob: float, bytes: ?array<int, int>}>}, finish_reason: string|null}>, usage?: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, metadata?: array<string, string>|null, moderation?: ModerationType|null}>
  */
-final class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class CreateResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, created: int, model: string, system_fingerprint?: string, service_tier?: string|null, choices: array<int, array{index: int, message: array{role: string, content: string|null, annotations?: array<int, array{type: string, url_citation: array{start_index: int, end_index: int, title: string, url: string}}>, function_call?: array{name: string, arguments: string}, tool_calls?: array<int, array{id: string, type: string, function?: array{name: string, arguments: string}, custom?: array{name: string, input: string}}>}, logprobs: ?array{content: ?array<int, array{token: string, logprob: float, bytes: ?array<int, int>}>}, finish_reason: string|null}>, usage: array{prompt_tokens: int, completion_tokens: int|null, total_tokens: int}, metadata?: array<string, string>|null, moderation?: ModerationType|null}>
@@ -31,17 +31,17 @@ final class CreateResponse implements ResponseContract, ResponseHasMetaInformati
      * @param  array<string, string>|null  $metadata
      */
     private function __construct(
-        public readonly ?string $id,
-        public readonly string $object,
-        public readonly int $created,
-        public readonly string $model,
-        public readonly ?string $systemFingerprint,
-        public readonly ?string $serviceTier,
-        public readonly array $choices,
-        public readonly ?CreateResponseUsage $usage,
-        public readonly ?array $metadata,
-        public readonly ?CreateResponseModeration $moderation,
-        private readonly MetaInformation $meta,
+        public ?string $id,
+        public string $object,
+        public int $created,
+        public string $model,
+        public ?string $systemFingerprint,
+        public ?string $serviceTier,
+        public array $choices,
+        public ?CreateResponseUsage $usage,
+        public ?array $metadata,
+        public ?CreateResponseModeration $moderation,
+        private MetaInformation $meta,
     ) {}
 
     /**

@@ -18,7 +18,7 @@ use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
  *
  * @implements ResponseContract<CreateStreamedResponseType>
  */
-final class TranscriptionStreamResponse implements ResponseContract
+final readonly class TranscriptionStreamResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<CreateStreamedResponseType>
@@ -28,8 +28,8 @@ final class TranscriptionStreamResponse implements ResponseContract
     use FakeableForStreamedResponse;
 
     private function __construct(
-        public readonly string $event,
-        public readonly TranscriptTextDelta|TranscriptTextDone|TranscriptTextSegment $response,
+        public string $event,
+        public TranscriptTextDelta|TranscriptTextDone|TranscriptTextSegment $response,
     ) {}
 
     /**

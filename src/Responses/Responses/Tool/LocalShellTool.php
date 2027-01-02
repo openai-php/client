@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<LocalShellToolType>
  */
-final class LocalShellTool implements ResponseContract
+final readonly class LocalShellTool implements ResponseContract
 {
     /**
      * @use ArrayAccessible<LocalShellToolType>
@@ -26,7 +26,7 @@ final class LocalShellTool implements ResponseContract
      * @param  'local_shell'  $type
      */
     private function __construct(
-        public readonly string $type,
+        public string $type,
     ) {}
 
     /**

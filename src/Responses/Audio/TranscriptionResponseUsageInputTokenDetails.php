@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<TranscriptionResponseUsageInputTokenDetailsType>
  */
-final class TranscriptionResponseUsageInputTokenDetails implements ResponseContract
+final readonly class TranscriptionResponseUsageInputTokenDetails implements ResponseContract
 {
     /**
      * @use ArrayAccessible<TranscriptionResponseUsageInputTokenDetailsType>
@@ -20,8 +20,8 @@ final class TranscriptionResponseUsageInputTokenDetails implements ResponseContr
     use ArrayAccessible;
 
     private function __construct(
-        public readonly ?int $textTokens,
-        public readonly ?int $audioTokens,
+        public ?int $textTokens,
+        public ?int $audioTokens,
     ) {}
 
     /**

@@ -35,7 +35,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<OutputComputerToolCallType>
  */
-final class OutputComputerToolCall implements ResponseContract
+final readonly class OutputComputerToolCall implements ResponseContract
 {
     /**
      * @use ArrayAccessible<OutputComputerToolCallType>
@@ -51,12 +51,12 @@ final class OutputComputerToolCall implements ResponseContract
      * @param  'computer_call'  $type
      */
     private function __construct(
-        public readonly array $actions,
-        public readonly string $callId,
-        public readonly string $id,
-        public readonly array $pendingSafetyChecks,
-        public readonly string $status,
-        public readonly string $type,
+        public array $actions,
+        public string $callId,
+        public string $id,
+        public array $pendingSafetyChecks,
+        public string $status,
+        public string $type,
     ) {}
 
     /**

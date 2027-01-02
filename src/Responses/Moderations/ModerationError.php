@@ -13,7 +13,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<ModerationErrorType>
  */
-final class ModerationError implements ResponseContract
+final readonly class ModerationError implements ResponseContract
 {
     /**
      * @use ArrayAccessible<ModerationErrorType>
@@ -26,9 +26,9 @@ final class ModerationError implements ResponseContract
      * @param  'error'  $type
      */
     private function __construct(
-        public readonly string $type,
-        public readonly string $code,
-        public readonly string $message,
+        public string $type,
+        public string $code,
+        public string $message,
     ) {}
 
     /**

@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageFileSearchCallsResultType>
  */
-final class UsageFileSearchCallsResult implements ResponseContract
+final readonly class UsageFileSearchCallsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageFileSearchCallsResultType> */
     use ArrayAccessible;
@@ -21,12 +21,12 @@ final class UsageFileSearchCallsResult implements ResponseContract
      * @param  'organization.usage.file_searches.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $numRequests,
-        public readonly ?string $projectId,
-        public readonly ?string $userId,
-        public readonly ?string $apiKeyId,
-        public readonly ?string $vectorStoreId,
+        public string $object,
+        public int $numRequests,
+        public ?string $projectId,
+        public ?string $userId,
+        public ?string $apiKeyId,
+        public ?string $vectorStoreId,
     ) {}
 
     /**

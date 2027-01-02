@@ -16,7 +16,7 @@ use OpenAI\Testing\Responses\Concerns\Fakeable;
  *
  * @implements ResponseContract<VaultCredentialDeleteType>
  */
-final class VaultCredentialDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
+final readonly class VaultCredentialDeleteResponse implements ResponseContract, ResponseHasMetaInformationContract
 {
     /**
      * @use ArrayAccessible<VaultCredentialDeleteType>
@@ -30,10 +30,10 @@ final class VaultCredentialDeleteResponse implements ResponseContract, ResponseH
      * @param  'vault.credential.deleted'  $object
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly bool $deleted,
-        private readonly MetaInformation $meta,
+        public string $id,
+        public string $object,
+        public bool $deleted,
+        private MetaInformation $meta,
     ) {}
 
     /**

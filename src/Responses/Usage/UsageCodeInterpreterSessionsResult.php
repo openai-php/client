@@ -12,7 +12,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
  *
  * @implements ResponseContract<UsageCodeInterpreterSessionsResultType>
  */
-final class UsageCodeInterpreterSessionsResult implements ResponseContract
+final readonly class UsageCodeInterpreterSessionsResult implements ResponseContract
 {
     /** @use ArrayAccessible<UsageCodeInterpreterSessionsResultType> */
     use ArrayAccessible;
@@ -21,9 +21,9 @@ final class UsageCodeInterpreterSessionsResult implements ResponseContract
      * @param  'organization.usage.code_interpreter_sessions.result'  $object
      */
     private function __construct(
-        public readonly string $object,
-        public readonly int $numSessions,
-        public readonly ?string $projectId,
+        public string $object,
+        public int $numSessions,
+        public ?string $projectId,
     ) {}
 
     /**

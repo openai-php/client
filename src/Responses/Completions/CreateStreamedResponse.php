@@ -11,7 +11,7 @@ use OpenAI\Testing\Responses\Concerns\FakeableForStreamedResponse;
 /**
  * @implements ResponseContract<array{id: string, object: string, created: int, model: string, system_fingerprint?: string, choices: array<int, array{text: string, index: int, logprobs: array{tokens: array<int, string>, token_logprobs: array<int, float>, top_logprobs: array<int, string>|null, text_offset: array<int, int>}|null, finish_reason: string|null}>}>
  */
-final class CreateStreamedResponse implements ResponseContract
+final readonly class CreateStreamedResponse implements ResponseContract
 {
     /**
      * @use ArrayAccessible<array{id: string, object: string, created: int, model: string, system_fingerprint?: string, choices: array<int, array{text: string, index: int, logprobs: array{tokens: array<int, string>, token_logprobs: array<int, float>, top_logprobs: array<int, string>|null, text_offset: array<int, int>}|null, finish_reason: string|null}>}>
@@ -24,13 +24,13 @@ final class CreateStreamedResponse implements ResponseContract
      * @param  array<int, CreateResponseChoice>  $choices
      */
     private function __construct(
-        public readonly string $id,
-        public readonly string $object,
-        public readonly int $created,
-        public readonly string $model,
-        public readonly ?string $systemFingerprint,
-        public readonly ?CreateResponseUsage $usage,
-        public readonly array $choices,
+        public string $id,
+        public string $object,
+        public int $created,
+        public string $model,
+        public ?string $systemFingerprint,
+        public ?CreateResponseUsage $usage,
+        public array $choices,
     ) {}
 
     /**
