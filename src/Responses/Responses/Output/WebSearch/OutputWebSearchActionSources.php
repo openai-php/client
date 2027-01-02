@@ -9,7 +9,7 @@ use OpenAI\Responses\Concerns\ArrayAccessible;
 use OpenAI\Testing\Responses\Concerns\Fakeable;
 
 /**
- * @phpstan-type WebSearchActionSourcesType array{type: 'url', url: string|null}
+ * @phpstan-type WebSearchActionSourcesType array{type: 'url'|'api', url: string|null, name?: string}
  *
  * @implements ResponseContract<WebSearchActionSourcesType>
  */
@@ -23,11 +23,12 @@ final class OutputWebSearchActionSources implements ResponseContract
     use Fakeable;
 
     /**
-     * @param  'url'  $type
+     * @param  'url'|'api'  $type
      */
     private function __construct(
         public readonly string $type,
-        public readonly ?string $url
+        public readonly ?string $url,
+        public readonly ?string $name = null,
     ) {}
 
     /**
@@ -38,6 +39,7 @@ final class OutputWebSearchActionSources implements ResponseContract
         return new self(
             type: $attributes['type'],
             url: $attributes['url'] ?? null,
+            name: $attributes['name'] ?? null,
         );
     }
 
@@ -46,9 +48,15 @@ final class OutputWebSearchActionSources implements ResponseContract
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'type' => $this->type,
             'url' => $this->url,
         ];
+
+        if ($this->name !== null) {
+            $data['name'] = $this->name;
+        }
+
+        return $data;
     }
 }
